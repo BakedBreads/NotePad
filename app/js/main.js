@@ -1,4 +1,5 @@
 // Starts the app and connects the screens to the checker.
+import { likelyAlphabets } from './alphabets.js';
 import { askGemini, askGlm, readLabel, testGemini, testOpenRouter, whoseCode } from './ai.js';
 import { reveal } from './bars.js';
 import { checkBarcode, checkPhotos, checkText } from './check.js';
@@ -6,6 +7,7 @@ import { h } from './dom.js';
 import { createEngine } from './engine.js';
 import { preparePhoto } from './photo.js';
 import { lookup } from './products.js';
+import { createReader } from './reader.js';
 import { createScanner } from './scanner.js';
 import { createStore } from './store.js';
 import * as ui from './ui.js';
@@ -36,6 +38,12 @@ const ready = fetch('data/ingredients.json').then((reply) => reply.json()).then(
 });
 let known = 0;
 ready.then((count) => { known = count; });
+
+const likely = () => likelyAlphabets({ languages: navigator.languages, zone: Intl.DateTimeFormat().resolvedOptions().timeZone, last: store.settings().letters });
+const reader = createReader({
+  start: () => new Worker(new URL('./reader-worker.js', import.meta.url), { type: 'module' }),
+  threads: window.crossOriginIsolated ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency ?? 2) - 1)) : 1,
+});
 
 let turn = 0; // goes up whenever a check is started or cancelled, so late answers are ignored
 let photos = []; // photos of the pack being checked
@@ -74,7 +82,7 @@ window.addEventListener('popstate', () => {
 function scan() {
   photos = [];
   const screen = ui.scanScreen({
-    onPhoto: () => takePhoto(), onGallery: () => takePhoto({ gallery: true }), onType: type, onHistory: past, onSettings: settings, onCamera: scan,
+    onPhoto: () => takePhoto(), onGallery: () => takePhoto({ gallery: true }), onType: () => type(), onHistory: past, onSettings: settings, onCamera: scan,
     onInstall: install, showInstall: !installed && storage.getItem('halal.install') !== 'hidden',
     onHideInstall: () => { storage.setItem('halal.install', 'hidden'); scan(); },
   });
@@ -117,7 +125,7 @@ for (const input of [fromCamera, fromGallery]) {
       photos = adding ? [...photos, photo] : [photo];
       run((ctx) => checkPhotos(photos, ctx), { photo: photo.preview });
     } catch (error) {
-      open(ui.problemScreen(error, { onAgain: () => takePhoto(), onType: type, onClose: close, onAction: act }));
+      open(ui.problemScreen(error, { onAgain: () => takePhoto(), onType: () => type(), onClose: close, onAction: act }));
     }
   });
   input.addEventListener('cancel', () => { if (scanner && !scanner.on) scan(); });
@@ -125,23 +133,25 @@ for (const input of [fromCamera, fromGallery]) {
 
 // --- Checking ---------------------------------------------------------------------------------------------
 
-async function run(check, about) {
+/** `extra` is what a retry adds, such as the letters somebody chose. */
+async function run(check, about, extra = {}) {
   turn += 1;
   const mine = turn;
-  again = () => run(check, about);
+  again = () => run(check, about, extra);
   const screen = ui.workingScreen({ ...about, onCancel: close });
   open(screen);
   try {
     await ready;
     const result = await check({
       engine, settings: store.settings(), ai: { readLabel, askGemini, askGlm }, products: { lookup },
-      onStep: (step, count) => { if (mine === turn) screen.step(step, count); },
+      reader: { read: (photo, options) => reader.read(photo, { likely: likely(), ...options }) },
+      onStep: (step, done, total) => { if (mine === turn) screen.step(step, done, total); }, ...extra,
     });
     if (mine !== turn) return;
-    if (result.status !== 'done') open(ui.missingScreen(result, { onPhoto: () => takePhoto(), onType: type, onClose: close }));
+    if (result.status !== 'done') open(ui.missingScreen(result, { onPhoto: () => takePhoto(), onType: () => type(), onClose: close, onLetters: (alphabet) => { store.saveSettings({ letters: alphabet }); run(check, about, { alphabet }); } }));
     else await answer(store.remember(result));
   } catch (error) {
-    if (mine === turn) open(ui.problemScreen(error.kind ? error : { message: 'The app ran into a problem. Try again.' }, { onAgain: () => again(), onType: type, onClose: close, onAction: act }));
+    if (mine === turn) open(ui.problemScreen(error.kind ? error : { message: 'The app ran into a problem. Try again.' }, { onAgain: () => again(), onType: () => type(), onClose: close, onAction: act }));
   }
 }
 
@@ -150,6 +160,7 @@ async function answer(entry, { quietly = false, focusOn } = {}) {
   const mine = turn;
   const screen = ui.resultScreen(entry, {
     settings: store.settings(), onClose: close, onAgain: close, onPhoto: () => takePhoto(), onMore: () => takePhoto({ more: true }), onAction: act,
+    onFix: (text) => type(text), onWhole: () => answer(store.remember({ ...entry, complete: true })),
     onLogo: (key) => answer(store.remember({ ...entry, [key]: !entry[key] }), { focusOn: key }),
   });
   const uncover = quietly ? () => {} : await reveal(screen.verdict);
@@ -165,8 +176,8 @@ async function answer(entry, { quietly = false, focusOn } = {}) {
 
 const act = (action) => { if (action.screen === 'settings') settings(); };
 
-function type() {
-  open(ui.typeScreen({ onClose: close, onCheck: (text) => run((ctx) => checkText(text, ctx), {}) }));
+function type(text = '') {
+  open(ui.typeScreen({ text, onClose: close, onCheck: (text) => run((ctx) => checkText(text, ctx), {}) }));
 }
 
 function past() {
@@ -210,4 +221,6 @@ window.addEventListener('beforeinstallprompt', (event) => {
 history.replaceState({}, '');
 scan();
 navigator.storage?.persist?.().catch(() => {});
+// The first photo needs the reader, so it is fetched while nobody is waiting for it.
+setTimeout(() => { if (!navigator.connection?.saveData) reader.fetch(likely()); }, 5000);
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

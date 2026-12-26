@@ -1,5 +1,6 @@
-// Gets a photo ready to send: turned the right way up, shrunk to a size that
-// keeps small print readable, and saved as a JPEG.
+// Gets a photo ready to read: turned the right way up and shrunk to a size that
+// keeps small print readable. `pixels` is for the reader on this phone, `base64`
+// is what Gemini gets.
 import { AppError } from './errors.js';
 
 const LONGEST = 2400;
@@ -26,9 +27,12 @@ export async function preparePhoto(file) {
     const canvas = document.createElement('canvas');
     canvas.width = Math.round(image.naturalWidth * scale);
     canvas.height = Math.round(image.naturalHeight * scale);
-    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
     const blob = await new Promise((resolve) => { canvas.toBlob(resolve, 'image/jpeg', 0.88); });
-    return { mime: 'image/jpeg', base64: await toBase64(blob), preview: URL.createObjectURL(blob) };
+    const pixels = () => { const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height); return { data, width, height }; };
+    return { mime: 'image/jpeg', base64: await toBase64(blob), preview: URL.createObjectURL(blob), pixels };
   } catch {
     throw new AppError('photo', 'This picture could not be opened. Take a new photo with the camera instead.');
   } finally {

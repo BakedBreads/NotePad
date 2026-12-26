@@ -1,9 +1,9 @@
-// What the app remembers, on this phone only: settings (with the AI codes) and
-// the last 100 checks.
+// What the app remembers, on this phone only: settings (with the AI codes and
+// the letters chosen last) and the last 100 checks.
 const SETTINGS = 'halal.settings';
 const HISTORY = 'halal.history';
 const LIMIT = 100;
-const DEFAULTS = { googleCode: '', routerCode: '', strict: false };
+const DEFAULTS = { googleCode: '', routerCode: '', strict: false, letters: '' };
 
 export function createStore(storage) {
   const read = (key, fallback) => {

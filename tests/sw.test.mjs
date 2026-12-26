@@ -17,6 +17,13 @@ test('everything the app needs is kept for offline use', () => {
   assert.ok(!kept.includes('sw.js'));
 });
 
+test('the photo reader is kept apart, so an update of the app does not fetch it again', () => {
+  const kept = appFiles();
+  assert.ok(!kept.some((file) => file.startsWith('reader/') || file === 'vendor/onnx/ort-wasm-simd-threaded.wasm'), 'too big for every update');
+  assert.ok(kept.includes('vendor/onnx/ort.wasm.min.mjs') && kept.includes('vendor/onnx/ort-wasm-simd-threaded.mjs'));
+  assert.match(buildWorker(), /startsWith\('halal-reader'\)/);
+});
+
 test('a changed file gives a new version, so phones pick it up', () => {
   const version = (text) => /VERSION = '([^']+)'/.exec(text)[1];
   assert.notEqual(version(buildWorker()), version(buildWorker({ 'css/app.css': 'body{}' })));

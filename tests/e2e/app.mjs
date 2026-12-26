@@ -18,7 +18,7 @@ if (shots) mkdirSync(shots, { recursive: true });
 
 // --- a server that sends the same headers as the live site --------------------------
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const headers = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8')).headers[0].headers;
 const server = createServer((request, reply) => {
   const path = new URL(request.url, 'http://x').pathname;
@@ -51,9 +51,9 @@ function browserWith(video) {
 const queue = [];
 const results = new Map();
 const test = (name, setup, run) => { if (!only || name.includes(only)) queue.push(() => runTest(name, setup, run)); };
-async function runTest(name, { video = 'blank.mjpeg', codes = false, size = { width: 390, height: 844 }, camera = true, food, google, router, reduced = false, offline = false }, run) {
+async function runTest(name, { video = 'blank.mjpeg', codes = false, size = { width: 390, height: 844 }, camera = true, food, google, router, reduced = false, offline = false, locale = 'en-GB', zone = 'Europe/London' }, run) {
   const browser = await browserWith(video);
-  const context = await browser.newContext({ viewport: size, isMobile: true, hasTouch: true, deviceScaleFactor: shots ? 2 : 1, serviceWorkers: offline ? 'allow' : 'block', reducedMotion: reduced ? 'reduce' : 'no-preference', permissions: camera ? ['camera'] : [] });
+  const context = await browser.newContext({ locale, timezoneId: zone, viewport: size, isMobile: true, hasTouch: true, deviceScaleFactor: shots ? 2 : 1, serviceWorkers: offline ? 'allow' : 'block', reducedMotion: reduced ? 'reduce' : 'no-preference', permissions: camera ? ['camera'] : [] });
   const page = await context.newPage();
   const problems = [];
   const asked = { food: [], google: [], router: [] };
@@ -68,7 +68,7 @@ async function runTest(name, { video = 'blank.mjpeg', codes = false, size = { wi
   await page.route('https://world.openfoodfacts.org/**', answer('food', food));
   await page.route('https://generativelanguage.googleapis.com/**', answer('google', google));
   await page.route('https://openrouter.ai/**', answer('router', router));
-  await page.route('https://images.openfoodfacts.org/**', (route) => route.fulfill({ path: fixture('label.jpg'), contentType: 'image/jpeg' }));
+  await page.route('https://images.openfoodfacts.org/**', (route) => route.fulfill({ path: fixture('label.jpg'), contentType: 'image/jpeg', headers: { 'access-control-allow-origin': '*' } }));
   if (!camera) await page.addInitScript(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('no', 'NotAllowedError')); });
   if (codes) await page.addInitScript(() => localStorage.setItem('halal.settings', JSON.stringify({ googleCode: 'g-code', routerCode: 'o-code' })));
   const shot = async (label2) => { if (shots) { await page.waitForTimeout(700); await page.screenshot({ path: join(shots, `${label2}.png`) }); } };
@@ -90,7 +90,20 @@ async function runTest(name, { video = 'blank.mjpeg', codes = false, size = { wi
 const button = (page, name) => page.getByRole('button', { name });
 const answerOf = (page) => page.getByRole('heading', { level: 1 });
 const takePhoto = (page, name = 'Photo of the ingredients') => button(page, name).click().then(() => page.locator('input[type=file][capture]').setInputFiles(fixture('label.jpg')));
-const shown = (locator) => locator.waitFor({ state: 'visible', timeout: 9000 });
+const shown = (locator, timeout = 9000) => locator.waitFor({ state: 'visible', timeout });
+
+/** Prints a food label and takes a picture of it, for the real photo reader. */
+async function photoOf(text, { width = 900, height = 520, size = 34, turn = 0, crop } = {}) {
+  const browser = await browserWith('blank.mjpeg');
+  const page = await browser.newPage({ viewport: { width, height } });
+  await page.setContent(`<body style="margin:0;background:#b9b2a3"><div style="margin:40px;padding:30px;background:#fbfaf5;color:#222;font:${size}px/1.4 'DejaVu Sans',sans-serif;transform:rotate(${turn}deg)"></div>`);
+  await page.locator('div').evaluate((node, words) => { node.textContent = words; }, text);
+  const buffer = await page.screenshot({ type: 'jpeg', quality: 88, ...(crop ? { clip: { x: 0, y: 0, width, height: crop } } : {}) });
+  await page.close();
+  return { name: 'label.jpg', mimeType: 'image/jpeg', buffer };
+}
+const givePhoto = (page, photo, name = 'Photo of the ingredients') => button(page, name).click().then(() => page.locator('input[type=file][capture]').setInputFiles(photo));
+const READING = 40000; // the real reader takes a few seconds, more when all tests run at once
 
 // --- the tests -----------------------------------------------------------------------------------
 
@@ -128,9 +141,10 @@ test('a photo of a can without any ingredient list still shows it is alcohol', {
 
 test('Settings says truthfully what leaves the phone', {}, async ({ page }) => {
   await button(page, 'Settings').click();
-  await shown(page.getByText(/Photos you take are sent to Google/));
+  await shown(page.getByText(/Photos are read on this phone and are not sent anywhere/));
   await shown(page.getByText(/Barcodes are sent to Open Food Facts/));
-  await shown(page.getByText(/ingredients that are not on the list go to Google and OpenRouter/));
+  await shown(page.getByText(/If you add a Google code, your photos go to Google instead/));
+  await shown(page.getByText(/Rare ingredients then go to Google and OpenRouter/));
 });
 
 test('the waiting camera screen offers a photo and typing', {}, async ({ page, shot }) => {
@@ -235,11 +249,88 @@ test('a blurry photo and a photo without a list ask for another', { codes: true,
   await shown(answerOf(page).filter({ hasText: 'No ingredient list' }));
 });
 
-test('without a Google code the photo button explains how to get one', {}, async ({ page, shot }) => {
-  await takePhoto(page);
-  await shown(page.getByText(/free Google code/).first());
-  await button(page, 'Add my Google code').click();
-  await shown(page.getByRole('heading', { name: 'Settings' }));
+// --- photos without any code, read by the real AI in the app ---------------------------------------
+
+test('a photo works without any code', {}, async ({ page, asked, shot }) => {
+  await givePhoto(page, await photoOf('Crispy crackers. Ingredients: Wheat flour, palm oil, lard, sugar, salt, raising agent (E500), emulsifier (soya lecithin). May contain milk. Store in a cool, dry place.'));
+  await shown(page.getByText('Reading the label').or(page.getByText('Getting the photo reader ready')).first());
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }), READING);
+  await shown(page.getByText('Contains lard. Comes from pigs.'));
+  await shown(page.getByText(/This phone read these ingredients/));
+  await shown(page.locator('.printed', { hasText: /^Wheat flour, palm oil, lard, sugar, salt/ }));
+  assert.equal(await page.getByText(/cool, dry place/).count(), 0, 'advice is not part of the list');
+  assert.deepEqual([asked.google.length, asked.router.length, asked.food.length], [0, 0, 0], 'nothing leaves the phone');
+  await shot('phone-photo-haram');
+  await page.mouse.wheel(0, 900);
+  await shot('phone-photo-list');
+});
+
+test('a slanted photo in German is halal, and a misread can be fixed by hand', {}, async ({ page, shot }) => {
+  await givePhoto(page, await photoOf('Zutaten: Weizenmehl, Zucker, Sonnenblumenöl, Kakaobutter, Vollmilchpulver, Salz, Backtriebmittel: Natriumcarbonate.', { turn: -4 }));
+  await shown(answerOf(page).filter({ hasText: /^Halal$/ }), READING);
+  await button(page, 'Fix a mistake').click();
+  const box = page.getByRole('textbox');
+  assert.match(await box.inputValue(), /^Weizenmehl, Zucker, Sonnenblumenöl/);
+  await shot('fix-text');
+  await box.fill(`${await box.inputValue()} Gelatine.`);
+  await button(page, 'Check').click();
+  await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));
+});
+
+test('a photo that stops too early is yellow until the person says it is all there', {}, async ({ page, shot }) => {
+  await givePhoto(page, await photoOf('Ingredients: sugar, wheat flour, palm oil, cocoa butter, milk powder, salt, sunflower oil, glucose syrup, water', { crop: 226 }));
+  await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }), READING);
+  await shown(page.getByText('The photo may not show the whole ingredient list.'));
+  await shown(button(page, 'Add a photo of the rest'));
+  await shot('phone-photo-part');
+  await button(page, 'That is the whole list').click();
+  await shown(answerOf(page).filter({ hasText: /^Halal$/ }));
+  assert.equal(await button(page, 'Add a photo of the rest').count(), 0);
+});
+
+test('unknown letters lead to a choice, and the choice is remembered', {}, async ({ page, shot }) => {
+  const label = await photoOf('Состав: сахар, мука пшеничная, свинина, соль, вода питьевая, масло подсолнечное.');
+  await givePhoto(page, label);
+  await shown(button(page, 'Русский'), READING);
+  await shot('letters');
+  await button(page, 'Русский').click();
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }), READING);
+  await button(page, 'Close').click();
+  await givePhoto(page, label);
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }), READING);
+});
+
+test('a phone set to Russian reads Russian without asking', { locale: 'ru-RU', zone: 'Europe/Moscow' }, async ({ page }) => {
+  await givePhoto(page, await photoOf('Состав: сахар, мука пшеничная, свинина, соль, вода питьевая, масло подсолнечное.'));
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }), READING);
+});
+
+test('a photo without a list asks for another one', {}, async ({ page }) => {
+  await givePhoto(page, await photoOf('HAPPY BEARS. The best sweets in the world! 200 g'));
+  await shown(answerOf(page).filter({ hasText: 'No ingredient list' }), READING);
+  assert.equal(await button(page, 'Русский').count(), 0, 'these letters were clear');
+});
+
+test('when Gemini is used up, the phone reads the photo', { codes: true, google: { status: 429, body: JSON.stringify({ error: { code: 429, message: 'quota' } }) }, router: glm('halal') }, async ({ page }) => {
+  await givePhoto(page, await photoOf('Ingredients: sugar, wheat flour, pork fat, salt.'));
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }), READING);
+  await shown(page.getByText(/free Gemini checks are used up/));
+});
+
+test('photos work without internet after the first one', { offline: true }, async ({ page }) => {
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; while (!(await caches.keys()).length || !navigator.serviceWorker.controller) await new Promise((resolve) => { setTimeout(resolve, 100); }); });
+  const label = await photoOf('Ingredients: sugar, wheat flour, lard, salt.');
+  await givePhoto(page, label);
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }), READING);
+  await page.context().setOffline(true);
+  await page.reload();
+  await givePhoto(page, label);
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }), READING);
+});
+
+test('Settings needs nothing from you', {}, async ({ page, shot }) => {
+  await button(page, 'Settings').click();
+  await shown(page.getByText(/You do not need these/));
   await shot('settings');
   await page.mouse.wheel(0, 900);
   await shot('settings-more');

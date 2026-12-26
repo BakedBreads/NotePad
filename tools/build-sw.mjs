@@ -7,7 +7,8 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const app = new URL('../app/', import.meta.url);
-const NOT_NEEDED = /^(sw\.js|index\.html|icons\/(screen-.*|icon-maskable.*)|.*(LICENSE|OFL\.txt))$/;
+// The photo reader is big and rarely changes, so js/reader-worker.js keeps it by itself.
+const NOT_NEEDED = /^(sw\.js|index\.html|icons\/(screen-.*|icon-maskable.*)|reader\/.*|vendor\/onnx\/.*\.wasm|.*(LICENSE|NOTICE|OFL\.txt))$/;
 
 /** Every file the app needs, with "./" for the page itself. */
 export function appFiles() {
@@ -33,7 +34,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
-    .then((names) => Promise.all(names.filter((name) => name !== VERSION).map((name) => caches.delete(name))))
+    .then((names) => Promise.all(names.filter((name) => name !== VERSION && !name.startsWith('halal-reader')).map((name) => caches.delete(name))))
     .then(() => self.clients.claim()));
 });
 

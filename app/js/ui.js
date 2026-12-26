@@ -1,6 +1,7 @@
 // Every screen, as a function that builds it. No screen keeps state of its
 // own: main.js passes in what to show and what each button does.
 import { h, button, icon, iconButton, mark, outside } from './dom.js';
+import { ALPHABETS } from './alphabets.js';
 import { bars } from './bars.js';
 import { verdict } from './engine.js';
 
@@ -56,6 +57,7 @@ export function scanScreen({ onPhoto, onGallery, onType, onHistory, onSettings, 
 
 const STEPS = {
   lookup: () => 'Finding the product',
+  download: () => 'Getting the photo reader ready',
   read: () => 'Reading the label',
   list: (count) => (count ? `Checking ${count} ingredients` : 'Checking the ingredients'),
   second: (count) => (count === 1 ? 'Asking the AIs about 1 unusual ingredient' : `Asking the AIs about ${count} unusual ingredients`),
@@ -63,12 +65,26 @@ const STEPS = {
 
 export function workingScreen({ photo, code, onCancel }) {
   const step = h('h1', { class: 'title', role: 'status', tabindex: '-1' }, photo ? STEPS.read() : code ? STEPS.lookup() : STEPS.list());
+  const line = h('progress', { max: 1, 'aria-label': 'How far it is', hidden: true });
+  const more = h('p', { class: 'more' });
   const node = h('section', { class: 'screen working' },
     h('div', { class: 'subject' }, photo ? h('img', { src: photo, alt: 'Your photo' }) : null, bars('busy')),
     code && h('p', { class: 'digits' }, code),
-    step,
+    step, line, more,
     button('Cancel', onCancel));
-  return { node, focus: step, step(name, count) { step.textContent = STEPS[name](count); } };
+  return {
+    node,
+    focus: step,
+    /** `done` is a number of things, or for a download the part that has arrived. */
+    step(name, done, total) {
+      const words = STEPS[name](done);
+      if (step.textContent !== words) step.textContent = words; // read out only when it changes
+      const part = name === 'download' ? done : name === 'read' && total ? done / total : undefined;
+      line.hidden = part === undefined;
+      if (part !== undefined) line.value = part;
+      more.textContent = name === 'download' ? 'This happens only once. After that, photos work without internet too.' : '';
+    },
+  };
 }
 
 // --- Result --------------------------------------------------------------------------------
@@ -102,30 +118,32 @@ function logoQuestion(entry, result, onLogo) {
 
 function sourceNote(entry) {
   if (entry.kind === 'barcode') return `These ingredients come from Open Food Facts, a free database that anyone can edit${entry.edited ? `. This product was last changed on ${day(entry.edited)}` : ''}. Compare them with your pack.`;
-  if (entry.kind === 'photo') return 'Gemini read these ingredients from your photo. Compare them with your pack.';
+  if (entry.kind === 'photo') return `${entry.reader === 'phone' ? 'This phone' : 'Gemini'} read these ingredients from your photo. Compare them with your pack.`;
   return 'This is what you typed in.';
 }
 
 export const notices = (list, onAction) => list.map((item) => h('div', { class: 'notice' }, h('p', {}, item.message),
   item.action && (item.action.href ? outside(item.action.label, item.action.href) : button(item.action.label, () => onAction(item.action), { kind: 'quiet' }))));
 
-export function resultScreen(entry, { settings, onLogo, onPhoto, onMore, onClose, onAgain, onAction }) {
+export function resultScreen(entry, { settings, onLogo, onPhoto, onMore, onWhole, onFix, onClose, onAgain, onAction }) {
   const result = judge(entry, settings);
   const by = (...statuses) => result.findings.filter((found) => statuses.includes(found.status));
   const word = h('h1', { class: 'word', tabindex: '-1' }, WORDS[result.verdict]);
   const node = h('section', { class: `screen result ${result.verdict}` },
     h('div', { class: 'field' },
-      topBar(h('span', {}, entry.image && h('img', { class: 'thumb', src: entry.image, alt: '' }), entry.name || 'Your ingredients'), iconButton('Close', 'close', onClose)),
+      topBar(h('span', {}, entry.image && h('img', { class: 'thumb', src: entry.image, alt: '', crossorigin: 'anonymous' }), entry.name || 'Your ingredients'), iconButton('Close', 'close', onClose)),
       pattern(result.inOrder),
       h('div', { class: 'answer' }, word, h('p', { class: 'reason' }, result.headline)),
       logoQuestion(entry, result, onLogo),
-      !entry.complete && button('Add a photo of the rest', onMore, { icon: 'camera', kind: 'on-colour' })),
+      !entry.complete && button('Add a photo of the rest', onMore, { icon: 'camera', kind: 'on-colour' }),
+      !entry.complete && button('That is the whole list', onWhole, { icon: 'check', kind: 'on-colour outline' })),
     h('div', { class: 'sheet' },
       group('Haram', by('haram'), row),
       group('Doubtful', by('doubtful', 'unknown'), row),
       group('Small notes', by('note'), row),
       group('Fine', by('ok'), row),
-      entry.kind === 'barcode' && entry.printed && h('section', { class: 'group' }, h('h2', {}, 'As printed on the pack'), h('p', { class: 'printed', dir: 'auto' }, entry.printed)),
+      entry.printed && h('section', { class: 'group' }, h('h2', {}, entry.kind === 'photo' ? 'What the app read' : 'As printed on the pack'), h('p', { class: 'printed', dir: 'auto' }, entry.printed),
+        entry.kind === 'photo' && button('Fix a mistake', () => onFix(entry.printed), { icon: 'keyboard', kind: 'quiet' })),
       notices(entry.notices ?? [], onAction),
       h('div', { class: 'small-print' }, h('p', {}, sourceNote(entry)), h('p', {}, `This app only knows what the label says. It is not a halal certificate.${settings.strict ? ' Strict is on, so small doubts count as doubtful.' : ''}`))),
     h('footer', { class: 'actions' },
@@ -142,22 +160,27 @@ const MISSING = {
   unreadable: { title: 'The photo is hard to read', text: 'Go closer, hold still and keep light off the shiny parts. Then take another one.', photo: 'Take another photo' },
 };
 
-export function missingScreen(entry, { onPhoto, onType, onClose }) {
+/** Asks which letters are on the pack, when the phone cannot tell. */
+const letterChoice = (onLetters) => h('div', { class: 'letters', role: 'group', 'aria-label': 'Which letters are on the pack?' }, Object.entries(ALPHABETS).filter(([name]) => name !== 'latin').map(([name, { label }]) => button(label, () => onLetters(name))));
+
+export function missingScreen(entry, { onPhoto, onType, onLetters, onClose }) {
   const about = entry.kind === 'barcode' && entry.status === 'no_ingredients'
     ? { title: entry.name || 'No ingredients yet', text: 'The database knows this product but not its ingredients. Take a photo of the list on the pack.', photo: 'Photo of the ingredients' }
+    : entry.askLetters ? { title: 'No list found yet', text: 'If the letters on the pack are not A B C, tap the kind you see. If they are, go closer and photograph the small print that starts with “Ingredients”.', photo: 'Take another photo' }
     : entry.kind === 'text' ? { title: 'No ingredients in that', text: 'Type at least one ingredient, such as “gelatine” or “E471”.', photo: 'Photo of the ingredients' } : MISSING[entry.status];
   const title = h('h1', { class: 'title', tabindex: '-1' }, about.title);
   return {
     focus: title,
     node: h('section', { class: 'screen message' }, topBar('', iconButton('Close', 'close', onClose)),
-      h('div', { class: 'middle' }, entry.code && h('p', { class: 'digits' }, entry.code), title, h('p', {}, about.text)),
+      h('div', { class: 'middle' }, entry.code && h('p', { class: 'digits' }, entry.code), title, h('p', {}, about.text),
+        entry.askLetters && letterChoice(onLetters)),
       h('div', { class: 'panel' }, button(about.photo, onPhoto, { icon: 'camera', kind: 'main' }), button('Type them in', onType, { icon: 'keyboard' }))),
   };
 }
 
 const PROBLEMS = {
   offline: 'No connection', slow: 'No connection', busy: 'Busy right now', unclear: 'That did not work', limit: 'Used up for today', 'bad-code': 'Check your AI code',
-  verify: 'Google wants to check you', region: 'Not available there', privacy: 'One setting to change', 'no-code': 'One thing to set up first', photo: 'That photo did not open',
+  verify: 'Google wants to check you', region: 'Not available there', privacy: 'One setting to change', photo: 'That photo did not open', reader: 'The photo could not be read',
 };
 
 export function problemScreen(error, { onAgain, onType, onClose, onAction }) {
@@ -170,21 +193,21 @@ export function problemScreen(error, { onAgain, onType, onClose, onAction }) {
       h('div', { class: 'panel' },
         action && (action.href ? outside(action.label, action.href, 'main') : button(action.label, () => onAction(action), { kind: 'main' })),
         error.kind === 'bad-code' && button('Open Settings', () => onAction({ screen: 'settings' })),
-        error.kind !== 'no-code' && button('Try again', onAgain, { kind: action ? 'plain' : 'main' }),
+        button('Try again', onAgain, { kind: action ? 'plain' : 'main' }),
         !['bad-code', 'verify', 'privacy'].includes(error.kind) && button('Type them in', onType, { icon: 'keyboard' }))),
   };
 }
 
 // --- Type ---------------------------------------------------------------------------------------
 
-export function typeScreen({ onCheck, onClose }) {
-  const box = h('textarea', { id: 'typed', rows: '5', placeholder: 'Sugar, palm oil, E471, gelatine', autocapitalize: 'sentences', spellcheck: 'false' });
+export function typeScreen({ onCheck, onClose, text = '' }) {
+  const box = h('textarea', { id: 'typed', rows: '5', placeholder: 'Sugar, palm oil, E471, gelatine', autocapitalize: 'sentences', spellcheck: 'false' }, text);
   const send = () => (box.value.trim() ? onCheck(box.value) : box.focus());
   return {
     focus: box,
-    node: h('section', { class: 'screen page' }, topBar('Type ingredients', iconButton('Close', 'close', onClose)),
+    node: h('section', { class: 'screen page' }, topBar(text ? 'Fix the text' : 'Type ingredients', iconButton('Close', 'close', onClose)),
       h('div', { class: 'content' },
-        h('label', { for: 'typed' }, 'Type or paste ingredients, in any language'),
+        h('label', { for: 'typed' }, text ? 'Compare this with your pack and change what is wrong' : 'Type or paste ingredients, in any language'),
         box,
         button('Check', send, { kind: 'main' }))),
   };
@@ -233,22 +256,25 @@ export function settingsScreen(settings, { count, onTestGoogle, onTestRouter, on
     focus: title,
     node: h('section', { class: 'screen page' }, topBar('', iconButton('Close', 'close', onClose)),
       h('div', { class: 'content' }, title,
-        !installed && h('section', { class: 'card' }, h('h2', {}, 'Put it on your phone first'), h('p', {}, appleBrowser ? 'On an iPhone, codes you add here do not move to the installed app. Install it first, then add them there.' : 'Install the app, then add your codes.'), button('How to install', onInstall, { icon: 'download' })),
-        h('h2', {}, 'AI codes'),
-        h('p', {}, 'Barcodes work without any setup. For photos and unusual ingredients, the app uses two free AIs, and each needs a code from you. The codes are saved only on this phone.'),
-        codeForm({ id: 'google', title: 'Gemini, by Google', about: 'Reads and translates label photos.', label: 'Google code', value: settings.googleCode, onTest: onTestGoogle,
-          steps: ['Open Google AI Studio and sign in. You must be 18 or older.', 'Tap “Create API key” and copy it.', 'Paste it here.'], link: { label: 'Open Google AI Studio', href: 'https://aistudio.google.com/api-keys' } }),
-        codeForm({ id: 'router', title: 'GLM-5.3, through OpenRouter', about: 'Gives the second opinion, up to 50 times a day.', label: 'OpenRouter code', value: settings.routerCode, onTest: onTestRouter,
-          steps: ['Open OpenRouter and make a free account.', 'Tap “Create key”, give it any name and copy it.', 'Paste it here.'], link: { label: 'Open OpenRouter', href: 'https://openrouter.ai/settings/keys' } }),
+        !installed && h('section', { class: 'card' }, h('h2', {}, 'Put it on your phone'), h('p', {}, `It opens full screen, like any other app.${appleBrowser ? ' On an iPhone, your history and settings here do not move with it.' : ''}`), button('How to install', onInstall, { icon: 'download' })),
         h('h2', {}, 'How careful'),
         h('fieldset', { class: 'card' }, h('legend', { class: 'hidden' }, 'How careful'),
           choice('Normal', false, 'Small doubts, such as how citric acid is made, are shown as a note.'), choice('Strict', true, 'Every small doubt turns the answer yellow.')),
+        h('h2', {}, 'Extra AIs, if you want them'),
+        h('p', {}, 'You do not need these. Barcodes, photos and typing all work without any setup. Two extra AIs can judge rare ingredients that are not on the app\u2019s list. They are free, but each needs a code from your own account. The codes are saved only on this phone.'),
+        codeForm({ id: 'google', title: 'Gemini, by Google', about: 'Judges rare ingredients, and reads your photos instead of this phone.', label: 'Google code', value: settings.googleCode, onTest: onTestGoogle,
+          steps: ['Open Google AI Studio and sign in. You must be 18 or older.', 'Tap “Create API key” and copy it.', 'Paste it here.'], link: { label: 'Open Google AI Studio', href: 'https://aistudio.google.com/api-keys' } }),
+        codeForm({ id: 'router', title: 'GLM-5.3, through OpenRouter', about: 'Gives the second opinion on rare ingredients, up to 50 times a day.', label: 'OpenRouter code', value: settings.routerCode, onTest: onTestRouter,
+          steps: ['Open OpenRouter and make a free account.', 'Tap “Create key”, give it any name and copy it.', 'Paste it here.'], link: { label: 'Open OpenRouter', href: 'https://openrouter.ai/settings/keys' } }),
         h('h2', {}, 'Where the answers come from'),
-        h('p', {}, `The app checks every ingredient against its own list of ${count.toLocaleString('en-GB')} first. The two AIs only judge what is not on it, and both must agree before it can be halal.`),
+        h('p', {}, `The app checks every ingredient against its own list of ${count.toLocaleString('en-GB')}. What is not on it stays yellow. If you add both codes, the two AIs judge those, and both must agree before it can be halal.`),
         h('ul', { class: 'links' },
           h('li', {}, outside('Singapore’s official halal additive list (MUIS, 2016)', 'https://www.muis.gov.sg/halal/Religious-Guidelines/Food-Additives-Listing')),
-          h('li', {}, outside('Open Food Facts, for products and ingredient names (Open Database Licence)', 'https://world.openfoodfacts.org'))),
-        h('p', {}, 'Photos you take are sent to Google to be read. On its free plan Google may keep them and people there may look at them, so only photograph food labels. Barcodes are sent to Open Food Facts, and ingredients that are not on the list go to Google and OpenRouter. Your history stays on this phone, and each code is only sent to the AI it belongs to.'))),
+          h('li', {}, outside('Open Food Facts, for products and ingredient names (Open Database Licence)', 'https://world.openfoodfacts.org')),
+          h('li', {}, outside('PaddleOCR, the free AI that reads photos on this phone (Apache Licence)', 'https://github.com/PaddlePaddle/PaddleOCR'))),
+        h('h2', {}, 'What leaves this phone'),
+        h('p', {}, 'Photos are read on this phone and are not sent anywhere. Barcodes are sent to Open Food Facts to find the product. Your history stays here.'),
+        h('p', {}, 'If you add a Google code, your photos go to Google instead. On its free plan Google may keep them and people there may look at them, so only photograph food labels. Rare ingredients then go to Google and OpenRouter. Each code is only sent to the AI it belongs to.'))),
   };
 }
 

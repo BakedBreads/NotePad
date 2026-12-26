@@ -1,5 +1,5 @@
 // Written by tools/build-sw.mjs. Do not edit by hand.
-const VERSION = 'halal-74d49396c121';
+const VERSION = 'halal-5bf668c64e68';
 const FILES = [
   "./",
   "css/app.css",
@@ -11,6 +11,7 @@ const FILES = [
   "icons/icon-512.png",
   "icons/icon.svg",
   "js/ai.js",
+  "js/alphabets.js",
   "js/bars.js",
   "js/check.js",
   "js/dom.js",
@@ -19,15 +20,22 @@ const FILES = [
   "js/icons.js",
   "js/identity.js",
   "js/label-words.js",
+  "js/label.js",
+  "js/lines.js",
   "js/main.js",
+  "js/misread.js",
   "js/photo.js",
   "js/products.js",
+  "js/reader-worker.js",
+  "js/reader.js",
   "js/scanner.js",
   "js/sources.js",
   "js/store.js",
   "js/ui.js",
   "js/words.js",
   "manifest.webmanifest",
+  "vendor/onnx/ort-wasm-simd-threaded.mjs",
+  "vendor/onnx/ort.wasm.min.mjs",
   "vendor/zxing/reader/index.js",
   "vendor/zxing/share.js",
   "vendor/zxing/zxing_reader.wasm"
@@ -41,7 +49,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
-    .then((names) => Promise.all(names.filter((name) => name !== VERSION).map((name) => caches.delete(name))))
+    .then((names) => Promise.all(names.filter((name) => name !== VERSION && !name.startsWith('halal-reader')).map((name) => caches.delete(name))))
     .then(() => self.clients.claim()));
 });
 

@@ -51,7 +51,7 @@ export const FILLERS = new Set([
     gefriergetrocknet gefriergetrocknete gefriergetrockneter vollkorn geschält geschälte geschälter landwirtschaft landbau extrakt püree mark saft eingedickte eingedickter enthalten zutaten produkt gehackt gehackte homogenisiert speise fein zerkleinert`),
   // Spanish and Portuguese
   ...words(`y o u e de del la el los las en con por para polvo concentrado concentrada ecológico ecológica orgánico orgánica fresco fresca contiene origen natural naturales entero entera
-    pasteurizado pasteurizada deshidratado deshidratada refinado refinada parcialmente hidrogenado hidrogenada mínimo cocido cocida ahumado ahumada molido molida desnatada desnatado semi blanco blanca
+    fortificado fortificada enriquecido enriquecida hidrolizado hidrolizada pasteurizado pasteurizada deshidratado deshidratada refinado refinada parcialmente hidrogenado hidrogenada mínimo cocido cocida ahumado ahumada molido molida desnatada desnatado semi blanco blanca
     do da dos das em com pó origem contém integral moído moída desidratado desidratada desnatado refinado`),
   // Italian
   ...words(`e o ed di del della dello dei delle degli da dal dalla in con per polvere concentrato concentrata biologico biologica fresco fresca contiene origine intero intera pastorizzato
@@ -118,7 +118,7 @@ const REMARK = [
   'rainforest alliance', 'aus (?:boden|freiland)haltung', 'van biologische oorsprong', '=\\s*biologisch', '(?:eu\\s*[/-]\\s*)?(?:niet-)?eu.landbouw', 'da agricoltura biologica', 'de (?:agricultura|cultivo) ecológic[oa]', 'from (?:certified )?organic (?:farming|agriculture)', 'origen de la leche', 'elaborée? à partir de lait', 'van weidemelk',
   // for people with allergies
   'contains (?:a source of )?phenylalanine', 'phenylketonurics', 'contient une source de phénylalanine', 'enthält eine phenylalaninquelle', 'contiene una fuente de fenilalanina', '(?:see|please see) ingredients in bold', 'les informations en gras', '(?:senza glutine|sin gluten|sans gluten|gluten.free|glutenfrei)(?=\\s*(?:[.,;)]|$))', 'contains bioengineered',
-  '(?:contient|contains|enthält) (?:des |von natur aus )?(?:sucres naturellement|naturally occurring|zucker)', 'une consommation excessive', 'voir les ingrédients', 'afkomstig van biologische', 'organic farming', 'aus nachhaltigem', 'z ekologického', 'e\\\\s*=\\\\s*door', 'origine del latte', 'país de ordenha',
+  '(?:contient|contains|enthält) (?:des |von natur aus )?(?:sucres naturellement|naturally occurring|zucker)', 'une consommation excessive', 'voir les ingrédients', 'afkomstig van biologische', 'organic farming', 'aus nachhaltigem', 'z ekologického', 'e\\s*=\\s*door', 'origine del latte', 'país de ordenha',
   // storing, packing, numbers
   'conditionnée? sous atmosphère', 'unter schutzatmosphäre', 'packaged in a protective', 'verpakt onder', 'trocken lagern', 'vor wärme', 'refrigerate\\b', 'waarvan toegevoegde', 'no artificial', '(?:find out|learn) more', 'zie voor meer informatie', 'plus d.informations', 'pourcentages? exprimés?', 'poids net', 'some may remain', 'in veränderlichen gewichtsanteilen',
 ].join('|');
@@ -129,7 +129,7 @@ export const NOT_INGREDIENTS = new RegExp(`(?:^|[.;,\\n•\\s(*¹²³°†‡=)]
 
 /** Words that turn a piece of text into a sentence. Ingredient names do not use them. */
 export const PROSE = new Set(words(`is are was be been to your you we our us please keep store stored before after see visit contact call serving servings daily value values calories calorie day away cool place into when
-  if it this these that has have do does avoid consume consumed general information advice note more until best date
+  if it this these that has have do does find out label ticket just ask know avoid consume consumed general information advice note more until best date
   dans est sont être peut peuvent conserver conservez consommer consommez voir votre vos vous nous nos notre avant après abri endroit cet cette ces ce qui que pas ne ni se il elle atelier préférence date emballage ouverture
   bitte siehe kann können ist sind vor nach für auf bei durch werden wird aufbewahren lagern haltbar verbrauchen unser unsere ihr ihre dieses diese auch nicht dem öffnen kühlschrank kühl trocken
   consumir conservar lugar antes ver este esta una como son puede pueden nuestro envase fecha abierto
@@ -162,3 +162,37 @@ export const JOINING = { en: 'and|or', fr: 'et|ou', de: 'und|oder|sowie', es: 'y
 
 /** The pack says outright that something is in it. */
 export const SAYS_CONTAINS = /\bcontain(?:s|ing)?\b|enthält|contient|contiene|contém|bevat|innehåller|indeholder|zawiera|obsahuje|содержит|περιέχει|içerir|mengandung|함유|含有|含む/iu;
+
+// --- Only for photos, where the list stands between everything else on the pack ------------
+
+/** "Ingredients" and the like, without accents. A photo may add or change a letter or two. */
+export const HEADING_WORDS = words(`ingredients ingredient ingredientes ingredienti ingrediente ingredienten ingredienser ingrediens zutaten zutatenliste skladniki sklad slozeni zlozenie
+  osszetevok osszetetel sastojci sestavine koostisosad koostis sudetis sudedamosios sastavdalas ainekset ainesosat valmistusaineet icindekiler komposisi composition composizione composicion composicao
+  komposition samenstelling bahan ramuan`);
+/** The same in other scripts. Short words need a colon, because they are also used in sentences. */
+export const HEADINGS_ELSEWHERE = /(?:состав|склад|съставки|състав|ингредиенты|συστατικ[άα])\s*[:：.]\s*|(?:ال)?مكونات\s*[:：]?\s*|المحتويات\s*[:：]\s*|ส่วนประกอบ(?:ที่สำคัญ|สำคัญ)?(?:โดยประมาณ|โคยประมาณ)?\s*[:：]?\s*|th[àa]nh ph[ầa]n(?: nguyên liệu)?\s*[:：]\s*|原材料名?\s*[:：/／\]】）)]?\s*|(?:产品)?配料表?\s*[:：/／\]】）)]?\s*|(?:原料|成分|成份)\s*[:：]\s*|원재료명?(?:\s*및\s*함량)?\s*[:：\]】)]?\s*|(?:원료명?|성분명?)(?:\s*및\s*함량)?\s*[:：]\s*/giu;
+/** After "ingredients" these words show that it is part of a sentence. */
+export const NOT_A_HEADING = new Set(words('and or in from of are is with may marked issus d de des en aus und von in fett per van uit di da para por may can to that the which for below above').map(normalize));
+
+// Advice, dates, addresses and tables. The list is over where one of these starts.
+const LATER = [
+  // English
+  'shake (?:well|before)', 'serve(?:d)? (?:chilled|cold|hot|with)', 'serving(?:s)? (?:size|per|suggestion)', 'for best (?:taste|before|results)', 'best (?:before|by|if used)', 'use (?:by|before)', 'keep (?:cool|refrigerated|frozen|in|out|away|dry)', 'store(?:d)? (?:in|at|below|cool)', 'refrigerate', 'once open(?:ed)?', 'after opening', 'consume within', 'produced (?:by|for|in|under)', 'manufactured (?:by|for|in)', 'made (?:in|by|for) (?!a )', 'packed (?:by|for|under)', 'dist(?:ributed|\\.)? (?:by|and sold)', 'imported (?:by|in)', 'product of', 'country of origin', 'nutrition(?:al)? (?:facts|information|declaration|values?)', 'typical values', 'net (?:weight|wt|content)', 'reference intake', 'no (?:artificial|added (?:colou?rs?|flavou?rs?|msg|preservatives?)|preservatives|colou?rs)', 'free from', 'suitable for', 'gluten free\\b', 'dietary advice', 'allerg(?:y|en) (?:advice|information)', 'for allergens', 'warning', 'cooking instructions', 'preparation', 'questions\\b', 'visit us', 'to find out(?:more| more)?', 'see (?:ingredients|lid|cap|side)', 'consumer services?', 'www\\.',
+  // German
+  'mindestens haltbar', '(?:un)?geöffnet', 'haltbar bis', 'zu verbrauchen', 'verbrauchen bis', '(?:kühl|trocken|gekühlt|dunkel)(?: und trocken)? (?:lagern|aufbewahren)', 'bei (?:max|\\+|\\d)', 'vor (?:dem|licht|wärme|sonne)', 'nach dem öffnen', 'nährwert', 'durchschnittliche nährwerte', 'hergestellt (?:in|für|von)', 'zubereitung', 'füllmenge', 'nettofüllmenge', 'abtropfgewicht', 'unter schutzatmosphäre', 'vertrieb', 'ohne (?:zusatz|zugesetzte|farb|konserv|geschmacks|künstliche)\\p{L}*', 'glutenfrei', 'laktosefrei', 'kann spuren', 'wir verwenden', 'service.?telefon',
+  // French
+  'à (?:consommer|conserver|servir)', 'a (?:consommer|conserver|servir)', 'agiter', 'servir', 'se (?:boit|conserve)', 'conserver', 'conservation', 'préparation :', 'mode d.emploi', 'valeurs? nutritionnelles?', 'déclaration nutritionnelle', 'fabriqué', 'élaboré (?:en|par|au)', 'conditionné', 'commercialisé', 'distribué par', 'poids net', 'traces éventuelles', 'peut contenir', 'consommez', 'date limite', 'sans (?:colorant|conservateur|arôme|additif|huile de palme|gluten|nitrite)s?', 'convient aux?', 'une fois ouvert', 'service consommateurs', 'matières? grasses? sur',
+  // Spanish, Portuguese, Italian
+  'cons[uú]mase', 'consumir', 'conservar', 'cons[eé]rvese', 'mantener', 'agitar', 'fabricado', 'elaborado (?:por|en)', 'envasado', 'información nutricional', 'valores? (?:nutricional|energético)', 'peso neto', 'modo de empleo', 'puede contener', 'conservação', 'validade', 'informação nutricional', 'pode conter', 'da consumarsi', 'conservare', 'consumare', 'agitare', 'prodotto (?:da|in|e)', 'confezionato', 'valori nutrizionali', 'dichiarazione nutrizionale', 'peso netto', 'può contenere', 'modalità di', 'senza (?:coloranti|conservanti|glutine|olio di palma)', 'valori medi', 'sin (?:colorantes|conservantes|gluten|lactosa)', 'sem (?:corantes|conservantes|glúten)',
+  // Dutch, Nordic
+  'ten minste houdbaar', 'te gebruiken tot', 'bewaren', 'gekoeld', 'geproduceerd', 'voedingswaarde', 'gemiddelde voedingswaarde', 'kan sporen', 'na openen', 'bäst före', 'förvaras', 'näringsvärde', 'näringsdeklaration', 'tillverkad', 'kan innehålla', 'mindst holdbar', 'opbevares', 'næringsindhold', 'næringsinnhold', 'oppbevares', 'best før', 'produceret', 'produsert', 'kan indeholde', 'kan inneholde', 'parasta ennen', 'säilyt', 'ravintosisältö',
+  // Polish, Czech, Slovak, Hungarian, Romanian, Turkish
+  'najlepiej spożyć', 'przechowywać', 'wyprodukowano', 'producent', 'wartość odżywcza', 'może zawierać', 'masa netto', 'produkt może', 'minimální trvanlivost', 'spotřebujte', 'skladujte', 'uchovávejte', 'vyrobeno', 'výživové', 'může obsahovat', 'minimálna trvanlivosť', 'skladujte', 'minőségét megőrzi', 'tárolandó', 'gyártja', 'tápérték', 'a se (?:consuma|păstra)', 'a se consuma', 'produs (?:de|în)', 'valori nutritive', 'son tüketim', 'tavsiye edilen', 'serin ve kuru', '(?:üretici|üretim|menşe|ithalatçı)', 'besin (?:öğeleri|değerleri)', 'enerji ve besin', 'alerjen uyarısı', 'eser miktarda', 'saklama', 'net (?:miktar|ağırlık)', 'içerebilir', 'türk gıda',
+  // Indonesian, Malay, Vietnamese
+  'baik digunakan', 'simpan', 'diproduksi', 'informasi nilai gizi', 'berat bersih', 'saran penyajian', 'mungkin mengandung', 'hướng dẫn', 'bảo quản', 'hạn sử dụng', 'sản xuất', 'khối lượng',
+  // Russian and Ukrainian, Greek
+  'пищевая ценность', 'хранить', 'срок годности', 'изготовитель', 'масса нетто', 'может содержать', 'произведено', 'гост', 'зберігати', 'поживна', 'διατηρείται', 'ανάλωση', 'μπορεί να περιέχει', 'διατροφική',
+].join('|');
+const LATER_JOINED = '内容量|賞味期限|消費期限|保存方法|販売者|製造者|製造所|加工者|輸入者|原産国|栄養成分|お問い合わせ|本品|净含量|保质期|贮存|储存|生产日期|生产商|制造商|产地|产品标准|营养成分|食用方法|过敏|내용량|유통기한|소비기한|보관|제조원|판매원|업소명|제조업소|영양정보|식품유형|포장재질|반품|본 제품|이 제품|น้ำหนักสุทธิ|ควรบริโภค|เก็บ|ผลิต|ข้อมูลโภชนาการ|ข้อมูลสำหรับผู้แพ้|วันหมดอายุ|วิธี|يحفظ|صالح|انتاج|إنتاج|بلد المنشأ|الوزن|القيمة الغذائية|يخزن|قد يحتوي';
+// The camera often misses a space, so "Forallergens" counts too.
+export const AFTER_LIST = new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${LATER.replace(/ /g, '\\s*')})(?![\\p{L}])|(?:${LATER_JOINED})`, 'giu');

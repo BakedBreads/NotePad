@@ -139,8 +139,72 @@ test('a warning about pork in the factory becomes a note', async () => {
   assert.equal(outcome(result, { strict: true }), 'doubtful');
 });
 
-test('a photo without a Google code explains how to get one', async () => {
-  await assert.rejects(checkPhotos([photo], context({ codes: {} })), (error) => error.kind === 'no-code' && error.action.screen === 'settings');
+// --- photos without any code: the phone reads them itself ------------------------------------
+
+const print = (...texts) => ({ width: 1000, height: 800, alphabet: 'latin', fits: 0.98, lines: texts.map((text, i) => ({ text, score: 0.99, cx: 100 + text.length * 5, cy: 100 + i * 26, w: text.length * 10, h: 20, ux: 1, uy: 0 })) });
+const reader = (...pages) => { const asked = []; return { asked, read: async (photo, options = {}) => { asked.push(options.alphabet); const page = pages[Math.min(asked.length, pages.length) - 1]; if (page instanceof Error) throw page; return page; } }; };
+const noCodes = (pages, extra = {}) => ({ ...context({ codes: {} }), reader: reader(...pages), ...extra });
+
+test('a photo works without any code', async () => {
+  const ctx = noCodes([print('Ingredients: sugar, wheat flour, lard, salt.')]);
+  const result = await checkPhotos([photo], ctx);
+  assert.equal(outcome(result), 'haram');
+  assert.equal(result.reader, 'phone');
+  assert.equal(result.printed, 'sugar, wheat flour, lard, salt.');
+  assert.equal(result.name, 'sugar, wheat flour, lard, salt.');
+  const long = await checkPhotos([photo], noCodes([print('Ingredients: sugar, wheat flour, palm oil, raising agent (E500), cocoa butter, salt.')]));
+  assert.equal(long.name, 'sugar, wheat flour, palm oil, raising agent (E500) …', 'no half words');
+  assert.deepEqual(ctx.calls, { readLabel: 0, askGemini: 0, askGlm: 0 });
+});
+
+test('without codes an unknown ingredient in a photo stays doubtful', async () => {
+  const result = await checkPhotos([photo], noCodes([print('Ingredients: sugar, zyxamine, salt.')]));
+  assert.equal(outcome(result), 'doubtful');
+  assert.equal(statusOf(result, 'zyxamine'), 'unknown');
+});
+
+test('a second photo is read with the same letters', async () => {
+  const ctx = noCodes([{ ...print('Ingredients: sugar, salt,'), alphabet: 'korean' }, print('gelatine, water.')]);
+  await checkPhotos([photo, photo], ctx);
+  assert.deepEqual(ctx.reader.asked, [undefined, 'korean']);
+});
+
+test('letters the phone cannot read lead to a question', async () => {
+  const strange = { ...print('zq xq'), fits: 0.4 };
+  strange.lines[0].score = 0.4;
+  const result = await checkPhotos([photo], noCodes([strange]));
+  assert.equal(result.status, 'unreadable');
+  assert.equal(result.askLetters, true);
+  const chosen = noCodes([print('원재료명: 설탕, 돼지기름, 소금')], { alphabet: 'korean' });
+  assert.equal(outcome(await checkPhotos([photo], chosen)), 'haram');
+  assert.deepEqual(chosen.reader.asked, ['korean']);
+  assert.equal((await checkPhotos([photo], noCodes([print('HARIBO', 'Kids and grown-ups love it so')]))).askLetters, false);
+});
+
+test('a bottle without a list still shows its alcohol', async () => {
+  const result = await checkPhotos([photo], noCodes([print('Vino Spumante', '11,5% vol 750 ml')]));
+  assert.equal(outcome(result), 'haram');
+  assert.match(result.findings[0].why, /11\.5%/);
+  assert.equal((await checkPhotos([photo], noCodes([print('Malt drink', '0,0% vol')]))).status, 'no_ingredients');
+});
+
+test('with a Google code Gemini reads the photo, and the phone steps in when Gemini cannot', async () => {
+  const good = { ...context({ ai: { readLabel: label([seen('sugar')]) } }), reader: reader(print('Ingredients: lard.')) };
+  assert.equal((await checkPhotos([photo], good)).reader, 'gemini');
+  assert.equal(good.reader.asked.length, 0);
+  for (const kind of ['limit', 'busy', 'offline', 'region', 'verify', 'bad-code', 'unclear']) {
+    const ctx = { ...context({ ai: { readLabel: async () => { throw new AppError(kind, 'Gemini cannot.'); } } }), reader: reader(print('Ingredients: sugar, lard.')) };
+    const result = await checkPhotos([photo], ctx);
+    assert.equal(outcome(result), 'haram', kind);
+    assert.equal(result.reader, 'phone');
+    assert.equal(result.notices[0].message, 'Gemini cannot.');
+  }
+});
+
+test('when neither can read it, the first problem is told', async () => {
+  const ctx = { ...context({ ai: { readLabel: async () => { throw new AppError('limit', 'Used up.'); } } }), reader: reader(new AppError('reader', 'No room.')) };
+  await assert.rejects(checkPhotos([photo], ctx), { kind: 'limit' });
+  await assert.rejects(checkPhotos([photo], noCodes([new AppError('reader', 'No room.')])), { kind: 'reader' });
 });
 
 // --- barcodes ------------------------------------------------------------------------------
@@ -181,9 +245,9 @@ function memory() {
 test('settings are kept, and a damaged save does not break the app', () => {
   const storage = memory();
   createStore(storage).saveSettings({ googleCode: 'abc', strict: true });
-  assert.deepEqual(createStore(storage).settings(), { googleCode: 'abc', routerCode: '', strict: true });
+  assert.deepEqual(createStore(storage).settings(), { googleCode: 'abc', routerCode: '', strict: true, letters: '' });
   storage.setItem('halal.settings', '{broken');
-  assert.deepEqual(createStore(storage).settings(), { googleCode: '', routerCode: '', strict: false });
+  assert.deepEqual(createStore(storage).settings(), { googleCode: '', routerCode: '', strict: false, letters: '' });
 });
 
 test('history keeps the newest first, updates in place and stops at 100', () => {

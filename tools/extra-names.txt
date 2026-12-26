@@ -109,7 +109,9 @@ enzymes | enzyme | en: enzyme, animal enzymes, protease | ko: 효소 | ja: 酵�
 pepsin | enzyme | en: trypsin, pancreatin, chymosin, lipase | ko: 펩신 | ja: ペプシン | zh: 胃蛋白酶
 animal rennet | rennet | en: animal rennet
 microbial rennet | microbe | en: vegetable rennet, vegetarian rennet, non animal rennet | de: mikrobielles lab, mikrobielles labaustauschstoff | fr: présure microbienne | es: cuajo microbiano | it: caglio microbico, caglio vegetale
-microbial enzymes | microbe | en: microbial enzyme, microbial lipase, fungal enzymes, fungal amylase, bacterial amylase, papain, bromelain, papaya enzyme, invertase, vegetable enzymes, plant enzymes
+microbial enzymes | microbe | en: microbial enzyme, microbial lipase, fungal enzymes, fungal amylase, bacterial amylase, invertase, vegetable enzymes, plant enzymes
+papaya and pineapple enzymes | plant | en: papain, bromelain, bromelin, ficin, papaya enzyme | de: papain, bromelain | fr: papaïne, bromélaïne, broméline, bromélaine | es: papaína, bromelaína, bromelina | it: papaina, bromelina | pt: papaína, bromelina | nl: papaïne, bromelaïne | pl: papaina, bromelaina | tr: papain, bromelain | sv: papain, bromelain | ja: パパイン, ブロメライン | ko: 파파인, 브로멜라인 | zh: 木瓜蛋白酶, 菠萝蛋白酶
+fruit peel | plant | ja: ピール, オレンジピール, レモンピール, 柑橘ピール, みかんピール, ゆずピール, りんごピール | ko: 오렌지필, 레몬필, 귤피, 진피 | zh: 橙皮, 柠檬皮, 陈皮, 橘皮
 
 # --- additives ----------------------------------------------------------------------------
 carmine | insect-red | en: carmines, cochineal, cochineal extract, carminic acid, natural red 4, crimson lake, cochineal colour, cochineal color | ko: 카민, 카르민, 코치닐, 코치닐추출색소, 코치닐추출물 | ja: コチニール, コチニール色素, カルミン, カルミン酸 | zh: 胭脂虫红, 胭脂蟲紅, 洋红, 洋紅 | id: karmin | ms: karmin | tr: karmin, koşinel | ar: كارمين, قرمز

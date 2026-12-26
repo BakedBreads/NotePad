@@ -1,0 +1,15 @@
+The files in this folder are changed copies of the text recognition models
+PP-OCRv6 and PP-OCRv5 from PaddleOCR, copyright PaddlePaddle Authors, used under
+the Apache License 2.0 (see LICENSE).
+
+  lines.onnx       PP-OCRv6_tiny_det
+  latin.onnx       PP-OCRv6_small_rec, Latin letters and common Chinese and Japanese characters only
+  cjk.onnx         PP-OCRv6_small_rec
+  korean.onnx      korean_PP-OCRv5_mobile_rec, everyday syllables only
+  arabic.onnx      arabic_PP-OCRv5_mobile_rec
+  cyrillic.onnx    cyrillic_PP-OCRv5_mobile_rec
+  thai.onnx        th_PP-OCRv5_mobile_rec
+  greek.onnx       el_PP-OCRv5_mobile_rec
+
+What was changed: letters that are not needed were left out, and the numbers are
+stored in half the space. tools/pack-reader.py does this.

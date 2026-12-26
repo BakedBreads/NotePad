@@ -1,8 +1,8 @@
 // The three ways to check something: a barcode, photos of a label, or typed
 // text. Each one runs the fixed list first and asks the AIs only about what
-// is left over.
-import { AppError } from './errors.js';
+// is left over. Photos are read on the phone, or by Gemini if there is a code.
 import { withIdentity } from './identity.js';
+import { readLabel } from './label.js';
 
 const HARMLESS = new Set(['halal', 'not_an_ingredient']);
 const NAMED = { halal: 'halal', haram: 'haram', doubtful: 'doubtful', not_an_ingredient: 'not an ingredient' };
@@ -27,7 +27,7 @@ async function settle(findings, { ai, settings, onStep }, read) {
   const unknown = findings.filter((found) => found.status === 'unknown');
   if (!unknown.length) return { findings, notices: [] };
   if (!settings.googleCode && !settings.routerCode) {
-    return { findings, notices: [{ kind: 'no-code', message: 'Some ingredients are not on the list. Add your free AI codes and the app can check those too.', action: { label: 'Add AI codes', screen: 'settings' } }] };
+    return { findings, notices: [{ kind: 'no-code', message: 'An ingredient here is not on the app\u2019s list, so it stays yellow. Look it up, or let two extra AIs judge it.', action: { label: 'About the extra AIs', screen: 'settings' } }] };
   }
   onStep?.('second', unknown.length);
   const items = unknown.map(({ original, english }) => ({ original, english }));
@@ -79,14 +79,47 @@ export async function checkBarcode(code, ctx) {
   return result('barcode', { ...about, ...await settle(findings, ctx), complete: true });
 }
 
+/** Photos are read by the phone itself. With a Google code Gemini goes first, and the phone is there when that fails. */
 export async function checkPhotos(photos, ctx) {
-  const { engine, ai, settings } = ctx;
-  if (!settings.googleCode) {
-    throw new AppError('no-code', 'To read photos, the app needs your free Google code. It takes about two minutes to get one.', { label: 'Add my Google code', screen: 'settings' });
+  if (!ctx.settings.googleCode || ctx.alphabet) return readOnPhone(photos, ctx);
+  let problem;
+  try {
+    return await readByGemini(photos, ctx);
+  } catch (error) {
+    if (!error.kind) throw error;
+    problem = error;
   }
+  const result = await readOnPhone(photos, ctx).catch(() => undefined);
+  if (result?.status !== 'done') throw problem;
+  return { ...result, notices: [notice(problem), ...result.notices] };
+}
+
+/** The first few ingredients, as a name for something that has none. */
+function shorten(text) {
+  const line = text.trim().replace(/\s+/g, ' ');
+  return line.length > 60 ? `${line.slice(0, 57).replace(/[,;、，]?[^,;、，\s]*$/, '').replace(/[\s(,;]+$/, '')} …` : line;
+}
+
+async function readOnPhone(photos, ctx) {
+  const pages = [];
+  ctx.onStep?.('read');
+  const onStep = ({ step, part, done, total }) => ctx.onStep?.(step, part ?? done, total);
+  for (const photo of photos) pages.push(await ctx.reader.read(photo, { alphabet: ctx.alphabet ?? pages[0]?.alphabet, onStep }));
+  ctx.onStep?.('list');
+  const label = readLabel(pages, ctx.engine);
+  const about = { reader: 'phone', name: shorten(label.printed), printed: label.printed };
+  // Drinks have to show their strength, even when they show no ingredients.
+  const product = { lang: label.language, kinds: label.strength > 1.2 ? ['drink'] : [], strength: label.strength };
+  const findings = withIdentity(product, label.findings, ctx.engine);
+  if (!findings.length) return result('photo', { ...about, status: label.found, askLetters: !ctx.alphabet && pages.some((page) => page.lines.length > 0 && page.fits < 0.93) });
+  return result('photo', { ...about, ...await settle(findings, ctx), complete: label.complete || label.found !== 'ingredients' });
+}
+
+async function readByGemini(photos, ctx) {
+  const { engine, ai, settings } = ctx;
   ctx.onStep?.('read');
   const label = await ai.readLabel(photos, { key: settings.googleCode });
-  const about = { name: label.product, seen: { halal: label.halalLogo, vegan: label.veganLogo } };
+  const about = { reader: 'gemini', name: label.product, seen: { halal: label.halalLogo, vegan: label.veganLogo } };
   const product = { name: label.product, lang: label.language, kinds: label.drink ? ['drink'] : [], strength: label.strength };
   if (label.found !== 'ingredients' || !label.items.length) {
     const findings = withIdentity(product, [], engine);
@@ -112,8 +145,8 @@ export async function checkPhotos(photos, ctx) {
 
 export async function checkText(text, ctx) {
   ctx.onStep?.('list');
-  const findings = ctx.engine.judgeText(text);
-  const name = text.trim().replace(/\s+/g, ' ').slice(0, 60);
+  const findings = ctx.engine.judgeText(text, ctx.engine.guessLanguage(text));
+  const name = shorten(text);
   if (!findings.length) return result('text', { name, status: 'no_ingredients' });
   return result('text', { name, ...await settle(findings, ctx), complete: true });
 }

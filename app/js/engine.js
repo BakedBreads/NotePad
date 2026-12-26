@@ -3,6 +3,7 @@
 //   haram, doubtful, note (a small doubt), ok, or unknown (ask the two AIs).
 // Anything it does not fully understand is "unknown". It is never "ok".
 import { normalize, fold, hasNoSpaces } from './words.js';
+import { closeShape, createSpeller, readCodes, sameShape } from './misread.js';
 import { CROPS_JOINED, sourcesIn } from './sources.js';
 import { BASICS, FILLERS, HEADING, JOINED_FILLERS, JOINED_NOISE, JOINING, LESS_THAN, NOISE, NOT_INGREDIENTS, ONLY_ALONE, ONLY_NEARBY, PROSE, PURPOSE, RUNS_ON, SAYS_CONTAINS, WITHOUT } from './label-words.js';
 
@@ -198,6 +199,7 @@ function sections(text, isList) {
     .replace(/<\/?(?:span|b|i|u|strong|em|p|br|div|sup|sub)\b[^<>]*>/gi, '') // <span class="allergen">
     .replace(/&(quot|lt|gt|amp|nbsp|#39|apos);?/g, (all, name) => ENTITIES[name])
     .replace(/_/g, ' ') // the database marks allergens with underscores
+    .replace(/(?<!\p{L})[aá]c\.\s*(?=\p{Ll})/giu, 'ácido ') // Spanish "ac. fólico"
     .replace(LESS_THAN, ' ; ');
   const heading = HEADING.exec(plain);
   const isTitle = heading && !/[,;،、，(（]/.test(plain.slice(0, heading.index)); // "Crunchy snack Ingredients:"
@@ -237,9 +239,19 @@ export function createEngine({ groups, items, e: codes, names }) {
         if (lang !== 'vi' && fold(phrase) !== phrase) plain.set(fold(phrase), worseIndex(plain.get(fold(phrase)), index));
         if (hasNoSpaces(phrase)) joined.set(phrase.replace(/ /g, ''), worseIndex(joined.get(phrase.replace(/ /g, '')), index));
       }
-      books.set(lang, { exact, plain, joined });
+      books.set(lang, { exact, plain, joined, shapes: undefined });
     }
     return books.get(lang);
+  }
+
+  /** The unspaced names again, for characters that look alike in a photo. */
+  function shapes(lang) {
+    const kept = book(lang);
+    if (!kept.shapes) {
+      kept.shapes = { same: new Map(), close: new Map() };
+      for (const [phrase, index] of kept.joined) for (const [map, shape] of [[kept.shapes.same, sameShape(phrase)], [kept.shapes.close, closeShape(phrase)]]) map.set(shape, worseIndex(map.get(shape), index));
+    }
+    return kept.shapes;
   }
 
   let everywhere;
@@ -322,21 +334,41 @@ export function createEngine({ groups, items, e: codes, names }) {
     return { found, left: words.filter((word, i) => !taken[i] && !isPlain(FILLERS, word, langs) && !/^(\d+|[a-z])$/.test(word)) };
   }
 
+  const isRisky = (index) => RANK[statusOf(index)] >= RANK.doubtful;
+  /** True when a dangerous name is printed inside an unspaced phrase. */
+  function holdsRisk(lang, phrase) {
+    for (let start = 0; start < phrase.length - 1; start += 1) for (let end = start + 2; end <= phrase.length; end += 1) {
+      const index = book(lang).joined.get(phrase.slice(start, end));
+      if (index !== undefined && isRisky(index)) return true;
+    }
+    return false;
+  }
+
   /** The same for Korean, Japanese, Chinese and Thai, where words are not spaced. */
   function scanJoined(text, langs) {
     const taken = new Array(text.length).fill(false);
     const found = [];
+    const look = (lang, phrase) => {
+      if (book(lang).joined.has(phrase)) return { index: book(lang).joined.get(phrase) };
+      if (!fromPhoto || phrase.length < 2) return undefined;
+      const { same, close } = shapes(lang);
+      const index = same.get(sameShape(phrase));
+      if (index !== undefined) return { index };
+      const guess = close.get(closeShape(phrase));
+      // "オレンジビール" is close to orange peel, but it says beer
+      return guess === undefined || (!isRisky(guess) && holdsRisk(lang, phrase)) ? undefined : { index: guess, isGuess: phrase.length < 4 };
+    };
     for (let size = Math.min(text.length, 24); size > 0; size -= 1) {
       for (let start = 0; start + size <= text.length; start += 1) {
         if (taken[start] || taken.slice(start, start + size).some(Boolean)) continue;
         const phrase = text.slice(start, start + size);
-        const index = langs.map((lang) => book(lang).joined.get(phrase)).find((value) => value !== undefined);
-        if (index === undefined) continue;
+        const match = langs.map((lang) => look(lang, phrase)).find(Boolean);
+        if (!match) continue;
         // Japanese "ラム" (rum) is also the end of "グラム" (gram).
         if (phrase.length <= 3 && /^[ァ-ヺー]+$/.test(phrase) && /[ァ-ヺー]/.test(text[start - 1] ?? '')) continue;
         // Thai "หมู่" (group) is not "หมู" (pork): the next mark changes the word.
         if (/^\p{M}/u.test(text.slice(start + size))) continue;
-        found.push({ index, phrase });
+        found.push({ ...match, phrase });
         taken.fill(true, start, start + size);
       }
     }
@@ -356,8 +388,49 @@ export function createEngine({ groups, items, e: codes, names }) {
     return [digits + letter + plain, digits + letter, digits].map((code) => codes[code]).find((index) => index !== undefined);
   };
 
+  const speller = createSpeller(names);
+  let fromPhoto = false; // while text from a photo is being judged
+
   /** Everything the list knows about one piece of text. */
   function understand(text, lang, context = {}) {
+    const read = readAsPrinted(fromPhoto ? readCodes(text) : text, lang, context);
+    return fromPhoto && read.left.length ? respelled(text, lang, context, read) : read;
+  }
+
+  /** True for a word that is used in ingredient names. Half a word is not. */
+  const isWord = (word, lang) => speller.knows(normalize(word), [lang, 'en'].filter(Boolean));
+
+  const mayBe = (words) => ({ status: 'doubtful', isGuess: true, why: `This may say “${words}”. Look at your pack.` });
+  const worstRank = ({ hits }) => Math.max(-1, ...hits.map((hit) => RANK[hit.status]));
+
+  /**
+   * Tries other spellings for the words nobody knows. When one of them is
+   * dangerous, that one counts. A short word standing alone only counts then.
+   */
+  function respelled(text, lang, context, printed) {
+    let best = printed;
+    let words = normalize(tidy(readCodes(text)));
+    const guesses = [];
+    // the dangerous things a spelling brings in
+    const brings = (read, spelling) => read.hits.filter((hit) => RANK[hit.status] >= RANK.doubtful && (hit.phrase ?? '').split(' ').some((word) => spelling.split(' ').includes(word)));
+    for (const word of new Set(printed.left)) {
+      const versions = speller.respell(word, [...new Set([lang, 'en'].filter(Boolean))]).map((spelling) => {
+        const next = ` ${words} `.replace(` ${word} `, ` ${spelling} `).trim();
+        return { next, spelling, read: readAsPrinted(next, lang, context) };
+      }).filter(({ read }) => read.left.length < best.left.length).sort((a, b) => worstRank(b.read) - worstRank(a.read));
+      if (!versions.length) continue;
+      const [top] = versions;
+      const isRisky = brings(top.read, top.spelling).length > 0;
+      if (words === word && word.length < 6 && !isRisky) continue;
+      if (isRisky && (word.length < 6 || versions.some(({ read, spelling }) => !brings(read, spelling).length))) guesses.push(top.spelling);
+      best = top.read;
+      words = top.next;
+    }
+    for (const spelling of guesses) for (const hit of brings(best, spelling)) Object.assign(hit, mayBe(spelling));
+    return best;
+  }
+
+  function readAsPrinted(text, lang, context = {}) {
     const found = [];
     const left = [];
     // "Branntwein- und Weißweinessig" is two vinegars.
@@ -479,6 +552,7 @@ export function createEngine({ groups, items, e: codes, names }) {
         else if (group === 'porkish' && isImitation(phrase ?? '', normalize(text))) group = 'meat-flavour';
         else if ((group === 'porkish' || group === 'cut') && otherMeat) group = 'meat';
       }
+      if (match.isGuess && RANK[groups[group].status] >= RANK.doubtful) return { group, name: items[index][1], phrase, ...mayBe(items[index][1]) };
       return { group, status: groups[group].status, why: groups[group].why, name: items[index][1], inEnglish, phrase };
     });
   }
@@ -493,7 +567,7 @@ export function createEngine({ groups, items, e: codes, names }) {
 
   const finding = (original, english, result) => (result.status === 'unknown'
     ? { original, english, status: 'unknown', why: '', by: null }
-    : { original, english, status: result.status, why: result.why, by: 'list', group: result.group, animal: groups[result.group].animal });
+    : { original, english, status: result.status, why: result.why, by: 'list', group: result.group, animal: groups[result.group].animal, ...(result.isGuess ? { isGuess: true } : {}) });
 
   /** English words stay as printed. Other languages and E-numbers get their English name. */
   const englishOf = ({ hits, left }, printed) => {
@@ -604,10 +678,29 @@ export function createEngine({ groups, items, e: codes, names }) {
     return parseList(sentence).some((node) => understand(labelOf(node), lang).hits.some((hit) => RANK[hit.status] >= RANK.doubtful && !TRACES.has(hit.group) && !(table && ['any-fat', 'protein'].includes(hit.group))));
   };
 
-  /** A typed or stored ingredient list. */
-  function judgeText(text, lang) {
-    const { list, warnings } = sections(text, (sentence, isRemark) => isList(sentence, lang, isRemark));
-    return [...parseList(list).flatMap((node) => judgeNode(node, lang)), ...warnings.map((warning) => judgeWarning(warning, lang)).filter(Boolean)];
+  /** A typed or stored ingredient list. With `photo`, letters the camera got wrong are forgiven. */
+  function judgeText(text, lang, { photo = false } = {}) {
+    fromPhoto = photo;
+    try {
+      const { list, warnings } = sections(text, (sentence, isRemark) => isList(sentence, lang, isRemark));
+      return [...parseList(list).flatMap((node) => judgeNode(node, lang)), ...warnings.map((warning) => judgeWarning(warning, lang)).filter(Boolean)];
+    } finally {
+      fromPhoto = false;
+    }
+  }
+
+  /** The language of a list: the one that knows most of its words. "" when none does. */
+  function guessLanguage(text) {
+    const words = normalize(text).split(' ').filter((word) => word.length > 2 && !/\d/.test(word));
+    const joined = words.filter(hasNoSpaces).join('');
+    if (joined.length > words.join('').length / 2) return languages(joined)[0] ?? '';
+    let best = ['', 0];
+    for (const [lang, known] of Object.entries(names)) {
+      let hits = 0;
+      words.forEach((word, i) => { if (known[word] !== undefined) hits += 1; if (known[`${word} ${words[i + 1]}`] !== undefined) hits += 1.5; });
+      if (hits > best[1] || (hits === best[1] && lang === 'en')) best = [lang, hits];
+    }
+    return best[0];
   }
 
   /** Looks for pork and alcohol in a sentence next to the list. */
@@ -649,7 +742,7 @@ export function createEngine({ groups, items, e: codes, names }) {
     return nodes.length === 1 ? nodes[0] : { text: '', inside: nodes };
   };
 
-  return { parse: (text) => parseList(sections(text, (sentence, isRemark) => isList(sentence, undefined, isRemark)).list), judge, judgeName, judgeText, judgeWarning, groups };
+  return { parse: (text) => parseList(sections(text, (sentence, isRemark) => isList(sentence, undefined, isRemark)).list), judge, judgeName, judgeText, judgeWarning, guessLanguage, isWord, groups };
 }
 
 // --- The verdict -----------------------------------------------------------------------
@@ -682,7 +775,7 @@ export function verdict(findings, { strict = false, halalLogo = false, veganLogo
   if (!findings.length) return answer('doubtful', 'There were no ingredients to check.');
   if (first.status === 'doubtful') return answer('doubtful', `${capital(nameOf(first))}. ${first.why}`);
   if (first.status === 'unknown') return answer('doubtful', `${capital(nameOf(first))} is not on the list and could not be checked.`);
-  if (!complete) return answer('doubtful', 'Part of the ingredient list is missing.');
+  if (!complete) return answer('doubtful', 'The photo may not show the whole ingredient list.');
   if (halalLogo) return answer('halal', 'The pack has a halal logo and nothing haram is listed.');
   const notes = sorted.filter((found) => found.status === 'note').length;
   return answer('halal', notes ? `Nothing haram found. ${notes === 1 ? 'One ingredient has' : `${notes} ingredients have`} a small note.` : 'Every ingredient is fine.');

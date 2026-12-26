@@ -51,9 +51,9 @@ function browserWith(video) {
 const queue = [];
 const results = new Map();
 const test = (name, setup, run) => { if (!only || name.includes(only)) queue.push(() => runTest(name, setup, run)); };
-async function runTest(name, { video = 'blank.mjpeg', codes = false, size = { width: 390, height: 844 }, camera = true, food, google, router, reduced = false }, run) {
+async function runTest(name, { video = 'blank.mjpeg', codes = false, size = { width: 390, height: 844 }, camera = true, food, google, router, reduced = false, offline = false }, run) {
   const browser = await browserWith(video);
-  const context = await browser.newContext({ viewport: size, isMobile: true, hasTouch: true, deviceScaleFactor: shots ? 2 : 1, serviceWorkers: 'block', reducedMotion: reduced ? 'reduce' : 'no-preference', permissions: camera ? ['camera'] : [] });
+  const context = await browser.newContext({ viewport: size, isMobile: true, hasTouch: true, deviceScaleFactor: shots ? 2 : 1, serviceWorkers: offline ? 'allow' : 'block', reducedMotion: reduced ? 'reduce' : 'no-preference', permissions: camera ? ['camera'] : [] });
   const page = await context.newPage();
   const problems = [];
   const asked = { food: [], google: [], router: [] };
@@ -288,6 +288,17 @@ test('product names and AI text cannot run as code', { video: 'barcode.mjpeg', f
   await shown(answerOf(page).filter({ hasText: /^Haram$/ }));
   assert.equal(await page.locator('main img[src="x"], main b').count(), 0);
   await shown(page.getByText('<img src=x onerror=alert(1)>').first());
+});
+
+test('after one visit the app opens and judges with no connection at all', { offline: true }, async ({ page }) => {
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; while (!(await caches.keys()).length || !navigator.serviceWorker.controller) await new Promise((resolve) => { setTimeout(resolve, 100); }); });
+  await page.context().setOffline(true);
+  await page.reload();
+  await button(page, 'Type them in').click();
+  await page.getByRole('textbox').fill('sugar, 돼지고기');
+  await button(page, 'Check').click();
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }));
+  await shown(page.getByText('Pork', { exact: true }).first());
 });
 
 for (const [name, size] of [['a small phone', { width: 320, height: 568 }], ['a phone on its side', { width: 844, height: 390 }], ['a tablet', { width: 820, height: 1180 }]]) {

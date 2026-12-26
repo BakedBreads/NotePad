@@ -1,0 +1,40 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { appFiles, buildWorker } from '../tools/build-sw.mjs';
+
+const app = new URL('../app/', import.meta.url);
+const read = (path) => readFileSync(new URL(path, app), 'utf8');
+
+test('the saved offline worker matches the files in app/ (run `npm run sw` if this fails)', () => {
+  assert.equal(read('sw.js'), buildWorker());
+});
+
+test('everything the app needs is kept for offline use', () => {
+  const kept = appFiles();
+  for (const file of ['./', 'css/app.css', 'data/ingredients.json', 'manifest.webmanifest', 'vendor/zxing/zxing_reader.wasm', 'vendor/zxing/reader/index.js', 'fonts/archivo-latin.woff2']) assert.ok(kept.includes(file), file);
+  for (const file of readdirSync(new URL('js/', app))) assert.ok(kept.includes(`js/${file}`), file);
+  assert.ok(!kept.includes('sw.js'));
+});
+
+test('a changed file gives a new version, so phones pick it up', () => {
+  const version = (text) => /VERSION = '([^']+)'/.exec(text)[1];
+  assert.notEqual(version(buildWorker()), version(buildWorker({ 'css/app.css': 'body{}' })));
+});
+
+test('the manifest makes it installable', () => {
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(manifest.name && manifest.short_name.length <= 12);
+  const sizes = manifest.icons.map((icon) => `${icon.sizes} ${icon.purpose ?? 'any'}`);
+  for (const size of ['192x192 any', '512x512 any', '512x512 maskable']) assert.ok(sizes.includes(size), size);
+  for (const { src, sizes: size } of [...manifest.icons, ...manifest.screenshots]) {
+    const file = readFileSync(new URL(src, app));
+    assert.equal(`${file.readUInt32BE(16)}x${file.readUInt32BE(20)}`, size, src);
+  }
+  assert.ok(existsSync(new URL('icons/apple-180.png', app)));
+});
+
+test('no AI code is anywhere in the app', () => {
+  for (const file of appFiles().filter((name) => /\.(js|html|css|webmanifest)$/.test(name))) assert.doesNotMatch(read(file), /AIza[\w-]{30,}|sk-or-v1-\w{8,}/, file);
+});

@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Is this halal?",
+  "short_name": "Halal?",
+  "description": "Scan a barcode or an ingredient label and see if it is halal, doubtful or haram, and why.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0f0d",
+  "theme_color": "#0b0f0d",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "icons/screen-scan.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Point the camera at a barcode" },
+    { "src": "icons/screen-result.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "See the answer and the reason" }
+  ]
+}

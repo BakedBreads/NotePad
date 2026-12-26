@@ -20,6 +20,16 @@ export const sameShape = (text) => redraw(text, SAME);
 /** The same, and small marks do not count either: パ is バ. */
 export const closeShape = (text) => redraw(text, CLOSE);
 
+/** A Korean syllable is built from a first, a middle and a last part. How many parts two words differ in. */
+export function strokesApart(a, b) {
+  let apart = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    const [x, y] = [a.charCodeAt(i) - 0xac00, b.charCodeAt(i) - 0xac00];
+    if (x !== y) apart += (Math.floor(x / 588) !== Math.floor(y / 588)) + (Math.floor(x / 28) % 21 !== Math.floor(y / 28) % 21) + (x % 28 !== y % 28);
+  }
+  return apart;
+}
+
 /** True when `a` becomes `b` with at most `limit` letters added, dropped or changed. */
 function isNear(a, b, limit) {
   if (Math.abs(a.length - b.length) > limit) return false;

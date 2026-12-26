@@ -66,6 +66,27 @@ test('look-alike characters never hide a dangerous word', () => {
   assert.deepEqual(bad, []);
 });
 
+test('one wrong stroke in a Korean word is forgiven, but never hides a dangerous word', () => {
+  assert.deepEqual(wrong(['설탕, 잠올레인유', '식물성유자, 정제소금'], 'halal', 'ko'), []);
+  assert.deepEqual(wrong(['설탕, 젤라튠'], 'doubtful', 'ko'), []);
+  assert.deepEqual(wrong(['설탕, 돼지기룸', '돼지고가'], 'haram', 'ko'), []);
+  const status = (index) => data.groups[data.items[index][2]].status;
+  const bad = []; let tried = 0;
+  for (const [word, index] of Object.entries(data.names.ko)) {
+    if (!['haram', 'doubtful'].includes(status(index)) || !/^[가-힣]{3,}$/.test(word)) continue;
+    for (let i = 0; i < word.length; i += 1) for (const step of [588, -588, 28, -28, 1, -1]) { // the first, middle or last stroke group of a syllable
+      const other = String.fromCharCode(word.charCodeAt(i) + step);
+      if (!/[가-힣]/.test(other)) continue;
+      const text = word.slice(0, i) + other + word.slice(i + 1);
+      if (typed(text, 'ko') === 'halal') continue;
+      tried += 1;
+      if (photo(text, 'ko') === 'halal') bad.push(`${word} read as ${text}`);
+    }
+  }
+  assert.ok(tried > 1000, `only ${tried} tried`);
+  assert.deepEqual(bad, []);
+});
+
 test('typed text is taken as it is', () => {
   assert.equal(typed('citric acld'), 'doubtful');
   assert.equal(typed('wheatflour, Zyxamine'), 'doubtful');

@@ -3,7 +3,7 @@
 //   haram, doubtful, note (a small doubt), ok, or unknown (ask the two AIs).
 // Anything it does not fully understand is "unknown". It is never "ok".
 import { normalize, fold, hasNoSpaces } from './words.js';
-import { closeShape, createSpeller, readCodes, sameShape } from './misread.js';
+import { closeShape, createSpeller, readCodes, sameShape, strokesApart } from './misread.js';
 import { CROPS_JOINED, sourcesIn } from './sources.js';
 import { BASICS, FILLERS, HEADING, JOINED_FILLERS, JOINED_NOISE, JOINING, LESS_THAN, NOISE, NOT_INGREDIENTS, ONLY_ALONE, ONLY_NEARBY, PROSE, PURPOSE, RUNS_ON, SAYS_CONTAINS, WITHOUT } from './label-words.js';
 
@@ -248,9 +248,10 @@ export function createEngine({ groups, items, e: codes, names }) {
   function shapes(lang) {
     const kept = book(lang);
     if (!kept.shapes) {
-      kept.shapes = { same: new Map(), close: new Map() };
+      kept.shapes = { same: new Map(), close: new Map(), korean: new Map() };
       for (const [phrase, index] of kept.joined) for (const [map, shape] of [[kept.shapes.same, sameShape(phrase)], [kept.shapes.close, closeShape(phrase)]]) map.set(shape, worseIndex(map.get(shape), index));
     }
+    if (lang === 'ko' && !kept.shapes.korean.size) for (const [phrase, index] of kept.joined) if (/^[가-힣]{3,}$/.test(phrase)) kept.shapes.korean.set(phrase.length, [...(kept.shapes.korean.get(phrase.length) ?? []), [phrase, index]]);
     return kept.shapes;
   }
 
@@ -351,10 +352,12 @@ export function createEngine({ groups, items, e: codes, names }) {
     const look = (lang, phrase) => {
       if (book(lang).joined.has(phrase)) return { index: book(lang).joined.get(phrase) };
       if (!fromPhoto || phrase.length < 2) return undefined;
-      const { same, close } = shapes(lang);
+      const { same, close, korean } = shapes(lang);
       const index = same.get(sameShape(phrase));
       if (index !== undefined) return { index };
-      const guess = close.get(closeShape(phrase));
+      // "잠올레인유" is one stroke away from palm olein. When several names are that close, the worst counts.
+      const nearby = /^[가-힣]{3,}$/.test(phrase) ? (korean.get(phrase.length) ?? []).filter(([name]) => strokesApart(name, phrase) === 1) : [];
+      const guess = close.get(closeShape(phrase)) ?? (nearby.length ? nearby.map(([, near]) => near).reduce(worseIndex) : undefined);
       // "オレンジビール" is close to orange peel, but it says beer
       return guess === undefined || (!isRisky(guess) && holdsRisk(lang, phrase)) ? undefined : { index: guess, isGuess: phrase.length < 4 };
     };

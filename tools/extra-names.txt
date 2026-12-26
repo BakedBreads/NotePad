@@ -324,3 +324,109 @@ acidity regulator | helper | en: acidity regulators, acid regulator, acidity reg
 raising agent | helper | en: raising agents, leavening agent, leavening agents, leavening | ko: 팽창제, 합성팽창제 | ja: 膨張剤, 膨脹剤, ベーキングパウダー | zh: 膨松剂, 膨鬆劑 | id: pengembang | ms: penaik, agen penaik | vi: chất tạo xốp, bột nở | th: สารช่วยให้ฟู, ผงฟู | ar: عامل رفع, مواد رافعة | tr: kabartıcı, kabartıcılar | ru: разрыхлитель, разрыхлители
 antioxidant | helper | en: antioxidants | ko: 산화방지제 | ja: 酸化防止剤 | zh: 抗氧化剂, 抗氧化劑 | id: antioksidan | ms: antioksida, antioksidan | vi: chất chống oxy hóa | th: สารกันหืน | ar: مضاد أكسدة, مضاد للأكسدة | tr: antioksidan | ru: антиокислитель, антиокислители
 flavour enhancer | helper | en: flavour enhancers, flavor enhancers, flavor enhancer | ko: 향미증진제, 조미료 | ja: 調味料 | zh: 增味剂, 增味劑, 鲜味剂 | id: penguat rasa | ms: penambah perisa | vi: chất điều vị | th: วัตถุปรุงแต่งรสอาหาร | ar: محسن نكهة, معزز نكهة | tr: aroma arttırıcı | ru: усилитель вкуса, усилитель вкуса и аромата
+
+# --- everyday words on Turkish, Indonesian, Malay, Korean and Arabic packs ------------------------
+sunflower | plant | tr: ayçiçek, ayçiçeği, ay çekirdeği, ay çekirdek içi, ayçiçek çekirdeği | id: bunga matahari, biji bunga matahari | ms: bunga matahari | ko: 해바라기, 해바라기씨 | ar: دوار الشمس, عباد الشمس
+sunflower oil | plant | id: minyak bunga matahari | ms: minyak bunga matahari | ko: 해바라기씨유 | ar: زيت دوار الشمس, زيت عباد الشمس
+rapeseed | plant | tr: kanola, kolza | id: kanola | ms: kanola
+rapeseed oil | plant | tr: kanola yağı, kolza yağı | id: minyak kanola | ms: minyak kanola, minyak biji sesawi | ko: 채종유, 카놀라유, 유채유 | ar: زيت الكانولا, زيت كانولا
+soybean oil | plant | tr: soya yağı | id: minyak kedelai | ms: minyak kacang soya | ko: 대두유, 콩기름 | ar: زيت الصويا, زيت فول الصويا
+palm oil | plant | tr: palm, palm yağı | id: minyak sawit, minyak kelapa sawit, lemak sawit | ms: minyak sawit, minyak kelapa sawit, lemak sawit | ko: 팜유, 팜유류 | ar: زيت النخيل, زيت نخيل, نخيل
+palm olein | plant | tr: palm olein, palm olein yağı | id: minyak sawit olein, olein sawit | ms: olein sawit, minyak sawit olein | ko: 팜올레인유, 팜올레인 | ar: زيت النخيل أولين, بالم أولين
+palm kernel oil | plant | tr: palm çekirdeği yağı, palm çekirdek yağı | id: minyak inti sawit, lemak inti sawit | ms: minyak isirong sawit, minyak isi rung sawit | ko: 팜핵유, 팜핵경화유, 팜핵에스테르화유 | ar: زيت نواة النخيل
+coconut oil | plant | tr: hindistan cevizi yağı, hindistancevizi yağı | id: minyak kelapa | ms: minyak kelapa | ko: 야자유, 코코넛오일, 야자경화유 | ar: زيت جوز الهند
+coconut | plant | tr: hindistan cevizi, hindistancevizi | id: kelapa | ms: kelapa | ko: 코코넛 | ar: جوز الهند
+vegetable fat | plant | ko: 식물성경화유지, 식물성유지, 식물성크림 | ar: دهون نباتية, دهن نباتي | id: lemak nabati | ms: lemak sayuran
+vegetable oil | plant | id: minyak nabati | ms: minyak sayuran | ar: زيت نباتي, زيوت نباتية | ko: 식물성기름
+sodium hydrogen carbonate | made | tr: sodyum hidrojen karbonat, sodyum bikarbonat | id: natrium hidrogen karbonat, natrium bikarbonat, soda kue | ms: natrium bikarbonat, natrium hidrogen karbonat, soda bikarbonat | ko: 탄산수소나트륨, 중조 | ar: بيكربونات الصوديوم, بيكربونات صوديوم
+ammonium hydrogen carbonate | made | tr: amonyum hidrojen karbonat, amonyum bikarbonat | id: amonium bikarbonat, amonium hidrogen karbonat | ms: amonium bikarbonat, amonium hidrogen karbonat | ko: 탄산수소암모늄 | ar: بيكربونات الأمونيوم, بيكربونات الامونيوم
+disodium diphosphate | made | tr: sodyum asit pirofosfat, disodyum difosfat, disodyum dihidrojen difosfat | id: natrium asam pirofosfat, dinatrium difosfat | ms: natrium asid pirofosfat, disodium difosfat | ko: 산성피로인산나트륨
+modified starch | plant | tr: modifiye nişasta, modifiye mısır nişastası, modifiye patates nişastası | id: pati termodifikasi, pati modifikasi, pati dimodifikasi | ms: kanji terubah suai, kanji diubahsuai, kanji ubah suai | ko: 변성전분 | ar: نشا معدل, نشاء معدل, نشا معدلة
+potato starch | plant | tr: patates nişastası | id: pati kentang | ms: kanji kentang, kanji ubi kentang | ar: نشا البطاطس, نشاء البطاطا
+corn starch | plant | tr: mısır nişastası | id: pati jagung, maizena, tepung maizena | ms: tepung jagung, kanji jagung | ko: 옥수수전분 | ar: نشا الذرة, نشاء الذرة
+wheat starch | plant | tr: buğday nişastası | id: pati gandum | ms: kanji gandum | ko: 밀전분, 소맥전분 | ar: نشا القمح, نشاء القمح
+tapioca starch | plant | tr: tapyoka nişastası | id: pati tapioka, tepung tapioka, tepung kanji, tepung singkong | ms: tepung ubi kayu, kanji ubi kayu, kanji tapioka | ko: 타피오카전분 | ar: نشا التابيوكا
+corn flour | plant | tr: mısır unu | id: tepung jagung | ko: 옥수수가루, 옥분, 옥수수분말 | ar: دقيق الذرة, طحين الذرة
+rice flour | plant | tr: pirinç unu | id: tepung beras | ms: tepung beras | ko: 쌀가루, 멥쌀가루, 현미가루, 찹쌀가루 | ar: دقيق الأرز, طحين الأرز
+barley | plant | tr: arpa | id: jelai | ms: barli | ko: 보리, 보리가루, 겉보리 | ar: شعير
+oat | plant | tr: yulaf, yulaf ezmesi, yulaf unu | id: gandum utuh, havermut | ms: oat | ko: 귀리, 귀리가루, 오트밀 | ar: شوفان
+wheat | plant | ko: 밀쌀, 통밀, 밀 | ar: قمح | id: gandum | ms: gandum | tr: buğday
+rice | plant | ko: 쌀, 멥쌀, 찹쌀, 현미, 백미 | ar: أرز, ارز | id: beras | ms: beras | tr: pirinç
+chickpea flour | plant | tr: nohut unu | ar: دقيق الحمص, طحين الحمص
+carob | plant | tr: keçiboynuzu unu, keçiboynuzu | ar: خروب
+locust bean gum | plant | tr: keçiboynuzu gamı, keçiboynuzu çekirdeği gamı | ko: 로커스트콩검 | id: gom biji lokus | ms: gam kacang lokus
+potato | plant | id: kentang, kentang kering | ms: kentang, ubi kentang | ko: 감자, 건조감자, 감자분말, 감자플레이크 | tr: patates | ar: بطاطس, بطاطا
+cocoa powder | plant | tr: kakao tozu | id: bubuk kakao, kakao bubuk, coklat bubuk, bubuk coklat | ms: serbuk koko | ko: 코코아분말, 코코아파우더, 저지방코코아분말, 카카오분말 | ar: مسحوق الكاكاو, بودرة الكاكاو, مسحوق كاكاو, بودرة كاكاو
+fat reduced cocoa powder | plant | tr: yağı azaltılmış kakao tozu, yağı azaltılmış kakao, az yağlı kakao tozu
+cocoa butter | plant | tr: kakao yağı | id: lemak kakao, mentega kakao | ms: mentega koko, lemak koko | ko: 코코아버터, 카카오버터 | ar: زبدة الكاكاو, زبدة كاكاو
+cocoa mass | plant | tr: kakao kitlesi, kakao kütlesi | id: massa kakao, kakao massa, pasta kakao | ms: jisim koko, mes koko, pes koko | ko: 코코아매스, 카카오매스, 코코아페이스트 | ar: كتلة الكاكاو, كتلة كاكاو, عجينة الكاكاو
+invert sugar syrup | plant | tr: invert şeker şurubu, invert şeker | id: sirup gula invert, gula invert | ms: sirap gula invert, gula songsang | ko: 전화당, 전화당시럽 | ar: شراب السكر المحول, سكر محول, شراب سكر محول
+dextrose | plant | tr: dekstroz | id: dekstrosa, dekstrosa monohidrat | ms: dekstrosa | ko: 포도당, 함수포도당, 함수결정포도당, 결정포도당, 무수결정포도당, 정제포도당 | ar: دكستروز
+glucose syrup | plant | tr: glikoz şurubu, glukoz şurubu, mısır şurubu | id: sirup glukosa | ms: sirap glukosa | ko: 물엿, 포도당시럽, 포도당과당시럽, 맥아물엿, 저당물엿, 고당물엿 | ar: شراب الجلوكوز, شراب جلوكوز, جلوكوز سائل
+fructose | plant | tr: fruktoz, früktoz | id: fruktosa, gula fruktosa, sirup fruktosa | ms: fruktosa, sirap fruktosa | ko: 과당, 기타과당, 액상과당, 고과당, 결정과당 | ar: فركتوز, شراب الفركتوز
+sugar | plant | tr: şeker, pancar şekeri | id: gula, gula pasir, gula aren | ms: gula | ko: 설탕, 백설탕, 갈색설탕, 흑설탕, 정백당, 원당 | ar: سكر, سکر, سگر
+salt | mineral | tr: tuz, deniz tuzu, iyotlu tuz | id: garam, garam laut | ms: garam | ko: 소금, 정제소금, 식염, 천일염, 정제염, 재제소금 | ar: ملح, ملح طعام, ملح الطعام
+water | mineral | ar: ماء, مياه, ماء معالج, ماء منقى | ko: 정제수, 물
+milk | milk | tr: süt, inek sütü, pastörize inek sütü, yarım yağlı inek sütü, tam yağlı inek sütü, pastörize süt, yarım yağlı süt, az yağlı süt, yağlı süt, süt ürünü | id: susu, susu segar, susu sapi, susu sapi segar, padatan susu | ms: susu, susu lembu, susu segar, pepejal susu | ko: 원유, 우유, 저지방우유 | ar: حليب, لبن, حليب بقري, حليب طازج, حليب بقري طازج
+skimmed milk powder | milk | tr: yağsız süt tozu, yağsız süttozu, yağı alınmış süt tozu | id: susu bubuk skim, susu skim bubuk, bubuk susu skim | ms: serbuk susu skim, serbuk susu tanpa lemak, susu tepung skim | ar: مسحوق الحليب منزوع الدسم, مسحوق حليب منزوع الدسم, مسحوق الحليب خالي الدسم, حليب مجفف خالي الدسم
+whole milk powder | milk | tr: tam yağlı süt tozu, süt tozu, süttozu | id: susu bubuk, bubuk susu, susu bubuk full cream | ms: susu tepung, serbuk susu, susu tepung penuh krim, serbuk susu penuh krim | ko: 전지분유, 혼합분유 | ar: مسحوق الحليب, مسحوق حليب, حليب بودرة, حليب مجفف, مسحوق حليب كامل الدسم, مسحوق الحليب كامل الدسم
+butter | milk | tr: tereyağı | id: mentega | ms: mentega | ko: 버터 | ar: زبدة
+cream | milk | tr: krema, süt kreması, kaymak | id: krim, krim susu | ms: krim | ko: 유크림, 크림 | ar: قشدة, كريمة
+whey powder | whey | tr: peyniraltı suyu tozu, peyniraltı suyu, peynir altı suyu | ko: 유청, 유청단백, 농축유청단백 | ar: مصل اللبن, مصل الحليب, مسحوق مصل اللبن, مسحوق مصل الحليب
+lactic ferments | microbe | tr: yoğurt kültürü, peynir kültürü, starter kültür, starter kültürler | id: kultur bakteri, kultur yogurt, bakteri asam laktat | ms: kultur yogurt | ko: 유산균, 유산균주, 유산균분말, 혼합유산균 | ar: خمائر لبنية, بكتيريا حمض اللاكتيك
+yeast | microbe | tr: maya, ekmek mayası | id: ragi, khamir | ms: yis, ragi | ko: 효모, 이스트, 생이스트, 건조효모 | ar: خميرة, خميرة الخبز
+yeast extract | yeast-left | tr: maya ekstraktı, maya özütü | id: ekstrak ragi, ekstrak khamir | ms: ekstrak yis, pati yis | ko: 효모추출물, 이스트엑기스, 이스트추출물, 효모엑기스, 효모추출분말 | ar: مستخلص الخميرة, خلاصة الخميرة
+soya bean | plant | tr: soya, soya ürünü, soya fasulyesi | id: kedelai | ms: kacang soya | ko: 대두, 콩, 탈지대두분, 탈지대두, 대두분말 | ar: صويا, فول الصويا
+soya lecithin | plant | tr: soya lesitini | id: lesitin kedelai | ms: lesitin soya | ko: 대두레시틴 | ar: ليسيتين الصويا, ليسيثين الصويا, ليسيتين الصوجا, ليسيثين الصوجا
+peanut | plant | tr: yer fıstığı, yerfıstığı | id: kacang tanah | ms: kacang tanah | ko: 땅콩, 볶음땅콩 | ar: فول سوداني, الفول السوداني
+sesame seeds | plant | tr: susam | id: wijen, biji wijen | ms: bijan, biji bijan | ko: 참깨, 볶음참깨, 볶음참깨가루, 검정깨 | ar: سمسم, بذور السمسم
+apple juice concentrate | plant | tr: elma suyu konsantresi, elma suyu konsantre | id: konsentrat jus apel, konsentrat apel | ms: pekatan jus epal | ko: 사과농축액, 사과과즙농축액 | ar: مركز عصير التفاح
+tomato paste | plant | tr: domates salçası, salça | id: pasta tomat | ms: pes tomato | ko: 토마토페이스트 | ar: معجون الطماطم, معجون طماطم
+sucralose | additive | tr: sukraloz | id: sukralosa | ms: sukralosa | ko: 수크랄로스 | ar: سكرالوز
+acesulfame k | made | tr: asesülfam k, asesülfam potasyum | id: asesulfam k, asesulfam kalium, kalium asesulfam | ms: asesulfam kalium | ko: 아세설팜칼륨 | ar: أسيسولفام البوتاسيوم, اسيسولفام البوتاسيوم
+aspartame | listed | tr: aspartam | id: aspartam | ms: aspartam | ko: 아스파탐 | ar: أسبارتام, اسبارتام
+steviol glycosides | additive | tr: steviol glikozitler | id: glikosida steviol, ekstrak stevia | ms: glikosida steviol, ekstrak stevia | ko: 스테비올배당체, 효소처리스테비아 | zh: 甜菊糖苷
+silicon dioxide | made | tr: silikon dioksit, silisyum dioksit, silisyumdioksit | id: silikon dioksida | ms: silikon dioksida | ko: 이산화규소 | ar: ثاني أكسيد السيليكون, ثاني اكسيد السيليكون
+sodium citrate | mineral | tr: sodyum sitrat, trisodyum sitrat, sodyum sitratlar | id: natrium sitrat, trinatrium sitrat | ms: natrium sitrat, trinatrium sitrat, trisodium sitrat | ko: 구연산나트륨, 구연산삼나트륨 | ar: سترات الصوديوم, سيترات الصوديوم
+tricalcium phosphate | made | tr: trikalsiyum fosfat | id: trikalsium fosfat | ms: trikalsium fosfat | ko: 제삼인산칼슘 | ar: فوسفات ثلاثي الكالسيوم
+dipotassium phosphate | made | tr: dipotasyum fosfat | id: dikalium fosfat | ms: dikalium fosfat, dipotasium fosfat | ko: 제이인산칼륨
+calcium carbonate | listed | tr: kalsiyum karbonat | id: kalsium karbonat | ms: kalsium karbonat | ko: 탄산칼슘 | ar: كربونات الكالسيوم
+magnesium carbonate | made | tr: magnezyum karbonat | id: magnesium karbonat | ms: magnesium karbonat | ko: 탄산마그네슘
+potassium carbonate | made | tr: potasyum karbonat | id: kalium karbonat | ms: kalium karbonat | ko: 탄산칼륨
+citric acid | listed | tr: sitrik asit | id: asam sitrat | ms: asid sitrik | ko: 구연산, 무수구연산 | ar: حمض الستريك, حامض الستريك, حمض الليمون
+malic acid | made | tr: malik asit | id: asam malat | ms: asid malik | ko: 사과산 | zh: 苹果酸, dl 苹果酸 | ar: حمض الماليك
+ascorbic acid | listed | tr: askorbik asit | id: asam askorbat | ms: asid askorbik | ko: 아스코르빈산 | ar: حمض الأسكوربيك, حمض الاسكوربيك
+monosodium glutamate | listed | tr: monosodyum glutamat | id: mononatrium glutamat, monosodium glutamat, natrium glutamat | ms: mononatrium glutamat, monosodium glutamat | ko: 글루탐산나트륨 | ar: جلوتامات أحادي الصوديوم, غلوتامات أحادي الصوديوم
+disodium 5'-ribonucleotides | nucleotide | tr: disodyum 5 ribonükleotitler, disodyum 5 ribonükleotit | id: dinatrium 5 ribonukleotida, dinatrium inosinat, dinatrium guanilat, natrium inosinat, natrium guanilat | ms: disodium 5 ribonukleotida, disodium inosinat, disodium guanilat
+polyglycerol polyricinoleate | listed | tr: poligliserol polirisinoleat, poligliserol polirisinolat | id: poligliserol polirisinoleat | ms: poligliserol polirisinoleat
+polyglycerol esters of fatty acids | fat-based | tr: yağ asitlerinin poligliserol esterleri, yağ asitleri poligliserol esterleri
+mono- and diglycerides of fatty acids | fat-based | tr: yağ asitlerinin mono ve digliseritleri, yağ asitlerinin mono ve digliseridleri, mono ve digliseridler, mono ve digliseritler | id: mono dan digliserida, mono dan digliserida asam lemak | ms: mono dan digliserida, mono dan digliserida asid lemak | ko: 글리세린지방산에스테르, 글리세린지방산에스터, 모노글리세라이드 | ar: أحادي وثنائي الجليسريد, أحادي وثنائي الجليسريدات, احادي وثنائي الجليسريد
+hydrolysed vegetable protein | plant | id: hidrolisat protein nabati, protein nabati terhidrolisa, hidrolisat protein nabati terhidrolisa | ms: protein sayuran terhidrolisis, protein sayur terhidrolisis | tr: hidrolize bitkisel protein | ko: 식물성단백가수분해물
+garlic | plant | tr: sarımsak, sarımsak tozu | id: bawang putih, bawang putih bubuk, bubuk bawang putih | ms: bawang putih, serbuk bawang putih | ko: 마늘, 마늘분말, 깐마늘 | ar: ثوم, مسحوق الثوم, بودرة الثوم
+onion | plant | tr: soğan, soğan tozu | id: bawang bombay, bawang merah, bubuk bawang | ms: bawang besar, bawang merah, serbuk bawang | ko: 양파, 양파분말, 대파 | ar: بصل, مسحوق البصل, بودرة البصل
+spices | plant | tr: baharat, baharatlar, baharat karışımı | id: rempah, rempah rempah | ms: rempah, rempah ratus | ko: 향신료 | ar: بهارات, توابل
+pepper | plant | tr: karabiber, kırmızı biber | id: lada, merica | ms: lada | ko: 후추, 후춧가루, 후추분말, 고춧가루 | ar: فلفل, فلفل أسود
+coffee | plant | tr: kahve | id: kopi | ms: kopi | ko: 커피, 볶은커피, 커피추출액, 원두커피 | ar: قهوة, بن
+caramel colour | additive | tr: karamel renklendirici | id: pewarna karamel | ms: pewarna karamel | ko: 카라멜색소, 캐러멜색소 | ar: لون الكراميل, لون كراميل
+gardenia yellow | additive | ko: 치자황색소 | ja: クチナシ黄色素, くちなし黄色素 | zh: 栀子黄
+sunset yellow fcf | made | en: ci 15985, ci no 15985, no 15985, cl 15985 | id: kuning fcf, pewarna kuning fcf, pewarna makanan kuning fcf | ms: kuning fcf
+tartrazine | made | en: ci 19140, ci no 19140, no 19140, cl 19140 | id: tartrazin, pewarna tartrazin | ms: tartrazin
+brilliant blue fcf | made | en: ci 42090, ci no 42090, no 42090, cl 42090 | id: biru berlian fcf | zh: 亮蓝
+carmine | insect-red | en: ci 75470, ci no 75470, no 75470, cl 75470 | id: karmin, karmin dan ekstrak cochineal | ms: karmin | tr: karmin, karminler | ko: 코치닐추출색소, 카민 | ar: كارمين, قرمزي
+beta-carotene | carotene | en: ci 75130, ci no 75130 | id: beta karoten, betakaroten | ms: beta karoten | tr: beta karoten | ko: 베타카로틴, 카로틴 | ar: بيتا كاروتين
+niacin | vitamin | ko: 나이아신, 나이아신아미드, 니코틴산아미드 | id: niasin | ms: niasin | tr: niasin | ar: نياسين
+vitamins | vitamin | ko: 비타민b1염산염, 비타민b2, 비타민b6염산염, 비타민b6, 비타민c, 비타민e, 비타민d3, 엽산 | tr: vitaminler | ar: فيتامين أ, فيتامين د, فيتامين ج, فيتامينات
+zinc oxide | mineral | ko: 산화아연 | id: seng oksida | tr: çinko oksit | ms: zink oksida
+ferric diphosphate | mineral | ko: 피로인산제이철 | tr: demir pirofosfat | id: besi pirofosfat | ms: ferik pirofosfat
+emulsifier | emulsifier | tr: emülgatör, emülgatörler, emülsifiye edici | id: pengemulsi | ms: pengemulsi | ko: 유화제 | ar: مستحلب, مستحلبات, عامل استحلاب
+anti-caking agent | helper | tr: topaklanmayı önleyici, topaklanma önleyici | id: antikempal, anti kempal | ms: agen antikek, agen anti kerak, antigumpal | ko: 고결방지제 | ar: مانع التكتل, مانع تكتل
+acidity regulator | helper | tr: asitliği düzenleyici, asitlik düzenleyici, asitlik düzenleyiciler, asitliği düzenleyiciler | id: pengatur keasaman | ms: pengawal atur keasidan, pengatur keasidan | ko: 산도조절제, 산미료 | ar: منظم الحموضة, منظم حموضة, منظمات الحموضة
+stabiliser | helper | tr: stabilizör, stabilizatör, stabilizörler | id: penstabil | ms: penstabil | ko: 안정제 | ar: مثبت, مثبتات
+thickener | helper | tr: kıvam arttırıcı, kıvam artırıcı, kıvam verici | id: pengental | ms: pemekat | ko: 증점제, 증점안정제 | ar: مكثف, مكثفات, مادة مكثفة
+sweetener | helper | tr: tatlandırıcı, tatlandırıcılar | id: pemanis, pemanis buatan, pemanis alami | ms: pemanis | ko: 감미료, 합성감미료 | ar: محلي, محليات, مادة محلية
+preservative | helper | tr: koruyucu, koruyucular | id: pengawet, bahan pengawet | ms: pengawet, bahan pengawet | ko: 보존료, 합성보존료 | ar: مادة حافظة, مواد حافظة
+antioxidant | helper | tr: antioksidan, antioksidanlar | id: antioksidan | ms: antioksidan, antipengoksidaan | ko: 산화방지제 | ar: مضاد أكسدة, مضاد للأكسدة, مانع أكسدة, مضادات الأكسدة
+raising agent | helper | tr: kabartıcı, kabartıcılar, kabartma tozu | id: pengembang, bahan pengembang | ms: agen penaik, penaik | ko: 팽창제, 합성팽창제 | ar: عامل رفع, مواد رافعة, مادة رافعة, عوامل رفع
+flavour enhancer | helper | tr: aroma arttırıcı, aroma artırıcı, lezzet arttırıcı | id: penguat rasa | ms: penambah perisa, perangsang rasa, penguat perisa | ko: 향미증진제 | ar: معزز النكهة, محسن النكهة, معزز نكهة
+flavouring | flavouring | tr: aroma verici, aroma vericiler, doğal aroma verici | id: perisa, perisa alami, perisa sintetik, perisa identik alami, perisa artifisial | ms: perisa, perasa, perisa dibenarkan | ko: 향료, 합성향료, 천연향료, 착향료, 합성착향료, 천연착향료 | ar: نكهة, نكهات, منكهات, نكهة طبيعية, نكهات طبيعية, نكهات صناعية
+colour | colour | tr: renklendirici, renklendiriciler | id: pewarna, pewarna makanan, pewarna sintetik, pewarna alami | ms: pewarna, pewarna makanan, pewarna dibenarkan | ko: 착색료, 색소, 식용색소 | ar: ملون, ملونات, ألوان

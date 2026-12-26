@@ -22,7 +22,7 @@ function pretend(act) {
   };
   return { start, made };
 }
-const photo = () => ({ copies: 0, pixels() { this.copies += 1; return { data: new Uint8ClampedArray(16), width: 2, height: 2 }; } });
+const photo = () => { const given = { copies: 0, pixels: () => { given.copies += 1; return { data: new Uint8ClampedArray(16), width: 2, height: 2 }; } }; return given; };
 const page = { lines: [], width: 2, height: 2 };
 
 test('a photo goes in, progress and a page come out', async () => {

@@ -20,12 +20,15 @@ function fullCode(text, format) {
   return `${system}${body}${check}`;
 }
 
-export function createScanner(video, onCode) {
+/** `skip` is the code just checked. It is ignored until it has left the picture. */
+export function createScanner(video, onCode, skip = '') {
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d', { willReadFrequently: true });
   let stream = null;
   let running = 0;
   let last = { code: '', at: 0 };
+  let ignored = skip;
+  let ignoredAt = Date.now();
 
   /** The middle band of the picture, where the person is told to aim. */
   function grab() {
@@ -40,6 +43,8 @@ export function createScanner(video, onCode) {
     return context.getImageData(0, 0, canvas.width, canvas.height);
   }
 
+  const pause = () => new Promise((resolve) => { setTimeout(resolve, 90); });
+
   async function look(turn) {
     const readBarcodes = await loadReader();
     while (running === turn) {
@@ -48,6 +53,11 @@ export function createScanner(video, onCode) {
       if (running !== turn) return;
       if (found?.isValid !== false && found?.text) {
         const code = fullCode(found.text, String(found.format));
+        if (code === ignored) {
+          ignoredAt = Date.now();
+          await pause();
+          continue;
+        }
         // The same code twice in a row, so one bad frame never names the wrong product.
         if (code === last.code && Date.now() - last.at < 2500) {
           last = { code: '', at: 0 };
@@ -55,8 +65,8 @@ export function createScanner(video, onCode) {
           return;
         }
         last = { code, at: Date.now() };
-      }
-      await new Promise((resolve) => { setTimeout(resolve, 90); });
+      } else if (ignored && Date.now() - ignoredAt > 1500) ignored = '';
+      await pause();
     }
   }
 

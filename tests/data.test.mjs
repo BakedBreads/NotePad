@@ -110,7 +110,7 @@ test('harmless words that look dangerous are not haram', () => {
 
 test('nothing marked fine has pork, alcohol or meat in its name', () => {
   const risky = /\b(pork|porcine|pigs?|swine|lard|bacon|ham|wines?|beers?|rum|whisk(e)?y|brandy|vodka|liqueur|sherry|champagne|cognac|sake|mirin|alcohol|gelatine?|beef|chicken|lamb|mutton|veal|turkey|duck|goose|meat|bovine|animal|rennet|tallow|suet|blood|liver)\b/;
-  const allowed = /\b(vinegar|vinagre|alcohol free|(polyvinyl|benzyl) alcohol|fish|cod liver|eggs?|blood orange|(microbial|vegetarian) rennet|vegetable suet|halal)\b/;
+  const allowed = /\b(vinegar|vinagre|alcohol free|(polyvinyl|benzyl) alcohol|fish|cod liver|eggs?|blood orange|(microbial|vegetarian) rennet|root beer|vegetable suet|halal)\b/;
   const wrong = data.items.filter(([, name, group]) => data.groups[group].status === 'ok'
     && risky.test(name.toLowerCase().replace(/-/g, ' ')) && !allowed.test(name.toLowerCase().replace(/-/g, ' ')));
   assert.deepEqual(wrong.map(([id, name]) => `${id} ${name}`), []);
@@ -124,11 +124,12 @@ test('no name in any language hides pork outside the haram group', () => {
     el: /χοιρ|χοίρ/, tr: /domuz/, ja: /豚/, ko: /돼지|돈육/, zh: /猪|豬/, ar: /خنزير/, id: /\bbabi\b/, ms: /babi|khinzir/, vi: /\b(heo|lợn)\b/, th: /หมู(?!่)/,
   };
   // Pork-free claims, flavours named after pork, and plants or fish whose name contains the word.
-  const fine = new Set(['x:alcohol-free', 'fr:gelatine-non-porcine', 'en:natural-pork-flavouring', 'en:bacon-flavouring', 'x:absorb']);
+  const fine = new Set(['fr:gelatine-non-porcine', 'en:natural-pork-flavouring', 'en:bacon-flavouring', 'x:pufferfish', 'x:pitcher-plant']);
   const wrong = [];
   for (const [lang, pattern] of Object.entries(pork)) {
     for (const [phrase, index] of Object.entries(data.names[lang])) {
-      if (pattern.test(phrase) && status(index) !== 'haram' && !fine.has(data.items[index][0])) wrong.push(`${lang}:${phrase} ${data.items[index][2]}`);
+      const [id, , group] = data.items[index];
+      if (pattern.test(phrase) && status(index) !== 'haram' && group !== 'free-from' && !fine.has(id)) wrong.push(`${lang}:${phrase} ${data.items[index][2]}`);
     }
   }
   assert.deepEqual(wrong, []);
@@ -163,6 +164,14 @@ test('foods usually set with gelatine or rennet are doubtful', () => {
 test('everyday prepared foods do not need the AIs', () => {
   expectAll(rows('ok', ['ketchup', 'mayonnaise', 'pasta', 'spaghetti', 'noodle', 'rice noodles', 'breadcrumbs', 'strawberry jam', 'soy milk',
     'oat milk', 'biscuit', 'tomato sauce', 'fish sauce', 'hummus', 'tempeh', 'corn flakes', 'marzipan']), byName);
+});
+
+test('translations name the ingredient itself, not a group it belongs to', () => {
+  const english = (phrase, lang) => data.items[data.names[lang][normalize(phrase)]][1].toLowerCase();
+  const table = [['베이컨', 'ko', 'bacon'], ['햄', 'ko', 'ham'], ['소고기', 'ko', 'beef'], ['닭고기', 'ko', 'chicken'], ['포도당', 'ko', 'glucose'], ['팜유', 'ko', 'palm oil'], ['소주', 'ko', 'soju'],
+    ['バター', 'ja', 'butter'], ['鶏肉', 'ja', 'chicken'], ['果糖', 'ja', 'fructose'], ['醤油', 'ja', 'soy sauce'], ['牛肉', 'zh', 'beef'], ['白酒', 'zh', 'baijiu'], ['麦芽糊精', 'zh', 'maltodextrin'],
+    ['schinken', 'de', 'ham'], ['speck', 'de', 'bacon'], ['strutto', 'it', 'lard'], ['jamón', 'es', 'ham'], ['mỡ heo', 'vi', 'lard'], ['น้ำมันหมู', 'th', 'lard'], ['tavuk', 'tr', 'chicken']];
+  assert.deepEqual(table.map(([phrase, lang]) => [phrase, english(phrase, lang)]), table.map(([phrase, , want]) => [phrase, want]));
 });
 
 test('reasons fit the ingredient', () => {

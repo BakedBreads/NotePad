@@ -8,7 +8,18 @@ const WORDS = { halal: 'Halal', doubtful: 'Doubtful', haram: 'Haram' };
 const day = (value) => new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-const topBar = (title, ...controls) => h('header', { class: 'bar' }, h('p', { class: 'bar-title' }, title), h('div', { class: 'bar-controls' }, controls));
+
+/** The English name, and the words on the pack when they say something else. */
+function names({ english, original }) {
+  if (!english || !original) return [capital(english || original), ''];
+  // "Potatoes" next to "potato", or "sugar (12%)" next to "sugar", would only repeat itself.
+  return original.toLowerCase().includes(english.toLowerCase().replace(/(oes|es|s|o|y)$/, '')) ? [capital(original), ''] : [capital(english), original];
+}
+const checkedBy = ({ opinions = [] }) => (opinions.length > 1 ? `Checked by ${opinions.map((opinion) => opinion.model).join(' and ')}.` : '');
+const topBar = (title, ...controls) => h('header', { class: 'bar' }, h('p', { class: 'bar-title', dir: 'auto' }, title), h('div', { class: 'bar-controls' }, controls));
+
+/** The product's own barcode: one bar for each ingredient, in label order. The ones that matter stand tall. */
+const pattern = (findings) => h('div', { class: 'pattern', 'aria-hidden': 'true' }, findings.map((found, i) => h('i', { class: found.status, style: { '--i': i } })));
 
 /** The verdict as it stands now, with the logos the person confirmed. */
 export const judge = (entry, settings) => verdict(entry.findings, { strict: settings.strict, complete: entry.complete, halalLogo: Boolean(entry.halalLogo), veganLogo: Boolean(entry.veganLogo) });
@@ -19,7 +30,7 @@ export function scanScreen({ onPhoto, onGallery, onType, onHistory, onSettings, 
   const video = h('video', { playsinline: true, muted: true, autoplay: true, 'aria-label': 'Live camera picture' });
   video.muted = true;
   const hint = h('p', { class: 'hint', role: 'status' }, 'Point the camera at a barcode');
-  const aim = h('div', { class: 'aim' }, bars('idle'), hint);
+  const aim = h('div', { class: 'aim' }, h('div', { class: 'window' }, bars('top'), bars('bottom')), hint);
   const node = h('section', { class: 'screen scan' },
     h('div', { class: 'view' }, video),
     topBar('Is this halal?', iconButton('History', 'history', onHistory), iconButton('Settings', 'settings', onSettings)),
@@ -63,21 +74,14 @@ export function workingScreen({ photo, code, onCancel }) {
 // --- Result --------------------------------------------------------------------------------
 
 function row(found) {
-  const name = capital(found.english || found.original);
-  const by = found.opinions?.length > 1 ? `Checked by ${found.opinions.map((opinion) => opinion.model).join(' and ')}.` : '';
-  return h('li', { class: `row ${found.status}` }, mark(found.status), h('div', {},
-    h('p', { class: 'row-name' }, name),
-    found.original && !same(found.original, name) && h('p', { class: 'row-original', dir: 'auto' }, found.original),
-    h('p', { class: 'row-why' }, found.why || 'This is not on the list and could not be checked.', by && ` ${by}`)));
-}
-
-function fineRow(found) {
-  const name = capital(found.english || found.original);
-  const checked = found.opinions?.length > 1;
-  return h('li', { class: 'row fine' }, mark('ok'), h('div', {},
-    h('p', { class: 'row-name' }, name),
-    found.original && !same(found.original, name) && h('p', { class: 'row-original', dir: 'auto' }, found.original),
-    checked && h('p', { class: 'row-why' }, `${found.why} Checked by ${found.opinions.map((opinion) => opinion.model).join(' and ')}.`)));
+  const [name, printed] = names(found);
+  const isFine = found.status === 'ok';
+  // Fine ingredients only give a reason when it is not obvious.
+  const why = isFine ? (found.settled || found.opinions ? found.why : '') : found.why || 'This is not on the list and could not be checked.';
+  return h('li', { class: `row${isFine ? ' fine' : ''}` }, mark(found.status), h('div', {},
+    h('p', { class: 'row-name', dir: 'auto' }, name),
+    printed && h('p', { class: 'row-original', dir: 'auto' }, printed),
+    why && h('p', { class: 'row-why' }, `${why} ${checkedBy(found)}`)));
 }
 
 const group = (title, list, make) => list.length > 0 && h('section', { class: 'group' }, h('h2', {}, `${title} (${list.length})`), h('ul', {}, list.map(make)));
@@ -91,7 +95,7 @@ function logoQuestion(entry, result, onLogo) {
       : vegan ? 'This seems to have a vegan logo. Can you see it on the pack?'
         : 'Does the pack have one of these?';
   const toggle = (label, key) => h('button', { type: 'button', class: 'toggle', 'aria-pressed': String(Boolean(entry[key])), onclick: () => onLogo(key) }, icon(entry[key] ? 'check' : 'plus'), h('span', {}, label));
-  return h('div', { class: 'logos' }, h('p', {}, question), h('div', { class: 'pair' }, toggle('It has a halal logo', 'halalLogo'), toggle('It has a vegan logo', 'veganLogo')));
+  return h('div', { class: 'logos' }, h('p', {}, question), h('div', { class: 'pair' }, toggle('Halal logo', 'halalLogo'), toggle('Vegan logo', 'veganLogo')));
 }
 
 function sourceNote(entry) {
@@ -109,7 +113,8 @@ export function resultScreen(entry, { settings, onLogo, onPhoto, onMore, onClose
   const word = h('h1', { class: 'word', tabindex: '-1' }, WORDS[result.verdict]);
   const node = h('section', { class: `screen result ${result.verdict}` },
     h('div', { class: 'field' },
-      topBar(entry.name || 'Your ingredients', iconButton('Close', 'close', onClose)),
+      topBar(h('span', {}, entry.image && h('img', { class: 'thumb', src: entry.image, alt: '' }), entry.name || 'Your ingredients'), iconButton('Close', 'close', onClose)),
+      pattern(result.inOrder),
       h('div', { class: 'answer' }, word, h('p', { class: 'reason' }, result.headline)),
       logoQuestion(entry, result, onLogo),
       !entry.complete && button('Add a photo of the rest', onMore, { icon: 'camera', kind: 'on-colour' })),
@@ -117,11 +122,12 @@ export function resultScreen(entry, { settings, onLogo, onPhoto, onMore, onClose
       group('Haram', by('haram'), row),
       group('Doubtful', by('doubtful', 'unknown'), row),
       group('Small notes', by('note'), row),
-      group('Fine', by('ok'), fineRow),
+      group('Fine', by('ok'), row),
+      entry.kind === 'barcode' && entry.printed && h('section', { class: 'group' }, h('h2', {}, 'As printed on the pack'), h('p', { class: 'printed', dir: 'auto' }, entry.printed)),
       notices(entry.notices ?? [], onAction),
       h('div', { class: 'small-print' }, h('p', {}, sourceNote(entry)), h('p', {}, `This app only knows what the label says. It is not a halal certificate.${settings.strict ? ' Strict is on, so small doubts count as doubtful.' : ''}`))),
     h('footer', { class: 'actions' },
-      entry.kind === 'barcode' && button('Check the label with a photo', onPhoto, { icon: 'camera' }),
+      entry.kind === 'barcode' && button('Check with a photo', onPhoto, { icon: 'camera' }),
       button('Scan another', onAgain, { icon: 'barcode', kind: 'main' })));
   return { node, focus: word, verdict: result.verdict };
 }
@@ -161,8 +167,9 @@ export function problemScreen(error, { onAgain, onType, onClose, onAction }) {
       h('div', { class: 'middle' }, title, h('p', {}, error.message)),
       h('div', { class: 'panel' },
         action && (action.href ? outside(action.label, action.href, 'main') : button(action.label, () => onAction(action), { kind: 'main' })),
+        error.kind === 'bad-code' && button('Open Settings', () => onAction({ screen: 'settings' })),
         error.kind !== 'no-code' && button('Try again', onAgain, { kind: action ? 'plain' : 'main' }),
-        button('Type them in', onType, { icon: 'keyboard' }))),
+        !['bad-code', 'verify', 'privacy'].includes(error.kind) && button('Type them in', onType, { icon: 'keyboard' }))),
   };
 }
 

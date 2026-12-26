@@ -43,14 +43,15 @@ const product = (fields) => ({ status: 200, body: JSON.stringify({ status: 1, pr
 // --- running a test ------------------------------------------------------------------------
 
 const browsers = {};
-async function browserWith(video) {
-  browsers[video] ??= await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${fixture(video)}`] });
+function browserWith(video) {
+  browsers[video] ??= chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${fixture(video)}`] });
   return browsers[video];
 }
 
-const results = [];
-async function test(name, { video = 'blank.mjpeg', codes = false, size = { width: 390, height: 844 }, camera = true, food, google, router, reduced = false }, run) {
-  if (only && !name.includes(only)) return;
+const queue = [];
+const results = new Map();
+const test = (name, setup, run) => { if (!only || name.includes(only)) queue.push(() => runTest(name, setup, run)); };
+async function runTest(name, { video = 'blank.mjpeg', codes = false, size = { width: 390, height: 844 }, camera = true, food, google, router, reduced = false }, run) {
   const browser = await browserWith(video);
   const context = await browser.newContext({ viewport: size, isMobile: true, hasTouch: true, deviceScaleFactor: shots ? 2 : 1, serviceWorkers: 'block', reducedMotion: reduced ? 'reduce' : 'no-preference', permissions: camera ? ['camera'] : [] });
   const page = await context.newPage();
@@ -77,9 +78,9 @@ async function test(name, { video = 'blank.mjpeg', codes = false, size = { width
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(wide <= 0, `the page is ${wide}px too wide`);
     assert.deepEqual(problems, [], 'errors in the browser');
-    results.push([true, name]);
+    results.set(name, [true]);
   } catch (error) {
-    results.push([false, name, error.message.split('\n').slice(0, 6).join('\n      ')]);
+    results.set(name, [false, error.message.split('\n').slice(0, 6).join('\n      ')]);
     if (shots) await page.screenshot({ path: join(shots, `FAILED ${name.slice(0, 40)}.png`) }).catch(() => {});
   } finally {
     await context.close();
@@ -93,19 +94,21 @@ const shown = (locator) => locator.waitFor({ state: 'visible', timeout: 9000 });
 
 // --- the tests -----------------------------------------------------------------------------------
 
-await test('the camera reads a barcode and the answer fills the screen', { video: 'barcode.mjpeg', food: { status: 200, body: saved('off-4001686301265.json') } }, async ({ page, asked, shot }) => {
+test('the camera reads a barcode and the answer fills the screen', { video: 'barcode.mjpeg', food: { status: 200, body: saved('off-4001686301265.json') } }, async ({ page, asked, shot }) => {
   await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));
   assert.match(asked.food[0], /4001686301265/);
   await shown(page.getByText(/Gelatine/).first());
-  await shown(page.getByText('sciroppo di glucosio', { exact: false }).first());
+  await shown(page.getByText('As printed on the pack'));
+  await shown(page.getByText(/^Sciroppo di glucosio/));
+  await shown(page.locator('.thumb'));
   await shown(page.getByText(/anyone can edit/));
-  await shown(button(page, 'Check the label with a photo'));
+  await shown(button(page, 'Check with a photo'));
   await shot('result-doubtful');
   await page.mouse.wheel(0, 700);
   await shot('result-doubtful-list');
 });
 
-await test('the waiting camera screen offers a photo and typing', {}, async ({ page, shot }) => {
+test('the waiting camera screen offers a photo and typing', {}, async ({ page, shot }) => {
   await shown(page.getByText('Point the camera at a barcode'));
   await shown(button(page, 'Photo of the ingredients'));
   await shown(button(page, 'From gallery'));
@@ -113,25 +116,34 @@ await test('the waiting camera screen offers a photo and typing', {}, async ({ p
   await shot('scan');
 });
 
-await test('a barcode nobody knows leads to the photo', { video: 'barcode.mjpeg', food: { status: 404, body: saved('off-unknown.json') } }, async ({ page, shot }) => {
+test('a barcode nobody knows leads to the photo', { video: 'barcode.mjpeg', food: { status: 404, body: saved('off-unknown.json') } }, async ({ page, shot }) => {
   await shown(answerOf(page).filter({ hasText: 'Not in the database' }));
   await shown(button(page, 'Photo of the ingredients'));
   await shot('not-found');
 });
 
-await test('a known product without ingredients leads to the photo', { video: 'barcode.mjpeg', food: { status: 200, body: saved('off-4902777323176.json') } }, async ({ page }) => {
+test('a known product without ingredients leads to the photo', { video: 'barcode.mjpeg', food: { status: 200, body: saved('off-4902777323176.json') } }, async ({ page }) => {
   await shown(page.getByText(/not its ingredients/));
   await shown(button(page, 'Photo of the ingredients'));
 });
 
-await test('pork is haram, whatever the logo says', { video: 'barcode.mjpeg', food: product({ product_name: 'Bacon crisps', ingredients_text: 'Potatoes, sunflower oil, lard, salt', ingredients_text_en: 'Potatoes, sunflower oil, lard, salt', labels_tags: ['en:halal'] }) }, async ({ page, shot }) => {
+test('pork is haram, whatever the logo says', { video: 'barcode.mjpeg', food: product({ product_name: 'Bacon crisps', ingredients_text: 'Potatoes, sunflower oil, lard, salt', ingredients_text_en: 'Potatoes, sunflower oil, lard, salt', labels_tags: ['en:halal'] }) }, async ({ page, shot }) => {
   await shown(answerOf(page).filter({ hasText: /^Haram$/ }));
   await shown(page.getByText(/Comes from pigs/).first());
-  assert.equal(await button(page, /halal logo/).count(), 0, 'no way to talk a haram result away');
+  assert.equal(await button(page, /halal logo/i).count(), 0, 'no way to talk a haram result away');
   await shot('result-haram');
 });
 
-await test('plain food is halal and is remembered in history', { video: 'barcode.mjpeg', food: product({ product_name: 'Potato crisps', ingredients_text: 'Potatoes, sunflower oil, salt', ingredients_text_en: 'Potatoes, sunflower oil, salt' }) }, async ({ page, shot }) => {
+test('the same product is not scanned again while it is still in view', { video: 'barcode.mjpeg', food: { status: 200, body: saved('off-4001686301265.json') } }, async ({ page, asked }) => {
+  await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));
+  await button(page, 'Scan another').click();
+  await shown(page.getByText('Point the camera at a barcode'));
+  await page.waitForTimeout(3000);
+  await shown(page.getByText('Point the camera at a barcode'));
+  assert.equal(asked.food.length, 1);
+});
+
+test('plain food is halal and is remembered in history', { video: 'barcode.mjpeg', food: product({ product_name: 'Potato crisps', ingredients_text: 'Potatoes, sunflower oil, salt', ingredients_text_en: 'Potatoes, sunflower oil, salt' }) }, async ({ page, shot }) => {
   await shown(answerOf(page).filter({ hasText: /^Halal$/ }));
   await shown(page.getByText(/not a halal certificate/i));
   await shot('result-halal');
@@ -143,7 +155,7 @@ await test('plain food is halal and is remembered in history', { video: 'barcode
   await shown(answerOf(page).filter({ hasText: /^Halal$/ }));
 });
 
-await test('a photo is read, translated and checked by both AIs', { codes: true, google: gemini(label(KOREAN)), router: glm('halal') }, async ({ page, asked, shot }) => {
+test('a photo is read, translated and checked by both AIs', { codes: true, google: gemini(label(KOREAN)), router: glm('halal') }, async ({ page, asked, shot }) => {
   await takePhoto(page);
   await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));
   for (const words of ['젤라틴', '설탕', '지크사민']) await shown(page.getByText(words).first());
@@ -155,7 +167,7 @@ await test('a photo is read, translated and checked by both AIs', { codes: true,
   await shot('photo-result');
 });
 
-await test('the wait shows what is happening', { codes: true, google: async () => { await new Promise((resolve) => { setTimeout(resolve, 1500); }); return gemini(label(KOREAN)); }, router: glm('halal') }, async ({ page, shot }) => {
+test('the wait shows what is happening', { codes: true, google: async () => { await new Promise((resolve) => { setTimeout(resolve, 1500); }); return gemini(label(KOREAN)); }, router: glm('halal') }, async ({ page, shot }) => {
   await takePhoto(page);
   await shown(page.getByText('Reading the label'));
   await shown(button(page, 'Cancel'));
@@ -163,7 +175,7 @@ await test('the wait shows what is happening', { codes: true, google: async () =
   await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));
 });
 
-await test('cancel goes back to the camera and no result appears later', { codes: true, google: async () => { await new Promise((resolve) => { setTimeout(resolve, 900); }); return gemini(label(KOREAN)); }, router: glm('halal') }, async ({ page }) => {
+test('cancel goes back to the camera and no result appears later', { codes: true, google: async () => { await new Promise((resolve) => { setTimeout(resolve, 900); }); return gemini(label(KOREAN)); }, router: glm('halal') }, async ({ page }) => {
   await takePhoto(page);
   await button(page, 'Cancel').click();
   await page.waitForTimeout(1600);
@@ -171,17 +183,18 @@ await test('cancel goes back to the camera and no result appears later', { codes
   assert.equal(await page.getByText('Doubtful').count(), 0);
 });
 
-await test('a halal logo on the pack turns yellow to green, and back', { codes: true, google: gemini(label(KOREAN, { halal_logo: 'JAKIM' })), router: glm('halal') }, async ({ page, shot }) => {
+test('a halal logo on the pack turns yellow to green, and back', { codes: true, google: gemini(label(KOREAN, { halal_logo: 'JAKIM' })), router: glm('halal') }, async ({ page, shot }) => {
   await takePhoto(page);
   await shown(page.getByText(/JAKIM/));
-  await button(page, 'It has a halal logo').click();
+  await button(page, 'Halal logo').click();
   await shown(answerOf(page).filter({ hasText: /^Halal$/ }));
+  await shown(page.getByText('Covered by the halal logo on the pack.').first());
   await shot('halal-logo');
-  await button(page, 'It has a halal logo').click();
+  await button(page, 'Halal logo').click();
   await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));
 });
 
-await test('a cut-off list is never halal and asks for the rest', { codes: true, google: (n) => gemini(label(n === 1 ? [item('설탕', 'sugar')] : [item('설탕', 'sugar'), item('소금', 'salt')], { complete: n > 1 })) }, async ({ page, asked }) => {
+test('a cut-off list is never halal and asks for the rest', { codes: true, google: (n) => gemini(label(n === 1 ? [item('설탕', 'sugar')] : [item('설탕', 'sugar'), item('소금', 'salt')], { complete: n > 1 })) }, async ({ page, asked }) => {
   await takePhoto(page);
   await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));
   await takePhoto(page, 'Add a photo of the rest');
@@ -189,7 +202,7 @@ await test('a cut-off list is never halal and asks for the rest', { codes: true,
   assert.equal(asked.google[1].contents[0].parts.filter((part) => part.inlineData).length, 2, 'both photos are sent');
 });
 
-await test('a blurry photo and a photo without a list ask for another', { codes: true, google: (n) => gemini(label([], { found: n === 1 ? 'unreadable' : 'no_ingredients' })) }, async ({ page, shot }) => {
+test('a blurry photo and a photo without a list ask for another', { codes: true, google: (n) => gemini(label([], { found: n === 1 ? 'unreadable' : 'no_ingredients' })) }, async ({ page, shot }) => {
   await takePhoto(page);
   await shown(answerOf(page).filter({ hasText: 'hard to read' }));
   await shot('unreadable');
@@ -197,7 +210,7 @@ await test('a blurry photo and a photo without a list ask for another', { codes:
   await shown(answerOf(page).filter({ hasText: 'No ingredient list' }));
 });
 
-await test('without a Google code the photo button explains how to get one', {}, async ({ page, shot }) => {
+test('without a Google code the photo button explains how to get one', {}, async ({ page, shot }) => {
   await takePhoto(page);
   await shown(page.getByText(/free Google code/).first());
   await button(page, 'Add my Google code').click();
@@ -207,15 +220,16 @@ await test('without a Google code the photo button explains how to get one', {},
   await shot('settings-more');
 });
 
-await test('a wrong code and a used-up limit say what to do', { codes: true, google: (n) => (n === 1 ? { status: 400, body: JSON.stringify({ error: { code: 400, message: 'API key not valid. Please pass a valid API key.', details: [{ reason: 'API_KEY_INVALID' }] } }) } : { status: 429, body: JSON.stringify({ error: { code: 429, message: 'You exceeded your current quota' } }) }) }, async ({ page, shot }) => {
+test('a wrong code and a used-up limit say what to do', { codes: true, google: (n) => (n === 1 ? { status: 400, body: JSON.stringify({ error: { code: 400, message: 'API key not valid. Please pass a valid API key.', details: [{ reason: 'API_KEY_INVALID' }] } }) } : { status: 429, body: JSON.stringify({ error: { code: 429, message: 'You exceeded your current quota' } }) }) }, async ({ page, shot }) => {
   await takePhoto(page);
   await shown(page.getByText(/does not accept your Google code/));
+  await shown(button(page, 'Open Settings'));
   await shot('bad-code');
   await button(page, 'Try again').click();
   await shown(page.getByText(/used up/).first());
 });
 
-await test('no signal gives a clear message, and typing still works', { video: 'barcode.mjpeg', food: null }, async ({ page, shot }) => {
+test('no signal gives a clear message, and typing still works', { video: 'barcode.mjpeg', food: null }, async ({ page, shot }) => {
   await shown(page.getByText(/Check your signal/));
   await shot('offline');
   await button(page, 'Type them in').click();
@@ -224,7 +238,7 @@ await test('no signal gives a clear message, and typing still works', { video: '
   await shown(answerOf(page).filter({ hasText: /^Haram$/ }));
 });
 
-await test('typing a single additive works', {}, async ({ page, shot }) => {
+test('typing a single additive works', {}, async ({ page, shot }) => {
   await button(page, 'Type them in').click();
   await shot('type');
   await page.getByRole('textbox').fill('E471');
@@ -232,14 +246,14 @@ await test('typing a single additive works', {}, async ({ page, shot }) => {
   await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));
 });
 
-await test('a blocked camera still offers a photo and typing', { camera: false }, async ({ page, shot }) => {
+test('a blocked camera still offers a photo and typing', { camera: false }, async ({ page, shot }) => {
   await shown(page.getByText(/camera is off/i));
   await shown(button(page, 'Photo of the ingredients'));
   await shown(button(page, 'Type them in'));
   await shot('camera-off');
 });
 
-await test('codes are saved, tested and can be told apart', { google: gemini({ results: [{ number: 1, english: 'sugar', opinion: 'halal', why: 'x' }] }), router: (n) => (n === 1 ? glm('halal') : { status: 200, body: JSON.stringify({ data: { free_model_daily_requests: { remaining: 49, limit: 50 } } }) }) }, async ({ page, shot }) => {
+test('codes are saved, tested and can be told apart', { google: gemini({ results: [{ number: 1, english: 'sugar', opinion: 'halal', why: 'x' }] }), router: (n) => (n === 1 ? glm('halal') : { status: 200, body: JSON.stringify({ data: { free_model_daily_requests: { remaining: 49, limit: 50 } } }) }) }, async ({ page, shot }) => {
   await button(page, 'Settings').click();
   await page.getByLabel(/Google code/).fill(`AIza${'x'.repeat(35)}`);
   await button(page, 'Save and test Google code').click();
@@ -253,7 +267,7 @@ await test('codes are saved, tested and can be told apart', { google: gemini({ r
   await shown(page.getByText(/looks like an OpenRouter code/));
 });
 
-await test('strict turns a small doubt yellow', {}, async ({ page }) => {
+test('strict turns a small doubt yellow', {}, async ({ page }) => {
   await button(page, 'Settings').click();
   await page.getByLabel(/Strict/).check();
   await button(page, 'Close').click();
@@ -263,21 +277,21 @@ await test('strict turns a small doubt yellow', {}, async ({ page }) => {
   await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));
 });
 
-await test('the phone back button returns to the camera', {}, async ({ page }) => {
+test('the phone back button returns to the camera', {}, async ({ page }) => {
   await button(page, 'Settings').click();
   await shown(page.getByRole('heading', { name: 'Settings' }));
   await page.goBack();
   await shown(page.getByText('Point the camera at a barcode'));
 });
 
-await test('product names and AI text cannot run as code', { video: 'barcode.mjpeg', food: product({ product_name: '<img src=x onerror=alert(1)>', ingredients_text: 'sugar, <b>lard</b>', ingredients_text_en: 'sugar, <b>lard</b>' }) }, async ({ page }) => {
+test('product names and AI text cannot run as code', { video: 'barcode.mjpeg', food: product({ product_name: '<img src=x onerror=alert(1)>', ingredients_text: 'sugar, <b>lard</b>', ingredients_text_en: 'sugar, <b>lard</b>' }) }, async ({ page }) => {
   await shown(answerOf(page).filter({ hasText: /^Haram$/ }));
   assert.equal(await page.locator('main img[src="x"], main b').count(), 0);
   await shown(page.getByText('<img src=x onerror=alert(1)>').first());
 });
 
 for (const [name, size] of [['a small phone', { width: 320, height: 568 }], ['a phone on its side', { width: 844, height: 390 }], ['a tablet', { width: 820, height: 1180 }]]) {
-  await test(`nothing is cut off on ${name}`, { video: 'barcode.mjpeg', size, reduced: true, food: { status: 200, body: saved('off-4001686301265.json') } }, async ({ page, shot }) => {
+  test(`nothing is cut off on ${name}`, { video: 'barcode.mjpeg', size, reduced: true, food: { status: 200, body: saved('off-4001686301265.json') } }, async ({ page, shot }) => {
     await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));
     const box = await answerOf(page).boundingBox();
     assert.ok(box.x >= 0 && box.x + box.width <= size.width + 1, `the word is ${Math.round(box.width)}px wide on a ${size.width}px screen`);
@@ -294,9 +308,11 @@ for (const [name, size] of [['a small phone', { width: 320, height: 568 }], ['a 
 
 // --- report ------------------------------------------------------------------------------------------
 
-for (const [ok, name, why] of results) console.log(`${ok ? 'ok    ' : 'FAILED'} ${name}${why ? `\n      ${why}` : ''}`);
-const failed = results.filter(([ok]) => !ok).length;
-console.log(`\n${results.length - failed} of ${results.length} app tests passed`);
-await Promise.all(Object.values(browsers).map((browser) => browser.close()));
+const next = async () => { while (queue.length) await queue.shift()(); };
+await Promise.all(Array.from({ length: 6 }, next));
+for (const [name, [ok, why]] of results) console.log(`${ok ? 'ok    ' : 'FAILED'} ${name}${why ? `\n      ${why}` : ''}`);
+const failed = [...results.values()].filter(([ok]) => !ok).length;
+console.log(`\n${results.size - failed} of ${results.size} app tests passed`);
+await Promise.all(Object.values(browsers).map(async (browser) => (await browser).close()));
 server.close();
 process.exit(failed ? 1 : 0);

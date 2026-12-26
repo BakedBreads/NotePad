@@ -276,3 +276,19 @@ test('a note in brackets does not swallow the rest of the list', () => {
   assert.equal(run('Chocolate (may contain traces of nuts), pork, salt'), 'haram');
   assert.equal(run('Sugar (traces of milk), salt'), 'halal');
 });
+
+test('the verdict keeps the label order too, and marks what a logo settled', () => {
+  const result = verdict([finding('ok', { english: 'a' }), finding('doubtful', { english: 'b' }), finding('ok', { english: 'c' })], { complete: true, halalLogo: true });
+  assert.deepEqual(result.inOrder.map((f) => f.english), ['a', 'b', 'c']);
+  assert.deepEqual(result.inOrder.map((f) => Boolean(f.settled)), [false, true, false]);
+});
+
+test('English labels keep their own words, other languages are translated', () => {
+  const named = (text, lang) => engine.judge({ original: text, lang }).english;
+  assert.equal(named('dextrose', 'en'), 'dextrose');
+  assert.equal(named('Potatoes', 'en'), 'Potatoes');
+  assert.equal(named('zucchero', 'it'), 'sugar');
+  assert.equal(named('돼지고기', 'ko'), 'pork');
+  assert.match(named('E471', 'en'), /diglycerides/i);
+  assert.match(named('emulsifier (E471)', 'en'), /diglycerides/i);
+});

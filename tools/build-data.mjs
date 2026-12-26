@@ -3,13 +3,13 @@
 //   Singapore's official additive list (tools/muis-2016.json)
 // + the Open Food Facts dictionary: names in many languages, family trees and
 //   vegan/vegetarian flags (downloaded once into .cache/)
-// + our rules (tools/rules.mjs)
+// + our rules (tools/rules.mjs) and extra label words (tools/extra-names.txt)
 //
 // Run: npm run data        Add --review to print what needs a human look.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { normalize } from '../app/js/words.js';
 import { sourcesIn } from '../app/js/sources.js';
-import { CLASSES, CLASS_NAMES, DROP_NAMES, E_OVERRIDES, EXTRA_ITEMS, EXTRA_NAMES, FAMILIES, GROUPS, OVERRIDES, SAME_AS } from './rules.mjs';
+import { CLASSES, DROP_NAMES, E_OVERRIDES, FAMILIES, GROUPS, OVERRIDES, SAME_AS } from './rules.mjs';
 
 const root = new URL('../', import.meta.url);
 const review = process.argv.includes('--review');
@@ -174,7 +174,6 @@ for (const [id, entry] of Object.entries(additives)) {
   else if (group) addItem(id, label, group);
 }
 for (const [id, group] of Object.entries(CLASSES)) if (!indexOf.has(id)) addItem(id, classes[id].synonyms?.en?.[0] ?? id.slice(3), group);
-for (const [id, label, group] of EXTRA_ITEMS) addItem(id, label, group);
 
 for (const [source, isAdditive] of [[foods, false], [additives, true], [classes, false]]) {
   for (const [id, entry] of Object.entries(source)) {
@@ -186,10 +185,23 @@ for (const [source, isAdditive] of [[foods, false], [additives, true], [classes,
     }
   }
 }
-for (const [id, , , byLang] of EXTRA_ITEMS) for (const [lang, list] of Object.entries(byLang)) for (const name of list) addName(lang, name, id, true);
-for (const [id, byLang] of [...Object.entries(EXTRA_NAMES), ...Object.entries(CLASS_NAMES)]) {
-  if (!indexOf.has(id)) throw new Error(`EXTRA_NAMES has ${id}, which is not in the list`);
-  for (const [lang, list] of Object.entries(byLang)) for (const name of list) addName(lang, name, id, true);
+
+// Our own words. Each line of the table is one meaning with one English name.
+for (const line of readFileSync(new URL('extra-names.txt', import.meta.url), 'utf8').split('\n')) {
+  if (!line.trim() || line.startsWith('#')) continue;
+  const [label, group, ...byLang] = line.split('|').map((part) => part.trim());
+  if (!GROUPS[group]) throw new Error(`extra-names.txt: unknown group in "${line.slice(0, 60)}"`);
+  const known = names.en[normalize(label)];
+  let id = known === undefined ? undefined : items[known][0];
+  if (id === undefined || GROUPS[items[known][2]].status !== GROUPS[group].status) {
+    id = `x:${normalize(label).replace(/ /g, '-')}`;
+    addItem(id, label, group);
+  }
+  addName('en', label, id, true);
+  for (const part of byLang) {
+    const [lang, list] = part.split(/:(.*)/s);
+    for (const word of list.split(',')) addName(lang.trim(), word, id, true);
+  }
 }
 
 const e = {};

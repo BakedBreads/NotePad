@@ -65,7 +65,7 @@ const result = (kind, extra) => ({ kind, status: 'done', name: '', findings: [],
 export async function checkBarcode(code, ctx) {
   ctx.onStep?.('lookup');
   const product = await ctx.products.lookup(code);
-  const about = { code, name: product.name, brand: product.brand, image: product.image, edited: product.edited, seen: { halal: product.labels.halal ? 'database' : '', vegan: product.labels.vegan } };
+  const about = { code, name: product.name, brand: product.brand, image: product.image, edited: product.edited, printed: product.text, seen: { halal: product.labels.halal ? 'database' : '', vegan: product.labels.vegan } };
   if (!product.found) return result('barcode', { ...about, status: 'not_found' });
   ctx.onStep?.('list');
   const read = readProduct(product, ctx.engine);

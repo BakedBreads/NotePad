@@ -1,0 +1,234 @@
+# Label words the food dictionary misses, one meaning per line:
+#   English name | group in rules.mjs | language: word, word | language: ...
+# If the dictionary already has that English name, the words are added to it.
+
+# --- pork -------------------------------------------------------------------
+pork | pork | en: pig, pigs, swine, porcine, hog, pork meat, pork powder, pork derived, ground pork, suckling pig, porcine plasma, piglet, pork seasoning, pork floss, pigmeat, pig meat, pork lean, pork trimmings, boar meat | de: schweinefleisch, schwein | fr: porc, porcin, porcine, viande de porc, cochon, maigre de porc, gorge de porc | es: cerdo, porcino, porcina, carne de cerdo, puerco, magro de cerdo | it: suino, suina, suini, maiale, carne di suino, carne suina | pt: porco, suíno, suína, carne de porco, carne suína | nl: varkensvlees, varken, varkens | sv: fläskkött, griskött, svinkött | da: svinekød, svin, grisekød | nb: svinekjøtt, svin | fi: sianliha, sianlihaa, sika, porsaanliha | is: svínakjöt, svín | pl: wieprzowina, wieprzowy, wieprzowa, wieprzowe, mięso wieprzowe, świnia | cs: vepřové, vepřové maso, vepřový, vepřová, prase | sk: bravčové, bravčové mäso, bravčová, bravčový | hu: sertés, sertéshús, disznó | ro: porc, carne de porc | hr: svinjetina, svinjsko meso, svinjska | sr: svinjetina, свињетина, svinjsko meso, свињско месо | sl: svinjina, svinjsko meso, svinjska | bs: svinjetina, svinjsko meso | mk: свинско месо, свинско | bg: свинско, свинско месо | ru: свинина, свиной, свиная, свиное | uk: свинина, свинячий, свиняча | el: χοιρινό, χοιρινή, χοιρινό κρέας, χοίρος | tr: domuz, domuz eti | sq: derri, mish derri | et: sealiha, sea | lv: cūkgaļa, cūku, cūkas gaļa | lt: kiauliena, kiaulių, kiaulienos | ar: خنزير, الخنزير, لحم الخنزير, لحم خنزير | fa: خوک, گوشت خوک | ur: سور, خنزیر, سور کا گوشت, خنزیر کا گوشت | he: חזיר, בשר חזיר | hi: सूअर, सुअर, सूअर का मांस, पोर्क | bn: শূকর, শুকর, শূকরের মাংস | ta: பன்றி, பன்றி இறைச்சி | id: babi, daging babi | ms: babi, khinzir, daging babi, daging khinzir | tl: baboy, karne ng baboy | vi: thịt heo, thịt lợn, heo, lợn | th: หมู, เนื้อหมู, สุกร, เนื้อสุกร | ja: 豚, 豚肉, ポーク, 豚由来 | ko: 돼지, 돼지고기, 돈육, 포크 | zh: 猪, 豬, 猪肉, 豬肉, 猪肉粉 | xx: sus scrofa
+lard | pork | en: pork fat, pig fat, hog fat, leaf lard, refined lard, rendered pork fat | de: schweinefett, schweineschmalz, schmalz, schweinespeck | fr: saindoux, gras de porc, lard | es: manteca de cerdo, grasa de cerdo | it: strutto, sugna, grasso di suino | pt: banha, banha de porco, gordura de porco | nl: varkensvet, reuzel | sv: grisfett, ister | da: svinefedt | nb: svinefett, smult | fi: sianihra, laardi | pl: smalec, tłuszcz wieprzowy | cs: sádlo, vepřové sádlo | sk: bravčová masť | hu: sertészsír | ro: untură, grăsime de porc | hr: svinjska mast | sr: svinjska mast | bg: свинска мас | ru: свиной жир, смалец | uk: свинячий жир, смалець | el: χοιρινό λίπος | tr: domuz yağı | et: searasv | lv: cūku tauki | lt: kiaulių taukai | ar: شحم الخنزير, دهن الخنزير | fa: چربی خوک | he: שומן חזיר | hi: लार्ड | id: minyak babi, lemak babi, lard | ms: lemak babi, lemak khinzir, minyak babi, lard | tl: mantika ng baboy | vi: mỡ heo, mỡ lợn | th: น้ำมันหมู, มันหมู, ไขมันสุกร | ja: 豚脂, ラード | ko: 돈지, 정제돈지, 라드, 돼지기름, 돈지방 | zh: 猪油, 豬油, 猪脂
+pork gelatin | pork | en: pork gelatine, porcine gelatin, porcine gelatine, gelatin pork, porcine collagen | de: schweinegelatine, gelatine vom schwein | fr: gélatine de porc, gélatine porcine | es: gelatina porcina, gelatina de cerdo | it: gelatina suina, gelatina di suino | pt: gelatina suína | nl: varkensgelatine | sv: gelatin gris | da: svinegelatine | nb: svinegelatin | fi: liivate sika | pl: żelatyna wieprzowa | cs: vepřová želatina | sk: bravčová želatína | hu: sertészselatin | ro: gelatină de porc | hr: svinjska želatina | bg: свински желатин | ru: свиной желатин, желатин свиной | el: χοιρινή ζελατίνη | tr: domuz jelatini | ar: جيلاتين خنزير, جيلاتين الخنزير | fa: ژلاتین خوک | id: gelatin babi | ms: gelatin babi, gelatin khinzir | vi: gelatin heo | ja: 豚ゼラチン | zh: 猪明胶
+pork bone | pork | en: pork bone extract, tonkotsu | vi: xương heo | th: กระดูกหมู | ja: 豚骨, とんこつ, とんこつスープ, 豚骨エキス | ko: 돈골, 돈골엑기스, 돈골농축액, 돼지뼈 | zh: 猪骨, 豬骨, 猪骨粉
+pork skin | pork | en: pork rind | de: schweineschwarte | fr: couenne de porc | pl: skórki wieprzowe | ru: шкурка свиная, свиная шкурка | id: kulit babi | vi: da heo | th: หนังหมู, กากหมู, แคบหมู | ja: 豚皮 | ko: 돈피 | zh: 猪皮, 豬皮
+pork extract | pork | de: schweineprotein | hu: sertéshús kivonat | id: ekstrak babi | ja: 豚エキス, ポークエキス | ko: 돈육엑기스, 포크엑기스
+pork liver | pork | de: schweineleber | fr: foie de porc | zh: 猪肝
+pork belly | pork | de: schweinebauch | ko: 삼겹살, 항정살, 목살 | ja: 角煮 | zh: 五花肉, 红烧肉
+pork cutlet | pork | en: tonkatsu | ko: 돈까스, 돈가스 | ja: とんかつ, トンカツ, 豚カツ
+pork intestine | pork | en: chitterlings, chitlins | ko: 돈장
+pork blood | pork | zh: 猪血, 猪血糕
+pork and beef | pork | zh: 猪牛肉
+wild boar | pork | en: boar | fr: sanglier | de: wildschwein | es: jabalí | it: cinghiale
+bacon | porkish | en: streaky bacon, back bacon, canadian bacon, bacon fat, bacon powder, fatback, fat back, rasher, lardons | de: speck, räucherspeck, bauchspeck | fr: lardons | es: tocino, panceta, tocino de cerdo | it: pancetta, speck, lardo | pt: toucinho | nl: spek, spekjes | sv: fläsk, späck | da: flæsk, spæk | nb: flesk, spekk | fi: pekoni, silava | is: beikon | pl: boczek, słonina | cs: slanina, anglická slanina | sk: slanina | hu: szalonna, sertésszalonna | ro: slănină | hr: slanina | sr: сланина, slanina | sl: slanina | bg: сланина, бекон | ru: бекон, сало, шпик, грудинка | uk: бекон, сало, шпик | el: μπέικον, λαρδί | et: peekon, pekk | lv: bekons, speķis | lt: šoninė, lašiniai | ko: 베이컨 | ja: ベーコン | zh: 培根, 腊肉, 臘肉 | th: เบคอน | vi: thịt xông khói | tl: tocino, bacon | id: bakon | ms: bakon | hi: बेकन
+ham | porkish | en: gammon, prosciutto, serrano ham, parma ham, jamon, jamon iberico, ham powder, ham hock, pork hock, culatello, lonza, tasso | de: schinken, schinkenspeck, kassler, eisbein | fr: jambon, jambon cru | es: jamón, jamón serrano, jamón ibérico, lacón, paleta ibérica, lomo, lomo embuchado | it: prosciutto, culatello | pt: presunto, fiambre | nl: ham | sv: skinka | da: skinke | nb: skinke | fi: kinkku | is: skinka | pl: szynka, golonka | cs: šunka | sk: šunka | hu: sonka | ro: șuncă | hr: šunka, pršut | sr: шунка, šunka, pršut | sl: šunka, pršut | bg: шунка | ru: ветчина | uk: шинка | el: ζαμπόν | et: sink | lv: šķiņķis | lt: kumpis | ko: 햄, 스팸 | ja: ハム | zh: 火腿, 火腿肠, 午餐肉 | th: แฮม | vi: giăm bông | tl: hamon | id: ham | ms: ham | hi: हैम
+pancetta | porkish | en: pancetta, speck, guanciale
+pork sausage | porkish | en: bratwurst, andouille, knackwurst, weisswurst, bockwurst, kielbasa, linguica, saveloy, longaniza, sobrasada, fuet, soppressata, sopressata, finocchiona, nduja, cotechino, zampone, butifarra, chistorra, chinese sausage, lap cheong, lap xuong, capicola | de: bratwurst, bockwurst, weißwurst, jagdwurst, krakauer, landjäger, cervelatwurst, teewurst, mettwurst, mett, leberkäse | fr: andouille, andouillette, cervelas, saucisson, saucisson sec | es: butifarra, longaniza, salchichón, mortadela, sobrasada, chistorra, fuet | it: salsiccia, salame, mortadella, coppa, capocollo, soppressata, nduja, cotechino, zampone, porchetta, guanciale | pt: linguiça, chouriço, paio, salpicão, mortadela, copa | pl: kiełbasa, kabanos, kabanosy | tl: longganisa | zh: 腊肠, 臘腸 | th: กุนเชียง, แหนม | vi: lạp xưởng, chả lụa, giò lụa, giò chả, nem chua
+liver sausage | porkish | en: liverwurst, braunschweiger | de: leberwurst
+roast pork | porkish | en: char siu, siu yuk, pulled pork, carnitas, al pastor, lechon | es: cochinita, carnitas | it: porchetta | ko: 차슈, 보쌈, 수육, 제육, 족발 | ja: チャーシュー, 焼豚, 叉焼 | zh: 叉烧, 叉燒 | th: หมูแดง, หมูกรอบ | tl: lechon, sisig
+pork crackling | porkish | en: chicharron, chicharrones, pork scratchings, crackling | es: chicharrón, torrezno | pt: torresmo | hu: tepertő | ro: jumări | tl: chicharon | it: cotenna | fr: couenne
+pork floss | porkish | zh: 肉松, 肉鬆 | vi: chà bông | th: หมูหย็อง
+pork roll or loaf | porkish | en: spam, luncheon meat, brawn, head cheese, headcheese, scrapple, haslet, trotters | fr: fromage de tête, pâté de campagne, rillettes, rillons, cretons | pl: salceson, pasztet wieprzowy | th: หมูยอ | zh: 狮子头, 里脊肉
+
+# --- blood --------------------------------------------------------------------
+blood sausage | blood | en: blood pudding, black pudding, morcilla | de: blutwurst | fr: boudin noir, boudin | es: morcilla | pl: kaszanka | ko: 순대
+blood | blood | en: dried blood, blood powder, blood curd, blood tofu | ko: 선지 | zh: 血, 血豆腐, 鸭血 | vi: tiết, huyết | id: darah | ms: darah | tl: dinuguan | th: เลือด
+blood plasma | blood | en: plasma, plasma protein, dehydrated plasma, dried plasma, plasma powder | de: blutplasma | fr: plasma, plasma sanguin, plasma déshydraté | ko: 혈장단백
+
+# --- alcoholic drinks -------------------------------------------------------------
+wine | drink | en: wines, dessert wine, ice wine, fortified wine, mulled wine | de: wein, glühwein | nl: wijn | sv: vin | da: vin | nb: vin | fi: viini | pl: wino | cs: víno | sk: víno | hu: bor | ro: vin | el: κρασί, οίνος | ru: вино | uk: вино | bg: вино | tr: şarap | ar: نبيذ, النبيذ | fa: شراب | ur: شراب | he: יין | hi: वाइन | ko: 와인, 포도주 | ja: ワイン, 果実酒 | zh: 葡萄酒 | vi: rượu vang | th: ไวน์ | id: wine | ms: wain, wine
+white wine | drink | de: weißwein | nl: witte wijn | sv: vitt vin | da: hvidvin | nb: hvitvin | fi: valkoviini | ja: 白ワイン | zh: 白葡萄酒 | ko: 화이트와인
+red wine | drink | de: rotwein | nl: rode wijn | sv: rött vin | da: rødvin | nb: rødvin | fi: punaviini | ja: 赤ワイン | zh: 红酒, 紅酒, 红葡萄酒 | ko: 레드와인 | id: anggur merah
+sparkling wine | drink | en: prosecco | de: sekt | it: prosecco, spumante | es: cava
+port wine | drink | en: port wine
+sherry | drink | es: jerez
+beer | drink | en: ale, lager | tr: bira | ru: пиво | uk: пиво | ar: بيرة, جعة | fa: آبجو | ko: 맥주 | ja: ビール | zh: 啤酒 | vi: bia | th: เบียร์ | id: bir | ms: bir | pl: piwo | cs: pivo | sk: pivo | hu: sör | ro: bere | fi: olut | el: μπύρα | hr: pivo | sv: öl | da: øl | nb: øl
+cooking wine | drink | en: chinese cooking wine, shaoxing wine, shao hsing wine, huangjiu, yellow wine, rice cooking wine, cooking sake | zh: 料酒, 黄酒, 黃酒, 绍兴酒, 紹興酒, 花雕酒 | ja: 料理酒, 紹興酒 | ko: 맛술, 요리술, 미향 | vi: rượu nấu ăn | id: arak masak, angciu | ms: arak masak, wain masak
+rice wine | drink | en: makgeolli | zh: 米酒 | ko: 청주, 정종, 막걸리, 약주 | vi: rượu gạo | th: ไวน์ข้าว
+sake | drink | en: saké | ja: 清酒, 日本酒, 酒 | ko: 사케 | zh: 清酒 | th: เหล้าสาเก | ru: саке
+mirin | drink | en: aji mirin, hon mirin | ja: みりん, 味醂, 本みりん | ko: 미림, 미린 | zh: 味醂, 味淋 | th: มิริน
+soju | drink | en: soju | ko: 소주 | ja: 焼酎 | zh: 烧酒, 燒酒
+baijiu | drink | en: baijiu | zh: 白酒
+liquor | drink | en: spirits, schnapps, hard cider, mead, ouzo, arrack, grappa, pisco, sambuca | de: branntwein, schnaps | nl: jenever | it: grappa | es: aguardiente | pt: aguardente, cachaça | hu: pálinka | ro: țuică, palincă | tr: rakı | ar: خمر, خمور | fa: عرق | hi: शराब | zh: 酒 | ja: 洋酒 | vi: rượu, rượu trắng | th: เหล้า, เหล้าจีน, สุรา | id: arak, tuak | ms: arak, tuak, samsu, todi | pl: spirytus
+brandy | drink | de: weinbrand | nl: brandewijn | es: brandy, coñac | pl: brandy | hu: konyak | ru: бренди, коньяк | uk: коньяк | ko: 브랜디, 꼬냑 | ja: ブランデー, コニャック | zh: 白兰地, 白蘭地
+whisky | drink | en: scotch, bourbon, bourbon whiskey | es: whisky, güisqui | pt: uísque | ru: виски | ko: 위스키 | ja: ウイスキー, ウィスキー | zh: 威士忌
+rum | drink | en: spiced rum, coconut rum | es: ron | fr: rhum | fi: rommi | ru: ром | el: ρούμι | hu: rum | tr: rom | ko: 럼주 | ja: ラム酒 | zh: 朗姆酒, 兰姆酒, 蘭姆酒
+vodka | drink | pl: wódka | cs: vodka | ru: водка | uk: горілка | bg: водка | ko: 보드카 | ja: ウォッカ | zh: 伏特加
+kirsch | drink | de: kirschwasser
+liqueur | drink | en: kahlua, baileys, tia maria, frangelico, grand marnier, jagermeister, aperol, chocolate liqueur, cherry liqueur, almond liqueur | de: likör, eierlikör | fr: liqueur | es: licor | pt: licor | it: liquore | nl: likeur | sv: likör | da: likør | nb: likør | pl: likier | ro: lichior | tr: likör | ru: ликёр, ликер | uk: лікер | ko: 리큐르 | ja: リキュール | zh: 利口酒
+
+# --- alcohol as an ingredient, and nearly alcohol-free drinks ----------------------------
+alcohol | alcohol | en: alcohols, edible alcohol, food grade alcohol, food alcohol, grain alcohol, neutral alcohol, neutral spirit, distilled alcohol | de: alkohol, trinkalkohol | fr: alcool | es: alcohol | it: alcol, alcool | pt: álcool | nl: alcohol | sv: alkohol, sprit | da: alkohol, sprit | nb: alkohol, sprit | fi: alkoholi | pl: alkohol | cs: alkohol, líh | sk: alkohol, lieh | hu: alkohol | ro: alcool | ru: алкоголь, спирт, этиловый спирт | uk: алкоголь, спирт | bg: алкохол, спирт | tr: alkol | ar: كحول, الكحول | fa: الکل | ur: الکحل | hi: अल्कोहल, एल्कोहल | id: alkohol | ms: alkohol | vi: cồn | th: แอลกอฮอล์ | ko: 주정, 알코올, 알콜, 발효주정, 에탄올, 에틸알코올 | ja: 酒精, アルコール, エタノール, 醸造アルコール | zh: 酒精, 食用酒精, 乙醇 | el: αλκοόλη, οινόπνευμα | he: אלכוהול
+non-alcoholic beer or wine | low-alcohol | en: non alcoholic beer, alcohol free beer, non alcoholic wine, alcohol free wine, dealcoholised wine, dealcoholized wine, de alcoholised wine | de: alkoholfreies bier, alkoholfreier wein | fr: bière sans alcool, vin désalcoolisé | es: cerveza sin alcohol | it: birra analcolica
+sake lees | low-alcohol | en: sake kasu, wine lees | ja: 酒粕, 酒かす, 酒種 | zh: 酒糟, 酒曲 | ko: 술지게미, 주박
+fermented seasoning | low-alcohol | en: mirin style seasoning, mirin type seasoning, mirin fu chomiryo, beer powder, wine powder | ja: みりん風調味料, 発酵調味料, 醸造調味料 | ko: 발효조미료
+sweet fermented rice | low-alcohol | ja: 甘酒 | zh: 酒酿, 酒釀, 醪糟
+
+# --- animals ------------------------------------------------------------------------
+beef | meat | en: beef meat, beef powder, bovine, ox, corned beef, beef jerky, beef brisket, brisket, steak, jerky, biltong, oxtail, pastrami, beef sausage, beef bacon | ko: 소고기, 쇠고기, 우육, 한우, 비프 | ja: 牛肉, ビーフ | zh: 牛肉, 牛肉粉 | id: daging sapi, sapi | ms: daging lembu, lembu | vi: thịt bò, bò | th: เนื้อวัว, วัว | tr: sığır eti, dana eti | ar: لحم بقري, لحم البقر | ru: говядина | hi: गोमांस
+beef extract | meat | ko: 우육엑기스 | ja: ビーフエキス
+beef bone | meat | ko: 사골, 사골엑기스, 우골 | ja: 牛骨 | zh: 牛骨
+chicken | meat | en: chicken meat, chicken powder, chicken essence, chicken skin, chicken sausage, chicken feet, poultry, hydrolysed chicken, turkey ham, turkey bacon, duck meat, quail, pheasant, pigeon, squab | ko: 닭고기, 계육, 치킨, 닭 | ja: 鶏肉, 鶏, チキン | zh: 鸡肉, 雞肉, 鸡粉, 雞粉, 鸡肉粉 | id: daging ayam, ayam | ms: daging ayam, ayam | vi: thịt gà, gà | th: เนื้อไก่, ไก่ | tr: tavuk eti, tavuk | ar: دجاج, لحم دجاج | ru: курица, мясо кур, мясо птицы | hi: चिकन
+chicken extract | meat | en: chicken bouillon, chicken extract | ko: 계육엑기스 | ja: チキンエキス, 鶏がら, 鶏ガラ | zh: 鸡精, 雞精, 鸡骨 | id: kaldu ayam | vi: xương gà | th: กระดูกไก่
+duck | meat | ko: 오리고기 | ja: 鴨肉 | zh: 鸭肉, 鴨肉 | th: เป็ด
+turkey | meat | ru: индейка
+lamb | meat | en: mutton, goat meat, venison, buffalo meat, bison | ko: 양고기 | ja: 羊肉, ラム肉 | zh: 羊肉 | ar: لحم غنم | ru: баранина
+meat extract | meat | en: bone broth, bone extract, beef bouillon, pate, foie gras, duck liver, chicken liver | ko: 육수 | ja: 肉エキス, 畜肉エキス, 食肉 | zh: 肉类提取物, 肉粉 | id: ekstrak daging, kaldu sapi
+meat | mixed-meat | en: meat powder, meat product, meat pie, minced meat, ground meat, mince, spreadable meat, cold cuts, deli meat, meatloaf | ko: 고기, 분쇄육, 육류 | ja: ひき肉, 挽肉, 合挽肉, 肉 | zh: 肉末, 肉馅, 碎肉, 肉酱 | th: เนื้อสัตว์ | vi: thịt | id: daging | ms: daging | de: hackfleisch, fleisch | fr: viande, viande hachée, charcuterie | es: carne, carne picada | it: carne | pt: carne | pl: mięso | ru: мясо, фарш | tr: et | ar: لحم | hi: मांस
+sausage | mixed-meat | en: hot dog, hotdog, corn dog, frankfurter, wiener, vienna sausage, bologna, polony, salami | ko: 소시지 | ja: ソーセージ, ウインナー, フランクフルト, サラミ | zh: 香肠, 香腸, 热狗 | th: ไส้กรอก | vi: xúc xích | id: sosis | ms: sosej | de: wurst, würstchen | fr: saucisse | es: salchicha, embutido | it: wurstel, insaccati | pt: salsicha, enchidos | pl: parówki, parówka | ru: сосиски, колбаса, сардельки | tr: sosis, salam
+meatball | mixed-meat | en: burger patty | ko: 미트볼 | ja: ミートボール, ハンバーグ | zh: 肉丸 | th: ลูกชิ้น | vi: thịt viên | id: bakso | ms: bebola daging | de: frikadelle | es: albóndigas | it: polpette
+pate | mixed-meat | en: liver pate | fr: pâté | vi: pate, pa tê
+offal | mixed-meat | en: haggis, tripe, giblets, gizzard, sweetbread, liver, stomach, intestine
+tonkatsu sauce | mixed-meat | ko: 돈까스소스
+spring roll | mixed-meat | vi: chả giò
+beef tallow | animal-fat | en: tallow, beef dripping, dripping, beef fat | de: rindertalg, talg, rinderfett | fr: suif, graisse de boeuf, graisse de bœuf | es: sebo, grasa de vacuno | it: sego, grasso bovino | pt: sebo, gordura bovina | nl: rundvet | ko: 우지 | ja: 牛脂, ヘット | zh: 牛油, 牛脂 | id: lemak sapi | ms: lemak lembu | ru: говяжий жир | th: ไขมันวัว | vi: mỡ bò
+chicken fat | animal-fat | en: duck fat, goose fat, schmaltz | de: gänseschmalz | fr: graisse de canard, graisse d'oie | ko: 계유 | ja: 鶏油, 鶏脂 | zh: 鸡油, 雞油 | id: lemak ayam | vi: mỡ gà
+sheep fat | animal-fat | en: mutton fat, lamb fat | tr: kuyruk yağı
+animal fat | animal-fat | en: ghee tallow | de: tierisches fett, tierische fette | fr: graisse animale, graisses animales | es: grasa animal | it: grasso animale | pt: gordura animal | nl: dierlijk vet, dierlijke vetten | ko: 동물성유지, 동물성 유지 | ja: 動物油脂, 動物性油脂 | zh: 动物油, 動物油, 动物脂肪 | id: lemak hewani | ms: lemak haiwan | tr: hayvansal yağ, iç yağı | ru: животный жир, животные жиры | th: ไขมันสัตว์ | vi: mỡ động vật
+fat | any-fat | en: edible fat, animal and or vegetable fat, vegetable and or animal fat, animal shortening, processed fat | fr: graisse, matière grasse, matières grasses | de: speisefett, backfett | es: grasa, manteca | it: grasso | pt: gordura | hu: zsír | ja: 加工油脂, 食用油脂, 食用精製加工油脂 | ko: 가공유지 | zh: 食用油脂制品
+shortening | any-fat | ja: ショートニング | ko: 쇼트닝 | zh: 起酥油, 白油
+margarine | any-fat | en: cake margarine | ja: マーガリン, ファットスプレッド | ko: 마가린 | zh: 人造奶油
+insect flour | insect | en: cricket flour, cricket powder, crickets, mealworm, mealworms, insect protein, insect powder, insects, acheta domesticus, tenebrio molitor, alphitobius diaperinus, silkworm, silkworm pupae | fr: poudre de grillon | de: grillenpulver | ko: 번데기
+locust | fish | en: locusts
+crocodile, snake or similar | beast | en: crocodile, alligator, snake, monkey, lion, tiger | zh: 蛇 | vi: rắn | ko: 뱀
+dog meat | beast | en: cat meat | zh: 狗肉 | vi: thịt chó | ko: 개고기
+
+# --- gelatine, cheese, enzymes ---------------------------------------------------------
+gelatine | gelatine | en: gelatin, gelatin powder, edible gelatin, edible gelatine | ko: 젤라틴, 젤라틴분말 | ja: ゼラチン | zh: 明胶, 明膠, 吉利丁, 食用明胶 | ar: جيلاتين | tr: jelatin | id: gelatin | ms: gelatin | de: gelatine, speisegelatine | vi: gelatin, gelatine | th: เจลาติน | ru: желатин | hi: जिलेटिन | nl: gelatine
+beef gelatin | gelatine | en: beef gelatine, bovine gelatin, bovine gelatine | de: rindergelatine | nl: rundergelatine | tr: sığır jelatini | ar: جيلاتين بقري | id: gelatin sapi | ms: gelatin lembu
+collagen | gelatine | en: hydrolysed collagen, hydrolyzed collagen, collagen peptide, collagen peptides, collagen casing, bovine collagen | ko: 콜라겐, 콜라겐펩타이드 | ja: コラーゲン, コラーゲンペプチド | zh: 胶原蛋白, 膠原蛋白 | th: คอลลาเจน
+fish gelatine | fish | en: fish gelatin | ja: 魚由来ゼラチン | ko: 어류젤라틴, 피쉬젤라틴 | zh: 鱼明胶, 魚明膠
+fish collagen | fish | en: marine collagen, fish collagen peptide | ja: 魚コラーゲン | ko: 어류콜라겐, 피쉬콜라겐 | zh: 鱼胶原蛋白
+isinglass | fish | en: isinglass
+cheese | cheese | ko: 치즈, 치즈분말 | ja: チーズ, ナチュラルチーズ, プロセスチーズ | zh: 奶酪, 芝士, 乳酪, 干酪, 起司 | id: keju | ms: keju | vi: phô mai | th: ชีส, เนยแข็ง | ar: جبن, جبنة | tr: peynir | ru: сыр
+whey | whey | ko: 유청 | ja: ホエイ, 乳清 | zh: 乳清 | id: whey | ms: whey | tr: peynir altı suyu | ar: مصل اللبن, مصل الحليب | ru: сыворотка, молочная сыворотка
+whey powder | whey | ko: 유청분말 | ja: ホエイパウダー | zh: 乳清粉 | id: bubuk whey | ms: serbuk whey | tr: peynir altı suyu tozu
+whey protein | whey | ko: 유청단백 | ja: 乳清たんぱく, ホエイたんぱく, 乳清たん白 | zh: 乳清蛋白, 乳清蛋白粉
+enzymes | enzyme | en: enzyme, animal enzymes, protease | ko: 효소 | ja: 酵素 | zh: 酶, 酵素
+pepsin | enzyme | en: trypsin, pancreatin, chymosin, lipase | ko: 펩신 | ja: ペプシン | zh: 胃蛋白酶
+animal rennet | rennet | en: animal rennet
+microbial rennet | microbe | en: vegetable rennet, vegetarian rennet, non animal rennet | de: mikrobielles lab, mikrobielles labaustauschstoff | fr: présure microbienne | es: cuajo microbiano | it: caglio microbico, caglio vegetale
+microbial enzymes | microbe | en: microbial enzyme, microbial lipase, fungal enzymes, fungal amylase, bacterial amylase, papain, bromelain, papaya enzyme, invertase, vegetable enzymes, plant enzymes
+
+# --- additives ----------------------------------------------------------------------------
+carmine | insect-red | en: carmines, cochineal, cochineal extract, carminic acid, natural red 4, crimson lake, cochineal colour, cochineal color | ko: 카민, 카르민, 코치닐, 코치닐추출색소, 코치닐추출물 | ja: コチニール, コチニール色素, カルミン, カルミン酸 | zh: 胭脂虫红, 胭脂蟲紅, 洋红, 洋紅 | id: karmin | ms: karmin | tr: karmin, koşinel | ar: كارمين, قرمز
+shellac | shellac | en: confectioner's glaze, confectioners glaze, resinous glaze, lac resin, pharmaceutical glaze | ko: 셸락, 쉘락 | ja: シェラック, セラック | zh: 虫胶, 紫胶, 蟲膠
+glycerol | glycerine | en: glycerin, glycerine | ko: 글리세린, 글리세롤 | ja: グリセリン | zh: 甘油, 丙三醇 | id: gliserin, gliserol | ms: gliserin, gliserol | tr: gliserin | ar: جليسرين, غليسيرين
+mono- and diglycerides of fatty acids | fat-based | en: mono and diglycerides, monoglycerides, diglycerides, monoglyceride, mono diglycerides, mono and di glycerides, mono and di glycerides of fatty acids, glycerol monostearate, distilled monoglycerides, glyceryl monostearate, fatty acid esters of glycerol, glycerin fatty acid ester, glycerol esters of fatty acids, fatty acids | ko: 글리세린지방산에스테르, 모노글리세라이드, 지방산에스테르 | ja: グリセリン脂肪酸エステル, グリセリンエステル | zh: 单双甘油脂肪酸酯, 单甘酯, 单硬脂酸甘油酯, 單雙甘油脂肪酸酯, 脂肪酸甘油酯
+l-cysteine | cysteine | en: cysteine, l cysteine hydrochloride, l cystine, cystine | ko: l 시스테인, 시스테인 | ja: l システイン, システイン | zh: l 半胱氨酸, 半胱氨酸, l 半胱氨酸盐酸盐
+disodium guanylate | nucleotide | en: disodium 5 guanylate, sodium guanylate | ko: 5 구아닐산이나트륨, 구아닐산이나트륨 | zh: 5 鸟苷酸二钠, 鸟苷酸二钠 | ja: 5 グアニル酸二ナトリウム
+disodium inosinate | nucleotide | en: disodium 5 inosinate, sodium inosinate | ko: 5 이노신산이나트륨, 이노신산이나트륨 | zh: 5 肌苷酸二钠, 肌苷酸二钠 | ja: 5 イノシン酸二ナトリウム
+disodium ribonucleotides | nucleotide | en: disodium 5 ribonucleotides, disodium 5 ribonucleotide, sodium 5 ribonucleotide | ko: 5 리보뉴클레오티드이나트륨, 핵산 | zh: 5 呈味核苷酸二钠, 呈味核苷酸二钠 | ja: 5 リボヌクレオチド二ナトリウム, 調味料 アミノ酸等 核酸
+monosodium glutamate | listed | en: msg, monosodium l glutamate, sodium glutamate, mono sodium glutamate | ko: l 글루탐산나트륨, 글루탐산나트륨, 엠에스지 | ja: グルタミン酸ナトリウム, 調味料 アミノ酸, 調味料 アミノ酸等, アミノ酸等 | zh: 谷氨酸钠, 味精, 味素 | id: mononatrium glutamat | ms: mononatrium glutamat | vi: bột ngọt, mì chính | th: ผงชูรส, โมโนโซเดียมกลูตาเมต
+citric acid | listed | en: citric acid anhydrous | ko: 구연산, 무수구연산 | ja: クエン酸 | zh: 柠檬酸, 檸檬酸 | id: asam sitrat | ms: asid sitrik | vi: axit citric, acid citric | th: กรดซิตริก, กรดมะนาว | tr: sitrik asit | ar: حمض الستريك, حامض الستريك | ru: лимонная кислота
+lecithin | lecithin | en: lecithins | ko: 레시틴 | ja: レシチン | zh: 卵磷脂, 磷脂 | id: lesitin | ms: lesitin | vi: lecithin | th: เลซิติน | tr: lesitin | ar: ليسيثين | ru: лецитин
+soy lecithin | plant | en: soya lecithin, soybean lecithin | de: sojalecithin | fr: lécithine de soja | es: lecitina de soja, lecitina de soya | it: lecitina di soia | pt: lecitina de soja | nl: sojalecithine | ru: соевый лецитин, лецитин соевый | ko: 대두레시틴 | ja: 大豆レシチン, 植物レシチン, レシチン 大豆由来 | zh: 大豆磷脂, 大豆卵磷脂 | id: lesitin kedelai | ms: lesitin soya | tr: soya lesitini | ar: ليسيثين الصويا
+sunflower lecithin | plant | en: rapeseed lecithin | de: sonnenblumenlecithin | fr: lécithine de tournesol | es: lecitina de girasol | it: lecitina di girasole | pt: lecitina de girassol | nl: zonnebloemlecithine | ru: подсолнечный лецитин | ko: 해바라기레시틴 | ja: ヒマワリレシチン | zh: 葵花籽磷脂 | tr: ayçiçek lesitini
+tartaric acid | wine-acid | en: l tartaric acid | ja: 酒石酸, L-酒石酸 | zh: 酒石酸, L-酒石酸 | ko: 주석산 | de: weinsäure
+cream of tartar | wine-acid | en: potassium bitartrate, potassium hydrogen tartrate | ja: 酒石酸水素K, 酒石酸水素カリウム, 酒石酸Na | zh: 酒石酸氢钾 | ko: 주석산수소칼륨 | de: weinstein, weinsteinpulver
+flavouring | flavouring | en: flavour, flavor, flavours, flavors, flavoring, flavourings, flavorings, aroma, aromas, natural and artificial flavors, natural and artificial flavours, nature identical flavour, nature identical flavouring substances, synthetic flavour, smoke flavour, smoke flavor | ko: 향료, 천연향료, 착향료 | ja: 香料 | zh: 食用香精, 香精, 食用香料, 食品用香精 | id: perisa, aroma | ms: perisa, perasa | vi: hương liệu, hương, chất tạo hương | th: กลิ่น, แต่งกลิ่น, วัตถุแต่งกลิ่น | tr: aroma, aroma verici | ar: نكهة, منكهات, نكهات | ru: ароматизатор, ароматизаторы
+artificial flavouring | flavouring | en: artificial flavour, artificial flavor, artificial flavours, artificial flavors | ko: 합성향료 | id: perisa sintetik | ms: perisa tiruan, perasa tiruan
+natural flavouring | flavouring | en: natural flavour, natural flavor, natural flavours, natural flavors | id: perisa alami | tr: doğal aroma verici | ar: نكهة طبيعية | ru: натуральный ароматизатор
+vanilla flavouring | flavouring | en: vanilla flavour, vanilla flavor | ko: 바닐라향 | ja: バニラ香料
+vanillin | additive | ko: 바닐린 | ja: バニリン | zh: 香兰素
+
+# --- brewing ------------------------------------------------------------------------------
+soy sauce | soy-sauce | en: soy sauce powder, soya sauce powder, tamari, shoyu, dark soy sauce, light soy sauce | ko: 간장, 양조간장, 혼합간장 | ja: 醤油, しょうゆ, しょう油, 粉末醤油 | zh: 酱油, 醬油, 生抽, 老抽 | id: kecap, kecap manis, kecap asin | ms: kicap, kicap soya | vi: nước tương, xì dầu | th: ซีอิ๊ว, ซอสถั่วเหลือง
+brewer's yeast | yeast-left | en: beer yeast, brewers yeast | zh: 啤酒酵母 | ja: ビール酵母 | ko: 맥주효모 | de: bierhefe | fr: levure de bière | es: levadura de cerveza | it: lievito di birra
+vinegar | vinegar | en: vinegar powder, distilled vinegar, white vinegar, malt vinegar, rice vinegar, brewed vinegar | de: branntweinessig | ko: 식초, 양조식초, 발효식초 | ja: 酢, 醸造酢, 食酢, 米酢, 穀物酢 | zh: 醋, 食醋, 酿造食醋, 米醋, 陈醋, 白醋 | id: cuka | ms: cuka | vi: giấm | th: น้ำส้มสายชู | tr: sirke | ar: خل
+wine vinegar | wine-vinegar | en: champagne vinegar, white wine vinegar, red wine vinegar | de: weinessig, weißweinessig, rotweinessig | ja: ワインビネガー, 酒酢 | ko: 와인식초, 와인비니거, 포도주식초 | zh: 葡萄酒醋, 酒醋
+
+# --- seafood -------------------------------------------------------------------------------
+shrimp | shellfish | en: shrimps, prawn, prawns, shrimp powder, dried shrimp, shrimp paste, krill | ko: 새우, 새우분말, 건새우 | ja: えび, エビ, 海老, えびエキス | zh: 虾, 蝦, 虾米, 虾粉 | id: udang | ms: udang, belacan | vi: tôm | th: กุ้ง
+crab | shellfish | en: crab extract | ko: 게살, 꽃게, 게엑기스 | ja: かに, カニ, 蟹 | zh: 蟹, 螃蟹, 蟹肉
+squid | shellfish | en: cuttlefish, calamari, squid ink, cuttlefish ink | ko: 오징어 | ja: いか, イカ, 烏賊 | zh: 鱿鱼, 魷魚, 墨鱼
+oyster sauce | shellfish | ko: 굴소스 | ja: オイスターソース | zh: 蚝油, 蠔油
+shellfish | shellfish | en: clam, clam extract, oyster, oyster extract, mussels, scallop, scallop extract, lobster, abalone, octopus, shellfish extract | ko: 조개, 굴엑기스, 홍합, 가리비, 문어, 바지락 | ja: 貝, 牡蠣, かきエキス, ホタテエキス, ホタテ, あさり, たこ, 貝エキス | zh: 牡蛎, 扇贝, 贝类, 章鱼
+
+# --- milk and eggs ---------------------------------------------------------------------------
+milk | milk | ja: 牛乳, 乳, 生乳 | ko: 우유, 원유 | zh: 牛奶, 牛乳, 生牛乳, 羊奶 | th: นมวัว, นม | vi: sữa bò, sữa | id: susu sapi, susu | ms: susu lembu, susu
+whole milk powder | milk | ja: 全粉乳 | ko: 전지분유 | zh: 全脂奶粉, 奶粉
+skimmed milk powder | milk | ja: 脱脂粉乳 | ko: 탈지분유 | zh: 脱脂奶粉
+butter | milk | ja: バター, 乳脂肪 | ko: 버터 | zh: 黄油 | vi: bơ
+cream | milk | ja: 生クリーム | ko: 생크림, 유크림 | zh: 稀奶油
+egg | egg | ja: 鶏卵, 卵, 全卵 | ko: 계란, 달걀, 전란액 | zh: 鸡蛋, 雞蛋 | th: ไข่, ไข่ไก่, ไข่เป็ด | vi: trứng gà, trứng | id: telur ayam, telur | ms: telur ayam, telur
+egg white | egg | ja: 卵白, 卵白粉 | ko: 난백 | zh: 蛋白粉, 蛋清
+egg yolk | egg | ja: 卵黄 | ko: 난황 | zh: 蛋黄
+eggshell calcium | egg | ko: 난각칼슘
+
+# --- everyday plant foods -----------------------------------------------------------------------
+sugar | plant | en: cane sugar, white sugar, icing sugar, powdered sugar, caster sugar, raw sugar | ko: 설탕, 백설탕, 정백당 | ja: 砂糖, グラニュー糖, 粉糖, 三温糖 | zh: 白砂糖, 糖, 白糖, 冰糖 | id: gula | ms: gula | vi: đường | th: น้ำตาล, น้ำตาลทราย | tr: şeker | ar: سكر | ru: сахар
+brown sugar | plant | ko: 갈색설탕 | zh: 红糖
+glucose | plant | en: dextrose | ko: 포도당, 결정포도당 | ja: ぶどう糖 | zh: 葡萄糖
+fructose | plant | ko: 과당 | ja: 果糖
+glucose syrup | plant | en: corn syrup, rice syrup, malt syrup | ko: 물엿 | ja: 水あめ, 水飴 | zh: 麦芽糖浆, 葡萄糖浆
+glucose-fructose syrup | plant | en: high fructose corn syrup, fructose syrup | ko: 액상과당, 기타과당, 고과당 | ja: 果糖ぶどう糖液糖, 異性化液糖 | zh: 果葡糖浆
+oligosaccharides | plant | ko: 올리고당 | ja: オリゴ糖 | zh: 低聚糖
+maltose | plant | ja: 麦芽糖, 還元水あめ | zh: 麦芽糖
+trehalose | plant | ja: トレハロース
+dextrin | plant | ko: 덱스트린 | ja: デキストリン
+maltodextrin | plant | ko: 말토덱스트린 | zh: 麦芽糊精, 麥芽糊精
+sugar syrup | plant | en: golden syrup, molasses, maple syrup, agave syrup, invert sugar, invert sugar syrup, sucrose
+salt | mineral | en: sea salt, iodised salt, iodized salt, edible salt | ko: 소금, 정제소금, 천일염, 식염, 정제염 | ja: 食塩, 塩 | zh: 食盐, 食用盐, 食鹽, 盐, 鹽 | id: garam | ms: garam | vi: muối | th: เกลือ | tr: tuz | ar: ملح | ru: соль
+water | mineral | en: aqua, purified water, carbonated water, filtered water, drinking water | ko: 정제수, 물 | ja: 水 | zh: 水, 饮用水 | id: air | ms: air | vi: nước | th: น้ำ | tr: su | ar: ماء | ru: вода
+wheat flour | plant | en: enriched flour, plain flour, enriched wheat flour, bleached wheat flour, unbleached flour, all purpose flour, whole wheat flour, fortified wheat flour, flour, fermented wheat flour | ko: 소맥분, 밀가루 | ja: 小麦粉 | zh: 小麦粉, 小麥粉, 面粉, 麵粉 | id: tepung terigu, terigu | ms: tepung gandum | vi: bột mì | th: แป้งสาลี | tr: buğday unu, un | ar: دقيق القمح, طحين | ru: пшеничная мука, мука пшеничная
+wheat | plant | en: fermented wheat | ko: 밀 | ja: 小麦
+starch | plant | en: modified starch, modified food starch | ko: 전분, 변성전분 | ja: でん粉, でんぷん, 澱粉, 加工でん粉, 加工デンプン, 増粘剤 加工でん粉 | zh: 淀粉, 澱粉, 变性淀粉
+corn starch | plant | en: cornstarch, modified corn starch | ko: 옥수수전분 | ja: コーンスターチ | zh: 玉米淀粉
+potato starch | plant | ko: 감자전분 | zh: 马铃薯淀粉
+tapioca starch | plant | en: modified tapioca starch | ko: 타피오카전분 | zh: 木薯淀粉
+wheat starch | plant | ko: 소맥전분
+vegetable oil | plant | en: vegetable oils, refined vegetable oil, vegetable oil and fat, vegetable oils and fats, plant oil | ko: 식물성유지, 식물성 유지, 식물성오일 | ja: 植物油脂, 植物油, 食用植物油脂, 植物性油脂 | zh: 植物油, 精炼植物油, 食用植物油 | id: minyak nabati | ms: minyak sayuran | vi: dầu thực vật | th: น้ำมันพืช | tr: bitkisel yağ, bitkisel yağlar | ar: زيت نباتي, زيوت نباتية | ru: растительное масло
+vegetable fat | plant | en: vegetable fats, vegetable shortening, hydrogenated vegetable oil, hydrogenated vegetable fat, vegetable ghee | ko: 정제가공유지, 식물성경화유, 식물성크림 | zh: 氢化植物油, 植脂末 | id: lemak nabati | ms: lemak sayuran | th: ไขมันพืช | ar: دهون نباتية
+palm oil | plant | en: palm olein | ko: 팜유, 팜올레인유 | ja: パーム油 | zh: 棕榈油 | id: minyak kelapa sawit, minyak sawit | ms: minyak kelapa sawit, minyak sawit | vi: dầu cọ | th: น้ำมันปาล์ม | tr: palm yağı | ar: زيت النخيل | ru: пальмовое масло
+cooking oil | oil | ko: 식용유, 혼합식용유
+soybean oil | plant | ko: 대두유 | ja: 大豆油 | zh: 大豆油 | vi: dầu đậu nành
+corn oil | plant | ko: 옥수수유 | zh: 玉米油
+rapeseed oil | plant | ko: 카놀라유 | ja: なたね油, 菜種油 | zh: 菜籽油
+sunflower oil | plant | ko: 해바라기유 | ja: ひまわり油 | zh: 葵花籽油 | tr: ayçiçek yağı | ru: подсолнечное масло
+coconut oil | plant | ko: 야자유
+sesame oil | plant | ja: ごま油
+rice bran oil | plant | ja: 米油
+cocoa butter | plant | ja: ココアバター | zh: 可可脂, 代可可脂
+cocoa mass | plant | en: cocoa liquor, cacao liquor, chocolate liquor, cocoa bean liquor, cocoa paste
+salt and pepper | plant | en: salt and pepper
+plant food | plant | en: mushrooms of paris, corn steep liquor, olive extract, white beans, lingot beans, spice extract, spice extracts, herb extract, herb extracts, sauerkraut, juniper berries, corn meal, cornmeal, popcorn
+fried onions | plant | fr: oignons frits
+white beans | plant | fr: haricots blancs, haricots lingots
+sauerkraut | plant | fr: choucroute
+juniper berries | plant | fr: baies de genièvre
+bay leaves | plant | fr: feuilles de laurier
+button mushrooms | plant | fr: champignons de paris
+mineral | mineral | en: bicarbonate, bicarbonates, chloride, chlorides, sulfate, sulfates, sulphate, sulphates, nitrate, nitrates, fluoride, silica, calcium, magnesium, potassium, sodium, iron, zinc, iodine, phosphate, phosphates, phosphorus, selenium, copper, manganese | fr: bicarbonate, chlorure, chlorures, sulfates, nitrates, fluor, silice
+
+# --- harmless words that contain a dangerous-looking one -------------------------------------------
+hamburger bun | plant | en: burger bun | ja: ハンバーガーバンズ | ko: 햄버거 | th: แฮมเบอร์เกอร์
+root beer | plant | en: ginger beer, ginger ale, cream soda | th: รูทเบียร์
+beans and berries | plant | en: butter beans, kidney beans, red kidney beans, goose berries, gooseberry, pigeon peas, turkey berry, cashew apple, locust bean gum, carob, chickpeas, jackfruit, wine grapes, grape must, ox eye daisy, duckweed, lambs lettuce, lamb's lettuce, beef tomato, beefsteak tomato, bee pollen
+mushrooms | plant | en: porcini, porcini mushrooms, oyster mushroom, king oyster mushroom, chicken of the woods, hen of the woods
+graham flour | plant | en: graham flour, graham crackers | ja: グラハム, グラハム粉
+hemp seed | plant | ko: 햄프, 햄프씨드
+crumble | plant | ko: 크럼블, 크럼, 빵가루
+burdock | plant | ja: 牛蒡 | zh: 牛蒡
+hops | plant | de: hopfen | zh: 啤酒花
+grapes | plant | de: weintrauben | zh: 葡萄 | id: anggur
+avocado | plant | zh: 牛油果
+cinnamon | plant | zh: 肉桂
+nutmeg | plant | zh: 肉豆蔻
+fruit pulp | plant | ja: 果肉 | zh: 果肉
+oregano | plant | zh: 牛至
+seaweed | plant | zh: 羊栖菜
+pitcher plant | plant | zh: 猪笼草, 猪屎豆
+flour | plant | vi: bột
+pufferfish | fish | ja: 河豚 | zh: 河豚
+pork-free or alcohol-free | free-from | en: alcohol free, non alcoholic, no alcohol, without alcohol, contains no alcohol, pork free, no pork, contains no pork, without pork, no lard, gelatin free, gelatine free, no gelatin, no gelatine, free from pork, free of alcohol, free from alcohol, free of pork, no pork no lard | de: alkoholfrei, ohne alkohol, ohne schweinefleisch, ohne gelatine, schweinefrei | fr: sans alcool, sans porc, sans gélatine | es: sin alcohol, sin cerdo, sin gelatina | it: senza alcol, analcolico, senza maiale, senza gelatina | ko: 무알콜, 무알코올, 무주정 | ja: ノンアルコール, アルコールフリー, 豚不使用, 豚肉不使用, アルコール不使用 | zh: 无酒精, 無酒精, 不含酒精, 不含猪肉, 不含猪油, 不含豬肉 | id: bebas babi, tanpa alkohol, non alkohol | ms: bebas babi, tanpa alkohol, tiada babi | tr: alkolsüz, domuz içermez | ar: خال من الكحول, خالي من الكحول, خالي من لحم الخنزير, بدون كحول
+halal certified | settled | en: halal, halal slaughtered, zabiha, zabihah
+
+# --- words that only name the kind of additive ------------------------------------------------------
+emulsifier | emulsifier | en: emulsifiers, emulsifying agent | ko: 유화제 | ja: 乳化剤 | zh: 乳化剂, 乳化劑 | id: pengemulsi | ms: pengemulsi, pengelmusi | vi: chất nhũ hóa, chất nhũ hoá | th: อิมัลซิไฟเออร์, สารอิมัลซิไฟเออร์ | ar: مستحلب, مستحلبات, مواد مستحلبة | tr: emülgatör, emülgatörler | ru: эмульгатор, эмульгаторы
+colour | colour | en: colours, colors, colouring, coloring, food colour, food color, artificial colour, artificial color, artificial colors, artificial colours, natural colour, natural color, food colouring | ko: 착색료, 색소, 식용색소 | ja: 着色料 | zh: 着色剂, 著色劑, 色素 | id: pewarna | ms: pewarna | vi: màu, chất tạo màu, phẩm màu | th: สี, สีผสมอาหาร | ar: ملون, ملونات, مادة ملونة | tr: renklendirici | ru: краситель, красители
+stabiliser | helper | en: stabilisers, stabilizers, stabiliser, stabilizer | ko: 안정제 | ja: 安定剤 | zh: 稳定剂, 穩定劑 | id: penstabil | ms: penstabil | vi: chất ổn định | th: สารทำให้คงตัว, สารคงตัว | ar: مثبت, مثبتات | tr: stabilizör | ru: стабилизатор, стабилизаторы
+thickener | helper | en: thickeners, thickening agent | ko: 증점제, 증점안정제 | ja: 増粘剤, 増粘多糖類, 糊料 | zh: 增稠剂, 增稠劑 | id: pengental | ms: pemekat | vi: chất làm dày | th: สารให้ความข้นเหนียว | ar: مكثف, مادة مكثفة | tr: kıvam arttırıcı, kıvam artırıcı | ru: загуститель, загустители
+gelling agent | gelling-agent | en: gelling agents | ko: 겔화제 | ja: ゲル化剤 | zh: 凝胶剂, 胶凝剂 | tr: jelleştirici | ru: желирующий агент, гелеобразователь
+preservative | helper | en: preservatives | ko: 보존료, 합성보존료 | ja: 保存料 | zh: 防腐剂, 防腐劑 | id: pengawet | ms: pengawet | vi: chất bảo quản | th: วัตถุกันเสีย | ar: مادة حافظة, مواد حافظة | tr: koruyucu | ru: консервант, консерванты
+sweetener | helper | en: sweeteners, artificial sweetener, artificial sweeteners | ko: 감미료, 합성감미료 | ja: 甘味料 | zh: 甜味剂, 甜味劑 | id: pemanis, pemanis buatan | ms: pemanis | vi: chất tạo ngọt | th: สารให้ความหวาน | ar: محلي, محليات | tr: tatlandırıcı | ru: подсластитель, подсластители
+acidity regulator | helper | en: acidity regulators, acid regulator, acidity regulator, acidulant, acidulants | ko: 산도조절제, 산미료 | ja: 酸味料, ph調整剤 | zh: 酸度调节剂, 酸度調節劑, 酸味剂 | id: pengatur keasaman | ms: pengawal asid, pengatur keasidan | vi: chất điều chỉnh độ axit, chất điều chỉnh độ acid | th: สารควบคุมความเป็นกรด, สารควบคุมความเป็นกรดด่าง | ar: منظم حموضة, منظم الحموضة | tr: asitlik düzenleyici | ru: регулятор кислотности, регуляторы кислотности
+raising agent | helper | en: raising agents, leavening agent, leavening agents, leavening | ko: 팽창제, 합성팽창제 | ja: 膨張剤, 膨脹剤, ベーキングパウダー | zh: 膨松剂, 膨鬆劑 | id: pengembang | ms: penaik, agen penaik | vi: chất tạo xốp, bột nở | th: สารช่วยให้ฟู, ผงฟู | ar: عامل رفع, مواد رافعة | tr: kabartıcı, kabartıcılar | ru: разрыхлитель, разрыхлители
+antioxidant | helper | en: antioxidants | ko: 산화방지제 | ja: 酸化防止剤 | zh: 抗氧化剂, 抗氧化劑 | id: antioksidan | ms: antioksida, antioksidan | vi: chất chống oxy hóa | th: สารกันหืน | ar: مضاد أكسدة, مضاد للأكسدة | tr: antioksidan | ru: антиокислитель, антиокислители
+flavour enhancer | helper | en: flavour enhancers, flavor enhancers, flavor enhancer | ko: 향미증진제, 조미료 | ja: 調味料 | zh: 增味剂, 增味劑, 鲜味剂 | id: penguat rasa | ms: penambah perisa | vi: chất điều vị | th: วัตถุปรุงแต่งรสอาหาร | ar: محسن نكهة, معزز نكهة | tr: aroma arttırıcı | ru: усилитель вкуса, усилитель вкуса и аромата

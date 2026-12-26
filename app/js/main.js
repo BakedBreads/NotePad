@@ -42,6 +42,7 @@ let photos = []; // photos of the pack being checked
 let again = () => {};
 let scanner;
 let installPrompt;
+let justChecked = ''; // the last barcode, so it is not read again while still in view
 
 // --- Moving between screens ----------------------------------------------------------------
 
@@ -80,8 +81,9 @@ function scan() {
   show(screen);
   scanner = createScanner(screen.video, (code) => {
     navigator.vibrate?.(40);
+    justChecked = code;
     run((ctx) => checkBarcode(code, ctx), { code });
-  });
+  }, justChecked);
   const mine = scanner;
   mine.start().catch(() => { if (scanner === mine) screen.cameraOff(); });
 }

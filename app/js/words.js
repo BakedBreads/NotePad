@@ -4,15 +4,20 @@
 /** Lower case, no punctuation, single spaces. Keeps accents and every script. */
 export function normalize(text) {
   return String(text)
+    .replace(/[\u00ad\u200b-\u200f\u2060\ufeff\u064b-\u0652\u0640]/g, '') // soft hyphens, invisible marks, Arabic vowel signs
     .normalize('NFKC')
     .toLowerCase()
+    .replace(/i\u0307/g, 'i') // Turkish capital İ
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
     .trim();
 }
 
+const LETTERS = { ß: 'ss', œ: 'oe', æ: 'ae', ø: 'o', ł: 'l', đ: 'd', ı: 'i' };
+
 /** Removes accents from Latin, Greek and Cyrillic letters: "jamón" to "jamon". */
 export function fold(phrase) {
   return phrase
+    .replace(/[ßœæøłđı]/g, (letter) => LETTERS[letter])
     .normalize('NFD')
     .replace(/([\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}])[\u0300-\u036f]+/gu, '$1')
     .normalize('NFC');

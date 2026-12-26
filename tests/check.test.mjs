@@ -214,3 +214,8 @@ test('a full phone does not stop a check', () => {
   const store = createStore({ getItem: () => null, setItem: () => { throw new Error('QuotaExceededError'); }, removeItem: () => {} });
   assert.doesNotThrow(() => store.remember({ name: 'x', findings: [] }));
 });
+
+test('an English version that leaves things out is not trusted', () => {
+  const { findings } = readProduct({ lang: 'de', text: 'Zucker, Weizenmehl, Zyxamin, Palmöl, Salz, Glukosesirup', english: 'sugar, salt' }, engine);
+  assert.ok(findings.some((found) => found.status === 'unknown'), 'the unknown German word must still count');
+});

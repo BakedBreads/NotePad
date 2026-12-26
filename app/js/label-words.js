@@ -21,7 +21,7 @@ export const FILLERS = new Set([
     percent percentage pct weight w wt vol g kg mg ml l oz lb iu vitamin vitamins mineral minerals source this that is are it its contains
     inside outside also not all any each which where agent agents additive additives colour color coloured colored alkali processed treated
     stabilised stabilized instant quick double single triple concentrated drops chips nibs shell shells skin peel peeled seedless pitted stoned
-    shelled hulled husked grilled fried hydrogenated interesterified pre di tri mono hen hens cow cows preserve freshness protect maintain guaranteed
+    shelled hulled husked grilled fried hydrogenated interesterified pre di tri mono hen hens preserve freshness protect maintain guaranteed
     unbleached bleached pregelatinized pregelatinised hydrolysed hydrolyzed deodorised deodorized winterized micronized agglomerated spray`),
   // Countries that follow an ingredient in brackets
   ...words(`australia australian brazil brazilian canada canadian china chinese france french germany german india indian indonesia indonesian ireland irish
@@ -45,13 +45,13 @@ export const FILLERS = new Set([
     do da dos das em com pó origem contém integral moído moída desidratado desidratada desnatado refinado`),
   // Italian
   ...words(`e o ed di del della dello dei delle degli da dal dalla in con per polvere concentrato concentrata biologico biologica fresco fresca contiene origine intero intera pastorizzato
-    pastorizzata disidratato disidratata raffinato naturale naturali minimo cotto cotta affumicato affumicata macinato magro magra scremato scremata ue italia parzialmente bianca bianco gialla giallo`),
+    pastorizzata disidratato disidratata raffinato naturale naturali minimo cotto cotta affumicato affumicata macinato scremato scremata ue italia parzialmente bianca bianco gialla giallo`),
   // Dutch and Nordic
   ...words(`en of van met uit in op poeder biologisch biologische gedroogd gedroogde gemalen vers verse geheel gedeeltelijk gehard volle magere natuurlijk natuurlijke oorsprong bevat
     och eller av från med i på pulver ekologisk ekologiskt torkad torkade malen färsk naturlig naturliga innehåller rökt og af fra økologisk tørret tørrede malet frisk naturlig røget
     ja tai jauhe kuivattu luomu tuore savustettu`),
   // Polish, Czech, Hungarian, Romanian, Turkish, Russian, Indonesian, Vietnamese
-  ...words(`i lub z ze w na proszek proszku suszony suszona suszone mielony naturalny naturalne wędzony mięso a nebo ze v prášek sušený sušené mletý és vagy por szárított füstölt természetes
+  ...words(`i lub z ze w na proszek proszku suszony suszona suszone mielony naturalny naturalne wędzony a nebo ze v prášek sušený sušené mletý és vagy por szárított füstölt természetes
     și sau din cu praf uscat naturale ve veya ile toz tozu doğal kurutulmuş и или из с в порошок сушеный сушёный натуральный молотый dan atau dari dengan bubuk serbuk kering alami asli
     và hoặc từ bột khô tự nhiên`),
 ].map(normalize).filter(Boolean));
@@ -70,13 +70,16 @@ export const NOISE = new Set(words(`and or with without from of in the a an as f
   ve veya ile и или из с в dan atau dari và hoặc từ`).map(normalize));
 
 // The same for scripts without spaces.
-export const JOINED_NOISE = /[가-힣]{2,6}산|국산|함유|함량|이상|및|[\u30a0-\u30ff\u4e00-\u9fff]{1,8}産|国内製造|製造|遺伝子組換えでない|分別生産流通管理済み|由来|等|含有|进口|国产|添加量|จาก|และ/gu;
+// "산" also means acid in Korean, so only real places count as an origin.
+const KOREAN_ORIGIN = '(?:국내|국|외국|수입|미국|호주|중국|일본|태국|베트남|인도|인도네시아|말레이시아|필리핀|러시아|캐나다|브라질|칠레|페루|스페인|이탈리아|프랑스|독일|영국|네덜란드|덴마크|벨기에|노르웨이|스웨덴|폴란드|우크라이나|뉴질랜드|터키|튀르키예|대만|멕시코|아르헨티나|에콰도르|유럽|eu)산';
+const JAPANESE_ORIGIN = '(?:国|国内|[\\u30a1-\\u30fc]{2,9}|北海道|中国|米国|韓国|豪州|台湾)産';
+export const JOINED_NOISE = new RegExp(`${KOREAN_ORIGIN}|${JAPANESE_ORIGIN}|함유|함량|이상|및|国内製造|製造|遺伝子組換えでない|分別生産流通管理済み|由来|等|含有|进口|国产|添加量|จาก|และ`, 'gu');
 export const JOINED_FILLERS = new RegExp([
   // Korean
   '분말', '엑기스', '추출물', '추출액', '추출분말', '농축액', '농축', '퓨레', '페이스트', '혼합', '정제', '볶음', '건조', '냉동', '가공품', '가공', '함유', '함량', '천연', '유기농', '무첨가', '원료', '고형분', '이상',
-  '국내산', '국산', '외국산', '수입산', '[가-힣]{2,6}산', '파우더', '시즈닝', '베이스', '믹스', '조각', '및', '등', '의', '빵',
+  KOREAN_ORIGIN, '파우더', '조각', '및', '등', '의', '빵',
   // Japanese
-  'パウダー', 'エキス', 'ペースト', '粉末', '濃縮', '国産', '国内製造', '製造', '[\\u30a0-\\u30ff]{2,8}産', '遺伝子組換えでない', '分別生産流通管理済み', '一部に', 'を含む', '含む', '由来', '乾燥', '加工品', '有機', '天然', '混合', '等', 'の', '色素', '風', '粉',
+  'パウダー', 'エキス', 'ペースト', '粉末', '濃縮', JAPANESE_ORIGIN, '国内製造', '製造', '遺伝子組換えでない', '分別生産流通管理済み', '一部に', 'を含む', '含む', '由来', '乾燥', '加工品', '有機', '天然', '混合', '等', 'の', '色素', '風', '粉',
   // Chinese
   '提取物', '浓缩', '濃縮', '粉', '颗粒', '含有', '含', '进口', '国产', '添加量', '食用', '有机', '天然', '干', '制品', '调味', '复合', '精制', '精炼', '的', '和', '及', '或',
   // Thai
@@ -94,6 +97,9 @@ export const LESS_THAN = /(?:contains?\s+)?(?:less than|up to)\s+\d+(?:\.\d+)?\s
 const MAYBE = 'may (?:also )?contain|possible traces|traces? of|made in a|produced (?:in|on)|manufactured (?:in|on)|peut contenir|traces? (?:de|éventuelles|possibles)|kann (?:auch )?(?:spuren|enthalten)|puede contener|può contenere|pode conter|kan (?:sporen|spår|spor)|může obsahovat|może zawierać|μπορεί να περιέχει|может содержать|içerebilir|mungkin mengandung|có thể chứa|이 제품은|본 제품은|本製品|本品';
 const ASIDE = 'contains\\s*:|enthält\\s*:|contient\\s*:|allerg(?:y|en|ens|ie|ène|eni|enos)\\b|for allergens|store in|storage|keep (?:cool|refrigerated|frozen|in|out)|once opened|after opening|consume within|shake well|serving suggestion|best before|use by|nutrition|net (?:weight|wt)|manufactured by|produced by|packed (?:in|by)|distributed by|imported by|product of|suitable for|à conserver|알레르기|致敏|过敏原|過敏原';
 export const NOT_INGREDIENTS = new RegExp(`(?:^|[.;,\\n•\\s(])\\s*(?:${MAYBE}|${ASIDE})`, 'giu');
+
+/** An allergy note that runs on into more ingredients, because a full stop is missing. */
+export const RUNS_ON = /\b(?:sugar|salt|water|oil|syrup|starch|gelatine?|emulsifiers?|colou?rs?|flavou?r\w*|preservatives?|citric acid|e\s?\d{3}|zucker|salz|wasser|sucre|sel|eau|az[úu]car|agua|zucchero|acqua|[şs]eker|tuz|gula|garam)\b|설탕|소금|정제수|砂糖|食塩|白砂糖|食用盐|сахар|соль/iu;
 
 /** "May contain" and "made in the same factory as": a small doubt, not an ingredient. */
 export const ONLY_NEARBY = new RegExp(`${MAYBE}|\\btraces?\\b|same (?:facility|factory|line|equipment|site|place)|\\b(?:facility|factory|equipment)\\b|also (?:processes|handles|produces|makes)|같은 (?:제조)?시설|同じ(?:工場|設備)|同一(?:生产线|工厂)`, 'iu');

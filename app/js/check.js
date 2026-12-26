@@ -50,14 +50,15 @@ async function settle(findings, { ai, settings, onStep }, read) {
 
 const RISKY = new Set(['haram', 'doubtful']);
 
-/** Judges a database record. Its original text is checked too, in case the English version left something out. */
+/** Judges a database record. When it has an English version, both are checked, in case one left something out. */
 export function readProduct({ lang, text, english }, engine) {
-  const findings = engine.judgeText(english || text, english ? 'en' : lang);
-  if (english && text && english !== text) {
-    const groups = new Set(findings.map((found) => found.group));
-    findings.push(...engine.judgeText(text, lang).filter((found) => RISKY.has(found.status) && !groups.has(found.group)));
-  }
-  return { findings, complete: true };
+  if (!english || !text || english === text) return { findings: engine.judgeText(english || text, english ? 'en' : lang), complete: true };
+  const inEnglish = engine.judgeText(english, 'en');
+  const inOriginal = engine.judgeText(text, lang);
+  // An English version with clearly fewer ingredients is not a full translation.
+  const [main, other] = inEnglish.length >= inOriginal.length * 0.75 ? [inEnglish, inOriginal] : [inOriginal, inEnglish];
+  const groups = new Set(main.map((found) => found.group));
+  return { findings: [...main, ...other.filter((found) => RISKY.has(found.status) && !groups.has(found.group))], complete: true };
 }
 
 const result = (kind, extra) => ({ kind, status: 'done', name: '', findings: [], complete: false, seen: { halal: '', vegan: false }, notices: [], ...extra });

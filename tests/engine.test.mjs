@@ -292,3 +292,51 @@ test('English labels keep their own words, other languages are translated', () =
   assert.match(named('E471', 'en'), /diglycerides/i);
   assert.match(named('emulsifier (E471)', 'en'), /diglycerides/i);
 });
+
+// --- ways it could wrongly say "halal", found by reading the code -------------------
+
+test('one known thing does not vouch for an unknown one next to it', () => {
+  assert.equal(engine.judge({ original: 'sugar, zyxamine' }).status, 'unknown');
+  assert.equal(engine.judge({ original: 'неизвестно', english: 'sugar and zyxamine', lang: 'ru' }).status, 'unknown');
+  assert.equal(engine.judge({ original: 'неизвестно', english: 'sugar, zyxamine', lang: 'ru' }).status, 'unknown');
+  assert.equal(engine.judge({ original: 'rice kip', lang: 'en' }).status === 'ok', false, 'kip is Dutch for chicken');
+});
+
+test('"non-halal" and "not vegan" settle nothing', () => {
+  expectStatus(all('doubtful', ['gelatine (non-halal)', 'beef (not halal)', 'non halal chicken', 'gelatine (not vegan)', 'E471 (non-vegetable)', 'gelatine (not suitable for vegetarians)']));
+});
+
+test('Korean acids are not mistaken for a country of origin', () => {
+  const found = engine.judgeText('설탕, 가나다라산, 밀가루(미국산)', 'ko');
+  assert.deepEqual(found.map((f) => f.status), ['ok', 'unknown', 'ok']);
+  assert.equal(engine.judge({ original: '스테아린산마그네슘', lang: 'ko' }).status === 'ok', false);
+});
+
+test('only a flavour named after pork is a flavour', () => {
+  expectStatus([...all('haram', ['bacon with smoke flavour', 'ham with natural smoke flavouring', 'pork in rum sauce', 'cooked ham']),
+    ...all('doubtful', ['bacon flavour', 'smoky bacon flavouring', 'natural pork flavour', 'pork type flavour', 'rum and raisin flavour'])]);
+  expectStatus([...all('doubtful', ['베이컨향분말', '돼지고기맛시즈닝'], 'ko'), ...all('doubtful', ['猪肉风味粉'], 'zh'), ...all('doubtful', ['arôme bacon', 'arôme naturel de porc'], 'fr')]);
+});
+
+test('ingredients that run on from an allergy note are still read', () => {
+  const run = (text) => verdict(engine.judgeText(text), { complete: true }).verdict;
+  assert.equal(run('Sugar, salt. May contain nuts.Pork, water'), 'haram');
+  assert.equal(run('Sugar, may contain nuts, gelatine, salt, citric acid'), 'doubtful');
+  assert.equal(run('Sugar, may contain milk, water, lard, salt'), 'haram');
+  assert.equal(run('Sugar, salt. May contain milk, nuts, soy, egg.'), 'halal');
+  assert.equal(run('Pork rolls Ingredients: flour, water'), 'doubtful');
+});
+
+test('cheese is only settled by its rennet', () => {
+  expectStatus([...all('ok', ['cheese (milk, salt, vegetable rennet)', 'cheese (milk, microbial rennet)']), ...all('doubtful', ['cheese (milk, corn starch)', 'cheese (milk, salt, potato starch)'])]);
+});
+
+test('capital letters, soft hyphens and word endings do not hide anything', () => {
+  expectStatus([['JELATİN', 'doubtful', 'tr'], ['DOMUZ YAĞI', 'haram', 'tr'], ['WEISSWEIN', 'haram', 'de'], ['Schweine\u00ADfleisch', 'haram', 'de'], ['Schweinebratenjus', 'haram', 'de'], ['varkensvleesextract', 'haram', 'nl'],
+    ['الجيلاتين', 'doubtful', 'ar'], ['والخنزير', 'haram', 'ar'], ['خِنْزِير', 'haram', 'ar'], ['свиными', 'haram', 'ru'], ['BŒUF', 'doubtful', 'fr']]);
+  assert.notEqual(engine.judge({ original: 'свинец', lang: 'ru' }).status, 'haram', 'lead, the metal');
+});
+
+test('wine gums are gelatine sweets, not wine', () => {
+  expectStatus(all('doubtful', ['wine gums', 'wine gum']));
+});

@@ -48,6 +48,8 @@ const PARTS = {
 
 // "Not from animals", said in one phrase.
 const NOT_ANIMAL = /\b(non|not of|not from|no|free from|without)( any)? animals?( origin)?\b|\banimal free\b/g;
+// "non-halal", "not suitable for vegans": the word settles nothing.
+const DENIED = /\b(?:non|not|no|nicht|niet|inte|ikke|unsuitable|free from|without|nie|не)(?: suitable)?(?: for)? (?:halal|vegans?|vegetarians?|végétariens?|végans?|vegetable|vegetal|plant|fish|microbial|synthetic)\b/g;
 const PLANT_PHRASES = /\b(đậu nành|thực vật|floarea soarelui)\b/;
 
 const index = new Map();
@@ -72,6 +74,7 @@ export function sourcesIn(text) {
     phrase = phrase.replace(NOT_ANIMAL, ' ');
   }
   NOT_ANIMAL.lastIndex = 0;
+  phrase = phrase.replace(DENIED, ' ');
   if (/\bplant based\b/.test(phrase) || PLANT_PHRASES.test(phrase)) found.add('plant');
   for (const word of phrase.split(' ')) {
     for (const source of index.get(word) ?? []) found.add(source);

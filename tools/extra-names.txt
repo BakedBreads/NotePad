@@ -96,6 +96,7 @@ collagen | gelatine | en: hydrolysed collagen, hydrolyzed collagen, collagen pep
 fish gelatine | fish | en: fish gelatin | ja: 魚由来ゼラチン | ko: 어류젤라틴, 피쉬젤라틴 | zh: 鱼明胶, 魚明膠
 fish collagen | fish | en: marine collagen, fish collagen peptide | ja: 魚コラーゲン | ko: 어류콜라겐, 피쉬콜라겐 | zh: 鱼胶原蛋白
 isinglass | fish | en: isinglass
+wine gums | gelatine-food | en: wine gum, winegum, winegums
 cheese | cheese | ko: 치즈, 치즈분말 | ja: チーズ, ナチュラルチーズ, プロセスチーズ | zh: 奶酪, 芝士, 乳酪, 干酪, 起司 | id: keju | ms: keju | vi: phô mai | th: ชีส, เนยแข็ง | ar: جبن, جبنة | tr: peynir | ru: сыр
 whey | whey | ko: 유청 | ja: ホエイ, 乳清 | zh: 乳清 | id: whey | ms: whey | tr: peynir altı suyu | ar: مصل اللبن, مصل الحليب | ru: сыворотка, молочная сыворотка
 whey powder | whey | ko: 유청분말 | ja: ホエイパウダー | zh: 乳清粉 | id: bubuk whey | ms: serbuk whey | tr: peynir altı suyu tozu

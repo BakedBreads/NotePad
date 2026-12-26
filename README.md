@@ -11,7 +11,7 @@ It is a web page you add to your home screen. There is no app store, no account 
 3. **Two AIs judge only what is not on the list.** Gemini and GLM-5.3 answer separately. Both must say halal before an ingredient is fine. If they disagree, or one is missing, it is Doubtful.
 4. **The worst ingredient wins.** A list that is cut off, blurry or empty is never Halal.
 
-An AI can make an answer more careful, never less. If the list says pork, it is haram whatever an AI or a logo says.
+An AI can make an answer more careful, never less.
 
 | Status | Examples |
 |---|---|
@@ -20,7 +20,7 @@ An AI can make an answer more careful, never less. If the list says pork, it is 
 | Small note | citric acid, soy sauce, flavouring, shrimp. Strict mode turns these yellow |
 | Fine | plants, minerals, milk, eggs, fish |
 
-A halal logo that you confirm on the pack settles doubts, but never pork or alcohol.
+A halal logo that you confirm on the pack settles doubts. It also settles ham or pepperoni, which a halal pack makes from beef or turkey. It never settles pork itself or alcohol.
 
 ## How well it was checked
 

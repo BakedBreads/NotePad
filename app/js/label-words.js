@@ -25,7 +25,7 @@ export const FILLERS = new Set([
     cultured expeller evaporated extractive extractives extract extracts oleoresin textured degerminated degermed milled parboiled cured encapsulated buffered purified
     isolated isolate resistant inactive inactivated deactivated skim nonfat lowfat lean defatted aged minced rasped burnt caramelized caramelised browned steel cut rolled prepared
     boneless skinless anhydrous monohydrate dihydrate desiccated degummed select sectors segments halves strips juice juices puree pulp paste liquid well spring alkalized alkalised
-    malted undefined null none quot amp nbsp unenriched llc inc ltd artificial grain grains blend blends filtered sea active live freeze identical carbonated nature sprouted baby vine fire brewed soluble
+    malted gm gmo ogm undefined null none quot amp nbsp unenriched llc inc ltd artificial grain grains blend blends filtered sea active live freeze identical carbonated nature sprouted baby vine fire brewed soluble
     stone hot flower flowers grown clarified preserved sour himalayan rock cracked sparkling unbromated unfiltered soaked crisp hydrated decaffeinated coated organically young popped
     wood bark tree slices slice fillets fillet amber mild california madagascar cube cubes split pearl pearled mature permitted
     reduce root leaf leaves stem bulb whites sweet unbleached bleached pregelatinized pregelatinised hydrolysed hydrolyzed deodorised deodorized winterized micronized agglomerated spray`),
@@ -71,7 +71,7 @@ export const FILLERS = new Set([
 export const NOISE = new Set(words(`and or with without from of in the a an as for to by on at per plus contains containing contain content including include includes incl
   added adds other others organic bio certified sustainable fairtrade fair trade rainforest alliance rspo origin eu uk usa product products ingredient ingredients less than more minimum
   min maximum max approx approximately total variable varying proportion proportions one following may be used either both percent percentage pct weight w wt vol g kg mg ml l oz lb iu this that
-  undefined null none quot org com inc ltd llc mono dv sat amp nbsp dried dehydrated modified powder powdered pasteurized pasteurised pasteurisé pasteurisée boneless skinless unbleached bleached unenriched enriched
+  gm gmo ogm undefined null none quot org com inc ltd llc mono dv sat amp nbsp dried dehydrated modified powder powdered pasteurized pasteurised pasteurisé pasteurisée boneless skinless unbleached bleached unenriched enriched
   cultured distilled extract extrakt pulver concentrate liquide liquid root leaf white red yellow black blue green refined roasted homogenisiert homogénéisé uht konzentrat poudre extrakt trocken speise
   ingrédient ingrédients ingredientes ingredienti zutaten zutat produkt produkte produit produits prodotto producto das ce cet cette ces dieses ii iii str rh mm bl
   is are it its also not all any each which where non gmo imported local fresh natural quality
@@ -122,7 +122,10 @@ const REMARK = [
   // storing, packing, numbers
   'conditionnée? sous atmosphère', 'unter schutzatmosphäre', 'packaged in a protective', 'verpakt onder', 'trocken lagern', 'vor wärme', 'refrigerate\\b', 'waarvan toegevoegde', 'no artificial', '(?:find out|learn) more', 'zie voor meer informatie', 'plus d.informations', 'pourcentages? exprimés?', 'poids net', 'some may remain', 'in veränderlichen gewichtsanteilen',
 ].join('|');
-export const NOT_INGREDIENTS = new RegExp(`(?:^|[.;,\\n•\\s(*¹²³°†‡=)])\\s*(?:(?:${MAYBE}|${ASIDE}|${COLOUR_WARNING})|(?<remark>${REMARK}))`, 'giu');
+const NOT_IN = '(?:free (?:from|of)|without|contains? no|no|sans|ohne|sin|senza|zonder|sem) (?:any |de |d.|added )?(?:pork|pigs?|lard|alcohol|porc|saindoux|alcool|schweine?\\w*|alkohol|cerdo|manteca|maiale|strutto|alcol|varken\\w*|gelatine?|g[ée]latine)\\b';
+/** "Does not contain: pork, alcohol, gelatine". Nothing after it is in the product. */
+export const WITHOUT = /^\W*(?:(?:our|these|this|the|all)\s+)?(?:products?\s+)?(?:do(?:es)? not contain|contains? no|free (?:from|of)|without|no|none of|ne contien(?:t|nent) (?:pas|aucun\w*)|sans|(?:enthält|enthalten|beinhalte[nt]) kein\w*|ohne|no contienen?|sin|non conten?g?[io]\w*|senza|bevat(?:ten)? geen|zonder|não contém|sem|nie zawiera)(?![\p{L}])/iu;
+export const NOT_INGREDIENTS = new RegExp(`(?:^|[.;,\\n•\\s(*¹²³°†‡=)])\\s*(?:(?:${MAYBE}|${ASIDE}|${COLOUR_WARNING}|(?<=(?:^|[.;,\\n•(])\\s*)${NOT_IN})|(?<remark>${REMARK}))`, 'giu');
 
 /** Words that turn a piece of text into a sentence. Ingredient names do not use them. */
 export const PROSE = new Set(words(`is are was be been to your you we our us please keep store stored before after see visit contact call serving servings daily value values calories calorie day away cool place into when
@@ -148,7 +151,9 @@ export const ONLY_ALONE = new Set(['ale', 'port', 'madeira', 'madera', 'lager', 
 export const ONLY_NEARBY = new RegExp(`${MAYBE}|\\btraces?\\b|same (?:facility|factory|line|equipment|site|place)|\\b(?:facility|factory|equipment)\\b|also (?:processes|handles|produces|makes)|같은 (?:제조)?시설|同じ(?:工場|設備)|同一(?:生产线|工厂)`, 'iu');
 
 /** An allergy note that runs on into more ingredients, because a full stop is missing. Nobody warns about sugar or salt. */
-export const RUNS_ON = /\b(?:sugar|salt|water|oil|syrup|starch|gelatine?|emulsifiers?|colou?rs?|flavou?r\w*|preservatives?|citric acid|e\s?\d{3}|zucker|salz|wasser|sucre|sel|eau|az[úu]car|agua|zucchero|acqua|[şs]eker|tuz|gula|garam)\b|설탕|소금|정제수|砂糖|食塩|白砂糖|食用盐|сахар|соль/iu;
+export const RUNS_ON = /\b(?:gelatine?|emulsifiers?|colou?rs?|flavou?r\w*|preservatives?|citric acid|e\s?\d{3})\b/iu;
+/** Things every list has. Nobody says that a food is without water or salt. */
+export const BASICS = /\b(?:sugar|salt|water|oil|syrup|starch|flour|zucker|salz|wasser|mehl|sucre|sel|eau|farine|az[úu]car|agua|harina|zucchero|acqua|farina|suiker|zout|[şs]eker|tuz|gula|garam)\b|설탕|소금|정제수|砂糖|食塩|白砂糖|食用盐|сахар|соль/iu;
 
 /** "And" and "or" on packs, by language. In English "of" is no "or", in Dutch it is. */
 export const JOINING = { en: 'and|or', fr: 'et|ou', de: 'und|oder|sowie', es: 'y|e|o|u', it: 'e|ed|o', pt: 'e|ou', nl: 'en|of', sv: 'och|eller|samt', da: 'og|eller|samt', nb: 'og|eller|samt', no: 'og|eller|samt', nn: 'og|eller', fi: 'ja|tai|sekä',

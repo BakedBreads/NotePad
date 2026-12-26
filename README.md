@@ -24,7 +24,7 @@ A halal logo that you confirm on the pack settles doubts. It also settles ham or
 
 ## How well it was checked
 
-The list and the rules were run over 422,862 real products from Open Food Facts, without the AIs. A separate word search found pork in 20,504 of them. Six came out halal, all of them rightly (vegan ham, halal turkey bacon, pepper paste). None of the 13,971 products filed as alcoholic drinks came out halal. About one product in five is yellow only because the list does not know a word in it. That is what the two AIs are for.
+The list and the rules were run over 422,862 real products from Open Food Facts, without the AIs. A separate word search found pork in 20,504 of them. Seven came out halal, all of them rightly (such as vegan ham, halal turkey bacon, and a label that says it has no pork). None of the 13,971 products filed as alcoholic drinks came out halal. About one product in five is yellow only because the list does not know a word in it. That is what the two AIs are for.
 
 2,000 real products are kept in `tests/fixtures/` and checked by `npm test`.
 

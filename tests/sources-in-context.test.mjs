@@ -45,3 +45,16 @@ test('a note about flavour does not turn lard into a flavour', () => {
 test('a nutrition table is not an ingredient list', () => {
   assert.deepEqual(wrong(['Sugar, salt. Nutrition typical values energy per 100g 1500 kJ fat 3 g protein 5 g', 'Sugar, salt. Nutrition: fat, protein, salt'], 'halal'), []);
 });
+
+test('a list of what is NOT in the product is not a list of ingredients', () => {
+  assert.deepEqual(wrong(['Sugar, salt. Does not contain: pork, alcohol, gelatine.', 'Sugar, salt. Does not contain nuts, milk, pork.', 'Sugar, salt. Free from pork, lard and alcohol.', 'Sugar, salt. No pork, lard or gelatin.', 'Sugar, salt. Contains no pork, lard, alcohol'], 'halal'), []);
+  assert.deepEqual(wrong(['Sucre, sel. Ne contient pas de porc, de gélatine, ni d’alcool.', 'Sucre, sel. Sans porc, saindoux, alcool.'], 'halal', 'fr'), []);
+  assert.deepEqual(wrong(["Eau, bière sans alcool 12% (eau, malt d'orge, houblon)"], 'doubtful', 'fr'), []);
+  assert.deepEqual(wrong(['Free from artificial colours, pork, water, salt', 'Sugar. Does not contain nuts. Contains pork.', 'Sugar, contains no nuts, contains pork', 'No nitrates added bacon, salt', 'Does not contain gluten, contains lard'], 'haram'), []);
+});
+
+test('text that goes on after brackets is still read', () => {
+  assert.deepEqual(wrong(['Emulsifier: lecithin (soy) gelatin, sugar', 'Sweetener: sugar (cane) E471, salt', 'Sugar (cane) gelatin, salt'], 'doubtful'), []);
+  assert.deepEqual(wrong(['Emulsifier: lecithin (soy) lard, sugar', 'Filling: apples (30%) pork, salt'], 'haram'), []);
+  assert.deepEqual(wrong(['soy (non GMO) protein', 'Soya (non-GM) lecithin', 'whole milk (cow) powder', 'Emulsifier: soya (non-GM) lecithin, sugar', 'Potatoes, coating (12%) maize flour, salt', 'Filling (30%) sugar, salt'], 'halal'), []);
+});

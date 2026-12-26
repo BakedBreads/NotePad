@@ -1,0 +1,224 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createEngine, verdict } from '../app/js/engine.js';
+
+const data = JSON.parse(readFileSync(new URL('../app/data/ingredients.json', import.meta.url), 'utf8'));
+const engine = createEngine(data);
+
+/** One ingredient as printed on a pack: [text, expected status, language]. */
+function expectStatus(rows) {
+  const wrong = rows.map(([text, want, lang]) => [text, want, engine.judge({ original: text, lang }).status])
+    .filter(([, want, got]) => want !== got)
+    .map(([text, want, got]) => `${text} is ${got}, should be ${want}`);
+  assert.deepEqual(wrong, []);
+}
+const all = (want, texts, lang) => texts.map((text) => [text, want, lang]);
+
+test('haram ingredients in English', () => {
+  expectStatus(all('haram', ['Pork', 'pork (56%)', 'Lard', 'Refined lard', 'Bacon', 'smoked bacon bits', 'Ham', 'Pork gelatin', 'Gelatin (pork)',
+    'Gelatine (from pork)', 'porcine gelatine', 'gelatin [porcine]', 'Pepperoni', 'pork & beef', 'beef and pork', 'Pork fat*', 'mechanically separated pork',
+    'White wine', 'red wine (3%)', 'Rum', 'dark rum 2,5%', 'beer', 'Cooking wine', 'Shaoxing wine', 'mirin', 'sake', 'brandy', 'Marsala wine', 'bourbon whiskey',
+    'dried pork blood', 'lard (pork fat, BHA, BHT)', 'Prosciutto', 'wild boar meat', 'pork stock powder']));
+});
+
+test('ingredients that could be either', () => {
+  expectStatus(all('doubtful', ['Gelatine', 'Gelatin', 'gelatine (beef)', 'Beef gelatin', 'E471', 'E 471', 'E-471', 'e471', 'INS 471', 'INS471', 'emulsifier (471)',
+    'emulsifier (E471)', 'Emulsifier: mono- and diglycerides of fatty acids', 'mono- and di-glycerides', 'Emulsifiers (E472e, E481)', 'emulsifier', 'E120', 'colour (carmine)',
+    'Colour: E120', 'cochineal extract', 'E904', 'glazing agent (shellac)', 'chicken', 'chicken (45%)', 'Beef', 'beef (Australia)', 'turkey breast', 'chicken fat', 'beef tallow', 'animal fat',
+    'animal and/or vegetable fat', 'whey powder', 'whey powder (milk)', 'cheddar cheese', 'cheese (milk)', 'rennet', 'enzymes', 'glycerin', 'E422', 'L-cysteine', 'E920', 'E631',
+    'flavour enhancer (E621, E635)', 'disodium inosinate', 'alcohol', 'ethyl alcohol', 'vanilla extract', 'artificial chicken flavor', 'chicken flavour seasoning powder', 'pork flavour', 'bacon flavouring',
+    'rum flavour', 'artificial rum flavouring', 'magnesium stearate', 'turkey ham', 'turkey bacon', 'beef pepperoni', 'chicken sausage', 'sausage', 'marshmallows', 'hydrolysed protein', 'chicken stock',
+    'E471 (animal origin)', 'emulsifier (E471 of vegetable and animal origin)', 'collagen', 'dealcoholised wine', 'apple cider', 'shortening', 'teriyaki sauce']));
+});
+
+test('a named source settles the doubt', () => {
+  expectStatus(all('ok', ['Fish gelatine', 'gelatine (fish)', 'gelatin (halal)', 'Halal beef gelatine', 'chicken (halal)', 'halal chicken', 'E471 (vegetable)', 'E471 (palm)', 'E471 (from plants)',
+    'mono- and diglycerides of fatty acids (vegetable origin)', 'emulsifier (vegetable mono- and diglycerides)', 'vegetable glycerine', 'glycerin (vegetable)', 'soya lecithin', 'emulsifier (soya lecithin)',
+    'Emulsifier: lecithins (sunflower)', 'soy lecithin (E322)', 'microbial rennet', 'cheese (milk, salt, microbial rennet)', 'enzymes (microbial)', 'vegetable stock', 'vegetable shortening',
+    'magnesium stearate (vegetable)', 'vegan cheese', 'shortening (palm oil)', 'L-cysteine (fermentation)', 'hydrolysed vegetable protein', 'hydrolysed soy protein']));
+});
+
+test('small doubts are notes', () => {
+  expectStatus(all('note', ['Citric acid', 'citric acid (E330)', 'E330', 'acidity regulator: citric acid', 'MSG', 'Monosodium glutamate (E621)', 'natural flavouring', 'Flavourings', 'Natural flavors',
+    'natural strawberry flavouring', 'natural strawberry flavouring with other natural flavourings', 'soy sauce', 'yeast extract', 'red wine vinegar', 'balsamic vinegar', 'cream of tartar', 'lecithin', 'E322', 'shrimp', 'dried shrimp',
+    'E160a', 'beta-carotene', 'sodium caseinate', 'lactose', 'preservative', 'colour']));
+});
+
+test('ordinary ingredients are fine', () => {
+  expectStatus(all('ok', ['Sugar', 'sugar*', 'organic sugar', 'cane sugar (12%)', 'Salt', 'iodised salt', 'Water', 'Wheat flour', 'enriched wheat flour', 'Palm oil', 'vegetable oil (palm)', 'vegetable oils (palm, sunflower)',
+    'Sunflower oil', 'Cocoa butter', 'cocoa mass', 'skimmed milk powder', 'whole milk powder', 'butter', 'cream (milk)', 'eggs', 'free range eggs', 'egg yolk powder', 'honey', 'rice', 'corn starch', 'modified corn starch',
+    'glucose syrup', 'glucose-fructose syrup', 'dextrose', 'maltodextrin', 'tomato paste', 'onion powder', 'dried garlic', 'spices', 'black pepper', 'turmeric', 'paprika', 'vinegar', 'distilled vinegar', 'spirit vinegar',
+    'apple cider vinegar', 'yeast', 'baking powder', 'sodium bicarbonate', 'raising agent: sodium bicarbonate', 'E500', 'E412', 'thickener: guar gum', 'pectin', 'E440', 'agar', 'carrageenan', 'E150a', 'colour (E150a)',
+    'colour: caramel (E150d)', 'carbon dioxide', 'carbonated water', 'potassium sorbate', 'salmon', 'tuna (fish)', 'cod', 'anchovies', 'peanuts', 'roasted hazelnuts', 'almonds', 'raisins', 'strawberries', 'apple juice from concentrate',
+    'lemon juice', 'coconut milk', 'soybeans', 'tofu', 'sesame seeds', 'oats', 'barley malt extract', 'coffee', 'green tea', 'vitamin B12', 'iron', 'zinc', 'calcium phosphate']));
+});
+
+test('words that only look dangerous', () => {
+  const rows = [...all('ok', ['Hamburger bun', 'kidney beans', 'root beer', 'ginger beer', 'graham flour', 'pigeon peas', 'porcini mushrooms', 'beefsteak tomato', "lamb's lettuce", 'cocoa butter', 'peanut butter', 'coconut cream',
+    'butter beans', 'locust bean gum', 'goose berries', 'blood orange juice', 'polyvinyl alcohol', 'shea butter', 'eggplant', 'collard greens', 'grape must', 'turnip', 'spirulina', 'rumex']),
+    ...all('ok', ['alcohol-free', 'pork free', 'contains no pork', 'no pork no lard', 'gelatine-free'])];
+  const wrong = rows.map(([text]) => [text, engine.judge({ original: text }).status]).filter(([, got]) => got === 'haram' || got === 'doubtful');
+  assert.deepEqual(wrong, []);
+});
+
+test('other languages', () => {
+  expectStatus([
+    ...all('haram', ['Schweinefleisch', 'Speck', 'Schweineschmalz', 'Gelatine vom Schwein', 'Weißwein', 'Schweinefett'], 'de'), ...all('doubtful', ['Speisegelatine', 'Molkenpulver', 'Rindfleisch'], 'de'),
+    ...all('note', ['Weinsäure', 'Säuerungsmittel: Citronensäure', 'Weinessig'], 'de'), ...all('ok', ['Zucker', 'Weizenmehl', 'Sonnenblumenöl', 'Speisesalz', 'Sojalecithin', 'Branntweinessig'], 'de'),
+    ...all('haram', ['viande de porc', 'saindoux', 'lardons fumés', 'gélatine de porc', 'vin blanc', 'jambon'], 'fr'), ...all('doubtful', ['gélatine', 'émulsifiant (E471)', 'présure', 'viande de bœuf', 'graisse animale'], 'fr'),
+    ...all('ok', ['sucre', 'farine de blé', 'huile de tournesol', 'gélatine de poisson', 'émulsifiant (lécithine de soja)', 'sel gris'], 'fr'),
+    ...all('haram', ['carne de cerdo', 'manteca de cerdo', 'tocino', 'gelatina de cerdo', 'vino blanco'], 'es'), ...all('doubtful', ['gelatina', 'suero de leche en polvo', 'carne de vacuno'], 'es'), ...all('ok', ['azúcar', 'harina de trigo', 'aceite de girasol', 'manteca de cacao'], 'es'),
+    ...all('haram', ['carne di suino', 'strutto', 'prosciutto cotto', 'vino'], 'it'), ...all('doubtful', ['gelatina', 'gelatine'], 'it'), ...all('ok', ['zucchero', 'destrosio', 'sciroppo di glucosio', 'burro'], 'it'),
+    ...all('haram', ['varkensvlees', 'varkensgelatine'], 'nl'), ...all('haram', ['fläskkött', 'griskött'], 'sv'), ...all('haram', ['svinekød'], 'da'), ...all('haram', ['sianliha'], 'fi'),
+    ...all('haram', ['mięso wieprzowe', 'smalec', 'żelatyna wieprzowa'], 'pl'), ...all('haram', ['свинина', 'свиной жир', 'желатин свиной'], 'ru'), ...all('doubtful', ['желатин', 'говядина'], 'ru'),
+    ...all('haram', ['domuz jelatini', 'domuz yağı'], 'tr'), ...all('doubtful', ['jelatin', 'sığır jelatini'], 'tr'), ...all('ok', ['şeker', 'buğday unu'], 'tr'),
+    ...all('haram', ['لحم الخنزير', 'دهن الخنزير', 'نبيذ'], 'ar'), ...all('doubtful', ['جيلاتين', 'لحم بقري', 'كحول'], 'ar'), ...all('ok', ['سكر', 'ملح', 'ماء'], 'ar'),
+    ...all('haram', ['daging babi', 'minyak babi', 'gelatin babi'], 'id'), ...all('doubtful', ['gelatin', 'gelatin sapi', 'daging ayam'], 'id'), ...all('ok', ['gula', 'garam', 'minyak nabati'], 'id'),
+    ...all('haram', ['thịt heo', 'mỡ lợn'], 'vi'), ...all('doubtful', ['thịt bò', 'thịt gà'], 'vi'), ...all('ok', ['đường', 'muối', 'dầu cọ'], 'vi'),
+  ]);
+});
+
+test('labels written without spaces', () => {
+  expectStatus([
+    ...all('haram', ['돼지고기', '돼지고기(국산)', '돈지', '정제돈지', '베이컨', '젤라틴(돼지)', '돼지고기엑기스분말', '맛술', '미림', '포크엑기스'], 'ko'),
+    ...all('doubtful', ['젤라틴', '쇠고기', '소고기(호주산)', '닭고기', '유청분말', '주정', '쇼트닝', '유화제', '치즈분말', '사골엑기스', '코치닐추출색소', '글리세린', '우지'], 'ko'),
+    ...all('ok', ['설탕', '정제소금', '소맥분(밀:미국산,호주산)', '식물성유지', '팜유(말레이시아산)', '대두레시틴', '유화제(대두레시틴)', '전지분유', '감자전분', '물엿', '햄프씨드'], 'ko'),
+    ...all('note', ['구연산', 'L-글루탐산나트륨', '합성향료', '간장', '새우분말'], 'ko'),
+    ...all('haram', ['豚肉', '豚脂', 'ラード', 'ポークエキス', 'ベーコン', 'ゼラチン（豚由来）', 'みりん', '料理酒', '清酒', 'ワイン', '豚骨エキス'], 'ja'),
+    ...all('doubtful', ['ゼラチン', '牛肉', '鶏肉', 'チキンエキス', 'ホエイパウダー', 'ショートニング', '乳化剤', '酒精', 'アルコール', '牛脂', 'コチニール色素', 'チーズ'], 'ja'),
+    ...all('ok', ['砂糖', '食塩', '小麦粉', '植物油脂', '乳化剤（大豆由来）', 'ゼラチン（魚由来）', '脱脂粉乳', '鶏卵', '醸造酢', 'グラハム粉', '牛乳'], 'ja'),
+    ...all('note', ['クエン酸', '酒石酸', '香料', '醤油', '調味料（アミノ酸等）', 'えび'], 'ja'),
+    ...all('haram', ['猪肉', '猪油', '猪肉粉', '培根', '料酒', '啤酒', '黄酒', '火腿'], 'zh'),
+    ...all('doubtful', ['明胶', '食用明胶', '牛肉', '鸡肉粉', '乳清粉', '起酥油', '食用酒精', '甘油', '胭脂虫红'], 'zh'),
+    ...all('ok', ['白砂糖', '食用盐', '小麦粉', '精炼植物油', '全脂奶粉', '牛奶', '鸡蛋', '麦芽糊精', '牛油果', '肉桂', '啤酒花'], 'zh'),
+    ...all('note', ['柠檬酸', '酒石酸', '谷氨酸钠', '食用香精', '酱油', '葡萄酒醋'], 'zh'),
+    ...all('haram', ['หมู', 'เนื้อหมู', 'น้ำมันหมู', 'เหล้า'], 'th'), ...all('doubtful', ['เจลาติน', 'เนื้อไก่'], 'th'), ...all('ok', ['น้ำตาล', 'เกลือ', 'แป้งสาลี', 'ไข่ไก่'], 'th'),
+  ]);
+});
+
+test('a dangerous word in another language than the rest of the list is still caught', () => {
+  // Real Open Food Facts record 4001686301265: an Italian list with "gelatine".
+  const list = engine.judgeText("Sciroppo di glucosio zucchero: gelatine; destrosio; acidificante: acido citrico; cera d'api bianca e gialla", 'it');
+  assert.equal(list.find((f) => /gelatine/.test(f.original))?.status, 'doubtful');
+  expectStatus([['Schweinefleisch', 'haram', 'en'], ['Schweinefleisch', 'haram', undefined], ['돼지고기', 'haram', 'en'], ['gélatine de porc', 'haram', 'en'], ['cerdo', 'haram', 'en'], ['豚肉', 'haram', 'zh']]);
+});
+
+test('things nobody told the list about are unknown, never fine', () => {
+  expectStatus(all('unknown', ['Zyxamine 40', 'secret house blend', 'sugar zyxamine', 'E9999', 'quorblix extract']));
+});
+
+test('the translation is checked as well as the original', () => {
+  assert.equal(engine.judge({ original: 'ズィクサミン', english: 'pork extract', lang: 'ja' }).status, 'haram');
+  assert.equal(engine.judge({ original: '돼지기름', english: 'cooking fat', lang: 'ko' }).status, 'haram');
+  assert.equal(engine.judge({ original: 'неизвестное слово', english: 'sugar', lang: 'ru' }).status, 'ok');
+  assert.equal(engine.judge({ original: 'x', english: 'emulsifier (soy)', lang: 'xx' }).status, 'ok');
+});
+
+test('a finding carries what the screen needs', () => {
+  const found = engine.judge({ original: 'zucchero', lang: 'it' });
+  assert.deepEqual([found.original, found.english, found.status, found.by], ['zucchero', 'sugar', 'ok', 'list']);
+  assert.ok(found.why.length > 5);
+  assert.equal(engine.judge({ original: 'Zyxamine' }).by, null);
+});
+
+test('a whole list is split into its ingredients', () => {
+  const names = (text) => engine.judgeText(text).map((f) => f.original);
+  assert.deepEqual(names('Ingredients: Sugar, salt (2,5%), wheat flour. May contain milk.'), ['Sugar', 'salt', 'wheat flour']);
+  assert.deepEqual(names('chocolate (sugar, cocoa mass, emulsifier: soya lecithin), milk'), ['sugar', 'cocoa mass', 'emulsifier: soya lecithin', 'milk']);
+  assert.deepEqual(names('water; colours (E120, E150a)'), ['water', 'E120', 'E150a']);
+  assert.deepEqual(names('砂糖、食塩／調味料（アミノ酸等）、香料'), ['砂糖', '食塩', '調味料（アミノ酸等）', '香料']);
+  assert.deepEqual(names(''), []);
+});
+
+test('meat inside a list is found however deep it sits', () => {
+  const status = (text) => verdict(engine.judgeText(text), { complete: true }).verdict;
+  assert.equal(status('Rice (water, rice), sauce (tomato, seasoning (salt, sugar, pork powder))'), 'haram');
+  assert.equal(status('Pizza: dough (wheat flour, water, yeast), topping (tomato, cheese (milk, salt, rennet))'), 'doubtful');
+  assert.equal(status('Biscuit (wheat flour, sugar, palm oil), filling (sugar, skimmed milk powder, emulsifier (sunflower lecithin))'), 'halal');
+});
+
+test('real products come out right', () => {
+  const run = (text, lang) => verdict(engine.judgeText(text, lang), { complete: true }).verdict;
+  assert.equal(run('Sugar, palm oil, hazelnuts 13%, skimmed milk powder 8.7%, fat-reduced cocoa 7.4%, emulsifier: lecithins (soya), vanillin'), 'halal');
+  assert.equal(run('Glucose syrup, sugar, gelatine, dextrose, citric acid, flavouring'), 'doubtful');
+  assert.equal(run('Pork (89%), salt, dextrose, spices, preservative: sodium nitrite'), 'haram');
+  assert.equal(run('Carbonated water, sugar, colour (caramel E150d), phosphoric acid, natural flavourings including caffeine'), 'halal');
+  assert.equal(run('Potatoes, sunflower oil, salt'), 'halal');
+});
+
+// --- verdict -------------------------------------------------------------------
+
+const finding = (status, extra = {}) => ({ original: 'x', english: 'x', status, why: 'because', by: 'list', group: 'made', ...extra });
+
+test('the worst ingredient decides', () => {
+  assert.equal(verdict([finding('ok'), finding('haram'), finding('doubtful')], { complete: true }).verdict, 'haram');
+  assert.equal(verdict([finding('ok'), finding('doubtful')], { complete: true }).verdict, 'doubtful');
+  assert.equal(verdict([finding('ok'), finding('unknown')], { complete: true }).verdict, 'doubtful');
+  assert.equal(verdict([finding('ok'), finding('note')], { complete: true }).verdict, 'halal');
+});
+
+test('Strict turns small doubts yellow', () => {
+  assert.equal(verdict([finding('ok'), finding('note')], { complete: true, strict: true }).verdict, 'doubtful');
+});
+
+test('nothing to check is never halal', () => {
+  assert.equal(verdict([], { complete: true }).verdict, 'doubtful');
+  assert.equal(verdict([finding('ok')], { complete: false }).verdict, 'doubtful');
+  assert.equal(verdict([finding('ok')], { complete: false, halalLogo: true }).verdict, 'doubtful');
+  assert.equal(verdict([finding('ok')], {}).verdict, 'doubtful');
+});
+
+test('a confirmed halal logo settles doubts but never pork', () => {
+  assert.equal(verdict([finding('doubtful'), finding('unknown')], { complete: true, halalLogo: true }).verdict, 'halal');
+  assert.equal(verdict([finding('note')], { complete: true, halalLogo: true, strict: true }).verdict, 'halal');
+  assert.equal(verdict([finding('haram')], { complete: true, halalLogo: true }).verdict, 'haram');
+});
+
+test('a confirmed vegan logo settles animal doubts but not alcohol', () => {
+  const gelatine = engine.judge({ original: 'E471' });
+  const alcohol = engine.judge({ original: 'alcohol' });
+  assert.equal(verdict([gelatine], { complete: true, veganLogo: true }).verdict, 'halal');
+  assert.equal(verdict([gelatine, alcohol], { complete: true, veganLogo: true }).verdict, 'doubtful');
+  assert.equal(verdict([finding('unknown', { group: undefined })], { complete: true, veganLogo: true }).verdict, 'doubtful');
+});
+
+test('findings are listed worst first and the headline names the reason', () => {
+  const result = verdict([finding('ok', { english: 'sugar' }), finding('doubtful', { english: 'gelatine' }), finding('haram', { english: 'lard', why: 'Comes from pigs.' })], { complete: true });
+  assert.deepEqual(result.findings.map((f) => f.english), ['lard', 'gelatine', 'sugar']);
+  assert.match(result.headline, /lard/i);
+});
+
+test('a vague word on its own is unknown, pure noise is skipped', () => {
+  expectStatus(all('unknown', ['filling', 'topping', 'coating', 'base', 'mix']));
+  assert.deepEqual(engine.judgeText('sugar, 12%, organic, salt').map((f) => f.original), ['sugar', 'salt']);
+  assert.equal(verdict(engine.judgeText('sugar, filling, salt'), { complete: true }).verdict, 'doubtful');
+});
+
+test('plurals are understood', () => {
+  expectStatus([['marshmallows', 'doubtful'], ['oats', 'ok'], ['cranberries', 'ok'], ['potatoes', 'ok'], ['porks', 'haram'], ['sausages', 'doubtful']]);
+});
+
+test('a factory that also handles pork is a small doubt', () => {
+  const [found] = engine.judgeText('Sugar, salt. Made in a factory that also processes pork.').filter((f) => f.group === 'shared');
+  assert.equal(found?.status, 'note');
+  assert.match(found.why, /pork/);
+  assert.equal(engine.judgeWarning('이 제품은 돼지고기, 우유를 사용한 제품과 같은 제조시설에서 제조하고 있습니다', 'ko')?.status, 'note');
+  assert.equal(engine.judgeWarning('May contain traces of nuts and milk'), null);
+});
+
+test('American "2% or less" lists are read to the end', () => {
+  const found = engine.judgeText('Enriched flour, water, contains 2% or less of: salt, yeast, lard, sugar');
+  assert.equal(found.find((f) => /lard/i.test(f.original))?.status, 'haram');
+  assert.equal(engine.judgeText('Corn, oil. Contains less than 2% of each of the following: salt, bacon fat').some((f) => f.status === 'haram'), true);
+});
+
+test('pork and blood foods that never say so', () => {
+  expectStatus([
+    ...all('haram', ['scrapple', 'chitterlings', 'brawn', 'liverwurst', "'nduja", 'soppressata', 'kielbasa', 'lap cheong', 'luncheon meat', 'pulled pork', 'ham hock', 'streaky bacon', 'blood sausage', 'char siu', 'carnitas']),
+    ...all('haram', ['Leberwurst', 'Mettwurst', 'Blutwurst'], 'de'), ...all('haram', ['porchetta', 'coppa', 'mortadella'], 'it'), ...all('haram', ['morcilla', 'butifarra', 'lacón'], 'es'),
+    ...all('haram', ['kiełbasa', 'kaszanka'], 'pl'), ...all('haram', ['순대', '보쌈', '스팸', '제육'], 'ko'), ...all('haram', ['肉松', '午餐肉', '腊肠'], 'zh'), ...all('haram', ['とんかつ', '角煮'], 'ja'), ...all('haram', ['giò lụa'], 'vi'),
+    ...all('doubtful', ['hot dog', 'frankfurters', 'meatballs', 'minced meat', 'haggis', 'tripe', 'beef brisket', 'steak', 'beef jerky']),
+    ...all('doubtful', ['소시지'], 'ko'), ...all('doubtful', ['ソーセージ', 'ひき肉'], 'ja'), ...all('doubtful', ['香肠'], 'zh'), ...all('doubtful', ['ลูกชิ้น'], 'th'),
+  ]);
+});

@@ -12,8 +12,9 @@
 /**
  * fix:    words on the label that settle the doubt ("fish gelatine")
  * animal: a confirmed vegan logo settles the doubt
+ * opened: when the label lists at least this many things inside it, judge those instead
  */
-const g = (status, why, { fix = [], animal = false, container = false } = {}) => ({ status, why, fix, animal, container });
+const g = (status, why, { fix = [], animal = false, opened = 0 } = {}) => ({ status, why, fix, animal, opened });
 
 export const GROUPS = {
   // haram
@@ -25,35 +26,35 @@ export const GROUPS = {
 
   // doubtful
   meat: g('doubtful', 'Meat is only halal if the animal was slaughtered the halal way. Look for a halal logo.', { fix: ['halal', 'vegan'], animal: true }),
-  'mixed-meat': g('doubtful', 'Often made with pork. The label does not say which meat.', { fix: ['halal', 'vegan', 'vegetarian'], animal: true }),
+  'mixed-meat': g('doubtful', 'Often made with pork. The label does not say which meat.', { fix: ['halal', 'vegan', 'vegetarian'], animal: true, opened: 2 }),
   'rare-animal': g('doubtful', 'Scholars differ on this animal, and most do not allow it.', { animal: true }),
   insect: g('doubtful', 'Most scholars do not allow eating insects, except locusts.', { animal: true }),
   'animal-part': g('doubtful', 'Comes from an animal. The label does not say how it was slaughtered.', { fix: ['fish', 'halal', 'vegan'], animal: true }),
   'animal-fat': g('doubtful', 'Animal fat can come from pigs, or from animals not slaughtered the halal way.', { fix: ['halal', 'vegan'], animal: true }),
-  'any-fat': g('doubtful', 'This fat can come from plants or animals. The label does not say which.', { fix: ['plant', 'halal', 'vegan', 'vegetarian'], animal: true }),
+  'any-fat': g('doubtful', 'This fat can come from plants or animals. The label does not say which.', { fix: ['plant', 'halal', 'vegan', 'vegetarian'], animal: true, opened: 2 }),
   casing: g('doubtful', 'Sausage casing is often made from pig or other animal gut.', { fix: ['halal', 'vegan', 'vegetarian'], animal: true }),
   gelatine: g('doubtful', 'Made from the skin and bones of pigs or cattle, unless the label says fish.', { fix: ['fish', 'plant', 'halal', 'vegan'], animal: true }),
   'fat-based': g('doubtful', 'Made from fat that can come from plants or from animals, including pigs.', { fix: ['plant', 'synthetic', 'halal', 'vegan', 'vegetarian'], animal: true }),
-  emulsifier: g('doubtful', 'Emulsifiers can be made from animal fat. The label does not say which one this is.', { fix: ['plant', 'synthetic', 'halal', 'vegan', 'vegetarian'], animal: true, container: true }),
-  'gelling-agent': g('doubtful', 'This can be gelatine from pigs or cattle. The label does not say which one it is.', { fix: ['plant', 'halal', 'vegan', 'vegetarian'], animal: true, container: true }),
+  emulsifier: g('doubtful', 'Emulsifiers can be made from animal fat. The label does not say which one this is.', { fix: ['plant', 'synthetic', 'halal', 'vegan', 'vegetarian'], animal: true, opened: 1 }),
+  'gelling-agent': g('doubtful', 'This can be gelatine from pigs or cattle. The label does not say which one it is.', { fix: ['plant', 'halal', 'vegan', 'vegetarian'], animal: true, opened: 1 }),
   glycerine: g('doubtful', 'Can be made from plant oil, from animal fat or in a factory.', { fix: ['plant', 'synthetic', 'halal', 'vegan', 'vegetarian'], animal: true }),
   nucleotide: g('doubtful', 'A flavour booster that can be made from meat, fish or yeast.', { fix: ['plant', 'microbe', 'fish', 'halal', 'vegan', 'vegetarian'], animal: true }),
   cysteine: g('doubtful', 'Can be made from feathers or animal hair. Some is made by fermentation.', { fix: ['plant', 'microbe', 'synthetic', 'halal', 'vegan', 'vegetarian'], animal: true }),
   bone: g('doubtful', 'Made from animal bones.', { fix: ['fish', 'halal'], animal: true }),
   'insect-red': g('doubtful', 'A red colour made from insects. Most scholars say it is haram, some allow it.', { animal: true }),
   shellac: g('doubtful', 'A shiny coating made by insects. Scholars differ on whether it is allowed.', { animal: true }),
-  'gelatine-food': g('doubtful', 'Usually made with gelatine, which can come from pigs or cattle.', { fix: ['fish', 'halal', 'vegan', 'vegetarian'], animal: true }),
+  'gelatine-food': g('doubtful', 'Usually made with gelatine, which can come from pigs or cattle.', { fix: ['fish', 'halal', 'vegan', 'vegetarian'], animal: true, opened: 2 }),
   cheese: g('doubtful', 'Cheese can be made with rennet from calves that were not slaughtered the halal way.', { fix: ['microbe', 'halal', 'vegan', 'vegetarian'], animal: true }),
   whey: g('doubtful', 'Whey is left over from cheese, which can be made with animal rennet.', { fix: ['microbe', 'halal', 'vegan', 'vegetarian'], animal: true }),
   rennet: g('doubtful', 'Rennet comes from a calf stomach unless the label says microbial or vegetarian.', { fix: ['microbe', 'plant', 'halal', 'vegan', 'vegetarian'], animal: true }),
   enzyme: g('doubtful', 'Enzymes can come from animals, including pigs, or from microbes.', { fix: ['microbe', 'plant', 'halal', 'vegan', 'vegetarian'], animal: true }),
-  stock: g('doubtful', 'Stock is often made from meat. The label does not say which.', { fix: ['plant', 'fish', 'halal', 'vegan', 'vegetarian'], animal: true }),
+  stock: g('doubtful', 'Stock is often made from meat. The label does not say which.', { fix: ['plant', 'fish', 'halal', 'vegan', 'vegetarian'], animal: true, opened: 2 }),
   protein: g('doubtful', 'This protein can come from animals or plants. The label does not say which.', { fix: ['plant', 'microbe', 'fish', 'halal', 'vegan', 'vegetarian'], animal: true }),
   'meat-flavour': g('doubtful', 'Named after a meat. It can be made from meat or be artificial.', { fix: ['halal', 'vegan', 'vegetarian'], animal: true }),
   alcohol: g('doubtful', 'Alcohol used as an ingredient. Many authorities do not allow it, some accept tiny amounts.'),
   vanilla: g('doubtful', 'Vanilla extract is made with alcohol. Scholars differ on the tiny amount left in food.'),
   'drink-flavour': g('doubtful', 'Tastes like an alcoholic drink. It can contain some, or be artificial.'),
-  'drink-trace': g('doubtful', 'Often made with wine or another alcoholic drink.'),
+  'drink-trace': g('doubtful', 'Often made with wine or another alcoholic drink.', { opened: 2 }),
   'wine-grape': g('doubtful', 'The name of a wine grape, so this may be wine.'),
   cider: g('doubtful', 'Cider is alcoholic in many countries and plain apple juice in others.'),
   'low-alcohol': g('doubtful', 'Made from an alcoholic drink, or fermented so that some alcohol stays in it.'),
@@ -74,8 +75,8 @@ export const GROUPS = {
   vitamin: g('note', 'Usually fine. Some vitamins are mixed with a little gelatine.', { fix: ['halal', 'vegan', 'plant'], animal: true }),
   oil: g('note', 'Cooking oil is almost always from plants.', { fix: ['plant', 'vegan', 'vegetarian'], animal: true }),
   'rarely-animal': g('note', 'Usually made without animals, but it can also be made from them.', { fix: ['halal', 'vegan', 'plant', 'synthetic', 'microbe'], animal: true }),
-  colour: g('note', 'The label does not say which colour this is. A few are made from insects.', { fix: ['plant', 'halal', 'vegan'], animal: true, container: true }),
-  helper: g('note', 'The label only gives the type of additive, not its name.', { fix: ['plant', 'halal', 'vegan'], animal: true, container: true }),
+  colour: g('note', 'The label does not say which colour this is. A few are made from insects.', { fix: ['plant', 'halal', 'vegan'], animal: true, opened: 1 }),
+  helper: g('note', 'The label only gives the type of additive, not its name.', { fix: ['plant', 'halal', 'vegan'], animal: true, opened: 1 }),
   shared: g('note', 'Made in a place that also handles this.'),
 
   // fine
@@ -84,13 +85,14 @@ export const GROUPS = {
   fish: g('ok', 'Fish is halal.'),
   egg: g('ok', 'Egg is halal.'),
   milk: g('ok', 'Milk is halal.'),
-  'no-meat': g('ok', 'Normally made without meat, pork or alcohol.'),
+  'no-meat': g('ok', 'Normally made without meat, pork or alcohol.', { opened: 2 }),
   honey: g('ok', 'Honey is halal.'),
   vinegar: g('ok', 'The alcohol has turned into vinegar, which is halal.'),
   microbe: g('ok', 'Made by microbes, not from animals.'),
   made: g('ok', "Not marked doubtful on Singapore's official list."),
   additive: g('ok', 'An additive that does not come from animals.'),
   settled: g('ok', 'The label names a halal source.'),
+  'free-from': g('ok', 'The label says there is none in it.'),
 };
 
 /** A family covers an ingredient and everything below it. The nearest one wins; with two parents, the worst. */
@@ -254,6 +256,25 @@ export const EXTRA_ITEMS = [
     th: ['เบคอน', 'แฮม', 'หมูยอ', 'หมูแดง', 'กุนเชียง'], vi: ['giăm bông', 'thịt xông khói', 'chả lụa', 'lạp xưởng'], tl: ['hamon', 'tocino', 'bacon'],
     id: ['bakon', 'ham'], ms: ['bakon', 'ham'], hi: ['बेकन', 'हैम'],
   }],
+  ['x:pork-dish', 'a pork product', 'porkish', {
+    en: ['brawn', 'head cheese', 'headcheese', 'scrapple', 'chitterlings', 'chitlins', 'trotters', 'rasher', 'streaky bacon', 'back bacon', 'canadian bacon', 'saveloy', 'haslet', 'nduja', 'soppressata', 'sopressata', 'finocchiona', 'cotechino',
+      'zampone', 'lonza', 'culatello', 'sobrasada', 'longaniza', 'fuet', 'carnitas', 'al pastor', 'pulled pork', 'luncheon meat', 'liverwurst', 'braunschweiger', 'knackwurst', 'weisswurst', 'bockwurst', 'kielbasa', 'linguica', 'lap cheong', 'lap xuong',
+      'chinese sausage', 'siu yuk', 'ham hock', 'pork hock', 'jamon iberico', 'pork crackling', 'butifarra', 'chistorra', 'tasso', 'bacon fat', 'bacon grease', 'ham powder', 'bacon powder', 'pork belly', 'lechon'],
+    de: ['leberwurst', 'mettwurst', 'mett', 'bockwurst', 'weißwurst', 'leberkäse', 'landjäger', 'krakauer', 'bratwurst', 'jagdwurst', 'teewurst', 'cervelatwurst', 'bauchspeck'],
+    fr: ['andouille', 'cervelas', 'rillons', 'cretons', 'saucisson', 'saucisson sec', 'pâté de campagne', 'fromage de tête'], es: ['lacón', 'butifarra', 'longaniza', 'salchichón', 'mortadela', 'sobrasada', 'chistorra', 'fuet', 'lomo', 'paleta ibérica', 'cochinita'],
+    it: ['porchetta', 'nduja', 'salsiccia', 'salame', 'mortadella', 'coppa', 'capocollo', 'zampone', 'soppressata', 'guanciale'], pt: ['chouriço', 'paio', 'salpicão', 'mortadela', 'copa'], pl: ['kiełbasa', 'kabanos', 'kabanosy', 'salceson', 'golonka', 'pasztet wieprzowy'],
+    ko: ['보쌈', '스팸', '제육', '수육', '항정살', '목살'], ja: ['とんかつ', 'トンカツ', '角煮', 'とんこつスープ', '豚カツ'], zh: ['肉松', '肉鬆', '午餐肉', '腊肠', '臘腸', '红烧肉', '五花肉', '狮子头', '里脊肉'], vi: ['giò lụa', 'nem chua', 'chả giò', 'chà bông', 'giò chả'],
+    th: ['แหนม', 'หมูหย็อง', 'แคบหมู', 'หมูกรอบ'], tl: ['chicharon', 'longganisa', 'lechon', 'sisig'],
+  }],
+  ['x:blood-dish', 'blood sausage', 'blood', {
+    en: ['blood sausage', 'blood pudding', 'black pudding', 'dried blood', 'blood plasma', 'plasma protein', 'blood powder', 'morcilla', 'blood curd', 'blood tofu'], de: ['blutwurst', 'blutplasma'], fr: ['boudin noir', 'boudin', 'plasma sanguin'], es: ['morcilla'],
+    pl: ['kaszanka'], ko: ['순대', '선지', '혈장단백'], zh: ['血', '鸭血', '猪血糕', '血豆腐'], vi: ['tiết', 'huyết'], id: ['darah'], ms: ['darah'], tl: ['dinuguan'], th: ['เลือด'],
+  }],
+  ['x:mixed-meat', 'mixed or unnamed meat', 'mixed-meat', {
+    en: ['hot dog', 'hotdog', 'corn dog', 'frankfurter', 'wiener', 'vienna sausage', 'bologna', 'polony', 'meatloaf', 'haggis', 'cold cuts', 'deli meat', 'burger patty', 'meatball', 'minced meat', 'ground meat', 'mince', 'meat', 'meat powder', 'meat product', 'meat pie', 'salami', 'spreadable meat', 'offal', 'tripe', 'giblets', 'gizzard', 'sweetbread', 'liver', 'liver pate', 'stomach', 'intestine'],
+    ko: ['소시지', '고기', '분쇄육', '육류', '미트볼', '돈까스소스'], ja: ['ソーセージ', 'ウインナー', 'フランクフルト', 'ひき肉', '挽肉', '合挽肉', 'サラミ', 'ハンバーグ', 'ミートボール', '肉'], zh: ['香肠', '香腸', '肉末', '肉馅', '肉丸', '热狗', '肉酱', '碎肉'], th: ['ไส้กรอก', 'ลูกชิ้น', 'เนื้อสัตว์'], vi: ['xúc xích', 'thịt viên', 'pate', 'pa tê'],
+    id: ['sosis', 'daging', 'bakso'], ms: ['sosej', 'bebola daging'], de: ['wurst', 'würstchen', 'hackfleisch', 'fleisch', 'frikadelle'], fr: ['saucisse', 'viande', 'viande hachée', 'pâté', 'charcuterie'], es: ['salchicha', 'carne', 'carne picada', 'embutido', 'albóndigas'], it: ['carne', 'wurstel', 'polpette', 'insaccati'], pt: ['carne', 'salsicha', 'enchidos'], pl: ['mięso', 'parówki', 'parówka'], ru: ['мясо', 'фарш', 'сосиски', 'колбаса', 'сардельки'], tr: ['sosis', 'salam'],
+  }],
   ['x:non-alcoholic-wine', 'non-alcoholic wine or beer', 'low-alcohol', {
     en: ['non alcoholic beer', 'alcohol free beer', 'non alcoholic wine', 'alcohol free wine', 'dealcoholised wine', 'dealcoholized wine', 'de alcoholised wine', 'wine lees', 'sake lees', 'sake kasu', 'beer powder', 'wine powder', 'mirin style seasoning', 'mirin type seasoning', 'mirin fu chomiryo'],
     de: ['alkoholfreies bier', 'alkoholfreier wein'], fr: ['bière sans alcool', 'vin désalcoolisé'], es: ['cerveza sin alcohol'], it: ['birra analcolica'],
@@ -280,7 +301,7 @@ export const EXTRA_ITEMS = [
   ['x:reptile', 'crocodile, snake or similar', 'beast', { en: ['crocodile', 'alligator', 'snake', 'dog meat', 'cat meat', 'monkey', 'lion', 'tiger'], zh: ['蛇', '狗肉'], vi: ['thịt chó', 'rắn'], ko: ['개고기', '뱀'] }],
   ['x:kahlua', 'coffee or cream liqueur', 'drink', { en: ['kahlua', 'baileys', 'tia maria', 'frangelico', 'grand marnier', 'jagermeister', 'pisco', 'sambuca', 'chocolate liqueur', 'cherry liqueur', 'almond liqueur', 'coconut rum', 'spiced rum', 'aperol'] }],
   ['x:meat-extract', 'meat extract', 'meat', {
-    en: ['meat extract', 'chicken extract', 'chicken powder', 'chicken essence', 'beef powder', 'bone broth', 'bone extract', 'chicken bouillon', 'beef bouillon', 'chicken skin', 'chicken meat', 'beef meat', 'poultry', 'hydrolysed chicken', 'turkey ham', 'turkey bacon', 'beef bacon', 'chicken sausage', 'beef sausage', 'corned beef', 'beef jerky', 'pastrami', 'pate', 'foie gras', 'duck liver', 'chicken liver', 'mutton', 'bovine', 'bovine collagen', 'bovine gelatin', 'bovine gelatine', 'ox', 'buffalo meat', 'bison', 'venison'],
+    en: ['meat extract', 'chicken extract', 'chicken powder', 'chicken essence', 'beef powder', 'bone broth', 'bone extract', 'chicken bouillon', 'beef bouillon', 'chicken skin', 'chicken meat', 'beef meat', 'poultry', 'hydrolysed chicken', 'turkey ham', 'turkey bacon', 'beef bacon', 'chicken sausage', 'beef sausage', 'corned beef', 'beef jerky', 'beef brisket', 'brisket', 'steak', 'jerky', 'biltong', 'oxtail', 'chicken feet', 'duck meat', 'quail', 'pheasant', 'pigeon', 'squab', 'goat meat', 'pastrami', 'pate', 'foie gras', 'duck liver', 'chicken liver', 'mutton', 'bovine', 'bovine collagen', 'bovine gelatin', 'bovine gelatine', 'ox', 'buffalo meat', 'bison', 'venison'],
     ko: ['소고기', '쇠고기', '우육', '한우', '사골', '사골엑기스', '우골', '닭고기', '계육', '치킨', '닭', '오리고기', '양고기', '비프', '육수', '우육엑기스', '계육엑기스'],
     ja: ['牛肉', 'ビーフ', 'ビーフエキス', '鶏肉', '鶏', 'チキン', 'チキンエキス', '鶏がら', '鶏ガラ', '羊肉', 'ラム肉', '肉エキス', '畜肉エキス', '鴨肉', '牛骨', '食肉'],
     zh: ['牛肉', '鸡肉', '雞肉', '鸡精', '雞精', '鸡粉', '雞粉', '羊肉', '鸭肉', '鴨肉', '牛骨', '鸡骨', '肉类提取物', '牛肉粉', '鸡肉粉', '肉粉'],
@@ -303,7 +324,7 @@ export const EXTRA_ITEMS = [
   ['x:cjk-milk', 'milk', 'milk', { ja: ['牛乳', '乳', '生乳', '全粉乳', '脱脂粉乳', 'バター', '乳脂肪', '生クリーム'], ko: ['우유', '원유', '전지분유', '탈지분유', '버터', '생크림', '유크림'], zh: ['牛奶', '牛乳', '生牛乳', '全脂奶粉', '脱脂奶粉', '羊奶', '黄油', '稀奶油'], th: ['นมวัว', 'นม'], vi: ['sữa bò', 'sữa'], id: ['susu sapi', 'susu'], ms: ['susu lembu', 'susu'] }],
   ['x:tartaric', 'tartaric acid', 'wine-acid', { en: ['tartaric acid', 'cream of tartar', 'potassium bitartrate', 'potassium hydrogen tartrate', 'l tartaric acid'], ja: ['酒石酸', 'L-酒石酸', '酒石酸水素K', '酒石酸水素カリウム', '酒石酸Na'], zh: ['酒石酸', '酒石酸氢钾', 'L-酒石酸'], ko: ['주석산', '주석산수소칼륨'], de: ['weinsäure', 'weinstein', 'weinsteinpulver'] }],
   ['x:cjk-wine-vinegar', 'wine vinegar', 'wine-vinegar', { ja: ['ワインビネガー', '酒酢'], ko: ['와인식초', '와인비니거', '포도주식초'], zh: ['葡萄酒醋', '酒醋'], de: ['weinessig', 'weißweinessig', 'rotweinessig'], en: ['champagne vinegar', 'white wine vinegar', 'red wine vinegar'] }],
-  ['x:alcohol-free', 'alcohol free', 'mineral', { en: ['alcohol free', 'non alcoholic', 'no alcohol', 'without alcohol', 'contains no alcohol', 'pork free', 'no pork', 'contains no pork', 'without pork', 'no lard', 'gelatin free', 'gelatine free', 'no gelatin', 'no gelatine', 'free from pork', 'free of alcohol', 'free from alcohol', 'free of pork', 'no pork no lard'], de: ['alkoholfrei', 'ohne alkohol', 'ohne schweinefleisch', 'ohne gelatine', 'schweinefrei'], fr: ['sans alcool', 'sans porc', 'sans gélatine'], es: ['sin alcohol', 'sin cerdo', 'sin gelatina'], it: ['senza alcol', 'analcolico', 'senza maiale', 'senza gelatina'], ko: ['무알콜', '무알코올', '무주정'], ja: ['ノンアルコール', 'アルコールフリー', '豚不使用', '豚肉不使用', 'アルコール不使用'], zh: ['无酒精', '無酒精', '不含酒精', '不含猪肉', '不含猪油', '不含豬肉'], id: ['bebas babi', 'tanpa alkohol', 'non alkohol'], ms: ['bebas babi', 'tanpa alkohol', 'tiada babi'], tr: ['alkolsüz', 'domuz içermez'], ar: ['خال من الكحول', 'خالي من الكحول', 'خالي من لحم الخنزير', 'بدون كحول'] }],
+  ['x:alcohol-free', 'alcohol free', 'free-from', { en: ['alcohol free', 'non alcoholic', 'no alcohol', 'without alcohol', 'contains no alcohol', 'pork free', 'no pork', 'contains no pork', 'without pork', 'no lard', 'gelatin free', 'gelatine free', 'no gelatin', 'no gelatine', 'free from pork', 'free of alcohol', 'free from alcohol', 'free of pork', 'no pork no lard'], de: ['alkoholfrei', 'ohne alkohol', 'ohne schweinefleisch', 'ohne gelatine', 'schweinefrei'], fr: ['sans alcool', 'sans porc', 'sans gélatine'], es: ['sin alcohol', 'sin cerdo', 'sin gelatina'], it: ['senza alcol', 'analcolico', 'senza maiale', 'senza gelatina'], ko: ['무알콜', '무알코올', '무주정'], ja: ['ノンアルコール', 'アルコールフリー', '豚不使用', '豚肉不使用', 'アルコール不使用'], zh: ['无酒精', '無酒精', '不含酒精', '不含猪肉', '不含猪油', '不含豬肉'], id: ['bebas babi', 'tanpa alkohol', 'non alkohol'], ms: ['bebas babi', 'tanpa alkohol', 'tiada babi'], tr: ['alkolsüz', 'domuz içermez'], ar: ['خال من الكحول', 'خالي من الكحول', 'خالي من لحم الخنزير', 'بدون كحول'] }],
   ['x:halal-word', 'halal certified', 'settled', { en: ['halal', 'halal certified', 'halal slaughtered', 'zabiha', 'zabihah'] }],
 ];
 
@@ -347,7 +368,7 @@ export const EXTRA_NAMES = {
   'en:e627': { en: ['disodium guanylate', 'disodium 5 guanylate', 'sodium guanylate'], ko: ['5 구아닐산이나트륨', '구아닐산이나트륨'], zh: ['5 鸟苷酸二钠', '鸟苷酸二钠'], ja: ['5 グアニル酸二ナトリウム'] },
   'en:e631': { en: ['disodium inosinate', 'disodium 5 inosinate', 'sodium inosinate'], ko: ['5 이노신산이나트륨', '이노신산이나트륨'], zh: ['5 肌苷酸二钠', '肌苷酸二钠'], ja: ['5 イノシン酸二ナトリウム'] },
   'en:e635': { en: ['disodium 5 ribonucleotides', 'disodium 5 ribonucleotide', 'disodium ribonucleotides', "sodium 5 ribonucleotide"], ko: ['5 리보뉴클레오티드이나트륨', '핵산'], zh: ['5 呈味核苷酸二钠', '呈味核苷酸二钠'], ja: ['5 リボヌクレオチド二ナトリウム', '調味料 アミノ酸等 核酸'] },
-  'en:e621': { en: ['msg', 'monosodium glutamate', 'monosodium l glutamate', 'sodium glutamate', 'mono sodium glutamate'], ko: ['l 글루탐산나트륨', '글루탐산나트륨', '엠에스지'], ja: ['グルタミン酸ナトリウム', '調味料 アミノ酸', '調味料 アミノ酸等', 'アミノ酸等'], zh: ['谷氨酸钠', '味精', '味素'], id: ['mononatrium glutamat', 'penguat rasa'], ms: ['mononatrium glutamat', 'penambah perisa'], vi: ['bột ngọt', 'mì chính'], th: ['ผงชูรส', 'โมโนโซเดียมกลูตาเมต'] },
+  'en:e621': { en: ['msg', 'monosodium glutamate', 'monosodium l glutamate', 'sodium glutamate', 'mono sodium glutamate'], ko: ['l 글루탐산나트륨', '글루탐산나트륨', '엠에스지'], ja: ['グルタミン酸ナトリウム', '調味料 アミノ酸', '調味料 アミノ酸等', 'アミノ酸等'], zh: ['谷氨酸钠', '味精', '味素'], id: ['mononatrium glutamat'], ms: ['mononatrium glutamat'], vi: ['bột ngọt', 'mì chính'], th: ['ผงชูรส', 'โมโนโซเดียมกลูตาเมต'] },
   'en:e330': { en: ['citric acid', 'citric acid anhydrous'], ko: ['구연산', '무수구연산'], ja: ['クエン酸'], zh: ['柠檬酸', '檸檬酸'], id: ['asam sitrat'], ms: ['asid sitrik'], vi: ['axit citric', 'acid citric'], th: ['กรดซิตริก', 'กรดมะนาว'], tr: ['sitrik asit'], ar: ['حمض الستريك', 'حامض الستريك'], ru: ['лимонная кислота'] },
   'en:e322': { en: ['lecithin', 'lecithins'], ko: ['레시틴'], ja: ['レシチン'], zh: ['卵磷脂', '磷脂'], id: ['lesitin'], ms: ['lesitin'], vi: ['lecithin'], th: ['เลซิติน'], tr: ['lesitin'], ar: ['ليسيثين'], ru: ['лецитин'] },
   'en:shrimp': { en: ['shrimp', 'shrimps', 'prawn', 'prawns', 'shrimp powder', 'dried shrimp', 'shrimp paste', 'krill'], ko: ['새우', '새우분말', '건새우'], ja: ['えび', 'エビ', '海老', 'えびエキス'], zh: ['虾', '蝦', '虾米', '虾粉'], id: ['udang'], ms: ['udang', 'belacan'], vi: ['tôm'], th: ['กุ้ง'] },
@@ -364,9 +385,24 @@ export const EXTRA_NAMES = {
   'en:glucose-syrup': { ko: ['물엿', '포도당', '과당', '액상과당', '올리고당', '덱스트린', '말토덱스트린', '기타과당', '고과당', '결정포도당'], ja: ['水あめ', '水飴', 'ぶどう糖', '果糖ぶどう糖液糖', '果糖', 'デキストリン', '還元水あめ', '麦芽糖', 'オリゴ糖', 'トレハロース', '異性化液糖'], zh: ['麦芽糖浆', '葡萄糖浆', '葡萄糖', '果葡糖浆', '麦芽糊精', '麥芽糊精', '麦芽糖', '低聚糖'], en: ['glucose syrup', 'corn syrup', 'high fructose corn syrup', 'fructose', 'dextrose', 'glucose', 'rice syrup', 'malt syrup', 'fructose syrup', 'glucose fructose syrup', 'golden syrup', 'molasses', 'maple syrup', 'agave syrup', 'sucrose', 'maltose'] },
 };
 
+/** The kinds of additive ("emulsifier") in languages the dictionary misses. */
+export const CLASS_NAMES = {
+  'en:emulsifier': { en: ['emulsifiers', 'emulsifying agent'], ko: ['유화제'], ja: ['乳化剤'], zh: ['乳化剂', '乳化劑'], id: ['pengemulsi'], ms: ['pengemulsi', 'pengelmusi'], vi: ['chất nhũ hóa', 'chất nhũ hoá'], th: ['อิมัลซิไฟเออร์', 'สารอิมัลซิไฟเออร์'], ar: ['مستحلب', 'مستحلبات', 'مواد مستحلبة'], tr: ['emülgatör', 'emülgatörler'], ru: ['эмульгатор', 'эмульгаторы'] },
+  'en:colour': { en: ['colours', 'colors', 'colouring', 'coloring', 'food colour', 'food color', 'artificial colour', 'artificial color', 'artificial colors', 'artificial colours', 'natural colour', 'natural color', 'food colouring'], ko: ['착색료', '색소', '식용색소'], ja: ['着色料'], zh: ['着色剂', '著色劑', '色素'], id: ['pewarna'], ms: ['pewarna'], vi: ['màu', 'chất tạo màu', 'phẩm màu'], th: ['สี', 'สีผสมอาหาร'], ar: ['ملون', 'ملونات', 'مادة ملونة'], tr: ['renklendirici'], ru: ['краситель', 'красители'] },
+  'en:stabiliser': { en: ['stabilisers', 'stabilizers', 'stabiliser', 'stabilizer'], ko: ['안정제'], ja: ['安定剤'], zh: ['稳定剂', '穩定劑'], id: ['penstabil'], ms: ['penstabil'], vi: ['chất ổn định'], th: ['สารทำให้คงตัว', 'สารคงตัว'], ar: ['مثبت', 'مثبتات'], tr: ['stabilizör'], ru: ['стабилизатор', 'стабилизаторы'] },
+  'en:thickener': { en: ['thickeners', 'thickening agent'], ko: ['증점제', '증점안정제'], ja: ['増粘剤', '増粘多糖類', '糊料'], zh: ['增稠剂', '增稠劑'], id: ['pengental'], ms: ['pemekat'], vi: ['chất làm dày'], th: ['สารให้ความข้นเหนียว'], ar: ['مكثف', 'مادة مكثفة'], tr: ['kıvam arttırıcı', 'kıvam artırıcı'], ru: ['загуститель', 'загустители'] },
+  'en:gelling-agent': { en: ['gelling agents'], ko: ['겔화제'], ja: ['ゲル化剤'], zh: ['凝胶剂', '胶凝剂'], tr: ['jelleştirici'], ru: ['желирующий агент', 'гелеобразователь'] },
+  'en:preservative': { en: ['preservatives'], ko: ['보존료', '합성보존료'], ja: ['保存料'], zh: ['防腐剂', '防腐劑'], id: ['pengawet'], ms: ['pengawet'], vi: ['chất bảo quản'], th: ['วัตถุกันเสีย'], ar: ['مادة حافظة', 'مواد حافظة'], tr: ['koruyucu'], ru: ['консервант', 'консерванты'] },
+  'en:sweetener': { en: ['sweeteners', 'artificial sweetener', 'artificial sweeteners'], ko: ['감미료', '합성감미료'], ja: ['甘味料'], zh: ['甜味剂', '甜味劑'], id: ['pemanis', 'pemanis buatan'], ms: ['pemanis'], vi: ['chất tạo ngọt'], th: ['สารให้ความหวาน'], ar: ['محلي', 'محليات'], tr: ['tatlandırıcı'], ru: ['подсластитель', 'подсластители'] },
+  'en:acidity-regulator': { en: ['acidity regulators', 'acid regulator', 'acidity regulator', 'acidulant', 'acidulants'], ko: ['산도조절제', '산미료'], ja: ['酸味料', 'ph調整剤'], zh: ['酸度调节剂', '酸度調節劑', '酸味剂'], id: ['pengatur keasaman'], ms: ['pengawal asid', 'pengatur keasidan'], vi: ['chất điều chỉnh độ axit', 'chất điều chỉnh độ acid'], th: ['สารควบคุมความเป็นกรด', 'สารควบคุมความเป็นกรดด่าง'], ar: ['منظم حموضة', 'منظم الحموضة'], tr: ['asitlik düzenleyici'], ru: ['регулятор кислотности', 'регуляторы кислотности'] },
+  'en:raising-agent': { en: ['raising agents', 'leavening agent', 'leavening agents', 'leavening'], ko: ['팽창제', '합성팽창제'], ja: ['膨張剤', '膨脹剤', 'ベーキングパウダー'], zh: ['膨松剂', '膨鬆劑'], id: ['pengembang'], ms: ['penaik', 'agen penaik'], vi: ['chất tạo xốp', 'bột nở'], th: ['สารช่วยให้ฟู', 'ผงฟู'], ar: ['عامل رفع', 'مواد رافعة'], tr: ['kabartıcı', 'kabartıcılar'], ru: ['разрыхлитель', 'разрыхлители'] },
+  'en:antioxidant': { en: ['antioxidants'], ko: ['산화방지제'], ja: ['酸化防止剤'], zh: ['抗氧化剂', '抗氧化劑'], id: ['antioksidan'], ms: ['antioksida', 'antioksidan'], vi: ['chất chống oxy hóa'], th: ['สารกันหืน'], ar: ['مضاد أكسدة', 'مضاد للأكسدة'], tr: ['antioksidan'], ru: ['антиокислитель', 'антиокислители'] },
+  'en:flavour-enhancer': { en: ['flavour enhancers', 'flavor enhancers', 'flavor enhancer'], ko: ['향미증진제', '조미료'], ja: ['調味料'], zh: ['增味剂', '增味劑', '鲜味剂'], id: ['penguat rasa'], ms: ['penambah perisa'], vi: ['chất điều vị'], th: ['วัตถุปรุงแต่งรสอาหาร'], ar: ['محسن نكهة', 'معزز نكهة'], tr: ['aroma arttırıcı'], ru: ['усилитель вкуса', 'усилитель вкуса и аромата'] },
+};
+
 /** Wrong or misleading synonyms in the food dictionary. */
 export const DROP_NAMES = [
-  ['en', 'spirit'], ['sv', 'rom'], ['en', 'vegetable glycerine'], ['en', 'base'], ['en', 'alkali'], ['en', 'buffer'], ['en', 'filler'], ['en', 'tartness'],
+  ['en', 'spirit'], ['sv', 'rom'], ['en', 'vegetable glycerine'], ['*', 'base'], ['*', 'alkali'], ['*', 'buffer'], ['*', 'filler'], ['*', 'tartness'], ['*', 'binder'], ['*', 'coating'], ['*', 'filling'],
 ];
 
 /** Label words that only name the kind of additive, by dictionary class. */

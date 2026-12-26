@@ -9,7 +9,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { normalize } from '../app/js/words.js';
 import { sourcesIn } from '../app/js/sources.js';
-import { CLASSES, DROP_NAMES, E_OVERRIDES, EXTRA_ITEMS, EXTRA_NAMES, FAMILIES, GROUPS, OVERRIDES, SAME_AS } from './rules.mjs';
+import { CLASSES, CLASS_NAMES, DROP_NAMES, E_OVERRIDES, EXTRA_ITEMS, EXTRA_NAMES, FAMILIES, GROUPS, OVERRIDES, SAME_AS } from './rules.mjs';
 
 const root = new URL('../', import.meta.url);
 const review = process.argv.includes('--review');
@@ -140,7 +140,7 @@ function addName(lang, raw, id, byHand = false) {
   if (!PACK_LANGUAGES.has(lang) && GROUPS[items[indexOf.get(id)][2]].status === 'ok') return;
   const phrase = normalize(raw);
   const key = `${lang}\n${phrase}`;
-  if (!phrase || dropped.has(key) || /^\d+$/.test(phrase) || phrase.length > 60) return;
+  if (!phrase || dropped.has(key) || dropped.has(`*\n${phrase}`) || /^\d+$/.test(phrase) || phrase.length > 60) return;
   if (phrase.length < 2 && !/\p{Script=Han}/u.test(phrase) && !byHand) return;
   if (curated.has(key) && !byHand) return;
   names[lang] ??= {};
@@ -187,7 +187,7 @@ for (const [source, isAdditive] of [[foods, false], [additives, true], [classes,
   }
 }
 for (const [id, , , byLang] of EXTRA_ITEMS) for (const [lang, list] of Object.entries(byLang)) for (const name of list) addName(lang, name, id, true);
-for (const [id, byLang] of Object.entries(EXTRA_NAMES)) {
+for (const [id, byLang] of [...Object.entries(EXTRA_NAMES), ...Object.entries(CLASS_NAMES)]) {
   if (!indexOf.has(id)) throw new Error(`EXTRA_NAMES has ${id}, which is not in the list`);
   for (const [lang, list] of Object.entries(byLang)) for (const name of list) addName(lang, name, id, true);
 }

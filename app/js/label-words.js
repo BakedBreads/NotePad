@@ -1,0 +1,91 @@
+// Words on food packs that are not ingredients.
+import { normalize } from './words.js';
+
+const words = (text) => text.trim().split(/\s+/);
+
+// Words that describe an ingredient without changing what it is. A word that
+// could hide something ("sauce", "extract", "fermented") does not belong here.
+export const FILLERS = new Set([
+  // English
+  ...words(`and or with without from of in the a an as for to by on at per plus contains containing contain content including include includes incl added
+    adds other others natural naturally organic bio fresh freshly dried dry dehydrated powder powdered powders ground whole wholegrain refined unrefined raw
+    roasted toasted baked cooked precooked boiled steamed blanched smoked salted unsalted lightly sweetened unsweetened concentrated concentrate
+    reconstituted rehydrated pasteurised pasteurized homogenised homogenized sterilised sterilized uht frozen chopped diced sliced crushed grated shredded
+    pieces piece chunks bits flakes flaked granules granulated crystals crystalline kernels kernel pure premium quality selected extra virgin cold pressed
+    partially partly fully fractionated modified enriched fortified reduced low high light non gmo certified sustainable fairtrade fair trade rainforest
+    alliance rspo origin eu uk usa product products ingredient ingredients less than more minimum min maximum max approx approximately total solids food
+    grade edible variable varying proportion proportions one following may be used either both based made using filling topping coating base ready use
+    first second quality free range cage barn farmed wild caught hand picked sun ripened ripe unripe red green yellow white black brown dark light golden
+    pink purple blue orange large small medium fine finely coarse coarsely thick thin soft hard semi skimmed full half part parts mixed mix assorted
+    traditional authentic original classic real genuine finest best choice classified class type style variety varieties local imported
+    percent percentage pct weight w wt vol g kg mg ml l oz lb iu vitamin vitamins mineral minerals source this that is are it its contains
+    inside outside also not all any each which where agent agents additive additives colour color coloured colored alkali processed treated
+    stabilised stabilized instant quick double single triple concentrated drops chips nibs shell shells skin peel peeled seedless pitted stoned
+    unbleached bleached pregelatinized pregelatinised hydrolysed hydrolyzed deodorised deodorized winterized micronized agglomerated spray`),
+  // Countries that follow an ingredient in brackets
+  ...words(`australia australian brazil brazilian canada canadian china chinese france french germany german india indian indonesia indonesian ireland irish
+    italy italian japan japanese korea korean malaysia malaysian mexico mexican netherlands dutch norway norwegian poland polish portugal portuguese
+    scotland scottish singapore spain spanish sweden swedish thailand thai turkey's ukraine vietnam vietnamese zealand new america american england english
+    britain british european europe asia asian africa african ghana ivory coast ecuador peru chile argentina`),
+  // French
+  ...words(`et ou de du des la le les l d un une a à au aux en avec par sur pour sans poudre concentré concentrée concentrés biologique biologiques bio entier entière
+    entiers frais fraîche séché séchée déshydraté déshydratée déshydratés pasteurisé pasteurisée origine ue contient dont issu issus issue agriculture équitable moulu moulue grillé
+    grillée broyé râpé fumé fumée fumés écrémé demi naturel naturelle naturels réhydraté raffiné teneur minimum total france non hydrogéné hydrogénée partiellement totalement blanc
+    blanche rouge noir noire vert jaune guérande qualité supérieure ingrédients morceaux`),
+  // German
+  ...words(`und oder aus mit von vom zum in im der die das den dem des ein eine einer einem pulver konzentrat getrocknet getrocknete getrockneter getrocknetes gemahlen gemahlene geröstet
+    geröstete gerösteter frisch frische frischer frisches bio ganze ganz ganzes gehärtet gehärtetes teilweise raffiniert raffiniertes entölt entrahmt fettarm natürlich natürliches natürliche
+    herkunft enthält mindestens gesamt stark schwach geräuchert geräucherte unter verwendung aus kontrolliert biologischem anbau eu nicht hell dunkel fein grob ungehärtet
+    pasteurisiert`),
+  // Spanish and Portuguese
+  ...words(`y o u e de del la el los las en con por para polvo concentrado concentrada ecológico ecológica orgánico orgánica fresco fresca contiene origen natural naturales entero entera
+    pasteurizado pasteurizada deshidratado deshidratada refinado refinada parcialmente hidrogenado hidrogenada mínimo cocido cocida ahumado ahumada molido molida desnatada desnatado semi blanco blanca
+    do da dos das em com pó origem contém integral moído moída desidratado desidratada desnatado refinado`),
+  // Italian
+  ...words(`e o ed di del della dello dei delle degli da dal dalla in con per polvere concentrato concentrata biologico biologica fresco fresca contiene origine intero intera pastorizzato
+    pastorizzata disidratato disidratata raffinato naturale naturali minimo cotto cotta affumicato affumicata macinato magro magra scremato scremata ue italia parzialmente bianca bianco gialla giallo`),
+  // Dutch and Nordic
+  ...words(`en of van met uit in op poeder biologisch biologische gedroogd gedroogde gemalen vers verse geheel gedeeltelijk gehard volle magere natuurlijk natuurlijke oorsprong bevat
+    och eller av från med i på pulver ekologisk ekologiskt torkad torkade malen färsk naturlig naturliga innehåller rökt og af fra økologisk tørret tørrede malet frisk naturlig røget
+    ja tai jauhe kuivattu luomu tuore savustettu`),
+  // Polish, Czech, Hungarian, Romanian, Turkish, Russian, Indonesian, Vietnamese
+  ...words(`i lub z ze w na proszek proszku suszony suszona suszone mielony naturalny naturalne wędzony mięso a nebo ze v prášek sušený sušené mletý és vagy por szárított füstölt természetes
+    și sau din cu praf uscat naturale ve veya ile toz tozu doğal kurutulmuş и или из с в порошок сушеный сушёный натуральный молотый dan atau dari dengan bubuk serbuk kering alami asli
+    và hoặc từ bột khô tự nhiên`),
+].map(normalize).filter(Boolean));
+
+// Of those, the ones that mean nothing at all by themselves. Any other filler
+// standing alone ("filling", "coating") is an ingredient we do not know.
+export const NOISE = new Set(words(`and or with without from of in the a an as for to by on at per plus contains containing contain content including include includes incl
+  added adds other others organic bio certified sustainable fairtrade fair trade rainforest alliance rspo origin eu uk usa product products ingredient ingredients less than more minimum
+  min maximum max approx approximately total variable varying proportion proportions one following may be used either both percent percentage pct weight w wt vol g kg mg ml l oz lb iu this that
+  is are it its also not all any each which where non gmo imported local fresh natural quality
+  australia australian brazil brazilian canada canadian china chinese france french germany german india indian indonesia indonesian ireland irish italy italian japan japanese korea korean
+  malaysia malaysian mexico mexican netherlands dutch norway norwegian poland polish portugal portuguese scotland scottish singapore spain spanish sweden swedish thailand thai ukraine vietnam
+  vietnamese zealand new america american england english britain british europe european asia asian africa african ghana ivory coast ecuador peru chile argentina
+  et ou de du des la le les d une à au aux en avec par sur pour origine ue issu issus agriculture biologique biologiques und oder aus mit von vom im der die das den dem ein eine herkunft enthält
+  y o u e del el los las con por para ecológico orgánico origen ed di della dei delle da dal biologico origine ue van met uit och eller av från og af fra ja tai i lub z ze w nebo és vagy și sau din cu
+  ve veya ile и или из с в dan atau dari và hoặc từ`).map(normalize));
+
+// The same for scripts without spaces.
+export const JOINED_NOISE = /[가-힣]{2,6}산|국산|함유|함량|이상|및|[\u30a0-\u30ff\u4e00-\u9fff]{1,8}産|国内製造|製造|遺伝子組換えでない|分別生産流通管理済み|由来|等|含有|进口|国产|添加量|จาก|และ/gu;
+export const JOINED_FILLERS = new RegExp([
+  // Korean
+  '분말', '엑기스', '추출물', '추출액', '추출분말', '농축액', '농축', '퓨레', '페이스트', '혼합', '정제', '볶음', '건조', '냉동', '가공품', '가공', '함유', '함량', '천연', '유기농', '무첨가', '원료', '고형분', '이상',
+  '국내산', '국산', '외국산', '수입산', '[가-힣]{2,6}산', '파우더', '시즈닝', '베이스', '믹스', '조각', '및', '등', '의', '빵',
+  // Japanese
+  'パウダー', 'エキス', 'ペースト', '粉末', '濃縮', '国産', '国内製造', '製造', '[\\u30a0-\\u30ff]{2,8}産', '遺伝子組換えでない', '分別生産流通管理済み', '一部に', 'を含む', '含む', '由来', '乾燥', '加工品', '有機', '天然', '混合', '等', 'の', '色素', '風', '粉',
+  // Chinese
+  '提取物', '浓缩', '濃縮', '粉', '颗粒', '含有', '含', '进口', '国产', '添加量', '食用', '有机', '天然', '干', '制品', '调味', '复合', '精制', '精炼', '的', '和', '及', '或',
+  // Thai
+  'ผง', 'สกัด', 'อบแห้ง', 'จาก', 'และ', 'หรือ',
+].join('|'), 'gu');
+
+// "Ingredients:" in the languages found on packs.
+export const HEADING = /(?:^|[\s.;])(?:ingredients?(?: list)?|ingr[ée]dients?|ingrediant|zutaten(?:verzeichnis)?|ingredienti|ingredientes|ingredi[ëe]nten|ingredienser|ainekset|ainesosat|sk[łl]adniki|slo[žz]en[íi]|zlo[žz]enie|[öo]sszetev[őo]k|ingrediente|sastojci|sestavine|koostis(?:osad)?|sud[ėe]tis|sast[āa]vda[ļl]as|съставки|състав|состав|склад|συστατικ[άα]|i[çc]indekiler|المكونات|مكونات|komposisi|bahan-bahan|bahan|ramuan|th[àa]nh ph[ầa]n|ส่วนประกอบ(?:ที่สำคัญ)?|原材料名?|配料表?|原料|成分|원재료명(?:\s*및\s*함량)?|원재료)\s*[:：]\s*|^\s*(?:원재료명(?:\s*및\s*함량)?|原材料名|配料表?|ingredients?)\s+/iu;
+
+// "Contains 2% or less of:" on American packs introduces more ingredients.
+export const LESS_THAN = /(?:contains?\s+)?(?:less than|up to)\s+\d+(?:\.\d+)?\s*%\s*(?:or less\s*)?(?:of)?(?:\s+(?:each|one or more))?(?:\s+of)?(?:\s+the following)?\s*:?|contains?\s+\d+(?:\.\d+)?\s*%\s*or less\s*(?:of)?(?:\s+the following)?\s*:?/gi;
+
+// Allergy, storage and address text that follows the list.
+export const NOT_INGREDIENTS = /(?:^|[.;,\n•\s])\s*(?:may (?:also )?contain|contains\s*:|allerg(?:y|en|ens|ie|ène|eni|enos)\b|for allergens|store in|storage|keep (?:cool|refrigerated|frozen|in)|best before|use by|nutrition|net (?:weight|wt)|manufactured|made in a|produced (?:in|by|on)|packed (?:in|by)|distributed by|imported by|suitable for|peut contenir|traces? (?:de|éventuelles|possibles)|à conserver|kann (?:spuren|enthalten)|enthält\s*:|puede contener|può contenere|pode conter|kan (?:sporen|spår|spor)|může obsahovat|może zawierać|içerebilir|mungkin mengandung|có thể chứa|이 제품은|본 제품은|알레르기|本製品|本品|致敏|过敏原|過敏原)/iu;

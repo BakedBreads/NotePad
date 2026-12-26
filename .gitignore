@@ -1,0 +1,6 @@
+.superpowers/
+node_modules/
+.cache/
+*.log
+.DS_Store
+.vercel/

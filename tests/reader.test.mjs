@@ -71,3 +71,16 @@ test('fetching ahead never disturbs anyone', async () => {
   await createReader({ start }).fetch(['korean']);
   assert.deepEqual(made[0].jobs[0].fetchOnly, ['korean']);
 });
+
+test('fetching ahead for a long time does not end a photo that came later', async () => {
+  // The worker only talks about the newest job, so the older one hears nothing of its own.
+  const { start, made } = pretend((job, say) => {
+    if (job.fetchOnly) return;
+    for (let i = 1; i <= 8; i += 1) setTimeout(() => say({ step: 'download', part: i / 10 }), i * 15);
+    setTimeout(() => say({ done: true, page }), 135);
+  });
+  const reader = createReader({ start, threads: 2, patience: 50 });
+  reader.fetch(['cjk']);
+  assert.equal(await reader.read(photo()), page);
+  assert.deepEqual([made.length, made[0].ended], [1, false]);
+});

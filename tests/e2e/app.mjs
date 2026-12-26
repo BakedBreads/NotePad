@@ -20,16 +20,26 @@ if (shots) mkdirSync(shots, { recursive: true });
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const headers = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8')).headers[0].headers;
-const server = createServer((request, reply) => {
-  const path = new URL(request.url, 'http://x').pathname;
-  const file = join(root, 'app', path === '/' ? 'index.html' : path);
-  if (!existsSync(file) || statSync(file).isDirectory()) { reply.writeHead(404).end(); return; }
-  for (const { key, value } of headers) reply.setHeader(key, value);
-  reply.setHeader('Content-Type', TYPES[extname(file)] ?? 'application/octet-stream');
-  reply.end(readFileSync(file));
-});
-await new Promise((resolve) => { server.listen(0, '127.0.0.1', resolve); });
-const site = `http://127.0.0.1:${server.address().port}/`;
+const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+/** `hits` collects what was asked for. With `slow`, big files take about that many ms. */
+const serve = async ({ hits = [], slow = 0 } = {}) => {
+  const server = createServer(async (request, reply) => {
+    const path = new URL(request.url, 'http://x').pathname;
+    const file = join(root, 'app', path === '/' ? 'index.html' : path);
+    if (!existsSync(file) || statSync(file).isDirectory()) { reply.writeHead(404).end(); return; }
+    for (const { key, value } of headers) reply.setHeader(key, value);
+    reply.setHeader('Content-Type', TYPES[extname(file)] ?? 'application/octet-stream');
+    hits.push(path);
+    const bytes = readFileSync(file);
+    if (slow && /\/reader\/|\/onnx\/.*wasm$/.test(path)) {
+      for (let i = 0; i < 10; i += 1) { reply.write(bytes.subarray(Math.floor(bytes.length * i / 10), Math.floor(bytes.length * (i + 1) / 10))); await pause(slow / 10); }
+      reply.end();
+    } else reply.end(bytes);
+  });
+  await new Promise((resolve) => { server.listen(0, '127.0.0.1', resolve); });
+  return { address: `http://127.0.0.1:${server.address().port}/`, close: () => server.close() };
+};
+const server = await serve();
 
 // --- fake replies ----------------------------------------------------------------------
 
@@ -51,7 +61,7 @@ function browserWith(video) {
 const queue = [];
 const results = new Map();
 const test = (name, setup, run) => { if (!only || name.includes(only)) queue.push(() => runTest(name, setup, run)); };
-async function runTest(name, { video = 'blank.mjpeg', codes = false, size = { width: 390, height: 844 }, camera = true, food, google, router, reduced = false, offline = false, locale = 'en-GB', zone = 'Europe/London' }, run) {
+async function runTest(name, { video = 'blank.mjpeg', codes = false, size = { width: 390, height: 844 }, camera = true, food, google, router, reduced = false, offline = false, locale = 'en-GB', zone = 'Europe/London', before, early, site = server.address }, run) {
   const browser = await browserWith(video);
   const context = await browser.newContext({ locale, timezoneId: zone, viewport: size, isMobile: true, hasTouch: true, deviceScaleFactor: shots ? 2 : 1, serviceWorkers: offline ? 'allow' : 'block', reducedMotion: reduced ? 'reduce' : 'no-preference', permissions: camera ? ['camera'] : [] });
   const page = await context.newPage();
@@ -72,8 +82,9 @@ async function runTest(name, { video = 'blank.mjpeg', codes = false, size = { wi
   if (!camera) await page.addInitScript(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('no', 'NotAllowedError')); });
   if (codes) await page.addInitScript(() => localStorage.setItem('halal.settings', JSON.stringify({ googleCode: 'g-code', routerCode: 'o-code' })));
   const shot = async (label2) => { if (shots) { await page.waitForTimeout(700); await page.screenshot({ path: join(shots, `${label2}.png`) }); } };
+  await before?.(page);
   try {
-    await page.goto(site);
+    if (early) { await page.goto(site, { waitUntil: 'commit' }); await early(page); } else await page.goto(site);
     await run({ page, asked, shot });
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(wide <= 0, `the page is ${wide}px too wide`);
@@ -160,6 +171,62 @@ test('a barcode nobody knows leads to the photo', { video: 'barcode.mjpeg', food
   await shown(button(page, 'Photo of the ingredients'));
   await shot('not-found');
 });
+
+/** A phone with its own barcode reader. `detect` is what that reader does with a picture. */
+const ownReader = (detect) => (page) => page.addInitScript(`globalThis.BarcodeDetector = class { static async getSupportedFormats() { return ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'qr_code']; } async detect(picture) { ${detect} } };`);
+const fetchesOf = (page, part) => { const found = []; page.on('request', (request) => { if (request.url().includes(part)) found.push(request.url()); }); return found; };
+
+let scannerFiles;
+test('a phone with its own barcode reader downloads no other', { before: async (page) => { scannerFiles = fetchesOf(page, '/zxing/'); await ownReader(`return picture.width > 100 ? [{ rawValue: '4001686301265', format: 'ean_13' }] : [];`)(page); }, food: { status: 200, body: saved('off-4001686301265.json') } }, async ({ page, asked }) => {
+  await shown(answerOf(page).filter({ hasText: /^(?:Halal|Doubtful|Haram)$/ }));
+  assert.match(asked.food[0], /4001686301265/);
+  assert.deepEqual(scannerFiles, []);
+});
+
+test('a phone whose own barcode reader does not work gets the other one', { video: 'barcode.mjpeg', before: ownReader(`throw new DOMException('Barcode detection service unavailable.', 'NotSupportedError');`), food: { status: 200, body: saved('off-4001686301265.json') } }, async ({ page, asked }) => {
+  await shown(answerOf(page).filter({ hasText: /^(?:Halal|Doubtful|Haram)$/ }));
+  assert.match(asked.food[0], /4001686301265/);
+});
+
+test('a phone whose own barcode reader stops working goes on with the other one', { video: 'barcode.mjpeg', before: ownReader(`if (picture.width > 100) throw new DOMException('gone', 'InvalidStateError'); return [];`), food: { status: 200, body: saved('off-4001686301265.json') } }, async ({ page, asked }) => {
+  await shown(answerOf(page).filter({ hasText: /^(?:Halal|Doubtful|Haram)$/ }), 12000);
+  assert.match(asked.food[0], /4001686301265/);
+});
+
+let listBroken = true;
+test('an ingredient list that did not arrive is fetched again, and says so', { before: (page) => page.route('**/data/ingredients.json', (route) => (listBroken ? route.abort('connectionreset') : route.continue())) }, async ({ page }) => {
+  await button(page, 'Type it in').click();
+  await page.getByRole('textbox').fill('sugar, lard');
+  await button(page, 'Check').click();
+  await shown(page.getByText('Getting the ingredient list'));
+  listBroken = false;
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }), 15000);
+});
+
+test('something is on the screen before the app has arrived', { before: (page) => page.route('**/js/*.js', async (route) => { await new Promise((resolve) => { setTimeout(resolve, 1500); }); await route.continue(); }), early: async (page) => { await shown(page.getByText('Getting the app ready')); } }, async ({ page }) => {
+  await shown(page.getByText('Point the camera at a barcode'));
+  assert.equal(await page.getByText('Getting the app ready').count(), 0);
+});
+
+const hits = [];
+const slowServer = await serve({ hits, slow: 1200 });
+test('a photo taken while the reader is still arriving does not fetch it twice', { offline: true, site: slowServer.address }, async ({ page }) => {
+  const big = () => hits.filter((path) => /\.onnx$|\/onnx\/.*wasm$/.test(path));
+  for (let i = 0; i < 150 && !big().length; i += 1) await pause(100);
+  assert.ok(big().length > 0, 'it is fetched ahead');
+  await givePhoto(page, await photoOf('Ingredients: sugar, wheat flour, lard, salt.'));
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }), READING);
+  assert.deepEqual(big().sort(), [...new Set(big())].sort());
+});
+
+for (const [what, file] of [['program', '/zxing/reader/index.js'], ['engine', 'zxing_reader.wasm']]) {
+  let broken = true;
+  test(`a scanner whose ${what} did not arrive says so and tries again by itself`, { video: 'barcode.mjpeg', before: (page) => page.route((url) => url.href.includes(file), (route) => (broken ? route.abort('connectionreset') : route.continue())), food: { status: 200, body: saved('off-4001686301265.json') } }, async ({ page }) => {
+    await shown(page.getByText('The scanner is not here yet. Trying again.'));
+    broken = false;
+    await shown(answerOf(page).filter({ hasText: /^(?:Halal|Doubtful|Haram)$/ }), 15000);
+  });
+}
 
 test('a Chinese barcode leads straight to a photo of 配料', { food: { status: 404, body: saved('off-unknown.json') } }, async ({ page, asked, shot }) => {
   await button(page, 'Type it in').click();
@@ -465,5 +532,5 @@ for (const [name, [ok, why]] of results) console.log(`${ok ? 'ok    ' : 'FAILED'
 const failed = [...results.values()].filter(([ok]) => !ok).length;
 console.log(`\n${results.size - failed} of ${results.size} app tests passed`);
 await Promise.all(Object.values(browsers).map(async (browser) => (await browser).close()));
-server.close();
+for (const each of [server, slowServer]) each.close();
 process.exit(failed ? 1 : 0);

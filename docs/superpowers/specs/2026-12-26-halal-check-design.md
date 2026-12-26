@@ -2,6 +2,12 @@
 
 Approved in chat on 26 December 2026.
 
+**Changed the same day, after the first try on a phone.** The app should need no
+setup and should also work where Google and `vercel.app` cannot be reached. So
+photos are now read by an AI on the phone itself (PaddleOCR), with no code and no
+account. The two AI codes became optional and only help with ingredients the
+list does not know. Where the text below says otherwise, this note wins.
+
 ## What it is for
 
 A phone app for one person standing in a shop, holding a product they can't
@@ -45,8 +51,8 @@ read, who wants an answer they can trust: halal, doubtful or haram, and why.
 | Job | Done by | Free limit |
 |---|---|---|
 | Barcode to product | Open Food Facts | no code needed |
-| Read and translate a label photo | Gemini | set by Google, shown in AI Studio |
-| Second opinion on unknown ingredients | GLM-5.3 through OpenRouter | 50 a day |
+| Read a label photo | PaddleOCR on the phone (Gemini if there is a Google code) | unlimited |
+| Opinions on unknown ingredients | Gemini and GLM-5.3, only with codes | set by Google; 50 a day |
 | Final say | Fixed ingredient list in the app | unlimited |
 
 DeepSeek was asked for as an option. It has no free plan of its own, so GLM-5.3

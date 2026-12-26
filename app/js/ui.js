@@ -44,6 +44,7 @@ export function scanScreen({ onPhoto, onGallery, onType, onHistory, onSettings, 
     loading: 'Getting the scanner ready',
     looking: 'Point the camera at a barcode',
     stuck: 'Hold the phone a hand\u2019s length away, or tap \u201cType it in\u201d and enter the number',
+    waiting: 'The scanner is not here yet. Trying again.',
     broken: 'The scanner could not be loaded. A photo of the ingredients works too.',
   };
   return {
@@ -63,6 +64,7 @@ export function scanScreen({ onPhoto, onGallery, onType, onHistory, onSettings, 
 // --- Working -----------------------------------------------------------------------------
 
 const STEPS = {
+  first: () => 'Getting the ingredient list',
   lookup: () => 'Finding the product',
   download: () => 'Getting the photo reader ready',
   read: () => 'Reading the label',
@@ -89,7 +91,7 @@ export function workingScreen({ photo, code, onCancel }) {
       const part = name === 'download' ? done : name === 'read' && total ? done / total : undefined;
       line.hidden = part === undefined;
       if (part !== undefined) line.value = part;
-      more.textContent = name === 'download' ? 'This happens only once. After that, photos work without internet too.' : '';
+      more.textContent = { first: 'This happens only once. After that, the list is on your phone.', download: 'This happens only once. After that, photos work without internet too.' }[name] ?? '';
     },
   };
 }

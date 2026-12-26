@@ -1,22 +1,31 @@
 // The live camera and the barcode reader. Phones that have a reader built in use
 // that one. The others, such as iPhones, get zxing, compiled to WebAssembly.
+import { download } from './download.js';
+
 const FORMATS = ['EAN13', 'EAN8', 'UPCA', 'UPCE'];
+const PARTS = ['reader/index.js', 'share.js', 'zxing_reader.wasm'].map((file) => new URL(`../vendor/zxing/${file}`, import.meta.url).href);
 let reader;
+let ownWorks = true; // until the phone's own reader fails
+let troubled = () => {}; // hears that a download failed and is tried again
 
 /** The phone's own reader, when it knows the codes on food. */
 async function builtIn() {
-  if (!('BarcodeDetector' in globalThis) || !(await BarcodeDetector.getSupportedFormats()).includes('ean_13')) return undefined;
+  if (!ownWorks || !('BarcodeDetector' in globalThis) || !(await BarcodeDetector.getSupportedFormats()).includes('ean_13')) return undefined;
   const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] });
   await detector.detect(new ImageData(8, 8)); // some phones only say here that a part is missing
   return async (picture) => (await detector.detect(picture)).map(({ rawValue, format }) => ({ text: rawValue, format: format.replace('_', '-') }));
 }
 
+/** zxing. All of it is here before it starts, because browsers may remember a program that did not arrive. */
+async function zxing() {
+  const [, , engine] = await Promise.all(PARTS.map((part) => download(part, { onTrouble: () => troubled() })));
+  const { prepareZXingModule, readBarcodes } = await import(PARTS[0]);
+  await prepareZXingModule({ overrides: { wasmBinary: engine.buffer }, fireImmediately: true });
+  return readBarcodes;
+}
+
 function loadReader() {
-  reader ??= builtIn().catch(() => undefined).then((own) => own ?? import('../vendor/zxing/reader/index.js').then(async ({ prepareZXingModule, readBarcodes }) => {
-    await prepareZXingModule({ overrides: { locateFile: () => new URL('../vendor/zxing/zxing_reader.wasm', import.meta.url).href }, fireImmediately: true });
-    return readBarcodes;
-  }));
-  reader.catch(() => { reader = undefined; }); // a lost connection may be back next time
+  reader ??= builtIn().catch(() => undefined).then((own) => own ?? zxing());
   return reader;
 }
 
@@ -31,7 +40,8 @@ function fullCode(text, format) {
 
 /**
  * `skip` is the code just checked. It is ignored until it has left the picture.
- * `onState` hears "loading", "looking" and, when nothing is found for a while, "stuck".
+ * `onState` hears "loading", "waiting" when a download has to be tried again, "looking",
+ * "stuck" when nothing is found for a while, and "broken" when there is no hope.
  */
 export function createScanner(video, onCode, skip = '', onState = () => {}) {
   const canvas = document.createElement('canvas');
@@ -55,10 +65,27 @@ export function createScanner(video, onCode, skip = '', onState = () => {}) {
     return context.getImageData(0, 0, canvas.width, canvas.height);
   }
 
-  const pause = () => new Promise((resolve) => { setTimeout(resolve, 90); });
+  const pause = (ms = 90) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
+  /** Looks until a code is found or the camera is closed. */
   async function look(turn) {
+    for (let tries = 1; running === turn; tries += 1) {
+      try {
+        await watch(turn);
+        return;
+      } catch { // a reader that stops working gets replaced
+        reader = undefined;
+        ownWorks = false;
+        if (tries === 3 && running === turn) onState('broken');
+        if (tries === 3) return;
+        await pause(300);
+      }
+    }
+  }
+
+  async function watch(turn) {
     onState('loading');
+    troubled = () => { if (running === turn) onState('waiting'); };
     const readBarcodes = await loadReader();
     if (running !== turn) return;
     onState('looking');
@@ -109,7 +136,7 @@ export function createScanner(video, onCode, skip = '', onState = () => {}) {
     const [track] = stream.getVideoTracks();
     const { zoom } = track?.getCapabilities?.() ?? {};
     track?.applyConstraints({ advanced: [{ focusMode: 'continuous', ...(zoom?.max >= 1.8 && zoom.min <= 1.8 ? { zoom: 1.8 } : {}) }] }).catch(() => {});
-    look(turn).catch(() => { if (running === turn) onState('broken'); });
+    look(turn);
   }
 
   return { start, stop, get on() { return stream !== null; } };

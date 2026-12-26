@@ -29,8 +29,8 @@ export function createReader({ start, threads = 1, patience = PATIENCE }) {
       const fail = (event) => { event?.preventDefault?.(); if (worker === mine) stop(); end(reject, new Error(event?.message || 'the reader stopped')); };
       const wait = () => { clearTimeout(timer); timer = setTimeout(fail, patience, { message: 'the reader is stuck' }); };
       const hear = ({ data }) => {
+        wait(); // news about another job is a sign of life too
         if (data.id !== id) return;
-        wait();
         if (data.error) end(reject, new Error(data.error));
         else if (data.done === true) end(resolve, data.page);
         else onStep(data);

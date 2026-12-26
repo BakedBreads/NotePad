@@ -4,6 +4,7 @@ import { askGemini, askGlm, readLabel, testGemini, testOpenRouter, whoseCode } f
 import { reveal } from './bars.js';
 import { checkBarcode, checkPhotos, checkText } from './check.js';
 import { h } from './dom.js';
+import { download } from './download.js';
 import { createEngine } from './engine.js';
 import { preparePhoto } from './photo.js';
 import { lookup } from './products.js';
@@ -32,12 +33,13 @@ const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platfor
 const installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
 let engine;
-const ready = fetch('data/ingredients.json').then((reply) => reply.json()).then((data) => {
+const ready = download('data/ingredients.json').then((bytes) => {
+  const data = JSON.parse(new TextDecoder().decode(bytes));
   engine = createEngine(data);
   return data.items.length;
 });
 let known = 0;
-ready.then((count) => { known = count; });
+ready.then((count) => { known = count; }).catch(() => {});
 
 const likely = () => likelyAlphabets({ languages: navigator.languages, zone: Intl.DateTimeFormat().resolvedOptions().timeZone, last: store.settings().letters });
 const reader = createReader({
@@ -141,6 +143,7 @@ async function run(check, about, extra = {}) {
   const screen = ui.workingScreen({ ...about, onCancel: close });
   open(screen);
   try {
+    if (!engine) screen.step('first');
     await ready;
     const result = await check({
       engine, settings: store.settings(), ai: { readLabel, askGemini, askGlm }, products: { lookup },
@@ -230,4 +233,4 @@ ready.then(async () => {
   if (!navigator.connection?.saveData) reader.fetch(likely());
 }).catch(() => {});
 // Keeping the app on the phone can wait until it runs, so both do not fight over a slow line.
-if ('serviceWorker' in navigator) ready.finally(() => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if ('serviceWorker' in navigator) ready.catch(() => {}).then(() => navigator.serviceWorker.register('sw.js')).catch(() => {});

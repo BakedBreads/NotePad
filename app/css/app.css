@@ -143,6 +143,9 @@ button { cursor: pointer; touch-action: manipulation; }
 .working progress::-webkit-progress-value { background: var(--text); transition: width 0.2s; }
 .working progress::-moz-progress-bar { background: var(--text); }
 .more { min-height: 1.45em; color: var(--soft); }
+/* On the first screen, for when the app is still not here after a while. */
+.late { visibility: hidden; animation: turn-up 0s 20s forwards; }
+@keyframes turn-up { to { visibility: visible; } }
 .working .button { margin-top: auto; }
 
 /* --- Result ---------------------------------------------------------------------------------- */
@@ -263,4 +266,5 @@ textarea { min-height: 150px; font-size: 19px; line-height: 1.4; resize: vertica
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .bars i { transform: scaleY(calc(0.35 + var(--w) * 0.14)); }
+  .late { animation: turn-up 0s 20s forwards !important; }
 }

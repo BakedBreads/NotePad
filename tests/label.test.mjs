@@ -87,6 +87,23 @@ test('addresses, advice and tables around the list are left out', () => {
   for (const rows of harmless) { const label = read(page(block(rows))); assert.equal(answer(label), 'halal', `${rows[0]} → ${JSON.stringify(label.findings.filter((found) => !['ok', 'note'].includes(found.status)).map((found) => found.original))}`); }
 });
 
+test('advice words inside a list do not cut it off', () => {
+  // A real muesli: the cheese came after "glutenfrei" and was lost.
+  const cut = {
+    'Zutaten: Haferflocken glutenfrei* (71g**), Emmentaler* (21g**), Sonnenblumenöl* (7g**), Leinsaat*, Meersalz.': 'doubtful',
+    'Ingredients: oats (gluten free), sugar, gelatine, salt.': 'doubtful',
+    'Ingredients: tomatoes, no added sugar, water, cheese, salt.': 'doubtful',
+    'Ingrédients : farine sans gluten, sucre, sel, gélatine, huile.': 'doubtful',
+    'Ingredients: beans, water, suitable for vegans, sugar, salt, whey, starch.': 'doubtful',
+    'Ingredientes: agua, conservar, azúcar, sal, gelatina, harina.': 'doubtful',
+    '配料：小麦粉、贮存、白砂糖、明胶、食用盐、水。': 'doubtful',
+    'Ingredients: oats, wheat, preparation, cheese.': 'doubtful',
+    'Zutaten: Mehl, Salz, Zubereitung, Speck.': 'haram',
+  };
+  for (const [text, want] of Object.entries(cut)) assert.equal(answer(read(page([line(text, 60, 100, { w: 800 })]))), want, text);
+  for (const text of ['Ingredients: oats, salt. Nutrition facts per 100 g: energy 1472 kJ, fat, saturates, carbohydrate, sugars, protein, salt', 'Ingredients: oats, salt. Typical values: fat 3 g, carbohydrate 70 g, sugars 1 g, protein 8 g, salt 0 g']) assert.equal(answer(read(page([line(text, 60, 100, { w: 800 })]))), 'halal', text);
+});
+
 test('an ingredient after a full stop still counts', () => {
   assert.equal(answer(read(page(block(['Ingredients: sugar, wheat flour, salt. Lard, milk.'])))), 'haram');
   assert.equal(answer(read(page(block(['Ingredients: sugar, wheat flour. Zyxamine.'])))), 'doubtful');

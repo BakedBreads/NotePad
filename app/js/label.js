@@ -1,7 +1,7 @@
 // From the loose lines of text a camera finds on a pack to its ingredient list.
 // Everything around the list is left out: slogans, tables, advice, addresses.
 import { fold, hasNoSpaces, normalize } from './words.js';
-import { AFTER_LIST, HEADING_WORDS, HEADINGS_ELSEWHERE, NOT_A_HEADING } from './label-words.js';
+import { AFTER_LIST, HEADING_WORDS, HEADINGS_ELSEWHERE, NOT_A_HEADING, NUTRITION } from './label-words.js';
 
 const UNREADABLE = 0.6; // below this the letters are mostly guesses
 const FROM_RIGHT = /[\u0590-\u08ff\ufb1d-\ufefc]/; // Arabic and Hebrew
@@ -155,14 +155,19 @@ function sentences(text) {
 function judgeList(text, engine) {
   const lang = engine.guessLanguage(text);
   let isOver = false; // advice has started, so a stray word is no ingredient any more
-  const parts = sentences(text).map((part, i) => {
-    // Advice is only searched for pork and alcohol. Allergy notes are the checker's own work.
-    const findings = part.aside ? [engine.judgeWarning(part.text, lang)].filter(Boolean) : engine.judgeText(part.text, lang, { photo: true });
+  const parts = sentences(text).map((found, i) => {
+    let findings = engine.judgeText(found.text, lang, { photo: true });
+    // "Oats, gluten free, cheese, salt": a word of advice in the middle does not end the list.
     const known = findings.filter(isKnown).length;
+    const isSameSentence = i > 0 && !/[.。!?]\s*$/.test(text.slice(0, found.from));
+    const goesOn = found.aside && !NUTRITION.test(found.text) && ((known > 2 && known * 2 >= findings.length) || (isSameSentence && findings.some((one) => RISKY.has(one.status) && !one.isGuess)));
+    const part = { ...found, aside: found.aside && !goesOn };
+    // Advice is only searched for pork and alcohol. Allergy notes are the checker's own work.
+    if (part.aside) findings = [engine.judgeWarning(part.text, lang)].filter(Boolean);
     const risky = findings.some((found) => RISKY.has(found.status) && (i === 0 || !found.isGuess));
     isOver ||= part.aside;
     const short = !isOver && findings.length < 3 && findings.every((found) => normalize(found.original).split(' ').length < 4 && !/[\d@/&]/.test(found.original));
-    return { ...part, findings, keep: findings.length > 0 && (risky || (!part.aside && (i === 0 || known * 2 >= findings.length || short))) };
+    return { ...part, findings, keep: findings.length > 0 && (risky || (!part.aside && (i === 0 || findings.filter(isKnown).length * 2 >= findings.length || short))) };
   });
   const used = parts.filter((part) => part.keep);
   const listed = used.filter((part) => !part.aside);

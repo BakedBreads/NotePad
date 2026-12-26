@@ -1,0 +1,227 @@
+// Builds app/data/ingredients.json, the fixed list the app checks first.
+//
+//   Singapore's official additive list (tools/muis-2016.json)
+// + the Open Food Facts dictionary: names in many languages, family trees and
+//   vegan/vegetarian flags (downloaded once into .cache/)
+// + our rules (tools/rules.mjs)
+//
+// Run: npm run data        Add --review to print what needs a human look.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { normalize } from '../app/js/words.js';
+import { sourcesIn } from '../app/js/sources.js';
+import { CLASSES, DROP_NAMES, E_OVERRIDES, EXTRA_ITEMS, EXTRA_NAMES, FAMILIES, GROUPS, OVERRIDES, SAME_AS } from './rules.mjs';
+
+const root = new URL('../', import.meta.url);
+const review = process.argv.includes('--review');
+const RANK = { haram: 3, doubtful: 2, note: 1, ok: 0 };
+const worse = (a, b) => (RANK[GROUPS[b].status] > RANK[GROUPS[a].status] ? b : a);
+
+async function dictionary(name) {
+  const file = new URL(`.cache/${name}.full.json`, root);
+  if (!existsSync(file)) {
+    mkdirSync(new URL('.cache/', root), { recursive: true });
+    const reply = await fetch(`https://static.openfoodfacts.org/data/taxonomies/${name}.full.json`);
+    if (!reply.ok) throw new Error(`Could not download ${name}: ${reply.status}`);
+    writeFileSync(file, await reply.text());
+  }
+  return JSON.parse(readFileSync(file, 'utf8'));
+}
+
+const [foods, additives, classes] = await Promise.all(['ingredients', 'additives', 'additives_classes'].map(dictionary));
+const official = new Map(JSON.parse(readFileSync(new URL('muis-2016.json', import.meta.url), 'utf8')).additives.map((a) => [a.code, a]));
+const log = { undecided: [], risky: [], conflicts: [] };
+
+// --- Additives -------------------------------------------------------------
+
+const withoutRoman = (code) => code.replace(/(\d+[a-z]?)[ivx]+$/, '$1');
+const baseCodes = (code) => [...new Set([code, withoutRoman(code), code.match(/^\d+/)[0]])];
+const flagOf = (entry) => entry?.vegetarian?.en;
+
+function additiveGroup(code) {
+  const steps = baseCodes(code);
+  for (const step of steps) if (E_OVERRIDES[step]) return E_OVERRIDES[step];
+  const listed = steps.map((step) => official.get(step)).find(Boolean);
+  const flags = steps.map((step) => flagOf(additives[`en:e${step}`]));
+  const flag = ['no', 'maybe', 'yes'].find((answer) => flags.includes(answer)); // the worst answer counts
+  const maybeAnimal = flag === 'maybe' || flag === 'no';
+  if (listed?.doubtful) return maybeAnimal ? 'fat-based' : 'listed';
+  if (maybeAnimal) {
+    if (listed || flag === 'no') log.undecided.push(`E${code} may be animal, needs a rule`);
+    return 'fat-based';
+  }
+  if (listed) return 'made';
+  if (flag === 'yes') return 'additive';
+  return null;
+}
+
+// --- Foods -------------------------------------------------------------------
+
+const parentsOf = (id) => foods[id]?.parents ?? [];
+const codeOf = (id) => /^en:e(\d{3,4}[a-z]?(?:[ivx]+)?)$/.exec(id)?.[1];
+const ownFamily = (id) => FAMILIES[id] ?? (codeOf(id) ? additiveGroup(codeOf(id)) : undefined);
+
+/** The nearest family up each branch, and the worst of the branches. */
+function family(id, seen = new Set()) {
+  if (seen.has(id)) return undefined;
+  seen.add(id);
+  const own = ownFamily(id);
+  if (own) return own;
+  const found = parentsOf(id).map((parent) => family(parent, seen)).filter(Boolean);
+  return found.length ? found.reduce(worse) : undefined;
+}
+
+function flag(id, key, seen = new Set()) {
+  if (seen.has(id)) return undefined;
+  seen.add(id);
+  const own = foods[id]?.[key]?.en;
+  if (own) return own;
+  const found = parentsOf(id).map((parent) => flag(parent, key, seen)).filter(Boolean);
+  return found.includes('no') ? 'no' : found.includes('maybe') ? 'maybe' : found[0];
+}
+
+const SETTLED = { fish: 'fish', egg: 'egg', microbe: 'microbe', plant: 'plant', vegan: 'plant', vegetarian: 'plant', synthetic: 'additive', halal: 'settled' };
+
+/** "Fish gelatine" and "soya lecithin" name a source that settles the doubt. */
+function settle(group, name) {
+  const { fix, status } = GROUPS[group];
+  if (status === 'ok' || !fix.length) return group;
+  const sources = sourcesIn(name);
+  if (sources.has('animal')) return group;
+  const source = Object.keys(SETTLED).find((key) => fix.includes(key) && sources.has(key));
+  if (source) return SETTLED[source];
+  return sources.has('othermeat') && (group === 'porkish' || group === 'mixed-meat') ? 'meat' : group;
+}
+
+const DRINK_FLAVOUR = /\b(arrack|rum|brandy|whisk(e)?y|bourbon whiskey|wine|beer|cognac|amaretto|kirsch|champagne|liqueur|eggnog|mojito|pina colada|gin|vodka|tequila|sherry)\b/;
+
+const RISKY = /\b(pork|porcine|pigs?|swine|lard|bacon|ham|wines?|beers?|rum|whisk(e)?y|brandy|vodka|liqueurs?|sherry|champagne|cognac|sake|mirin|alcohol|gelatine?|beef|chicken|lamb|mutton|veal|turkey|duck|goose|meat|bovine|animal|rennet|tallow|suet|blood|liver)\b/;
+const HARMLESS = /\b(vinegar|vinagre|alcohol free|non alcoholic|(polyvinyl|benzyl) alcohol|fish|cod liver|eggs?|blood orange|microbial|vegetable suet|halal|gooseberry|vegetarian|vegan)\b/;
+
+const labelOf = (id) => foods[id]?.synonyms?.en?.[0] ?? foods[id]?.name?.en ?? Object.values(foods[id]?.name ?? {})[0] ?? id.slice(3).replace(/-/g, ' ');
+
+function classify(id) {
+  if (id in OVERRIDES) return OVERRIDES[id];
+  const name = labelOf(id);
+  let group = family(id);
+  if (group) group = settle(group, name);
+  else if (flag(id, 'vegan') === 'yes') group = 'plant';
+  else if (flag(id, 'vegetarian') === 'yes') group = 'no-meat';
+  else return null;
+  if (group === 'flavouring' && DRINK_FLAVOUR.test(normalize(name))) return 'drink-flavour';
+  if (GROUPS[group].status === 'ok') {
+    const plain = normalize(name);
+    if (RISKY.test(plain) && !HARMLESS.test(plain)) {
+      log.risky.push(`${id} (${group})`);
+      return null;
+    }
+  }
+  return group;
+}
+
+// --- Put it together ---------------------------------------------------------
+
+// Harmless foods are only kept in languages found on food packs. Anything
+// haram, doubtful or noted is kept in every language the dictionary has.
+const PACK_LANGUAGES = new Set(`xx en fr de es it pt nl sv da nb nn no fi is pl cs sk hu ro bg hr sr sl bs mk sq el ru uk be et lv lt
+  ca eu gl tr az kk uz ky ka hy ar fa ur he hi bn ta te ml mr gu pa ne si id ms tl vi th km lo my ja ko zh mn sw`.split(/\s+/));
+
+const items = [];
+const indexOf = new Map();
+const names = {};
+const curated = new Set();
+const dropped = new Set(DROP_NAMES.map(([lang, phrase]) => `${lang}\n${phrase}`));
+
+function addItem(id, label, group) {
+  indexOf.set(id, items.length);
+  items.push([id, label, group]);
+}
+
+function addName(lang, raw, id, byHand = false) {
+  if (!PACK_LANGUAGES.has(lang) && GROUPS[items[indexOf.get(id)][2]].status === 'ok') return;
+  const phrase = normalize(raw);
+  const key = `${lang}\n${phrase}`;
+  if (!phrase || dropped.has(key) || /^\d+$/.test(phrase) || phrase.length > 60) return;
+  if (phrase.length < 2 && !/\p{Script=Han}/u.test(phrase) && !byHand) return;
+  if (curated.has(key) && !byHand) return;
+  names[lang] ??= {};
+  const index = indexOf.get(id);
+  const before = names[lang][phrase];
+  if (before !== undefined && before !== index) {
+    const [a, b] = [items[before][2], items[index][2]];
+    if (GROUPS[a].status !== GROUPS[b].status) log.conflicts.push(`${lang} "${phrase}": ${items[before][0]} ${a} / ${id} ${b}`);
+    // Our own spelling beats the dictionary. Otherwise the worse meaning wins.
+    if (!(byHand && !curated.has(key)) && worse(a, b) === a) return;
+  }
+  names[lang][phrase] = index;
+  if (byHand) curated.add(key);
+}
+
+const withoutCode = (text) => text.replace(/^E\s?\d{3,4}\w*\s+-\s+/i, '');
+
+const isAlias = (id) => codeOf(id) in SAME_AS;
+
+for (const id of Object.keys(foods).sort()) {
+  if (isAlias(id)) continue;
+  const group = classify(id);
+  if (group) addItem(id, withoutCode(labelOf(id)), group);
+}
+for (const [id, entry] of Object.entries(additives)) {
+  const code = codeOf(id);
+  if (!code || isAlias(id)) continue;
+  const group = additiveGroup(code);
+  const label = withoutCode(entry.name?.en ?? '') || entry.synonyms?.en?.find((name) => !/^e\d/i.test(name)) || `E${code}`;
+  if (group && indexOf.has(id)) items[indexOf.get(id)][1] = label;
+  else if (group) addItem(id, label, group);
+}
+for (const [id, group] of Object.entries(CLASSES)) if (!indexOf.has(id)) addItem(id, classes[id].synonyms?.en?.[0] ?? id.slice(3), group);
+for (const [id, label, group] of EXTRA_ITEMS) addItem(id, label, group);
+
+for (const [source, isAdditive] of [[foods, false], [additives, true], [classes, false]]) {
+  for (const [id, entry] of Object.entries(source)) {
+    if (!indexOf.has(id)) continue;
+    const byLang = { ...Object.fromEntries(Object.entries(entry.name ?? {}).map(([lang, name]) => [lang, [name]])) };
+    for (const [lang, list] of Object.entries(entry.synonyms ?? {})) byLang[lang] = [...(byLang[lang] ?? []), ...list];
+    for (const [lang, list] of Object.entries(byLang)) {
+      for (const name of list) if (!/^\s*e\s?\d{3,4}\w*\s*$/i.test(name)) addName(lang, isAdditive ? withoutCode(name) : name, id);
+    }
+  }
+}
+for (const [id, , , byLang] of EXTRA_ITEMS) for (const [lang, list] of Object.entries(byLang)) for (const name of list) addName(lang, name, id, true);
+for (const [id, byLang] of Object.entries(EXTRA_NAMES)) {
+  if (!indexOf.has(id)) throw new Error(`EXTRA_NAMES has ${id}, which is not in the list`);
+  for (const [lang, list] of Object.entries(byLang)) for (const name of list) addName(lang, name, id, true);
+}
+
+const e = {};
+for (const code of [...official.keys(), ...Object.keys(additives).map(codeOf).filter(Boolean)]) {
+  if (indexOf.has(`en:e${code}`)) e[code] = indexOf.get(`en:e${code}`);
+}
+for (const [code, same] of Object.entries(SAME_AS)) e[code] = e[same];
+for (const [code, entry] of official) {
+  if (code in e) continue;
+  const group = additiveGroup(code);
+  addItem(`en:e${code}`, entry.name, group);
+  e[code] = indexOf.get(`en:e${code}`);
+  for (const name of entry.name.replace(/\(.*?\)/g, '').split('/')) addName('en', name, `en:e${code}`);
+}
+
+const data = {
+  built: new Date().toISOString().slice(0, 10),
+  sources: {
+    official: 'https://www.muis.gov.sg/halal/Religious-Guidelines/Food-Additives-Listing',
+    dictionary: 'https://world.openfoodfacts.org (Open Database License)',
+  },
+  groups: GROUPS, items, e, names,
+};
+mkdirSync(new URL('app/data/', root), { recursive: true });
+writeFileSync(new URL('app/data/ingredients.json', root), JSON.stringify(data));
+
+const count = Object.groupBy(items, ([, , group]) => GROUPS[group].status);
+const phrases = Object.values(names).reduce((sum, list) => sum + Object.keys(list).length, 0);
+console.log(`${items.length} ingredients: ${Object.entries(count).map(([key, list]) => `${list.length} ${key}`).join(', ')}`);
+console.log(`${phrases} names in ${Object.keys(names).length} languages; left for the AIs: ${Object.keys(foods).filter((id) => !indexOf.has(id)).length}`);
+if (log.undecided.length) console.log(`NEEDS A RULE: ${log.undecided.join('; ')}`);
+if (review) {
+  console.log(`\nRisky names left to the AIs:\n  ${log.risky.join('\n  ')}`);
+  console.log(`\nSame word, different result (first one is the dictionary, the second is ours):\n  ${[...new Set(log.conflicts)].join('\n  ')}`);
+}

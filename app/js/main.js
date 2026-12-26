@@ -91,7 +91,7 @@ function scan() {
     navigator.vibrate?.(40);
     justChecked = code;
     run((ctx) => checkBarcode(code, ctx), { code });
-  }, justChecked);
+  }, justChecked, (state) => { if (scanner === mine) screen.scanning(state); });
   const mine = scanner;
   mine.start().catch(() => { if (scanner === mine) screen.cameraOff(); });
 }
@@ -176,8 +176,11 @@ async function answer(entry, { quietly = false, focusOn } = {}) {
 
 const act = (action) => { if (action.screen === 'settings') settings(); };
 
+/** "6 901668 929716" is a barcode, not an ingredient. */
+const barcodeIn = (text) => (/^[\d\s-]+$/.test(text) && /^(?:\d{8}|\d{12,14})$/.test(text.replace(/\D/g, '')) ? text.replace(/\D/g, '') : '');
+
 function type(text = '') {
-  open(ui.typeScreen({ text, onClose: close, onCheck: (text) => run((ctx) => checkText(text, ctx), {}) }));
+  open(ui.typeScreen({ text, onClose: close, onCheck: (typed) => { const code = barcodeIn(typed); run((ctx) => (code ? checkBarcode(code, ctx) : checkText(typed, ctx)), code ? { code } : {}); } }));
 }
 
 function past() {
@@ -222,5 +225,9 @@ history.replaceState({}, '');
 scan();
 navigator.storage?.persist?.().catch(() => {});
 // The first photo needs the reader, so it is fetched while nobody is waiting for it.
-setTimeout(() => { if (!navigator.connection?.saveData) reader.fetch(likely()); }, 5000);
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+ready.then(async () => {
+  if ('serviceWorker' in navigator) await Promise.race([navigator.serviceWorker.ready, new Promise((resolve) => { setTimeout(resolve, 20000); })]);
+  if (!navigator.connection?.saveData) reader.fetch(likely());
+}).catch(() => {});
+// Keeping the app on the phone can wait until it runs, so both do not fight over a slow line.
+if ('serviceWorker' in navigator) ready.finally(() => navigator.serviceWorker.register('sw.js').catch(() => {}));

@@ -201,6 +201,12 @@ function strengthIn(text) {
   return found.length ? Math.max(...found) : null;
 }
 
+/** A halal mark that is written in letters, such as 清真 on Chinese packs, or "". */
+function halalMark(text) {
+  if (/非\s*清真|(?:non|not|tidak|bukan|ไม่)[\s-]*halal/i.test(text)) return '';
+  return /清真|حلال|할랄|ハラール|ハラル|ฮาลาล|(?<!\p{L})halal(?!\p{L})/iu.exec(text)?.[0] ?? '';
+}
+
 const UNCLEAR = { original: '', english: 'Part of the list', status: 'doubtful', group: 'unclear', why: 'It is hard to read in this photo.', by: null };
 
 /** Reads one part of a photo from a heading to where the list stops. */
@@ -248,7 +254,8 @@ function bestGuess(photo, parts, engine) {
  */
 export function readLabel(photos, engine) {
   const pages = photos.map((photo) => ({ photo, parts: arrange(photo.lines) }));
-  const strength = strengthIn(pages.flatMap(({ parts }) => parts.map((part) => part.text)).join(' ; '));
+  const everything = pages.flatMap(({ parts }) => parts.map((part) => part.text)).join(' ; ');
+  const [strength, halal] = [strengthIn(everything), halalMark(everything)];
   const lists = pages.flatMap(({ photo, parts }) => {
     const found = parts.flatMap((part) => findHeadings(part.text).map((heading, i, all) => readSegment(photo, part, heading.end, all[i + 1]?.start ?? part.text.length, partBelow(parts), engine, true)));
     const good = found.filter((list) => list.findings.length);
@@ -259,7 +266,7 @@ export function readLabel(photos, engine) {
     const rows = pages.flatMap(({ parts }) => parts.flatMap((part) => part.rows));
     const poor = rows.filter((row) => row.score < 0.8).length;
     const hasHeading = pages.some(({ parts }) => parts.some((part) => findHeadings(part.text).length));
-    return { found: hasHeading || poor * 2 > rows.length ? 'unreadable' : 'no_ingredients', complete: false, findings: [], printed: '', language: '', strength };
+    return { found: hasHeading || poor * 2 > rows.length ? 'unreadable' : 'no_ingredients', complete: false, findings: [], printed: '', language: '', strength, halal };
   }
 
   // Lists in one language are different products or photos and all count. The
@@ -275,5 +282,5 @@ export function readLabel(photos, engine) {
 
   const later = main.some((list) => !list.hasStart && list.isEnd); // a second photo with the rest
   const complete = main.some((list) => list.hasStart) && main.every((list) => !list.isCut && (list.isEnd || (list.hasStart && later)));
-  return { found: 'ingredients', complete, findings, printed: main.map((list) => list.printed).join('\n'), language: main[0].lang, strength };
+  return { found: 'ingredients', complete, findings, printed: main.map((list) => list.printed).join('\n'), language: main[0].lang, strength, halal };
 }

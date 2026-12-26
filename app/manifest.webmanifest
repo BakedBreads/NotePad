@@ -1,11 +1,10 @@
 {
-  "id": "/",
   "name": "Is this halal?",
   "short_name": "Halal?",
   "description": "Scan a barcode or an ingredient label and see if it is halal, doubtful or haram, and why.",
   "lang": "en",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b0f0d",
   "theme_color": "#0b0f0d",

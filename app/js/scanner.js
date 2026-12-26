@@ -1,13 +1,22 @@
-// The live camera and the barcode reader. The same reader (zxing, compiled to
-// WebAssembly) runs on iPhone and Android, because iPhones have none built in.
+// The live camera and the barcode reader. Phones that have a reader built in use
+// that one. The others, such as iPhones, get zxing, compiled to WebAssembly.
 const FORMATS = ['EAN13', 'EAN8', 'UPCA', 'UPCE'];
 let reader;
 
+/** The phone's own reader, when it knows the codes on food. */
+async function builtIn() {
+  if (!('BarcodeDetector' in globalThis) || !(await BarcodeDetector.getSupportedFormats()).includes('ean_13')) return undefined;
+  const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] });
+  await detector.detect(new ImageData(8, 8)); // some phones only say here that a part is missing
+  return async (picture) => (await detector.detect(picture)).map(({ rawValue, format }) => ({ text: rawValue, format: format.replace('_', '-') }));
+}
+
 function loadReader() {
-  reader ??= import('../vendor/zxing/reader/index.js').then(async ({ prepareZXingModule, readBarcodes }) => {
+  reader ??= builtIn().catch(() => undefined).then((own) => own ?? import('../vendor/zxing/reader/index.js').then(async ({ prepareZXingModule, readBarcodes }) => {
     await prepareZXingModule({ overrides: { locateFile: () => new URL('../vendor/zxing/zxing_reader.wasm', import.meta.url).href }, fireImmediately: true });
     return readBarcodes;
-  });
+  }));
+  reader.catch(() => { reader = undefined; }); // a lost connection may be back next time
   return reader;
 }
 
@@ -20,8 +29,11 @@ function fullCode(text, format) {
   return `${system}${body}${check}`;
 }
 
-/** `skip` is the code just checked. It is ignored until it has left the picture. */
-export function createScanner(video, onCode, skip = '') {
+/**
+ * `skip` is the code just checked. It is ignored until it has left the picture.
+ * `onState` hears "loading", "looking" and, when nothing is found for a while, "stuck".
+ */
+export function createScanner(video, onCode, skip = '', onState = () => {}) {
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d', { willReadFrequently: true });
   let stream = null;
@@ -46,8 +58,13 @@ export function createScanner(video, onCode, skip = '') {
   const pause = () => new Promise((resolve) => { setTimeout(resolve, 90); });
 
   async function look(turn) {
+    onState('loading');
     const readBarcodes = await loadReader();
+    if (running !== turn) return;
+    onState('looking');
+    let since = Date.now();
     while (running === turn) {
+      if (since && Date.now() - since > 6000) { onState('stuck'); since = 0; }
       const picture = video.readyState >= 2 ? grab() : null;
       const [found] = picture ? await readBarcodes(picture, { formats: FORMATS, tryHarder: true, maxNumberOfSymbols: 1 }) : [];
       if (running !== turn) return;
@@ -88,8 +105,11 @@ export function createScanner(video, onCode, skip = '') {
     stream = opened;
     video.srcObject = stream;
     await video.play().catch(() => {});
-    stream.getVideoTracks()[0]?.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
-    look(turn).catch(() => {});
+    // Phones cannot focus on something very close. Zoomed in, people hold them further away.
+    const [track] = stream.getVideoTracks();
+    const { zoom } = track?.getCapabilities?.() ?? {};
+    track?.applyConstraints({ advanced: [{ focusMode: 'continuous', ...(zoom?.max >= 1.8 && zoom.min <= 1.8 ? { zoom: 1.8 } : {}) }] }).catch(() => {});
+    look(turn).catch(() => { if (running === turn) onState('broken'); });
   }
 
   return { start, stop, get on() { return stream !== null; } };

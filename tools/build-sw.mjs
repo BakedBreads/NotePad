@@ -25,12 +25,29 @@ export function buildWorker(changed = {}) {
   return `// Written by tools/build-sw.mjs. Do not edit by hand.
 const VERSION = 'halal-${hash.digest('hex').slice(0, 12)}';
 const FILES = ${JSON.stringify(files, null, 2)};
+// With these the photo reader may use more of the phone's processor. Not every
+// web host can send them, so files from the phone's store always get them.
+const HEADERS = { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' };
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION)
-    .then((cache) => cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' }))))
-    .then(() => self.skipWaiting()));
-});
+// "no-cache" asks whether a file changed. The page has just fetched most of
+// them, so on a slow line nothing is downloaded twice.
+async function keep() {
+  const cache = await caches.open(VERSION);
+  const waiting = [...FILES];
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (waiting.length) {
+      const file = waiting.shift();
+      const reply = await fetch(new Request(file, { cache: 'no-cache' }));
+      if (!reply.ok) throw new Error(file + ': ' + reply.status);
+      const headers = new Headers(reply.headers);
+      for (const [name, value] of Object.entries(HEADERS)) headers.set(name, value);
+      headers.delete('Content-Encoding');
+      await cache.put(file, new Response(await reply.blob(), { headers }));
+    }
+  }));
+}
+
+self.addEventListener('install', (event) => { event.waitUntil(keep().then(() => self.skipWaiting())); });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
@@ -52,7 +69,26 @@ self.addEventListener('fetch', (event) => {
 `;
 }
 
+/** Every script the page needs to start, in the order they are found. */
+export function startScripts() {
+  const found = [];
+  const visit = (file) => {
+    if (found.includes(file)) return;
+    found.push(file);
+    for (const [, next] of readFileSync(new URL(file, app), 'utf8').matchAll(/^import [^'"]*['"](\.[^'"]+)['"]/gm)) visit(new URL(next, new URL(file, 'http://app/')).pathname.slice(1));
+  };
+  visit('js/main.js');
+  return found;
+}
+
+/** index.html with a line for each of those, so a slow line has to wait only once. */
+export function buildPage(page = readFileSync(new URL('index.html', app), 'utf8')) {
+  const lines = startScripts().slice(1).map((file) => `  <link rel="modulepreload" href="${file}">\n`).join('');
+  return page.replace(/(?: *<link rel="modulepreload"[^>]*>\n)*(?= *<script type="module")/, lines);
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  writeFileSync(new URL('index.html', app), buildPage());
   writeFileSync(new URL('sw.js', app), buildWorker());
   console.log(`sw.js keeps ${appFiles().length} files`);
 }

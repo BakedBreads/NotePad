@@ -200,6 +200,7 @@ function sections(text, isList) {
     .replace(/&(quot|lt|gt|amp|nbsp|#39|apos);?/g, (all, name) => ENTITIES[name])
     .replace(/_/g, ' ') // the database marks allergens with underscores
     .replace(/(?<!\p{L})[aá]c\.\s*(?=\p{Ll})/giu, 'ácido ') // Spanish "ac. fólico"
+    .replace(/([单單])\s*[，,、]\s*(?=[双雙]甘油)/g, '$1') // "单，双甘油脂肪酸酯" is one additive
     .replace(LESS_THAN, ' ; ');
   const heading = HEADING.exec(plain);
   const isTitle = heading && !/[,;،、，(（]/.test(plain.slice(0, heading.index)); // "Crunchy snack Ingredients:"

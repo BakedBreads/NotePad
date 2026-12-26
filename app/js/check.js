@@ -107,7 +107,7 @@ async function readOnPhone(photos, ctx) {
   for (const photo of photos) pages.push(await ctx.reader.read(photo, { alphabet: ctx.alphabet ?? pages[0]?.alphabet, onStep }));
   ctx.onStep?.('list');
   const label = readLabel(pages, ctx.engine);
-  const about = { reader: 'phone', name: shorten(label.printed), printed: label.printed };
+  const about = { reader: 'phone', name: shorten(label.printed), printed: label.printed, seen: { halal: label.halal, vegan: false } };
   // Drinks have to show their strength, even when they show no ingredients.
   const product = { lang: label.language, kinds: label.strength > 1.2 ? ['drink'] : [], strength: label.strength };
   const findings = withIdentity(product, label.findings, ctx.engine);

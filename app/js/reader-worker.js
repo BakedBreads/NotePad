@@ -6,7 +6,7 @@ import { readPage } from './lines.js';
 const KEPT = 'halal-reader-v1';
 const MODELS = new URL('../reader/v1/', import.meta.url).href;
 const ENGINE = new URL('../vendor/onnx/', import.meta.url).href;
-const SIZES = { 'ort-wasm-simd-threaded.wasm': 14.85, 'lines.onnx': 0.94, 'latin.onnx': 6.35, 'cjk.onnx': 10.65, 'korean.onnx': 4.6, 'arabic.onnx': 4, 'cyrillic.onnx': 4.05, 'thai.onnx': 4, 'greek.onnx': 3.95 }; // in MB, to show how far a download is
+const SIZES = { 'ort-wasm-simd-threaded.wasm': 14.85, 'lines.onnx': 0.94, 'latin.onnx': 6.35, 'cjk.onnx': 8.8, 'korean.onnx': 4.6, 'arabic.onnx': 4, 'cyrillic.onnx': 4.05, 'thai.onnx': 4, 'greek.onnx': 3.95 }; // in MB, to show how far a download is
 
 let report = () => {}; // tells the page about downloads
 const coming = new Map(); // files on their way, and how much of each has arrived
@@ -76,9 +76,9 @@ self.onmessage = async ({ data: { id, picture, options, threads, fetchOnly } }) 
   report = (part) => send({ step: 'download', part });
   coming.clear();
   try {
-    await expect([`${ENGINE}ort-wasm-simd-threaded.wasm`, `${MODELS}lines.onnx`, `${MODELS}${options?.alphabet ?? 'latin'}.onnx`]);
+    await expect([`${ENGINE}ort-wasm-simd-threaded.wasm`, `${MODELS}lines.onnx`, `${MODELS}${options?.alphabet ?? ((fetchOnly ?? options?.likely)?.includes('cjk') ? 'cjk' : 'latin')}.onnx`]);
     if (fetchOnly) {
-      const models = ['latin', ...fetchOnly].flatMap((name) => [`${MODELS}${name}.onnx`, `${MODELS}${name}.json`]);
+      const models = [...(fetchOnly.includes('cjk') ? [] : ['latin']), ...fetchOnly].flatMap((name) => [`${MODELS}${name}.onnx`, `${MODELS}${name}.json`]);
       for (const url of [`${ENGINE}ort-wasm-simd-threaded.wasm`, `${MODELS}lines.onnx`, ...models]) await load(url);
       send({ done: true });
       return;

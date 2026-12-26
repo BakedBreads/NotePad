@@ -6,7 +6,9 @@
 //   zones      and so do phones in these places
 export const ALPHABETS = {
   latin: { label: 'A B C', own: /\p{Script=Latin}/u },
-  cjk: { label: '日本語 中文', own: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u },
+  // Reads Latin letters just as well, so phones in these places need no other model.
+  cjk: { label: '中文 日本語', own: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, languages: ['zh', 'ja'],
+    zones: ['Asia/Shanghai', 'Asia/Urumqi', 'Asia/Chongqing', 'Asia/Harbin', 'Asia/Kashgar', 'PRC', 'Asia/Hong_Kong', 'Asia/Macau', 'Asia/Macao', 'Asia/Taipei', 'Asia/Tokyo'] },
   korean: { label: '한국어', own: /\p{Script=Hangul}/u, languages: ['ko'], zones: ['Asia/Seoul', 'Asia/Pyongyang'] },
   arabic: { label: 'العربية', own: /\p{Script=Arabic}/u, languages: ['ar', 'fa', 'ur', 'ps', 'ckb', 'ug'],
     zones: ['Asia/Riyadh', 'Asia/Dubai', 'Asia/Qatar', 'Asia/Bahrain', 'Asia/Kuwait', 'Asia/Muscat', 'Asia/Aden', 'Asia/Baghdad', 'Asia/Amman', 'Asia/Beirut', 'Asia/Damascus', 'Asia/Gaza', 'Asia/Hebron', 'Asia/Tehran', 'Asia/Kabul', 'Asia/Karachi',

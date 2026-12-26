@@ -239,8 +239,9 @@ function share(lines, { own }) {
 /**
  * Reads all print in a picture ({ data, width, height } with red, green, blue
  * and alpha). `find` runs the model that marks print, `alphabet(name)` hands
- * out a reading model and its letters. Latin comes first. `likely` names other
- * alphabets to try, and `alphabet` in the options skips the choice.
+ * out a reading model and its letters. Latin comes first, or the Chinese and
+ * Japanese model where that is likely, because it reads both. `likely` names
+ * other alphabets to try, and `alphabet` in the options skips the choice.
  * The answer also says which alphabet was used and how well it `fits`.
  */
 export async function readPage(picture, models, { likely = [], alphabet, onProgress = () => {} } = {}) {
@@ -262,11 +263,12 @@ export async function readPage(picture, models, { likely = [], alphabet, onProgr
     const read = isReversed ? backwards : forwards;
     return { name, model, read, isReversed, fits: mean(read), share: share(read, ALPHABETS[name]) };
   }
-  let best = await attempt(alphabet ?? 'latin');
+  const first = alphabet ?? (likely.includes('cjk') ? 'cjk' : 'latin');
+  let best = await attempt(first);
   if (!alphabet) {
-    if (share(best.read, ALPHABETS.cjk) > 0.3) best = await attempt('cjk');
+    if (first === 'latin' && share(best.read, ALPHABETS.cjk) > 0.3) best = await attempt('cjk');
     else if (best.fits < 0.95) {
-      for (const name of likely) {
+      for (const name of likely.filter((other) => other !== first)) {
         const next = await attempt(name);
         // A model for another alphabet can read Latin letters too, so its own have to be there.
         if (next.fits > 0.7 && next.share > 0.3) { best = next; break; }

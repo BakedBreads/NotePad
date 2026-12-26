@@ -39,10 +39,17 @@ export function scanScreen({ onPhoto, onGallery, onType, onHistory, onSettings, 
     h('div', { class: 'panel' },
       showInstall && h('div', { class: 'install' }, button('Put this app on your phone', onInstall, { icon: 'download', kind: 'quiet' }), iconButton('Hide', 'close', onHideInstall)),
       button('Photo of the ingredients', onPhoto, { icon: 'camera', kind: 'main' }),
-      h('div', { class: 'pair' }, button('From gallery', onGallery, { icon: 'image' }), button('Type them in', onType, { icon: 'keyboard' }))));
+      h('div', { class: 'pair' }, button('From gallery', onGallery, { icon: 'image' }), button('Type it in', onType, { icon: 'keyboard' }))));
+  const HINTS = {
+    loading: 'Getting the scanner ready',
+    looking: 'Point the camera at a barcode',
+    stuck: 'Hold the phone a hand\u2019s length away, or tap \u201cType it in\u201d and enter the number',
+    broken: 'The scanner could not be loaded. A photo of the ingredients works too.',
+  };
   return {
     node,
     video,
+    scanning(state) { if (hint.textContent !== HINTS[state]) hint.textContent = HINTS[state]; },
     cameraOff() {
       node.classList.add('no-camera');
       aim.replaceChildren(
@@ -156,6 +163,7 @@ export function resultScreen(entry, { settings, onLogo, onPhoto, onMore, onWhole
 
 const MISSING = {
   not_found: { title: 'Not in the database', text: 'Nobody has added this barcode yet. Take a photo of the ingredients instead.', photo: 'Photo of the ingredients' },
+  chinese: { title: 'Take a photo instead', text: 'Most Chinese products are not in the food database. Photograph the list that starts with \u201c配料\u201d, and this phone reads it for you.', photo: 'Photo of 配料' },
   no_ingredients: { title: 'No ingredient list in that photo', text: 'Turn the pack around and photograph the small print that starts with “Ingredients”.', photo: 'Take another photo' },
   unreadable: { title: 'The photo is hard to read', text: 'Go closer, hold still and keep light off the shiny parts. Then take another one.', photo: 'Take another photo' },
 };
@@ -167,14 +175,15 @@ export function missingScreen(entry, { onPhoto, onType, onLetters, onClose }) {
   const about = entry.kind === 'barcode' && entry.status === 'no_ingredients'
     ? { title: entry.name || 'No ingredients yet', text: 'The database knows this product but not its ingredients. Take a photo of the list on the pack.', photo: 'Photo of the ingredients' }
     : entry.askLetters ? { title: 'No list found yet', text: 'If the letters on the pack are not A B C, tap the kind you see. If they are, go closer and photograph the small print that starts with “Ingredients”.', photo: 'Take another photo' }
-    : entry.kind === 'text' ? { title: 'No ingredients in that', text: 'Type at least one ingredient, such as “gelatine” or “E471”.', photo: 'Photo of the ingredients' } : MISSING[entry.status];
+    : entry.kind === 'text' ? { title: 'No ingredients in that', text: 'Type at least one ingredient, such as “gelatine” or “E471”.', photo: 'Photo of the ingredients' }
+      : MISSING[entry.status === 'not_found' && /^69\d{11}$/.test(entry.code) ? 'chinese' : entry.status];
   const title = h('h1', { class: 'title', tabindex: '-1' }, about.title);
   return {
     focus: title,
     node: h('section', { class: 'screen message' }, topBar('', iconButton('Close', 'close', onClose)),
       h('div', { class: 'middle' }, entry.code && h('p', { class: 'digits' }, entry.code), title, h('p', {}, about.text),
         entry.askLetters && letterChoice(onLetters)),
-      h('div', { class: 'panel' }, button(about.photo, onPhoto, { icon: 'camera', kind: 'main' }), button('Type them in', onType, { icon: 'keyboard' }))),
+      h('div', { class: 'panel' }, button(about.photo, onPhoto, { icon: 'camera', kind: 'main' }), button('Type it in', onType, { icon: 'keyboard' }))),
   };
 }
 
@@ -194,7 +203,7 @@ export function problemScreen(error, { onAgain, onType, onClose, onAction }) {
         action && (action.href ? outside(action.label, action.href, 'main') : button(action.label, () => onAction(action), { kind: 'main' })),
         error.kind === 'bad-code' && button('Open Settings', () => onAction({ screen: 'settings' })),
         button('Try again', onAgain, { kind: action ? 'plain' : 'main' }),
-        !['bad-code', 'verify', 'privacy'].includes(error.kind) && button('Type them in', onType, { icon: 'keyboard' }))),
+        !['bad-code', 'verify', 'privacy'].includes(error.kind) && button('Type it in', onType, { icon: 'keyboard' }))),
   };
 }
 
@@ -207,7 +216,7 @@ export function typeScreen({ onCheck, onClose, text = '' }) {
     focus: box,
     node: h('section', { class: 'screen page' }, topBar(text ? 'Fix the text' : 'Type ingredients', iconButton('Close', 'close', onClose)),
       h('div', { class: 'content' },
-        h('label', { for: 'typed' }, text ? 'Compare this with your pack and change what is wrong' : 'Type or paste ingredients, in any language'),
+        h('label', { for: 'typed' }, text ? 'Compare this with your pack and change what is wrong' : 'Type or paste ingredients in any language, or the number under a barcode'),
         box,
         button('Check', send, { kind: 'main' }))),
   };

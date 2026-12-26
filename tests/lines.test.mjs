@@ -155,6 +155,12 @@ test('a likely alphabet is only used when its own letters show up', async () => 
   assert.equal(page.alphabet, 'latin');
 });
 
+test('a phone in China needs only the Chinese model, also for Latin labels', async () => {
+  const asked = [];
+  const page = await readPage(strip, models({}, { asked, more: { cjk: other('sucre, sel') } }), { likely: ['cjk'] });
+  assert.deepEqual([page.alphabet, page.lines[0].text, asked], ['cjk', 'sucre, sel', ['cjk']]);
+});
+
 test('letters nobody expected are not read as nonsense, and an alphabet can be chosen', async () => {
   const page = await readPage(strip, models({}, { read: unsure }));
   assert.ok(page.fits < 0.6, `${page.fits}`);

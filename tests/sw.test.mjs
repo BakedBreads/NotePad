@@ -1,13 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { appFiles, buildWorker } from '../tools/build-sw.mjs';
+import { appFiles, buildPage, buildWorker, startScripts } from '../tools/build-sw.mjs';
 
 const app = new URL('../app/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, app), 'utf8');
 
 test('the saved offline worker matches the files in app/ (run `npm run sw` if this fails)', () => {
   assert.equal(read('sw.js'), buildWorker());
+});
+
+test('the page asks for all its scripts at once (run `npm run sw` if this fails)', () => {
+  assert.equal(read('index.html'), buildPage());
+  for (const file of ['js/engine.js', 'js/label-words.js', 'js/words.js', 'js/reader.js']) assert.ok(startScripts().includes(file), file);
+  assert.ok(!startScripts().includes('js/lines.js'), 'only the background worker needs that one');
+});
+
+test('it works from any folder, not only from the top of a site', () => {
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  assert.deepEqual([manifest.start_url, manifest.scope, manifest.id], ['./', './', undefined]);
+  assert.doesNotMatch(read('index.html'), /(?:href|src)="\//);
 });
 
 test('everything the app needs is kept for offline use', () => {

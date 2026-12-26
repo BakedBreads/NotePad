@@ -8,7 +8,8 @@ test('the phone\'s language and place say which letters to expect', () => {
   assert.deepEqual(likelyAlphabets({ languages: ['en-US'], zone: 'Asia/Seoul' }), ['korean'], 'an English phone in Korea');
   assert.deepEqual(likelyAlphabets({ languages: ['ar', 'fr'], zone: 'Asia/Bangkok' }), ['arabic', 'thai']);
   assert.deepEqual(likelyAlphabets({ languages: ['en-GB', 'id'], zone: 'Europe/London' }), []);
-  assert.deepEqual(likelyAlphabets({ languages: ['zh-Hant-TW'], zone: 'Asia/Taipei' }), [], 'Chinese and Japanese are noticed anyway');
+  assert.deepEqual(likelyAlphabets({ languages: ['zh-Hant-TW'], zone: 'Asia/Taipei' }), ['cjk']);
+  assert.deepEqual(likelyAlphabets({ languages: ['en-US'], zone: 'Asia/Shanghai' }), ['cjk'], 'an English phone in China');
   assert.deepEqual(likelyAlphabets({ languages: ['vi'], zone: 'Asia/Ho_Chi_Minh' }), [], 'no model knows the Vietnamese marks');
   assert.deepEqual(likelyAlphabets({}), []);
 });

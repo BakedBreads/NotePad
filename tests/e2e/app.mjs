@@ -151,7 +151,7 @@ test('the waiting camera screen offers a photo and typing', {}, async ({ page, s
   await shown(page.getByText('Point the camera at a barcode'));
   await shown(button(page, 'Photo of the ingredients'));
   await shown(button(page, 'From gallery'));
-  await shown(button(page, 'Type them in'));
+  await shown(button(page, 'Type it in'));
   await shot('scan');
 });
 
@@ -159,6 +159,30 @@ test('a barcode nobody knows leads to the photo', { video: 'barcode.mjpeg', food
   await shown(answerOf(page).filter({ hasText: 'Not in the database' }));
   await shown(button(page, 'Photo of the ingredients'));
   await shot('not-found');
+});
+
+test('a Chinese barcode leads straight to a photo of 配料', { food: { status: 404, body: saved('off-unknown.json') } }, async ({ page, asked, shot }) => {
+  await button(page, 'Type it in').click();
+  await page.getByRole('textbox').fill('6 901668 929716');
+  await button(page, 'Check').click();
+  await shown(answerOf(page).filter({ hasText: 'Take a photo instead' }));
+  assert.match(asked.food[0], /6901668929716/);
+  await shown(button(page, 'Photo of 配料'));
+  await shot('chinese-barcode');
+});
+
+test('a scanner that finds nothing says what to do', {}, async ({ page }) => {
+  await shown(page.getByText('Point the camera at a barcode'));
+  await shown(page.getByText(/hand\u2019s length away/), 12000);
+});
+
+test('a phone in China reads a Chinese label with one model', { locale: 'zh-CN', zone: 'Asia/Shanghai' }, async ({ page, shot }) => {
+  const fetched = []; page.on('request', (request) => { if (/\.onnx$/.test(request.url())) fetched.push(request.url().split('/').at(-1)); });
+  await givePhoto(page, await photoOf('清真 配料：小麦粉、食用植物油、白砂糖、猪油、食用盐、食品添加剂（碳酸氢钠）。生产日期：见包装', { width: 1000 }));
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }), READING);
+  await shown(page.getByText('Comes from pigs.').first());
+  assert.deepEqual([...new Set(fetched)].sort(), ['cjk.onnx', 'lines.onnx']);
+  await shot('china-photo');
 });
 
 test('a known product without ingredients leads to the photo', { video: 'barcode.mjpeg', food: { status: 200, body: saved('off-4902777323176.json') } }, async ({ page }) => {
@@ -348,14 +372,14 @@ test('a wrong code and a used-up limit say what to do', { codes: true, google: (
 test('no signal gives a clear message, and typing still works', { video: 'barcode.mjpeg', food: null }, async ({ page, shot }) => {
   await shown(page.getByText(/Check your signal/));
   await shot('offline');
-  await button(page, 'Type them in').click();
+  await button(page, 'Type it in').click();
   await page.getByRole('textbox').fill('Sugar, salt, pork gelatine');
   await button(page, 'Check').click();
   await shown(answerOf(page).filter({ hasText: /^Haram$/ }));
 });
 
 test('typing a single additive works', {}, async ({ page, shot }) => {
-  await button(page, 'Type them in').click();
+  await button(page, 'Type it in').click();
   await shot('type');
   await page.getByRole('textbox').fill('E471');
   await button(page, 'Check').click();
@@ -365,7 +389,7 @@ test('typing a single additive works', {}, async ({ page, shot }) => {
 test('a blocked camera still offers a photo and typing', { camera: false }, async ({ page, shot }) => {
   await shown(page.getByText(/camera is off/i));
   await shown(button(page, 'Photo of the ingredients'));
-  await shown(button(page, 'Type them in'));
+  await shown(button(page, 'Type it in'));
   await shot('camera-off');
 });
 
@@ -387,7 +411,7 @@ test('strict turns a small doubt yellow', {}, async ({ page }) => {
   await button(page, 'Settings').click();
   await page.getByLabel(/Strict/).check();
   await button(page, 'Close').click();
-  await button(page, 'Type them in').click();
+  await button(page, 'Type it in').click();
   await page.getByRole('textbox').fill('sugar, citric acid');
   await button(page, 'Check').click();
   await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));
@@ -410,7 +434,7 @@ test('after one visit the app opens and judges with no connection at all', { off
   await page.evaluate(async () => { await navigator.serviceWorker.ready; while (!(await caches.keys()).length || !navigator.serviceWorker.controller) await new Promise((resolve) => { setTimeout(resolve, 100); }); });
   await page.context().setOffline(true);
   await page.reload();
-  await button(page, 'Type them in').click();
+  await button(page, 'Type it in').click();
   await page.getByRole('textbox').fill('sugar, 돼지고기');
   await button(page, 'Check').click();
   await shown(answerOf(page).filter({ hasText: /^Haram$/ }));

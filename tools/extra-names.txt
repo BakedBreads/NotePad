@@ -430,3 +430,216 @@ raising agent | helper | tr: kabartıcı, kabartıcılar, kabartma tozu | id: pe
 flavour enhancer | helper | tr: aroma arttırıcı, aroma artırıcı, lezzet arttırıcı | id: penguat rasa | ms: penambah perisa, perangsang rasa, penguat perisa | ko: 향미증진제 | ar: معزز النكهة, محسن النكهة, معزز نكهة
 flavouring | flavouring | tr: aroma verici, aroma vericiler, doğal aroma verici | id: perisa, perisa alami, perisa sintetik, perisa identik alami, perisa artifisial | ms: perisa, perasa, perisa dibenarkan | ko: 향료, 합성향료, 천연향료, 착향료, 합성착향료, 천연착향료 | ar: نكهة, نكهات, منكهات, نكهة طبيعية, نكهات طبيعية, نكهات صناعية
 colour | colour | tr: renklendirici, renklendiriciler | id: pewarna, pewarna makanan, pewarna sintetik, pewarna alami | ms: pewarna, pewarna makanan, pewarna dibenarkan | ko: 착색료, 색소, 식용색소 | ar: ملون, ملونات, ألوان
+
+# --- Chinese packs ------------------------------------------------------------------------------------
+rice | plant | zh: 大米, 粳米, 籼米, 香米, 米, 白米, 稻米, 糙米, 小米, 黑米, 紫米, 血糯米, 红米, 爆米花
+glutinous rice | plant | zh: 糯米, 糯米粉, 水磨糯米粉, 圆糯米, 长糯米, 汤圆粉, 江米
+rice flour | plant | zh: 大米粉, 米粉, 籼米粉, 粘米粉, 粳米粉, 膨化大米粉
+rice paper | plant | zh: 糯米纸, 江米纸
+wheat flour | plant | zh: 高筋小麦粉, 低筋小麦粉, 中筋小麦粉, 全麦粉, 面粉, 小麦全粉, 馒头粉, 面包粉, 高筋粉, 低筋粉, 饺子粉
+wheat | plant | zh: 小麦, 麦片, 小麦仁, 小麦胚芽, 麦麸, 小麦麸皮
+wheat gluten | plant | zh: 谷朊粉, 小麦蛋白, 小麦面筋, 面筋, 小麦蛋白粉, 活性谷朊粉
+oat | plant | zh: 燕麦, 燕麦片, 燕麦粉, 燕麦粒, 莜麦, 燕麦麸皮
+barley | plant | zh: 大麦, 大麦仁, 青稞, 薏仁, 薏米, 薏苡仁
+malt extract | plant | zh: 麦芽汁, 麦芽提取物, 麦精, 大麦芽, 麦芽, 麦芽粉
+buckwheat | plant | zh: 荞麦, 荞麦粉, 苦荞, 苦荞麦
+corn | plant | zh: 玉米, 玉米粒, 玉米糁, 甜玉米, 玉米粉, 玉米片, 膨化玉米, 玉米碎
+corn starch | plant | zh: 玉米淀粉, 食用玉米淀粉
+starch | plant | zh: 淀粉, 食用淀粉, 小麦淀粉, 红薯淀粉, 甘薯淀粉, 绿豆淀粉, 豌豆淀粉, 马铃薯淀粉, 土豆淀粉
+tapioca starch | plant | zh: 木薯淀粉, 木薯粉, 木薯, 珍珠粉圆, 西米
+modified starch | plant | zh: 醋酸酯淀粉, 羟丙基淀粉, 羟丙基二淀粉磷酸酯, 乙酰化二淀粉磷酸酯, 乙酰化双淀粉己二酸酯, 磷酸酯双淀粉, 氧化淀粉, 酸处理淀粉, 变性淀粉, 辛烯基琥珀酸淀粉钠, 预糊化淀粉, 磷酸化二淀粉磷酸酯, 氧化羟丙基淀粉
+potato | plant | zh: 马铃薯, 土豆, 马铃薯全粉, 马铃薯雪花全粉, 马铃薯粉, 脱水马铃薯, 马铃薯片, 洋芋
+sweet potato | plant | zh: 红薯, 甘薯, 紫薯, 地瓜, 番薯, 紫薯粉, 山芋
+yam | plant | zh: 山药, 淮山, 铁棍山药, 芋头, 香芋, 荔浦芋头, 魔芋, 魔芋粉, 魔芋精粉, 魔芋胶, 葛根粉, 葛根, 莲藕, 藕粉, 马蹄, 荸荠
+sugar | plant | zh: 白砂糖, 白糖, 砂糖, 绵白糖, 赤砂糖, 红糖, 冰糖, 黄冰糖, 单晶冰糖, 黑糖, 糖, 食糖, 糖粉, 方糖, 蔗糖, 原糖, 焦糖
+glucose syrup | plant | zh: 葡萄糖浆, 麦芽糖浆, 淀粉糖浆, 玉米糖浆, 高麦芽糖浆, 低聚糖浆, 糖浆, 麦芽糖, 麦芽糖饴, 饴糖, 液体葡萄糖
+fructose | plant | zh: 果葡糖浆, 果糖, 结晶果糖, 高果糖浆, 高果糖玉米糖浆, 果糖浆
+dextrose | plant | zh: 葡萄糖, 食用葡萄糖, 无水葡萄糖, 一水葡萄糖
+maltodextrin | plant | zh: 麦芽糊精, 糊精, 抗性糊精
+polydextrose | listed | zh: 聚葡萄糖
+oligosaccharides | plant | zh: 低聚果糖, 低聚异麦芽糖, 低聚半乳糖, 菊粉, 菊糖, 水苏糖, 低聚木糖, 海藻糖, 异麦芽酮糖, 阿洛酮糖
+honey | honey | zh: 蜂蜜, 蜂蜜粉, 洋槐蜜, 枣花蜜
+salt | mineral | zh: 食用盐, 食盐, 盐, 海盐, 精制盐, 加碘食用盐, 低钠盐, 湖盐, 岩盐
+water | mineral | zh: 水, 饮用水, 纯净水, 生活饮用水, 纯水, 饮用天然水, 天然矿泉水
+vegetable oil | plant | zh: 植物油, 食用植物油, 精炼植物油, 植物调和油, 食用植物调和油, 食用调和油, 植物油脂, 精炼植物油脂, 氢化植物油, 食用氢化油, 植物脂肪
+palm oil | plant | zh: 棕榈油, 精炼棕榈油, 棕榈液油, 棕榈硬脂, 氢化棕榈油, 24度棕榈油, 食用棕榈油, 精炼食用棕榈油, 棕榈仁油, 氢化棕榈仁油, 棕榈
+soybean oil | plant | zh: 大豆油, 豆油, 一级大豆油, 精炼大豆油
+rapeseed oil | plant | zh: 菜籽油, 菜油, 双低菜籽油, 芥花油, 低芥酸菜籽油
+sunflower oil | plant | zh: 葵花籽油, 葵花油, 向日葵籽油, 葵籽油
+corn oil | plant | zh: 玉米油, 玉米胚芽油
+peanut oil | plant | zh: 花生油, 浓香花生油
+sesame oil | plant | zh: 芝麻油, 香油, 小磨香油, 芝麻香油, 麻油
+olive oil | plant | zh: 橄榄油, 特级初榨橄榄油
+coconut oil | plant | zh: 椰子油, 精炼椰子油, 氢化椰子油, 椰油
+rice bran oil | plant | zh: 稻米油, 米糠油
+camellia oil | plant | zh: 山茶油, 茶籽油, 油茶籽油, 亚麻籽油, 核桃油, 葡萄籽油, 棉籽油, 红花籽油, 花椒油, 辣椒油, 红油
+cocoa butter | plant | zh: 可可脂, 可可油
+cocoa powder | plant | zh: 可可粉, 碱化可可粉, 低脂可可粉, 天然可可粉
+cocoa mass | plant | zh: 可可液块, 可可浆, 可可块, 可可豆, 可可
+cocoa butter substitute | plant | zh: 代可可脂, 类可可脂, 代可可脂巧克力
+milk | milk | zh: 生牛乳, 牛奶, 鲜牛奶, 牛乳, 鲜牛乳, 纯牛奶, 羊奶, 羊乳, 生羊乳, 乳, 全脂牛奶, 巴氏杀菌乳, 复原乳, 浓缩牛奶, 水牛乳, 水牛奶
+whole milk powder | milk | zh: 全脂乳粉, 全脂奶粉, 乳粉, 奶粉, 全脂牛奶粉, 牛奶粉, 全脂羊乳粉, 羊奶粉, 调制乳粉, 加糖全脂乳粉
+skimmed milk powder | milk | zh: 脱脂乳粉, 脱脂奶粉, 脱脂牛奶粉
+condensed milk | milk | zh: 炼乳, 炼奶, 加糖炼乳, 甜炼乳, 调制加糖炼乳, 淡炼乳, 全脂加糖炼乳
+butter | milk | zh: 黄油, 无水奶油, 无水黄油, 奶油, 牛油果黄油, 发酵黄油, 动物黄油
+cream | milk | zh: 稀奶油, 淡奶油, 动物奶油, 鲜奶油, 奶油粉
+lactose | casein | zh: 乳糖
+yogurt | milk | zh: 酸奶, 酸乳, 发酵乳, 风味发酵乳, 酸奶粉
+lactic ferments | microbe | zh: 乳酸菌, 嗜热链球菌, 保加利亚乳杆菌, 德氏乳杆菌保加利亚亚种, 双歧杆菌, 嗜酸乳杆菌, 干酪乳杆菌, 植物乳杆菌, 副干酪乳杆菌, 鼠李糖乳杆菌, 动物双歧杆菌, 长双歧杆菌, 益生菌, 发酵菌种, 保加利亚乳杆菌乳亚种, 乳双歧杆菌, 罗伊氏乳杆菌
+egg | egg | zh: 鸡蛋, 鲜鸡蛋, 全蛋液, 鸡蛋液, 全蛋粉, 蛋液, 蛋黄, 蛋黄粉, 蛋黄液, 蛋白粉, 蛋清, 蛋清粉, 鸡蛋白粉, 鸭蛋, 咸蛋黄, 咸鸭蛋黄, 皮蛋, 鹌鹑蛋, 鸡蛋黄, 鸡蛋清, 巴氏杀菌全蛋液, 冰全蛋
+yeast | microbe | zh: 酵母, 食用酵母, 高活性干酵母, 干酵母, 鲜酵母, 活性干酵母, 酵母粉, 即发干酵母
+yeast extract | yeast-left | zh: 酵母抽提物, 酵母提取物, 酵母粉末, 啤酒酵母, 食用酵母粉
+soy | plant | zh: 大豆, 黄豆, 非转基因大豆, 脱脂大豆, 非转基因脱脂大豆, 黑豆, 青豆, 毛豆, 豆粕, 大豆粉, 豆浆粉, 豆粉, 豆浆, 豆腐, 豆皮, 腐竹, 豆干, 豆腐干, 豆制品, 大豆组织蛋白, 大豆蛋白, 大豆分离蛋白, 大豆拉丝蛋白, 组织蛋白, 膨化豆制品, 大豆浓缩蛋白, 植物蛋白, 素肉
+pea | plant | zh: 豌豆, 豌豆粉, 豌豆蛋白, 青豌豆, 绿豆, 红豆, 赤小豆, 芸豆, 蚕豆, 鹰嘴豆, 白芸豆, 扁豆, 红豆沙, 绿豆沙, 豆沙, 眉豆, 花豆, 豇豆, 红小豆
+soy sauce | soy-sauce | zh: 酱油, 酿造酱油, 生抽, 老抽, 酱油粉, 生抽酱油, 老抽酱油, 海鲜酱油, 味极鲜酱油, 配制酱油, 蒸鱼豉油
+bean paste | soy-sauce | zh: 豆瓣酱, 郫县豆瓣, 郫县豆瓣酱, 黄豆酱, 甜面酱, 豆豉, 大豆酱, 黄酱, 面酱, 蚕豆酱, 纳豆, 味噌, 豆瓣
+vinegar | vinegar | zh: 食醋, 醋, 酿造食醋, 陈醋, 香醋, 米醋, 白醋, 山西老陈醋, 镇江香醋, 苹果醋, 醋粉, 果醋
+oyster | shellfish | zh: 蚝汁, 蚝, 牡蛎, 生蚝, 蚝汁粉, 牡蛎提取物, 扇贝, 蛤蜊, 花蛤, 鲍鱼, 海螺, 干贝, 瑶柱
+shrimp | shellfish | zh: 虾, 虾仁, 虾皮, 虾米, 虾粉, 海虾, 南美白对虾, 鲜虾, 磷虾, 虾肉, 蟹, 蟹肉, 蟹黄, 小龙虾, 虾籽
+fish | fish | zh: 鱼, 鱼肉, 鱼糜, 鳕鱼, 三文鱼, 金枪鱼, 带鱼, 草鱼, 鲤鱼, 鲅鱼, 马鲛鱼, 鳀鱼, 鱼露, 鱼籽, 沙丁鱼, 鲭鱼, 冷冻鱼糜, 鲣鱼, 鲣鱼粉, 木鱼花, 鳗鱼, 鱿鱼, 墨鱼, 章鱼, 鱼豆腐, 小黄鱼, 黄花鱼, 罗非鱼, 鲈鱼, 鱼松, 巴沙鱼, 鱼油, 鳕鱼糜, 八爪鱼
+seaweed | plant | zh: 海带, 紫菜, 海苔, 裙带菜, 海藻, 昆布, 干紫菜, 条斑紫菜, 坛紫菜, 螺旋藻, 海藻提取物
+chilli | plant | zh: 辣椒, 干辣椒, 辣椒粉, 辣椒面, 红辣椒, 青椒, 小米椒, 小米辣, 辣椒酱, 剁辣椒, 朝天椒, 泡椒, 二荆条, 甜椒, 野山椒, 泡辣椒, 辣椒碎, 尖椒, 彩椒, 辣椒籽
+sichuan pepper | plant | zh: 花椒, 花椒粉, 青花椒, 藤椒, 藤椒油, 红花椒, 麻椒
+pepper | plant | zh: 胡椒, 胡椒粉, 黑胡椒, 白胡椒, 白胡椒粉, 黑胡椒粉, 黑胡椒碎
+spices | plant | zh: 香辛料, 复合香辛料, 天然香辛料, 香料, 五香粉, 八角, 桂皮, 茴香, 小茴香, 丁香, 肉桂, 肉桂粉, 肉豆蔻, 草果, 砂仁, 山奈, 白芷, 陈皮, 孜然, 孜然粉, 咖喱粉, 咖喱, 香叶, 月桂叶, 良姜, 高良姜, 姜黄, 姜黄粉, 迷迭香, 百里香, 罗勒, 欧芹, 欧芹碎, 牛至, 薄荷, 豆蔻, 草豆蔻, 甘草, 花椒叶, 十三香, 八角茴香, 甘草粉, 芥末, 芥末粉, 山葵, 香兰叶
+onion | plant | zh: 洋葱, 洋葱粉, 脱水洋葱, 香葱, 大葱, 葱, 小葱, 脱水香葱, 脱水葱, 葱粉, 红葱头, 韭菜, 韭黄, 蒜苗, 青葱, 油葱酥, 细香葱
+garlic | plant | zh: 大蒜, 蒜, 大蒜粉, 蒜粉, 蒜泥, 脱水蒜, 脱水大蒜, 蒜蓉, 大蒜粒, 黑蒜, 蒜粒
+ginger | plant | zh: 生姜, 姜, 姜粉, 老姜, 脱水姜, 干姜, 姜片, 姜汁, 沙姜
+carrot | plant | zh: 胡萝卜, 脱水胡萝卜, 胡萝卜粉, 胡萝卜粒, 白萝卜, 萝卜, 萝卜干, 甜菜, 牛蒡, 甜菜根
+cabbage | plant | zh: 白菜, 大白菜, 卷心菜, 圆白菜, 包菜, 甘蓝, 脱水白菜, 脱水甘蓝, 娃娃菜, 酸菜, 芥菜, 榨菜, 梅干菜, 雪菜, 雪里蕻, 菠菜, 油菜, 小白菜, 青菜, 脱水青菜, 芹菜, 香菜, 芫荽, 脱水香菜, 生菜, 西兰花, 花菜, 菜花, 脱水蔬菜, 蔬菜, 荠菜, 茼蒿, 青梗菜, 羽衣甘蓝, 脱水菠菜, 芥蓝, 泡菜, 秋葵, 芦笋, 冬瓜, 南瓜, 南瓜粉, 黄瓜, 丝瓜, 苦瓜, 茄子, 竹笋, 笋, 笋干, 莴笋, 春笋, 豆芽, 青瓜, 冬瓜蓉, 冬瓜条
+tomato | plant | zh: 番茄, 西红柿, 番茄酱, 番茄粉, 番茄丁, 番茄膏, 番茄沙司, 小番茄, 圣女果
+mushroom | plant | zh: 香菇, 蘑菇, 平菇, 金针菇, 杏鲍菇, 木耳, 黑木耳, 银耳, 茶树菇, 牛肝菌, 羊肚菌, 鸡油菌, 鸡腿菇, 猴头菇, 松茸, 香菇粉, 干香菇, 双孢菇, 双孢蘑菇, 口蘑, 海鲜菇, 灵芝, 茯苓, 香菇粒, 竹荪, 虫草花
+peanut | plant | zh: 花生, 花生仁, 花生酱, 花生米, 花生碎, 烤花生, 花生粉, 花生粒
+sesame seeds | plant | zh: 芝麻, 白芝麻, 黑芝麻, 熟芝麻, 芝麻酱, 芝麻粉, 黑芝麻粉, 黑芝麻酱, 白芝麻酱, 熟黑芝麻
+nuts | plant | zh: 核桃, 核桃仁, 腰果, 杏仁, 巴旦木, 扁桃仁, 开心果, 榛子, 榛仁, 松子, 松仁, 夏威夷果, 碧根果, 坚果, 板栗, 栗子, 瓜子, 葵花籽, 葵花籽仁, 南瓜子, 南瓜籽, 西瓜子, 瓜子仁, 杏仁粉, 核桃粉, 奇亚籽, 亚麻籽, 藜麦, 莲子, 芡实, 百合, 榛子酱, 巴旦木仁, 山核桃, 甜杏仁, 南瓜子仁, 高粱, 高粱米, 黍米, 白果, 鸡头米
+jujube | plant | zh: 红枣, 枣, 大枣, 灰枣, 去核红枣, 枸杞, 枸杞子, 桂圆, 桂圆肉, 龙眼, 龙眼肉, 蜜枣, 黑枣, 枣泥, 枣粉, 冻干红枣, 黑枸杞, 椰枣
+fruit | plant | zh: 苹果, 梨, 雪梨, 鸭梨, 香蕉, 草莓, 蓝莓, 葡萄, 葡萄干, 橙, 橙子, 橙汁, 柠檬, 柠檬汁, 柠檬粉, 芒果, 菠萝, 凤梨, 水蜜桃, 桃, 黄桃, 樱桃, 荔枝, 火龙果, 猕猴桃, 山楂, 山楂粉, 乌梅, 杨梅, 话梅, 蔓越莓, 蔓越莓干, 树莓, 桑葚, 桑椹, 西瓜, 哈密瓜, 百香果, 石榴, 金桔, 金橘, 橘子, 柚子, 西柚, 椰子, 椰果, 椰蓉, 椰丝, 椰浆, 椰奶, 椰汁, 椰子粉, 椰浆粉, 椰肉, 沙棘, 无花果, 杏, 李子, 梅子, 青梅, 木瓜, 柿子, 菠萝蜜, 榴莲, 榴莲肉, 牛油果, 蓝莓干, 果脯, 蜜饯, 水果, 血橙, 蛇果, 柠檬片, 陈皮粉, 橙皮, 柑橘, 葡萄汁, 苹果汁, 菠萝汁, 桃汁, 梨汁, 浓缩苹果汁, 浓缩葡萄汁, 浓缩橙汁, 浓缩柠檬汁, 浓缩水蜜桃汁, 浓缩草莓汁, 浓缩菠萝汁, 浓缩芒果汁, 果汁, 浓缩果汁, 果浆, 果酱, 草莓酱, 苹果浓缩汁, 山楂浆, 芒果浆, 草莓粉, 芒果干, 香蕉粉, 苹果粉, 凤梨酱, 浓缩梨汁, 黑加仑, 蓝莓酱, 山竹, 冻干草莓, 罗汉果, 橄榄, 青柠, 青柠汁, 刺梨, 佛手柑, 香橼
+tea | plant | zh: 茶, 茶叶, 红茶, 绿茶, 乌龙茶, 普洱茶, 茉莉花茶, 茶粉, 绿茶粉, 抹茶, 抹茶粉, 速溶茶粉, 红茶粉, 速溶红茶, 白茶, 黑茶, 茉莉花, 菊花, 金银花, 玫瑰花, 桂花, 洛神花, 玫瑰茄, 荷叶, 决明子, 胎菊, 鸡蛋花, 布渣叶, 夏枯草, 仙草, 凉粉草, 蒲公英, 鱼腥草, 罗汉果粉, 大麦茶, 茶多酚, 茶浓缩液, 红茶浓缩液, 绿茶浓缩液, 铁观音, 正山小种, 马黛茶, 茉莉花茶粉, 桑叶, 金花茶, 淡竹叶, 桔梗, 白茅根, 胖大海, 牡丹花, 薄荷叶, 紫苏, 紫苏叶, 人参, 西洋参, 黄精, 当归, 黄芪, 酸枣仁, 玉竹, 麦冬, 葛花
+coffee | plant | zh: 咖啡, 咖啡粉, 咖啡豆, 速溶咖啡, 速溶咖啡粉, 咖啡浓缩液, 研磨咖啡, 阿拉比卡咖啡豆, 咖啡提取液, 咖啡因, 咖啡液
+citric acid | listed | zh: 柠檬酸, 无水柠檬酸, 一水柠檬酸
+sodium citrate | mineral | zh: 柠檬酸钠, 柠檬酸三钠, 柠檬酸钾, 柠檬酸一钠, 柠檬酸二氢钠
+malic acid | made | zh: 苹果酸, dl 苹果酸, l 苹果酸, dl 苹果酸钠
+lactic acid | listed | zh: 乳酸, 乳酸钠, 乳酸钙, 乳酸钾, l 乳酸
+tartaric acid | wine-acid | zh: 酒石酸, l 酒石酸, dl 酒石酸, 酒石酸氢钾, 塔塔粉
+acetic acid | listed | zh: 冰乙酸, 冰醋酸, 乙酸, 醋酸, 双乙酸钠, 乙酸钠, 醋酸钠
+phosphoric acid | made | zh: 磷酸, 食品级磷酸
+fumaric acid | additive | zh: 富马酸, 己二酸, 琥珀酸, 葡萄糖酸, 葡萄糖酸钠
+ascorbic acid | listed | zh: 抗坏血酸, 维生素c, d 异抗坏血酸钠, d 异抗坏血酸, 抗坏血酸钠, 抗坏血酸钙, 异抗坏血酸钠, l 抗坏血酸, 维c
+glucono-delta-lactone | listed | zh: 葡萄糖酸 δ 内酯, 葡萄糖酸内酯
+sodium hydrogen carbonate | made | zh: 碳酸氢钠, 小苏打, 食用小苏打, 食用碱
+raising agent | helper | zh: 泡打粉, 复配膨松剂, 膨松剂, 复合膨松剂, 无铝泡打粉, 双效泡打粉
+preservative | helper | zh: 防腐剂, 复配防腐剂
+anti-caking agent | helper | zh: 抗结剂, 复配抗结剂
+flavour enhancer | helper | zh: 增味剂, 复配增味剂
+colour | colour | zh: 天然色素, 色素, 着色剂, 复配着色剂, 食用色素, 食用天然色素
+mirin | drink | zh: 味淋, 本味淋
+meat flavouring | meat-flavour | zh: 肉味香精, 热反应肉味香精, 肉香精, 排骨香精, 火腿香精, 培根香精
+fermented tofu | low-alcohol | zh: 腐乳, 红腐乳, 豆腐乳, 南乳, 腐乳汁, 白腐乳
+ammonium hydrogen carbonate | made | zh: 碳酸氢铵, 臭粉
+sodium carbonate | made | zh: 碳酸钠, 碳酸钾, 纯碱
+calcium carbonate | listed | zh: 碳酸钙, 轻质碳酸钙, 重质碳酸钙
+calcium phosphate | made | zh: 磷酸氢钙, 磷酸三钙, 磷酸二氢钙, 磷酸钙, 牛奶钙
+disodium diphosphate | made | zh: 焦磷酸二氢二钠, 焦磷酸钠, 酸式焦磷酸钠
+sodium triphosphate | additive | zh: 三聚磷酸钠, 六偏磷酸钠, 磷酸二氢钾, 磷酸氢二钠, 磷酸氢二钾, 磷酸三钠, 磷酸二氢钠, 复配水分保持剂, 水分保持剂, 磷酸氢二铵
+calcium chloride | made | zh: 氯化钙, 氯化钾, 氯化镁, 盐卤, 硫酸钙, 石膏, 硫酸镁, 硫酸铝铵, 硫酸铝钾, 氢氧化钙, 消石灰, 复配凝固剂
+silicon dioxide | made | zh: 二氧化硅, 微粉硅胶, 硅铝酸钠, 硅酸钙, 滑石粉
+sulphur dioxide | made | zh: 二氧化硫, 焦亚硫酸钠, 亚硫酸钠, 焦亚硫酸钾, 低亚硫酸钠, 亚硫酸氢钠
+potassium sorbate | made | zh: 山梨酸钾, 山梨酸, 苯甲酸钠, 苯甲酸, 脱氢乙酸钠, 脱氢乙酸, 丙酸钙, 丙酸钠, 双乙酸钠, 纳他霉素, 乳酸链球菌素, ε 聚赖氨酸, ε 聚赖氨酸盐酸盐, 对羟基苯甲酸乙酯钠, 对羟基苯甲酸甲酯钠, 二甲基二碳酸盐
+sodium nitrite | made | zh: 亚硝酸钠, 硝酸钠, 亚硝酸钾
+tbhq | listed | zh: 特丁基对苯二酚
+butylated hydroxyanisole | listed | zh: 丁基羟基茴香醚
+butylated hydroxytoluene | listed | zh: 二丁基羟基甲苯
+antioxidant | helper | zh: 抗氧化剂, 复配抗氧化剂, 没食子酸丙酯, 抗坏血酸棕榈酸酯
+rosemary extract | plant | zh: 迷迭香提取物, 竹叶抗氧化物, 茶多酚棕榈酸酯
+edta | made | zh: 乙二胺四乙酸二钠, 乙二胺四乙酸二钠钙, 植酸, 植酸钠
+xanthan gum | listed | zh: 黄原胶, 汉生胶
+guar gum | made | zh: 瓜尔胶, 瓜尔豆胶
+carrageenan | made | zh: 卡拉胶, 琼脂, 角叉菜胶, 食用琼脂
+locust bean gum | plant | zh: 刺槐豆胶, 槐豆胶, 结冷胶, 可得然胶, 海藻酸钠, 褐藻酸钠, 海藻酸丙二醇酯, 罗望子多糖胶, 亚麻籽胶, 沙蒿胶, 可溶性大豆多糖
+pectin | additive | zh: 果胶, 阿拉伯胶, 高酯果胶, 低酯果胶
+cellulose | made | zh: 微晶纤维素, 羧甲基纤维素钠, 羟丙基甲基纤维素, 甲基纤维素, 纤维素, 纤维素粉, 膳食纤维, 大豆膳食纤维, 小麦纤维, 燕麦纤维, 竹纤维, 柑橘纤维, 可溶性膳食纤维, 羟丙基纤维素
+thickener | helper | zh: 增稠剂, 复配增稠剂, 稳定剂, 复配增稠稳定剂, 复配稳定剂, 复配乳化增稠剂
+soya lecithin | plant | zh: 大豆磷脂, 大豆卵磷脂, 改性大豆磷脂
+lecithin | lecithin | zh: 磷脂, 卵磷脂, 葵花籽磷脂
+mono- and diglycerides of fatty acids | fat-based | zh: 单辛酸甘油酯, 单双甘油脂肪酸酯, 单硬脂酸甘油酯, 单甘油脂肪酸酯, 甘油脂肪酸酯, 单甘酯, 分子蒸馏单甘酯, 双甘油脂肪酸酯, 蒸馏单硬脂酸甘油酯, 单 双甘油脂肪酸酯
+sucrose esters of fatty acids | fat-based | zh: 蔗糖脂肪酸酯, 蔗糖酯
+polyglycerol esters of fatty acids | fat-based | zh: 聚甘油脂肪酸酯, 聚甘油酯
+polyglycerol polyricinoleate | listed | zh: 聚甘油蓖麻醇酯, 聚甘油蓖麻醇酸酯
+sodium stearoyl lactylate | fat-based | zh: 硬脂酰乳酸钠, 硬脂酰乳酸钙, 硬脂酰乳酸
+diacetyl tartaric acid esters of mono- and diglycerides | fat-based | zh: 双乙酰酒石酸单双甘油酯, 双乙酰酒石酸单甘油酯, 柠檬酸脂肪酸甘油酯, 乙酰化单双甘油脂肪酸酯, 乳酸脂肪酸甘油酯, 丙二醇脂肪酸酯, 山梨醇酐单硬脂酸酯, 山梨醇酐单油酸酯, 司盘60, 司盘80, 吐温80, 吐温60, 聚氧乙烯山梨醇酐单硬脂酸酯, 聚氧乙烯山梨醇酐单油酸酯, 硬脂酸镁, 硬脂酸, 硬脂酸钙, 硬脂酸钾
+emulsifier | emulsifier | zh: 乳化剂, 复配乳化剂, 复配乳化稳定剂, 复配乳化增稠稳定剂
+sorbitol | listed | zh: 山梨糖醇, 山梨糖醇液, 山梨醇, d 甘露糖醇, 甘露糖醇, 甘露醇
+xylitol | made | zh: 木糖醇, 赤藓糖醇, 麦芽糖醇, 麦芽糖醇液, 乳糖醇, 异麦芽糖醇, 异麦芽酮糖醇, 赤藓糖醇粉
+sucralose | additive | zh: 三氯蔗糖, 蔗糖素
+aspartame | listed | zh: 阿斯巴甜, 天门冬酰苯丙氨酸甲酯, 阿斯巴甜 含苯丙氨酸, 纽甜, 爱德万甜
+acesulfame k | made | zh: 安赛蜜, 乙酰磺胺酸钾, 甜蜜素, 环己基氨基磺酸钠, 糖精钠, 糖精
+steviol glycosides | additive | zh: 甜菊糖苷, 甜叶菊苷, 罗汉果甜苷, 甘草酸铵, 甘草酸一钾, 索马甜, 甜味剂, 复配甜味剂
+monosodium glutamate | listed | zh: 谷氨酸钠, 味精, 味素, 食用味精, l 谷氨酸钠, 甘氨酸, l 丙氨酸, 琥珀酸二钠, 氨基乙酸, 丙氨酸
+disodium 5'-ribonucleotides | nucleotide | zh: 5 呈味核苷酸二钠, 呈味核苷酸二钠, 5 肌苷酸二钠, 5 鸟苷酸二钠, i g, 5 呈味核苷酸钠
+caramel colour | additive | zh: 焦糖色, 焦糖色 普通法, 焦糖色 亚硫酸铵法, 焦糖色 加氨生产, 焦糖色素, 焦糖粉
+beta-carotene | carotene | zh: β 胡萝卜素, 胡萝卜素, 天然胡萝卜素, 番茄红素, 叶黄素, 叶黄素酯
+turmeric | plant | zh: 姜黄素, 栀子黄, 栀子蓝, 红曲红, 红曲米, 红曲粉, 辣椒红, 辣椒橙, 辣椒油树脂, 甜菜红, 萝卜红, 高粱红, 紫甘薯色素, 葡萄皮红, 红花黄, 藻蓝, 藻蓝蛋白, 可可壳色, 植物炭黑, 花生衣红, 黑豆红, 玫瑰茄红, 叶绿素铜钠盐, 叶绿素, 杨梅红, 紫草红, 越橘红, 黑加仑红, 胭脂树橙, 红米红, 姜黄色素
+tartrazine | made | zh: 柠檬黄, 柠檬黄铝色淀
+sunset yellow fcf | made | zh: 日落黄, 日落黄铝色淀
+allura red | made | zh: 诱惑红, 诱惑红铝色淀, 苋菜红, 赤藓红, 新红
+brilliant blue fcf | made | zh: 亮蓝, 亮蓝铝色淀, 靛蓝
+ponceau 4r | made | zh: 胭脂红, 胭脂红铝色淀
+titanium dioxide | made | zh: 二氧化钛, 钛白粉, 氧化铁红, 氧化铁黑
+carmine | insect-red | zh: 胭脂虫红, 胭脂虫提取物, 胭脂虫红及其铝色淀
+shellac | shellac | zh: 虫胶, 紫胶, 紫胶红, 漂白紫胶
+carnauba wax | made | zh: 巴西棕榈蜡, 棕榈蜡, 蜂蜡, 白油, 液体石蜡, 被膜剂, 食用石蜡
+flavouring | flavouring | zh: 食用香精, 食用香料, 食品用香精, 食品用香料, 香精, 食用香精香料, 天然香料, 天然食用香料, 香精香料, 奶油香精, 牛奶香精, 食用天然香料, 食品用香精香料, 香兰素, 乙基麦芽酚, 乙基香兰素, 食品用天然香料, 甲基环戊烯醇酮, 薄荷脑
+vitamins | vitamin | zh: 维生素, 维生素a, 维生素d, 维生素e, 维生素b1, 维生素b2, 维生素b6, 维生素b12, 维生素d3, 维生素k, 盐酸硫胺素, 核黄素, 烟酸, 烟酰胺, 叶酸, 泛酸钙, d 泛酸钙, 生物素, 盐酸吡哆醇, 氰钴胺, 醋酸视黄酯, 胆钙化醇, 醋酸维生素a, dl α 醋酸生育酚, 生育酚, dl α 生育酚, 维生素pp, 复合维生素, 牛磺酸, 肌醇, l 肉碱, 左旋肉碱, 硝酸硫胺素, 棕榈酸视黄酯, 营养强化剂, d α 醋酸生育酚, 麦角钙化醇, 核苷酸
+iron | mineral | zh: 焦磷酸铁, 硫酸亚铁, 富马酸亚铁, 乙二胺四乙酸铁钠, 葡萄糖酸亚铁, 葡萄糖酸锌, 硫酸锌, 氧化锌, 乳酸锌, 柠檬酸锌, 亚硒酸钠, 硒化卡拉胶, 碘化钾, 碘酸钾, 矿物质, 柠檬酸钙, 葡萄糖酸钙, 还原铁, 柠檬酸铁, 硫酸锰, 葡萄糖酸镁, 氧化镁, 碳酸镁, 牛磺酸锌, 富硒酵母粉
+gelatin | gelatine | zh: 明胶, 食用明胶, 吉利丁, 吉利丁片, 鱼胶粉, 吉利丁粉, 明胶片, 食品级明胶, 胶原蛋白肠衣, 胶囊
+fish gelatine | fish | zh: 鱼明胶, 鱼皮明胶
+collagen | gelatine | zh: 胶原蛋白, 胶原蛋白肽, 胶原, 弹性蛋白
+hydrolysed vegetable protein | plant | zh: 水解植物蛋白, 水解植物蛋白粉, 植物水解蛋白, 水解大豆蛋白, 酸水解植物蛋白调味液, 水解植物蛋白调味粉
+whey powder | whey | zh: 乳清粉, 脱盐乳清粉, 乳清蛋白粉, 浓缩乳清蛋白, 乳清蛋白, 分离乳清蛋白, 乳清浓缩蛋白, 浓缩乳清蛋白粉, 水解乳清蛋白
+sodium caseinate | casein | zh: 酪蛋白酸钠, 酪蛋白, 干酪素, 酪朊酸钠, 酪蛋白钠
+margarine | any-fat | zh: 人造奶油, 人造黄油, 植物黄油, 麦淇淋, 食用人造奶油
+shortening | any-fat | zh: 起酥油, 食用起酥油, 酥油, 食用酥油, 复合油脂, 食用油脂制品, 食用油脂
+non-dairy creamer | casein | zh: 植脂末, 奶精, 植脂奶油, 植物奶油, 人造稀奶油, 植物性奶油, 椰子粉末油脂, 粉末油脂
+beef tallow | animal-fat | zh: 牛油, 精炼牛油, 食用牛油, 牛脂, 羊油, 羊脂, 牛骨油, 食用动物油脂, 动物油脂, 动物油, 牛板油
+chicken fat | animal-fat | zh: 鸡油, 食用鸡油, 鸭油, 鹅油, 鸡脂
+lard | pork | zh: 猪油, 食用猪油, 精炼猪油, 猪板油, 猪脂, 猪肥膘, 猪脂肪, 精制猪油, 猪肥肉, 猪背膘, 起酥猪油, 猪网油, 板油
+pork | pork | zh: 猪肉, 猪瘦肉, 猪精肉, 五花肉, 猪五花肉, 猪后腿肉, 猪前腿肉, 猪肉粉, 猪肉松, 猪肉脯, 猪骨, 猪大骨, 猪骨汤, 猪骨粉, 猪骨提取物, 猪肉提取物, 猪蹄, 猪皮, 猪耳, 猪肝, 猪血, 猪肚, 猪肠, 猪小肠, 猪大肠, 猪舌, 猪头肉, 猪心, 猪肺, 猪里脊, 猪里脊肉, 猪排, 猪排骨, 猪肉末, 猪肉馅, 猪肉丁, 脱水猪肉, 脱水猪肉粒, 猪肉粒, 猪骨浓汤, 猪肠衣, 猪明胶, 猪皮明胶, 猪皮胶原蛋白, 梅花肉, 猪腩肉, 猪骨白汤, 猪浓缩汁, 猪副产品, 里脊肉, 鲜猪肉, 冷冻猪肉, 猪骨油, 猪颈肉, 猪肘, 猪肉制品, 豚骨, 豚骨汤, 豚肉, 肘子, 腊猪肉, 猪肉酱, 猪骨素, 猪筋, 猪脑
+bacon | porkish | zh: 培根, 腊肉, 火腿, 金华火腿, 宣威火腿, 火腿肠, 腊肠, 培根粒, 广式腊肠, 叉烧, 叉烧肉, 火腿丁, 火腿粒, 咸肉, 火腿片, 云腿, 里脊火腿
+sausage | mixed-meat | zh: 香肠, 午餐肉, 萨拉米, 意大利香肠, 肉松, 肉脯, 红肠, 哈尔滨红肠, 热狗肠, 烤肠, 肉燥, 卤肉, 台式香肠, 熏肉, 肉丸, 肉馅, 肉末, 肉
+beef | meat | zh: 牛肉, 牛肉粒, 牛肉粉, 牛腩, 牛肉干, 脱水牛肉, 脱水牛肉粒, 牛腱子肉, 牛腱肉, 牛骨, 牛骨汤, 牛骨粉, 牛肉提取物, 牛骨提取物, 牛筋, 牛肚, 牛百叶, 牛舌, 牛肉末, 牛肉酱, 黄牛肉, 牦牛肉, 牛肉馅, 羊肉, 羊排, 羊肉卷, 羊骨, 牛骨浓汤, 牛肉膏, 牛肉丸, 牛排, 牛骨髓, 牛骨素, 羊蝎子, 羊杂, 牛杂, 肥牛, 牛腿肉
+chicken | meat | zh: 鸡肉, 鸡胸肉, 鸡腿肉, 鸡翅, 鸡爪, 凤爪, 鸡肉粉, 鸡粉, 鸡骨, 鸡骨架, 鸡汁, 鸡肉提取物, 鸡骨提取物, 鸡皮, 鸡脯肉, 鸡腿, 鸡翅中, 脱水鸡肉, 鸡肉粒, 鸡骨汤, 鸡胗, 鸡心, 鸡肝, 鸡脖, 鸡肉糜, 鸡小胸, 三黄鸡, 乌鸡, 鸡, 鸭肉, 鸭, 鸭脖, 鸭翅, 鸭掌, 鸭胗, 鸭舌, 鹅肉, 鸭皮, 鸭锁骨, 火鸡肉, 鸽子, 鸡胸肉粉, 鸡肉膏, 鸡架, 鸡汤, 鸡肉松, 樱桃谷鸭, 鸡软骨, 鸡叉骨, 鸡锁骨, 去骨鸭掌, 鸡骨泥
+chicken bouillon | stock | zh: 鸡精, 鸡精调味料, 鸡粉调味料, 鸡汁调味料, 高汤, 骨汤, 浓汤宝, 肉汤, 骨汤粉, 高汤粉, 大骨汤, 骨素, 肉骨汤, 骨油, 肉粉, 骨髓浸膏, 肉类提取物, 菇精调味料, 牛肉粉调味料, 排骨粉, 排骨粉调味料, 肉精粉, 浓缩骨汤, 骨粉
+blood | blood | zh: 血, 鸭血, 鸡血, 牛血, 血豆腐, 血浆蛋白粉, 猪血粉, 毛血旺, 血粉, 羊血, 血浆蛋白
+cooking wine | drink | zh: 料酒, 调味料酒, 烹饪酒, 黄酒, 绍兴黄酒, 绍兴酒, 花雕酒, 花雕, 白酒, 米酒, 高粱酒, 二锅头, 葡萄酒, 红葡萄酒, 白葡萄酒, 红酒, 啤酒, 朗姆酒, 白兰地, 威士忌, 清酒, 伏特加, 利口酒, 百利甜酒, 日本清酒, 梅酒, 青梅酒, 糯米酒, 酒, 果酒, 曲酒, 鸡尾酒, 预调酒, 香槟, 酱香型白酒, 清香型白酒, 浓香型白酒, 茅台酒, 桂花酒, 杨梅酒, 药酒, 配制酒, 基酒, 烧酒, 甜白葡萄酒, 干红葡萄酒, 咖啡酒, 可可酒, 金酒, 龙舌兰酒
+fermented rice | low-alcohol | zh: 酒酿, 醪糟, 甜酒酿, 酒糟, 米酒酿, 红糟, 香糟卤, 糟卤, 香糟, 江米酒, 格瓦斯
+edible alcohol | alcohol | zh: 食用酒精, 酒精, 食用乙醇, 乙醇, 食品级酒精, 酒精度
+hops | brewing | zh: 啤酒花, 酒花, 酒花制品, 啤酒花颗粒, 酒花浸膏
+cheese | cheese | zh: 干酪, 奶酪, 芝士, 切达干酪, 马苏里拉奶酪, 马苏里拉干酪, 再制干酪, 奶油奶酪, 奶油干酪, 芝士粉, 干酪粉, 奶酪粉, 帕玛森干酪, 马苏里拉, 切达奶酪, 车打芝士, 芝士片, 起司, 乳酪, 天然奶酪, 再制奶酪, 高达干酪, 马斯卡彭, 奶豆腐
+rennet | rennet | zh: 凝乳酶, 皱胃酶, 小牛皱胃酶
+enzyme | enzyme | zh: 酶制剂, 蛋白酶, 脂肪酶, 淀粉酶, α 淀粉酶, 复配酶制剂, 木聚糖酶, 葡萄糖氧化酶, 真菌α 淀粉酶, 谷氨酰胺转氨酶, 转谷氨酰胺酶, 复配面粉处理剂, 加工助剂, 糖化酶, 乳糖酶, 果胶酶, 面团改良剂, 面包改良剂, β 淀粉酶, 麦芽糖淀粉酶, 纤维素酶, 复配酶
+glycerol | glycerine | zh: 甘油, 丙三醇, 食用甘油
+propylene glycol | listed | zh: 丙二醇, 1 2 丙二醇
+medium chain triglycerides | additive | zh: 中链甘油三酯, 辛癸酸甘油酯, 中链甘油三酯粉
+l-cysteine | cysteine | zh: l 半胱氨酸盐酸盐, l 半胱氨酸, 半胱氨酸, 半胱氨酸盐酸盐
+casing | casing | zh: 肠衣, 羊肠衣, 天然肠衣, 牛肠衣, 盐渍肠衣
+chocolate | no-meat | zh: 巧克力, 牛奶巧克力, 黑巧克力, 白巧克力, 巧克力制品, 巧克力酱, 巧克力豆, 代可可脂巧克力制品, 巧克力碎, 黑巧克力制品, 牛奶巧克力制品
+silkworm pupa | insect | zh: 蚕蛹, 蚂蚱, 蚕蛹粉, 竹虫, 蝉蛹, 蟋蟀粉, 黄粉虫
+frog | rare-animal | zh: 牛蛙, 田鸡, 林蛙油, 雪蛤, 甲鱼, 乌龟, 鳖甲, 龟板, 龟甲胶, 鳄鱼肉, 蜗牛, 马肉, 龟苓膏
+forbidden animal | beast | zh: 狗肉, 蛇, 蛇肉, 驴肉, 驴皮, 阿胶, 骡肉, 阿胶粉
+other meat | meat | zh: 兔肉, 兔, 鹿肉, 鹿茸, 鹿角胶, 鸵鸟肉
+deer blood | blood | zh: 鹿血
+sea cucumber | shellfish | zh: 海参
+ice cream | no-meat | zh: 冰淇淋, 雪糕, 冰激凌
+sour prune drink | plant | zh: 酸梅汤, 酸梅粉, 酸梅膏
+bamboo shoots | plant | zh: 酸笋, 酸笋丝, 笋丝, 藕片, 莲藕片, 海带丝, 海带结
+rice noodles | plant | zh: 宽粉, 粉丝, 粉条, 米线, 河粉, 红薯粉条, 红薯粉丝, 绿豆粉丝, 土豆粉, 酸辣粉饼, 粉皮
+hazelnut kernels | plant | zh: 榛子仁, 核桃碎, 杏仁碎, 腰果仁, 腰果碎, 开心果仁, 杏仁片, 巴旦木碎
+macarons | no-meat | zh: 马卡龙, 虎皮青椒, 虎皮蛋糕, 牛轧糖, 蛋黄酱, 沙拉酱, 蛋糕, 饼干, 饼干碎, 面包糠, 面包屑, 锅巴
+textured plant protein | plant | zh: 植物肉, 人造肉, 植物基肉, 素牛肉, 素鸡, 素肠
+fruit flesh | plant | zh: 桃肉, 枣肉, 果肉, 芒果肉, 柠檬果肉, 肉蔻, 肉苁蓉, 果粒, 黄桃果粒
+royal jelly | bee | zh: 蜂王浆, 蜂胶, 蜂花粉
+palm oil | plant | zh: 棕櫚油, 精煉棕櫚油, 植物油脂, 食用植物油脂
+perilla seeds | plant | zh: 苏子, 紫苏籽, 胡麻, 胡麻籽, 胡麻油, 亚麻籽粉
+sucralose | additive | zh: 三蔗糖
+maltol | flavouring | zh: 乙基麦芽酬, 麦芽酚
+whole milk powder | milk | ja: 全粉乳, 全脂粉乳

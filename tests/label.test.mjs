@@ -189,6 +189,21 @@ test('a photo without a list, or too blurry to read, says so', () => {
   assert.equal(read(page(block(['Energy 1472 kJ', 'Fat 3,3g', 'Salt 0g', 'Protein 8,2g']))).found, 'no_ingredients', 'a nutrition table is no list');
 });
 
+test('a halal mark in letters is noticed, and "not halal" is not', () => {
+  assert.equal(read(page(block(['清真食品 配料：牛肉、食用盐、白砂糖、酱油。']))).halal, '清真');
+  assert.equal(read(page(block(['HALAL', 'Ingredients: beef, salt, sugar.']))).halal, 'HALAL');
+  assert.equal(read(page(block(['Non-halal. Ingredients: beef, salt, sugar.']))).halal, '');
+  assert.equal(read(page(block(['非清真 配料：牛肉、食用盐、白砂糖。']))).halal, '');
+});
+
+test('a Chinese label is read from 配料 to the dates and addresses', () => {
+  const rows = ['产品名称：苏打饼干 配料：小麦粉、食用植物油、白砂糖、', '麦芽糊精、食用盐、酵母、食品添加剂（碳酸氢钠、碳酸氢铵、', '磷脂）、食用香精。生产日期：见包装 保质期：12个月', '贮存条件：阴凉干燥处 生产商：某某食品有限公司', '地址：广东省东莞市'];
+  const label = read(page(block(rows, { w: 700 })));
+  assert.equal(answer(label), 'halal', JSON.stringify(label.findings.filter((found) => !['ok', 'note'].includes(found.status))));
+  assert.match(label.printed, /^小麦粉、.*食用香精。?$/);
+  assert.equal(answer(read(page(block(['配料表：小麦粉、猪油、白砂糖、', '食用盐。'], { w: 700 })))), 'haram');
+});
+
 test('what was read is kept, so the person can compare it with the pack', () => {
   const label = read(page(block(['Chocolate bar. Ingredients: Sugar, cocoa', 'butter, milk. Best before: see lid'])));
   assert.equal(label.printed, 'Sugar, cocoa butter, milk.');

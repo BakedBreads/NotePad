@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://images.openfoodfacts.org; media-src 'self' blob:; connect-src 'self' https://world.openfoodfacts.org https://generativelanguage.googleapis.com https://openrouter.ai; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Is this halal?</title>
   <meta name="description" content="Scan a barcode or an ingredient label and see if it is halal, doubtful or haram, and why.">
@@ -17,6 +20,26 @@
   <link rel="apple-touch-icon" href="icons/apple-180.png">
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
+  <link rel="modulepreload" href="js/alphabets.js">
+  <link rel="modulepreload" href="js/ai.js">
+  <link rel="modulepreload" href="js/errors.js">
+  <link rel="modulepreload" href="js/bars.js">
+  <link rel="modulepreload" href="js/dom.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/check.js">
+  <link rel="modulepreload" href="js/identity.js">
+  <link rel="modulepreload" href="js/sources.js">
+  <link rel="modulepreload" href="js/words.js">
+  <link rel="modulepreload" href="js/label.js">
+  <link rel="modulepreload" href="js/label-words.js">
+  <link rel="modulepreload" href="js/engine.js">
+  <link rel="modulepreload" href="js/misread.js">
+  <link rel="modulepreload" href="js/photo.js">
+  <link rel="modulepreload" href="js/products.js">
+  <link rel="modulepreload" href="js/reader.js">
+  <link rel="modulepreload" href="js/scanner.js">
+  <link rel="modulepreload" href="js/store.js">
+  <link rel="modulepreload" href="js/ui.js">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>

@@ -31,11 +31,11 @@ MODELS = {
 }
 
 
-def common_characters():
+def common_characters(most):
     """Chinese and Japanese characters used on food packs. With them, the Latin model can say "this is not Latin"."""
     names = json.loads((ROOT / 'app/data/ingredients.json').read_text('utf8'))['names']
     count = Counter(char for lang in ('ja', 'zh') for name in names[lang] for char in set(name) if ord(char) > 0x2E7F)
-    return {char for char, _ in count.most_common(700)}
+    return {char for char, _ in count.most_common(most)}
 
 
 def is_latin(char):
@@ -46,6 +46,15 @@ def is_everyday_korean(char):
     if len(char) != 1:
         return False
     return len(char.encode('euc_kr', 'ignore')) == 2 if 0xAC00 <= ord(char) <= 0xD7A3 else True
+
+
+def is_everyday_cjk(char, extra):
+    """Characters in everyday use in mainland China, Taiwan, Hong Kong and Japan."""
+    if ord(char[0]) < 0x2E80 or char in extra:
+        return True
+    big5 = char.encode('big5', 'ignore')
+    jis = char.encode('shift_jis', 'ignore')
+    return bool(char.encode('gb2312', 'ignore')) or b'\xa4\x40' <= big5 <= b'\xc6\x7e' or 0 < len(jis) and jis <= b'\x98\x72'
 
 
 def fetch(model, file):
@@ -115,8 +124,8 @@ def pack(name):
     model = onnx.load(fetch(source, 'inference.onnx'))
     letters = yaml.safe_load(fetch(source, 'inference.yml').read_text('utf8'))['PostProcess'].get('character_dict')
     if letters:
-        common = common_characters() if name == 'latin' else set()
-        wanted = {'latin': lambda char: is_latin(char) or char in common, 'korean': is_everyday_korean}.get(name, lambda char: True)
+        common = common_characters(700 if name == 'latin' else None) if name in ('latin', 'cjk') else set()
+        wanted = {'latin': lambda char: is_latin(char) or char in common, 'cjk': lambda char: is_everyday_cjk(char, common), 'korean': is_everyday_korean}.get(name, lambda char: True)
         kept = keep_letters(model.graph, [str(letter) for letter in letters], wanted)
         (OUT / f'{name}.json').write_text(json.dumps(kept, ensure_ascii=False), 'utf8')
     del model.graph.value_info[:]

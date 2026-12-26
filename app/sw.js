@@ -1,5 +1,5 @@
 // Written by tools/build-sw.mjs. Do not edit by hand.
-const VERSION = 'halal-6d7ff990ef76';
+const VERSION = 'halal-4b8370c67244';
 const FILES = [
   "./",
   "css/app.css",
@@ -40,12 +40,29 @@ const FILES = [
   "vendor/zxing/share.js",
   "vendor/zxing/zxing_reader.wasm"
 ];
+// With these the photo reader may use more of the phone's processor. Not every
+// web host can send them, so files from the phone's store always get them.
+const HEADERS = { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' };
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION)
-    .then((cache) => cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' }))))
-    .then(() => self.skipWaiting()));
-});
+// "no-cache" asks whether a file changed. The page has just fetched most of
+// them, so on a slow line nothing is downloaded twice.
+async function keep() {
+  const cache = await caches.open(VERSION);
+  const waiting = [...FILES];
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (waiting.length) {
+      const file = waiting.shift();
+      const reply = await fetch(new Request(file, { cache: 'no-cache' }));
+      if (!reply.ok) throw new Error(file + ': ' + reply.status);
+      const headers = new Headers(reply.headers);
+      for (const [name, value] of Object.entries(HEADERS)) headers.set(name, value);
+      headers.delete('Content-Encoding');
+      await cache.put(file, new Response(await reply.blob(), { headers }));
+    }
+  }));
+}
+
+self.addEventListener('install', (event) => { event.waitUntil(keep().then(() => self.skipWaiting())); });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()

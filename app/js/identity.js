@@ -5,12 +5,14 @@
 import { sourcesIn } from './sources.js';
 
 const PORK = ['pork', 'porkish'];
-const ANY_MEAT = [...PORK, 'blood', 'beast', 'meat', 'mixed-meat', 'cut', 'rare-animal', 'animal-part', 'animal-fat', 'meat-flavour', 'casing'];
+const ANY_MEAT = [...PORK, 'settled', 'blood', 'beast', 'meat', 'mixed-meat', 'cut', 'rare-animal', 'animal-part', 'animal-fat', 'meat-flavour', 'casing'];
 const ANY_DRINK = ['drink', 'drink-flavour', 'drink-trace', 'low-alcohol', 'alcohol', 'cider', 'wine-grape', 'brewing', 'two-meanings'];
 const NO_CALF = /\b(?:microbial|vegetable|vegetarian|non[ -]animal) (?:rennet|enzymes?|coagulants?|coagulating enzymes?)\b/i;
 const CURING_SALT = /nitrit|\be[ -]?2(?:49|50)\b|亚硝酸|亞硝酸|亜硝酸|아질산/i;
 // The database files these under meat too.
 const INSTEAD_OF_MEAT = /\b(?:soy\w*|soja\w*|tofu|nigari|seitan|gluten|lentils?|chickpeas?|beans?|pea protein|mycoprotein|jackfruit|mushrooms?|eggplant)\b/i;
+const NOT_BEER = /root beer|birch beer|ginger (?:beer|ale)/i;
+const NOT_A_DRINK = /\b(?:mix|mixers?|syrup|sauce|seasoning|glaze|marinade|jelly|jam|cand(?:y|ies)|chocolates?)\b/i;
 const VINEGAR = /vinegar|vinaigre|aceto|vinagre|essig|azijn|ocet|eddike|vinäger|sirke/i;
 
 /**
@@ -28,20 +30,27 @@ export function withIdentity({ name = '', lang = '', kinds = [], strength = null
   const naming = (wanted) => named.find((hit) => wanted.includes(hit.group));
   const quote = ({ phrase, name: meaning, inEnglish }) => `The name says \u201c${phrase}\u201d${inEnglish || meaning.toLowerCase() === phrase ? '' : ` (${meaning.toLowerCase()})`}`;
 
-  if (is('drink')) return [finding('Alcoholic drink', 'drink', `This is an alcoholic drink${strength ? ` (${strength}%)` : ''}.`), ...findings];
+  const percent = Math.round(strength * 10) / 10;
+  if (is('drink')) {
+    // Cocktail mixers and wine sauces stand on the same shelf, and most hold no alcohol.
+    if (NOT_A_DRINK.test(name) && !(strength > 0.5) && findings.length) return [finding('Kind of product', 'mentioned', 'The food database files this under alcoholic drinks. Look for an alcohol percentage on the pack.'), ...findings];
+    return [finding('Alcoholic drink', 'drink', `This is an alcoholic drink${percent ? ` (${percent}%)` : ''}.`), ...findings];
+  }
   const pork = naming(PORK);
   if (!findings.length) return pork && is('pork') ? [finding(pork.name, 'pork')] : [];
 
-  if (is('alcohol-free') || naming(['low-alcohol'])) {
+  const mild = naming(['low-alcohol']);
+  if ((is('alcohol-free') && !NOT_BEER.test(name)) || mild) {
     // The first ingredient of an alcohol-free beer is often "beer".
     const { status, why } = groups['low-alcohol'];
-    return [finding('Alcohol-free beer or wine', 'low-alcohol'), ...findings.map((found) => (found.group === 'drink' ? { ...found, status, why, group: 'low-alcohol' } : found))];
+    return [finding(mild?.name ?? 'Alcohol-free beer or wine', 'low-alcohol'), ...findings.map((found) => (found.group === 'drink' ? { ...found, status, why, group: 'low-alcohol' } : found))];
   }
   const extra = [];
   const drink = naming(['drink', 'cider']);
+  if (drink?.group === 'drink' && listed(['brewing'])) extra.push(finding(drink.name, 'drink', `${quote(drink)}, and it is made with hops, like beer.`));
   // Vinegar holds a trace of alcohol, and its strength is sometimes filled in as alcohol.
   if (!listed(ANY_DRINK) && !VINEGAR.test(name) && !listed(['vinegar', 'wine-vinegar'])) {
-    if (strength > 0.5) extra.push(finding(`Alcohol, ${strength}%`, 'alcohol'));
+    if (strength > 0.5) extra.push(finding(`Alcohol, ${percent}%`, 'alcohol'));
     else if (drink) extra.push(finding(drink.name, 'mentioned', `${quote(drink)}. If this is an alcoholic drink, it is haram.`));
   }
   if (!listed(ANY_MEAT)) {

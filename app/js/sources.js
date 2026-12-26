@@ -3,13 +3,18 @@
 import { normalize, fold, hasNoSpaces } from './words.js';
 
 const WORDS = {
-  plant: `vegetable vegetables veg vegetal plant plants plant-based soy soya soybean soybeans soja sunflower palm rapeseed canola colza coconut
-    corn maize cottonseed olive potato tapioca wheat végétal végétale végétales végétaux tournesol pflanzlich pflanzliche pflanzlichen
-    pflanzlicher pflanzliches pflanzlichem sonnenblumen raps vegetales girasol vegetale vegetali girasole plantaardig plantaardige zonnebloem
-    vegetabilisk vegetabiliska vegetabilske vegetabilskt solros solsikke kasviperäinen kasviperäinen auringonkukka roślinny roślinne
-    roślinnego roślinna roślinnych słonecznik rostlinný rostlinné rostlinného rastlinný rastlinné rastlinného növényi napraforgó
+  // says outright that it comes from plants
+  plant: `vegetable vegetables veg vegetal plant plants plant-based végétal végétale végétales végétaux pflanzlich pflanzliche pflanzlichen
+    pflanzlicher pflanzliches pflanzlichem vegetales vegetale vegetali plantaardig plantaardige vegetabilisk vegetabiliska vegetabilske vegetabilskt
+    kasviperäinen kasviperäinen roślinny roślinne roślinnego roślinna roślinnych rostlinný rostlinné rostlinného rastlinný rastlinné rastlinného növényi
     vegetală biljni biljno biljnog biljna растительный растительного растительное растительные рослинний рослинного растителен
-    растителни растителна подсолнечный φυτικό φυτικά φυτικής φυτική bitkisel نباتي نباتية nabati kedelai sawit sayuran`,
+    растителни растителна φυτικό φυτικά φυτικής φυτική bitkisel نباتي نباتية nabati sayuran`,
+  // a crop that oils, fats and proteins are made from
+  crop: `soy soya soybean soybeans soja sunflower palm rapeseed canola colza coconut corn maize cottonseed olive tournesol
+    sonnenblumen sonnenblume raps palmöl rapsöl sonnenblumenöl sojaöl kokosöl girasol girasole zonnebloem palmolie zonnebloemolie solros solsikke auringonkukka
+    słonecznik napraforgó подсолнечный kedelai sawit`,
+  // a crop with protein or starch, but hardly any fat
+  starchy: `potato tapioca wheat rice pea weizen blé trigo frumento tarwe kartoffel`,
   microbe: `microbial microbe microbes fermentation fungal bacterial yeast microbien microbienne mikrobiell mikrobielles mikrobielle
     microbiano microbico microbieel микробный микробиальный`,
   synthetic: `synthetic synthetique synthétique synthetisch synthetische sintetico sintetica sintético sintética syntetisk syntetyczny синтетический`,
@@ -36,7 +41,8 @@ const WORDS = {
 const EXACT = { fish: 'cá', egg: 'trứng', othermeat: 'bò gà vịt' };
 
 const PARTS = {
-  plant: ['植物', '大豆', 'ひまわり', 'ヒマワリ', 'パーム', '葵花', '棕榈', '椰子', '玉米', '식물', '대두', '해바라기', '팜유', '콩', 'พืช', 'ถั่วเหลือง'],
+  plant: ['植物', '식물', 'พืช'],
+  crop: ['大豆', 'ひまわり', 'ヒマワリ', 'パーム', '葵花', '棕榈', '椰子', '玉米', '대두', '해바라기', '팜유', '콩', 'ถั่วเหลือง'],
   microbe: ['微生物', '発酵由来', '미생물'],
   synthetic: ['合成', '합성'],
   fish: ['魚', '鱼', '생선', '어류', '어피', '피쉬', 'フィッシュ', 'ปลา'],
@@ -52,7 +58,11 @@ const PARTS = {
 const NOT_ANIMAL = /\b(non|not of|not from|no|free from|without)( any)? animals?( origin)?\b|\banimal free\b/g;
 // "non-halal", "not suitable for vegans": the word settles nothing.
 const DENIED = /\b(?:non|not|no|nicht|niet|inte|ikke|unsuitable|free from|without|nie|не)(?: suitable)?(?: for)? (?:halal|vegans?|vegetarians?|végétariens?|végans?|vegetable|vegetal|plant|fish|microbial|synthetic)\b/g;
-const PLANT_PHRASES = /\b(đậu nành|thực vật|floarea soarelui)\b/;
+const PLANT_PHRASES = /thực vật/;
+const CROP_PHRASES = /đậu nành|floarea soarelui/;
+
+/** Crop names in scripts without spaces. */
+export const CROPS_JOINED = PARTS.crop;
 
 const index = new Map();
 function add(source, key) {
@@ -78,6 +88,7 @@ export function sourcesIn(text) {
   NOT_ANIMAL.lastIndex = 0;
   phrase = phrase.replace(DENIED, ' ');
   if (/\bplant based\b/.test(phrase) || PLANT_PHRASES.test(phrase)) found.add('plant');
+  if (CROP_PHRASES.test(phrase)) found.add('crop');
   for (const word of phrase.split(' ')) {
     for (const source of index.get(word) ?? []) found.add(source);
   }

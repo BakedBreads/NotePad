@@ -232,7 +232,7 @@ test('wording found in real database records', () => {
     ...all('ok', ['_soya_ beans', 'whole _milk_ powder']),
     ...all('ok', ['protéines de soja concentrées', 'filet de cabillaud', 'noisettes grillées entières', 'oignons frits'], 'fr'),
   ]);
-  assert.deepEqual(engine.judgeText('sugar&quot;, salt &amp; pepper, possible traces of milk').map((f) => [f.original, f.status]), [['sugar', 'ok'], ['salt & pepper', 'ok']]);
+  assert.deepEqual(engine.judgeText('sugar&quot;, salt &amp; pepper, possible traces of milk').map((f) => [f.original, f.status]), [['sugar', 'ok'], ['salt', 'ok'], ['pepper', 'ok']]);
   assert.deepEqual(engine.judgeText('Salt, percentages (s), water').map((f) => f.original).filter((name) => name === 's'), []);
 });
 
@@ -359,5 +359,5 @@ test('a halal logo settles ham and pepperoni, but never pork itself', () => {
   assert.equal(run('Wheat flour, pepperoni, salt'), 'haram');
   assert.equal(run('Wheat flour, pepperoni, salt', { halalLogo: true }), 'halal');
   assert.equal(run('Wheat flour, bacon, salt', { veganLogo: true }), 'halal');
-  for (const text of ['Wheat flour, pork, salt', 'Wheat flour, pepperoni (pork), salt', 'Wheat flour, lard', 'Wheat flour, wine']) assert.equal(run(text, { halalLogo: true, veganLogo: true }), 'haram', text);
+  for (const text of ['Wheat flour, pork, salt', 'Wheat flour, pepperoni (pork), salt', 'Pancetta di suino, sale', 'jambon de porc, sel', 'Wheat flour, lard', 'Wheat flour, wine']) assert.equal(run(text, { halalLogo: true, veganLogo: true }), 'haram', text);
 });

@@ -6,7 +6,7 @@ const has = (text, source) => sourcesIn(text).has(source);
 
 test('finds what an ingredient is made from', () => {
   assert.ok(has('E471 (vegetable origin)', 'plant'));
-  assert.ok(has('soya lecithin', 'plant'));
+  assert.ok(has('soya lecithin', 'crop'));
   assert.ok(has('Fish Gelatine', 'fish'));
   assert.ok(has('microbial rennet', 'microbe'));
   assert.ok(has('halal beef', 'halal'));
@@ -18,7 +18,7 @@ test('finds what an ingredient is made from', () => {
 test('finds it in other languages and scripts', () => {
   assert.ok(has('émulsifiant (végétal)', 'plant'));
   assert.ok(has('Emulgator, pflanzlich', 'plant'));
-  assert.ok(has('유화제(대두)', 'plant'));
+  assert.ok(has('유화제(대두)', 'crop'));
   assert.ok(has('ゼラチン（魚由来）', 'fish'));
   assert.ok(has('할랄 소고기', 'halal'));
   assert.ok(has('グリセリン脂肪酸エステル（植物由来）', 'plant'));

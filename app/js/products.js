@@ -22,6 +22,9 @@ export function kindsOf(categories = []) {
   return kinds.filter((kind) => !wrong.has(kind));
 }
 
+// Some records hold a broken word instead of a list.
+const listOf = (text) => (/^\s*(?:undefined|null|none|n\/?a|[-.]*)\s*$/i.test(text ?? '') ? '' : text.trim());
+
 const empty = (code) => ({ found: false, code, name: '', brand: '', image: '', lang: '', text: '', english: '', labels: { halal: false, vegan: false }, kinds: [], strength: null, edited: null });
 
 function toProduct(code, raw) {
@@ -34,8 +37,8 @@ function toProduct(code, raw) {
     brand: (raw.brands ?? '').split(',')[0].trim(),
     image: image.startsWith('https://images.openfoodfacts.org/') ? image : '',
     lang: raw.lang ?? '',
-    text: (raw.ingredients_text ?? '').trim(),
-    english: (raw.ingredients_text_en ?? '').trim(),
+    text: listOf(raw.ingredients_text),
+    english: listOf(raw.ingredients_text_en),
     labels: {
       halal: labels.some((label) => HALAL.test(label) && !NOT_HALAL.test(label)),
       vegan: labels.some((label) => VEGAN.test(label)),

@@ -22,7 +22,13 @@ export const FILLERS = new Set([
     inside outside also not all any each which where agent agents additive additives colour color coloured colored alkali processed treated
     stabilised stabilized instant quick double single triple concentrated drops chips nibs shell shells skin peel peeled seedless pitted stoned
     shelled hulled husked grilled fried hydrogenated interesterified pre di tri mono hen hens preserve freshness protect maintain guaranteed
-    unbleached bleached pregelatinized pregelatinised hydrolysed hydrolyzed deodorised deodorized winterized micronized agglomerated spray`),
+    cultured expeller evaporated extractive extractives extract extracts oleoresin textured degerminated degermed milled parboiled cured encapsulated buffered purified
+    isolated isolate resistant inactive inactivated deactivated skim nonfat lowfat lean defatted aged minced rasped burnt caramelized caramelised browned steel cut rolled prepared
+    boneless skinless anhydrous monohydrate dihydrate desiccated degummed select sectors segments halves strips juice juices puree pulp paste liquid well spring alkalized alkalised
+    malted undefined null none quot amp nbsp unenriched llc inc ltd artificial grain grains blend blends filtered sea active live freeze identical carbonated nature sprouted baby vine fire brewed soluble
+    stone hot flower flowers grown clarified preserved sour himalayan rock cracked sparkling unbromated unfiltered soaked crisp hydrated decaffeinated coated organically young popped
+    wood bark tree slices slice fillets fillet amber mild california madagascar cube cubes split pearl pearled mature permitted
+    reduce root leaf leaves stem bulb whites sweet unbleached bleached pregelatinized pregelatinised hydrolysed hydrolyzed deodorised deodorized winterized micronized agglomerated spray`),
   // Countries that follow an ingredient in brackets
   ...words(`australia australian brazil brazilian canada canadian china chinese france french germany german india indian indonesia indonesian ireland irish
     italy italian japan japanese korea korean malaysia malaysian mexico mexican netherlands dutch norway norwegian poland polish portugal portuguese
@@ -33,26 +39,30 @@ export const FILLERS = new Set([
     entiers frais fraîche séché séchée déshydraté déshydratée déshydratés pasteurisé pasteurisée origine ue contient dont issu issus issue agriculture équitable moulu moulue grillé
     grillée broyé râpé fumé fumée fumés écrémé demi naturel naturelle naturels réhydraté raffiné teneur minimum total france non hydrogéné hydrogénée partiellement totalement blanc
     blanche rouge noir noire vert jaune guérande concentrées entières déshydratées séchées grillés grillées décortiqué décortiquée décortiqués décortiquées cru crue crus crues cuit cuite
-    cuits cuites précuit précuits réhydratés tranches rondelles copeaux filet filets queue queues arête arêtes hydrogénées fumées français française françaises qualité supérieure ingrédients morceaux`),
+    complet complète complets complètes pulpe sec sèche secs sèches mélange vierge fleur fleurs feuille feuilles autres naturellement grain grains pur pure purs torréfié torréfiée torréfiés torréfiées
+    sauvage sauvages précuite blanches blancs noires noirs vertes verts rouges jaunes doux douce petit petite petits séchés poudres issues certifié certifiée modifié modifiée modifiés écorce écorces éclats
+    minérale salé salée sucré sucrée réhydratée réhydratées concassé concassée durable atlantique pacifique norvège écosse espagne italie pérou équateur madagascar provence camargue aop igp
+    cuits cuites râpée râpées râpés reconstitué reconstituée réduit réduite mi extrait extraits purée maltée malté flocons liquide jus précuit précuits réhydratés tranches rondelles copeaux filet filets queue queues arête arêtes hydrogénées fumées français française françaises qualité supérieure ingrédient ingrédients produit produits homogénéisé morceaux`),
   // German
   ...words(`und oder aus mit von vom zum in im der die das den dem des ein eine einer einem pulver konzentrat getrocknet getrocknete getrockneter getrocknetes gemahlen gemahlene geröstet
     geröstete gerösteter frisch frische frischer frisches bio ganze ganz ganzes gehärtet gehärtetes teilweise raffiniert raffiniertes entölt entrahmt fettarm natürlich natürliches natürliche
     herkunft enthält mindestens gesamt stark schwach geräuchert geräucherte unter verwendung aus kontrolliert biologischem anbau eu nicht hell dunkel fein grob ungehärtet
-    pasteurisiert`),
+    pasteurisiert pasteurisierte pasteurisierter jodiert jodiertes biologischer biologische ökologischem ökologischer rote roter rotes schwarze schwarzer schwarzes grüne grüner grünes weiße weißer weißes gelbe gelber
+    gefriergetrocknet gefriergetrocknete gefriergetrockneter vollkorn geschält geschälte geschälter landwirtschaft landbau extrakt püree mark saft eingedickte eingedickter enthalten zutaten produkt gehackt gehackte homogenisiert speise fein zerkleinert`),
   // Spanish and Portuguese
   ...words(`y o u e de del la el los las en con por para polvo concentrado concentrada ecológico ecológica orgánico orgánica fresco fresca contiene origen natural naturales entero entera
     pasteurizado pasteurizada deshidratado deshidratada refinado refinada parcialmente hidrogenado hidrogenada mínimo cocido cocida ahumado ahumada molido molida desnatada desnatado semi blanco blanca
     do da dos das em com pó origem contém integral moído moída desidratado desidratada desnatado refinado`),
   // Italian
   ...words(`e o ed di del della dello dei delle degli da dal dalla in con per polvere concentrato concentrata biologico biologica fresco fresca contiene origine intero intera pastorizzato
-    pastorizzata disidratato disidratata raffinato naturale naturali minimo cotto cotta affumicato affumicata macinato scremato magro magra magri magre scremata ue italia parzialmente bianca bianco gialla giallo`),
+    pastorizzata disidratato disidratata raffinato naturale naturali minimo cotto cotta reidratato reidratata maltato estratto succo purea integrale duro tenero secco secchi rosso rossa polpa affumicato affumicata macinato scremato magro magra magri magre scremata ue italia parzialmente bianca bianco gialla giallo`),
   // Dutch and Nordic
-  ...words(`en of van met uit in op poeder biologisch biologische gedroogd gedroogde gemalen vers verse geheel gedeeltelijk gehard volle magere natuurlijk natuurlijke oorsprong bevat
+  ...words(`en of van met uit in op poeder biologisch biologische gedroogd gedroogde gemalen vers verse geheel gedeeltelijk gehard volle magere natuurlijk natuurlijke oorsprong bevat gepasteuriseerde gepasteuriseerd gekaramelliseerde extract zwarte concentraat volkoren rode groene gele geroosterde geconcentreerd geconcentreerde
     och eller av från med i på pulver ekologisk ekologiskt torkad torkade malen färsk naturlig naturliga innehåller rökt og af fra økologisk tørret tørrede malet frisk naturlig røget
     ja tai jauhe kuivattu luomu tuore savustettu`),
   // Polish, Czech, Hungarian, Romanian, Turkish, Russian, Indonesian, Vietnamese
-  ...words(`i lub z ze w na proszek proszku suszony suszona suszone mielony naturalny naturalne wędzony a nebo ze v prášek sušený sušené mletý és vagy por szárított füstölt természetes
-    și sau din cu praf uscat naturale ve veya ile toz tozu doğal kurutulmuş и или из с в порошок сушеный сушёный натуральный молотый dan atau dari dengan bubuk serbuk kering alami asli
+  ...words(`i lub z ze w na proszek proszku suszony suszona suszone mielony naturalny naturalne pasteryzowane pasteryzowany wędzony a nebo ze v prášek sušený sušené mletý és vagy por szárított füstölt természetes
+    și sau din cu praf uscat naturale ve veya ile toz tozu doğal kurutulmuş и или из с в порошок сушеный сушёный натуральный молотый цельное dan atau dari dengan bubuk serbuk kering alami asli
     và hoặc từ bột khô tự nhiên`),
 ].map(normalize).filter(Boolean));
 
@@ -61,6 +71,9 @@ export const FILLERS = new Set([
 export const NOISE = new Set(words(`and or with without from of in the a an as for to by on at per plus contains containing contain content including include includes incl
   added adds other others organic bio certified sustainable fairtrade fair trade rainforest alliance rspo origin eu uk usa product products ingredient ingredients less than more minimum
   min maximum max approx approximately total variable varying proportion proportions one following may be used either both percent percentage pct weight w wt vol g kg mg ml l oz lb iu this that
+  undefined null none quot org com inc ltd llc mono dv sat amp nbsp dried dehydrated modified powder powdered pasteurized pasteurised pasteurisé pasteurisée boneless skinless unbleached bleached unenriched enriched
+  cultured distilled extract extrakt pulver concentrate liquide liquid root leaf white red yellow black blue green refined roasted homogenisiert homogénéisé uht konzentrat poudre extrakt trocken speise
+  ingrédient ingrédients ingredientes ingredienti zutaten zutat produkt produkte produit produits prodotto producto das ce cet cette ces dieses ii iii str rh mm bl
   is are it its also not all any each which where non gmo imported local fresh natural quality
   australia australian brazil brazilian canada canadian china chinese france french germany german india indian indonesia indonesian ireland irish italy italian japan japanese korea korean
   malaysia malaysian mexico mexican netherlands dutch norway norwegian poland polish portugal portuguese scotland scottish singapore spain spanish sweden swedish thailand thai ukraine vietnam
@@ -94,14 +107,35 @@ export const LESS_THAN = /(?:contains?\s+)?(?:less than|up to)\s+\d+(?:\.\d+)?\s
 
 // Sentences on a pack that are not part of the list. The checker sets them aside
 // one at a time and still searches them for pork and alcohol.
-const MAYBE = 'may (?:also )?contain|possible traces|traces? of|made in a|produced (?:in|on)|manufactured (?:in|on)|peut contenir|traces? (?:de|éventuelles|possibles)|kann (?:auch )?(?:spuren|enthalten)|puede contener|può contenere|pode conter|kan (?:sporen|spår|spor)|může obsahovat|może zawierać|μπορεί να περιέχει|может содержать|içerebilir|mungkin mengandung|có thể chứa|이 제품은|본 제품은|本製品|本品';
-const ASIDE = 'contains\\s*:|enthält\\s*:|contient\\s*:|allerg(?:y|en|ens|ie|ène|eni|enos)\\b|for allergens|store in|storage|keep (?:cool|refrigerated|frozen|in|out)|once opened|after opening|consume within|shake well|serving suggestion|best before|use by|nutrition|net (?:weight|wt)|manufactured by|produced by|packed (?:in|by)|distributed by|imported by|product of|suitable for|(?:our |these |this )?products? do(?:es)? not|do(?:es)? not contain|none of our|ne contient (?:pas|aucun)|ne contiennent (?:pas|aucun)|enthält kein|enthalten kein|beinhalte[nt] kein|no contienen?|non contiene|bevat geen|não contém|nie zawiera|à conserver|알레르기|致敏|过敏原|過敏原';
+const MAYBE = 'may (?:also )?contain(?! (?:one|any|some|all|either)\\b)|possible traces|traces? of|made in a|(?:produced|manufactured|processed) (?:in|on) (?:an?|the|same|shared|equipment|machinery|lines?)\\b|peut contenir|traces? (?:de|d.|éventuelles|possibles)|présence éventuelle|kann (?:andere |weitere )?(?:hasel|erd|scha?len|weizen|soja|milch)|kann (?:auch )?(?:spuren|enthalten)|puede contener|può contenere|pode conter|kan (?:sporen|spår|spor)|může obsahovat|może zawierać|μπορεί να περιέχει|может содержать|içerebilir|mungkin mengandung|có thể chứa|이 제품은|본 제품은|本製品|本品';
+const ASIDE = 'contains\\s*:|enthält\\s*:|contient\\s*:|allerg(?:y|en|ens|ie|ène|eni|enos)\\b|for allergens|store in|storage|keep (?:cool|refrigerated|frozen|in|out)|once opened|after opening|consume within|shake well|serving suggestion|best before|use by|nutrition|net (?:weight|wt)|manufactured by|produced by|packed (?:by|in\\b(?![^.\\n]*\\bcasings?\\b))|distributed by|imported by|product of|suitable for|(?:our |these |this )?products? do(?:es)? not|do(?:es)? not contain|none of our|ne contient (?:pas|aucun)|ne contiennent (?:pas|aucun)|enthält kein|enthalten kein|beinhalte[nt] kein|no contienen?|non contiene|bevat geen|não contém|nie zawiera|à conserver|알레르기|致敏|过敏原|過敏原';
 // The warning Europe requires next to some colours: "may have an adverse effect on activity and attention in children".
 const COLOUR_WARNING = "may have an? adverse effect|peu(?:t|vent) avoir des effets|k(?:ann|önnen) (?:die )?aktivität|pued(?:e|en) tener efectos|(?:può|possono) influire|k(?:an|unnen) de activiteit|(?:może|mogą) mieć szkodliwy|pode(?:m)? causar efeitos|kan (?:ha|have) (?:en )?negativ|voi(?:vat)? vaikuttaa haitallisesti|(?:může|mohou) nepříznivě|(?:môže|môžu) mať nepriaznivý|poate afecta|pot afecta|може да има неблагоприятен|μπορεί να έχει ανεπιθύμητες|(?:može|mogu) imati negativan";
-export const NOT_INGREDIENTS = new RegExp(`(?:^|[.;,\\n•\\s(])\\s*(?:${MAYBE}|${ASIDE}|${COLOUR_WARNING})`, 'giu');
+// Remarks about farming, packing and nutrition that stand between the ingredients.
+const REMARK = [
+  // organic, certified, origin
+  '(?:produits?|ingrédients?)?\\s*(?:agricoles )?issue?s? de l.agriculture biologique', 'ingrédients (?:d.origine agricole|biologiques)', 'des ingrédients d.origine agricole', 'certifiée? rainforest', '(?:garanti )?sans ogm', 'aus (?:kontrolliert(?:e[mrn])? )?(?:biologische[mrn]|ökologische[mrn]) (?:anbau|landwirtschaft|erzeugung)',
+  'rainforest alliance', 'aus (?:boden|freiland)haltung', 'van biologische oorsprong', '=\\s*biologisch', '(?:eu\\s*[/-]\\s*)?(?:niet-)?eu.landbouw', 'da agricoltura biologica', 'de (?:agricultura|cultivo) ecológic[oa]', 'from (?:certified )?organic (?:farming|agriculture)', 'origen de la leche', 'elaborée? à partir de lait', 'van weidemelk',
+  // for people with allergies
+  'contains (?:a source of )?phenylalanine', 'phenylketonurics', 'contient une source de phénylalanine', 'enthält eine phenylalaninquelle', 'contiene una fuente de fenilalanina', '(?:see|please see) ingredients in bold', 'les informations en gras', '(?:senza glutine|sin gluten|sans gluten|gluten.free|glutenfrei)(?=\\s*(?:[.,;)]|$))', 'contains bioengineered',
+  '(?:contient|contains|enthält) (?:des |von natur aus )?(?:sucres naturellement|naturally occurring|zucker)', 'une consommation excessive', 'voir les ingrédients', 'afkomstig van biologische', 'organic farming', 'aus nachhaltigem', 'z ekologického', 'e\\\\s*=\\\\s*door', 'origine del latte', 'país de ordenha',
+  // storing, packing, numbers
+  'conditionnée? sous atmosphère', 'unter schutzatmosphäre', 'packaged in a protective', 'verpakt onder', 'trocken lagern', 'vor wärme', 'refrigerate\\b', 'waarvan toegevoegde', 'no artificial', '(?:find out|learn) more', 'zie voor meer informatie', 'plus d.informations', 'pourcentages? exprimés?', 'poids net', 'some may remain', 'in veränderlichen gewichtsanteilen',
+].join('|');
+export const NOT_INGREDIENTS = new RegExp(`(?:^|[.;,\\n•\\s(*¹²³°†‡=)])\\s*(?:(?:${MAYBE}|${ASIDE}|${COLOUR_WARNING})|(?<remark>${REMARK}))`, 'giu');
 
-/** An allergy note that runs on into more ingredients, because a full stop is missing. */
-export const RUNS_ON = /\b(?:sugar|salt|water|oil|syrup|starch|gelatine?|emulsifiers?|colou?rs?|flavou?r\w*|preservatives?|citric acid|e\s?\d{3}|zucker|salz|wasser|sucre|sel|eau|az[úu]car|agua|zucchero|acqua|[şs]eker|tuz|gula|garam)\b|설탕|소금|정제수|砂糖|食塩|白砂糖|食用盐|сахар|соль/iu;
+/** Words that turn a piece of text into a sentence. Ingredient names do not use them. */
+export const PROSE = new Set(words(`is are was be been to your you we our us please keep store stored before after see visit contact call serving servings daily value values calories calorie day away cool place into when
+  if it this these that has have do does avoid consume consumed general information advice note more until best date
+  dans est sont être peut peuvent conserver conservez consommer consommez voir votre vos vous nous nos notre avant après abri endroit cet cette ces ce qui que pas ne ni se il elle atelier préférence date emballage ouverture
+  bitte siehe kann können ist sind vor nach für auf bei durch werden wird aufbewahren lagern haltbar verbrauchen unser unsere ihr ihre dieses diese auch nicht dem öffnen kühlschrank kühl trocken
+  consumir conservar lugar antes ver este esta una como son puede pueden nuestro envase fecha abierto
+  conservare consumare luogo entro il che si può asciutto dopo apertura data
+  bewaren kan voor na zie een het dit deze worden openen koel droog
+  förvaras före efter öppnad opbevares før efter åbning oppbevares etter przechowywać przed po otwarciu uchovávejte při`).map(normalize));
+
+/** What an additive is for: "annatto (color)", "citric acid (for tartness)". Says nothing about where it comes from. */
+export const PURPOSE = /^\s*(?:(?:added (?:to|for|as)|to|for|if|si nécessaire|pour|zur?m?|para|voor|preserves?|prevents?|protects?|adds?|retains?) [\p{L}'’ ]+|an? (?:milk derivative|preservative|natural \w+|mou?ld inhibitor|processing aid|thickener|sweetener)|(?:added )?colou?r(?:ing|ed)?|processing aid|mou?ld inhibitor|anti-?caking(?: agent)?|non-?sticking agent|dough conditioner|leavening|mineral nutrients?|non-?nutritive sweetener|preservatives?|thickener|stabili[sz]er|sweetener|antioxidant|acidulant|flavou?r enhancer|alkali[sz]ed|preserves freshness)\s*$/iu;
 
 /**
  * Everyday words, places and names that can also mean a drink. "Madeira" is wood
@@ -112,6 +146,14 @@ export const ONLY_ALONE = new Set(['ale', 'port', 'madeira', 'madera', 'lager', 
 
 /** "May contain" and "made in the same factory as": a small doubt, not an ingredient. */
 export const ONLY_NEARBY = new RegExp(`${MAYBE}|\\btraces?\\b|same (?:facility|factory|line|equipment|site|place)|\\b(?:facility|factory|equipment)\\b|also (?:processes|handles|produces|makes)|같은 (?:제조)?시설|同じ(?:工場|設備)|同一(?:生产线|工厂)`, 'iu');
+
+/** An allergy note that runs on into more ingredients, because a full stop is missing. Nobody warns about sugar or salt. */
+export const RUNS_ON = /\b(?:sugar|salt|water|oil|syrup|starch|gelatine?|emulsifiers?|colou?rs?|flavou?r\w*|preservatives?|citric acid|e\s?\d{3}|zucker|salz|wasser|sucre|sel|eau|az[úu]car|agua|zucchero|acqua|[şs]eker|tuz|gula|garam)\b|설탕|소금|정제수|砂糖|食塩|白砂糖|食用盐|сахар|соль/iu;
+
+/** "And" and "or" on packs, by language. In English "of" is no "or", in Dutch it is. */
+export const JOINING = { en: 'and|or', fr: 'et|ou', de: 'und|oder|sowie', es: 'y|e|o|u', it: 'e|ed|o', pt: 'e|ou', nl: 'en|of', sv: 'och|eller|samt', da: 'og|eller|samt', nb: 'og|eller|samt', no: 'og|eller|samt', nn: 'og|eller', fi: 'ja|tai|sekä',
+  pl: 'i|lub|oraz', cs: 'a|nebo', sk: 'a|alebo', hu: 'és|vagy', ro: 'și|şi|si|sau', tr: 've|veya', hr: 'i|ili|te', sr: 'i|ili|и|или', bs: 'i|ili', sl: 'in|ali|ter', ru: 'и|или', uk: 'і|й|та|або', bg: 'и|или', el: 'και|ή', id: 'dan|atau', ms: 'dan|atau',
+  vi: 'và|hoặc', et: 'ja|või', lv: 'un|vai', lt: 'ir|arba|bei', ca: 'i|o' };
 
 /** The pack says outright that something is in it. */
 export const SAYS_CONTAINS = /\bcontain(?:s|ing)?\b|enthält|contient|contiene|contém|bevat|innehåller|indeholder|zawiera|obsahuje|содержит|περιέχει|içerir|mengandung|함유|含有|含む/iu;

@@ -37,6 +37,7 @@ export const GROUPS = {
   casing: g('doubtful', 'Sausage casing is often made from pig or other animal gut.', { fix: ['halal', 'vegan', 'vegetarian'], animal: true }),
   gelatine: g('doubtful', 'Made from the skin and bones of pigs or cattle, unless the label says fish.', { fix: ['fish', 'plant', 'halal', 'vegan'], animal: true }),
   'fat-based': g('doubtful', 'Made from fat that can come from plants or from animals, including pigs.', { fix: ['plant', 'synthetic', 'halal', 'vegan', 'vegetarian'], animal: true }),
+  'gum-base': g('doubtful', 'A mix for chewing gum that can hold softeners made from animal fat.', { fix: ['plant', 'halal', 'vegan', 'vegetarian'], animal: true }),
   emulsifier: g('doubtful', 'Emulsifiers can be made from animal fat. The label does not say which one this is.', { fix: ['plant', 'synthetic', 'halal', 'vegan', 'vegetarian'], animal: true, opened: 1 }),
   'gelling-agent': g('doubtful', 'This can be gelatine from pigs or cattle. The label does not say which one it is.', { fix: ['plant', 'halal', 'vegan', 'vegetarian'], animal: true, opened: 1 }),
   glycerine: g('doubtful', 'Can be made from plant oil, from animal fat or in a factory.', { fix: ['plant', 'synthetic', 'halal', 'vegan', 'vegetarian'], animal: true }),

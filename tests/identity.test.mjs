@@ -61,7 +61,7 @@ test('names that only look dangerous change nothing', async () => {
     ['Ham Ayçiçek Yağı', 'tr'], ['칠성사이다', 'ko'], ['三ツ矢サイダー', 'ja'], ['Port Salut', 'fr'], ['Vinamilk', 'vi'], ['Butter Beans', 'en'], ['Sauerkraut', 'de']]) {
     assert.equal(await outcome(scan({ name, lang, text: 'sugar, salt' })), 'halal', name);
   }
-  for (const [name, lang] of [['Peppa Pig Yogurt', 'en'], ['Percy Pig', 'en'], ['Gin Gins', 'en'], ['Bourbon Creams', 'en'], ['Pudding Bourbon-Vanille', 'de'], ['돼지바', 'ko'], ['Port Royal Plantain Chips', 'en'], ['Cheese Puffs', 'en'], ['Mac & Cheese', 'en'], ['Bourbon Vanillezucker', 'de'], ['Apfel-Kirsch Saft', 'en'], ["Boar's Head Sauerkraut", 'en'], ['Seasoned Coating Mix For Pork', 'en'], ['Red wine vinegar, red wine', 'en']]) {
+  for (const [name, lang] of [['Peppa Pig Yogurt', 'en'], ['Percy Pig', 'en'], ['Gin Gins', 'en'], ['Bourbon Creams', 'en'], ['Pudding Bourbon-Vanille', 'de'], ['돼지바', 'ko'], ['Port Royal Plantain Chips', 'en'], ['Cheese Puffs', 'en'], ['Mac & Cheese', 'en'], ['Bourbon Vanillezucker', 'de'], ['Apfel-Kirsch Saft', 'en'], ["Boar's Head Sauerkraut", 'en'], ['Seasoned Coating Mix For Pork', 'en'], ['Red wine vinegar, red wine', 'en'], ['Butter Schmalz', 'de']]) {
     assert.equal(await outcome(scan({ name, lang, text: 'corn, sugar, milk, salt' })), 'halal', name);
   }
 });
@@ -105,6 +105,30 @@ test('the database files tofu, veggie burgers and fish under meat, which changes
   assert.equal(await outcome(scan({ name: 'Salmon burgers', text: 'Salmon, salt, lemon juice', kinds: ['meat'] })), 'halal');
   assert.equal(await outcome(scan({ name: 'Rillettes de lieu jaune', lang: 'fr', text: 'Lieu jaune (poisson), sel, huile de tournesol' })), 'halal');
   assert.equal(await outcome(scan({ name: 'Chicken breast portions', text: 'Water, salt, sodium phosphates', kinds: ['meat'] })), 'doubtful');
+});
+
+test('halal meat stays halal, whatever shelf the database puts it on', async () => {
+  assert.equal(await outcome(scan({ name: '10 Steaks Hachés Halal', lang: 'fr', text: "100% pure viande bovine halal d'origine française", kinds: ['meat'] })), 'halal');
+});
+
+test('a drink that is called beer and has hops is beer', async () => {
+  assert.equal(await outcome(scan({ name: 'Bière ambrée', lang: 'fr', text: "Eau, malt d'orge, houblon, levure" })), 'haram');
+  assert.equal(await outcome(scan({ name: 'Bière sans alcool', lang: 'fr', text: "Eau, malt d'orge, houblon, levure" })), 'doubtful');
+  assert.equal(await outcome(scan({ name: 'Malzgetränk', lang: 'de', text: 'Wasser, Gerstenmalz, Hopfen' })), 'doubtful');
+});
+
+test('a mixer or a root beer on the wrong shelf is not an alcoholic drink', async () => {
+  const mixer = answer(await scan({ name: 'Dirty Martini Mix', text: 'Water, salt, olive juice', kinds: ['drink'] }));
+  assert.equal(mixer.verdict, 'doubtful');
+  assert.match(mixer.headline, /food database files this under alcoholic drinks/i);
+  assert.equal(await outcome(scan({ name: 'Dirty Martini Mix', text: 'Vodka, water', kinds: ['drink'] })), 'haram');
+  assert.equal(await outcome(scan({ name: 'Ready to drink martini mix', text: 'Water, salt', kinds: ['drink'], strength: 12 })), 'haram');
+  assert.equal(await outcome(scan({ name: 'Root Beer', text: 'Carbonated water, sugar', kinds: ['alcohol-free'] })), 'halal');
+  assert.equal(await outcome(scan({ name: 'Kola Champagne Soda', text: 'Carbonated water, sugar' })), 'halal');
+});
+
+test('the strength is shown with one decimal', async () => {
+  assert.equal(answer(await scan({ name: 'Pils', kinds: ['drink'], strength: 4.199999809265137 })).headline, 'This is an alcoholic drink (4.2%).');
 });
 
 test('a trace of alcohol from vinegar is not worth a warning', async () => {

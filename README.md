@@ -6,8 +6,8 @@ It is a web page you add to your home screen. There is no app store, no account 
 
 ## How an answer is decided
 
-1. **A fixed list decides first.** `app/data/ingredients.json` holds about 6,600 ingredients under 114,000 names in 158 languages. It joins Singapore's official halal additive list (MUIS, 2016) with the Open Food Facts food dictionary and the rules in `tools/rules.mjs`.
-2. **What the product is counts too.** Beer lists only water, malt, hops and yeast, and cheese rarely names its rennet. So the app also looks at the product's category, its alcohol strength and its name.
+1. **A fixed list decides first.** `app/data/ingredients.json` holds about 6,700 ingredients under 114,000 names in 158 languages. It joins Singapore's official halal additive list (MUIS, 2016) with the Open Food Facts food dictionary, the rules in `tools/rules.mjs` and extra label words in `tools/extra-names.txt`.
+2. **What the product is counts too.** Beer lists only water, malt, hops and yeast, cheese rarely names its rennet, and American bacon lists only what it was cured with. So the app also looks at the product's category, its alcohol strength and its name.
 3. **Two AIs judge only what is not on the list.** Gemini and GLM-5.3 answer separately. Both must say halal before an ingredient is fine. If they disagree, or one is missing, it is Doubtful.
 4. **The worst ingredient wins.** A list that is cut off, blurry or empty is never Halal.
 
@@ -21,6 +21,12 @@ An AI can make an answer more careful, never less. If the list says pork, it is 
 | Fine | plants, minerals, milk, eggs, fish |
 
 A halal logo that you confirm on the pack settles doubts, but never pork or alcohol.
+
+## How well it was checked
+
+The list and the rules were run over 422,862 real products from Open Food Facts, without the AIs. A separate word search found pork in 20,504 of them. Six came out halal, all of them rightly (vegan ham, halal turkey bacon, pepper paste). None of the 13,971 products filed as alcoholic drinks came out halal. About one product in five is yellow only because the list does not know a word in it. That is what the two AIs are for.
+
+2,000 real products are kept in `tests/fixtures/` and checked by `npm test`.
 
 ## What it cannot do
 

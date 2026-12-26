@@ -3,8 +3,8 @@
 //   haram, doubtful, note (a small doubt), ok, or unknown (ask the two AIs).
 // Anything it does not fully understand is "unknown". It is never "ok".
 import { normalize, fold, hasNoSpaces } from './words.js';
-import { sourcesIn } from './sources.js';
-import { FILLERS, HEADING, JOINED_FILLERS, JOINED_NOISE, LESS_THAN, NOISE, NOT_INGREDIENTS, ONLY_ALONE, ONLY_NEARBY, RUNS_ON, SAYS_CONTAINS } from './label-words.js';
+import { CROPS_JOINED, sourcesIn } from './sources.js';
+import { FILLERS, HEADING, JOINED_FILLERS, JOINED_NOISE, JOINING, LESS_THAN, NOISE, NOT_INGREDIENTS, ONLY_ALONE, ONLY_NEARBY, PROSE, PURPOSE, RUNS_ON, SAYS_CONTAINS } from './label-words.js';
 
 const RANK = { ok: 0, note: 1, unknown: 2, doubtful: 3, haram: 4 };
 const worst = (list) => list.reduce((a, b) => (RANK[b.status] > RANK[a.status] ? b : a));
@@ -16,9 +16,18 @@ const PORK = new Set(['pork', 'porkish']);
 const NAMED_AFTER_MEAT = new Set(['pork', 'porkish', 'meat', 'mixed-meat', 'blood', 'animal-part']);
 const NAMED_AFTER_DRINK = new Set(['drink', 'drink-trace', 'wine-grape', 'cider', 'low-alcohol']);
 const NAMED_AFTER_FOOD = new Set(['cheese', 'whey', 'shellfish', 'casein']);
+// For these, only "vegetable" or "microbial" will do. "Gelatin (soy)" makes no sense.
+const JOB = new Set(['emulsifier', 'helper', 'gelling-agent']);
+const NAMES_AN_ADDITIVE = /lecithin|glycerid|ester|polysorbate|ricinole|pgpr|stearoyl|lactylate|\bgum\b|pectin|agar|carrageenan|cellulose|alginate|phosphate|citrate|gelatin/i;
+const NOT_FROM_CROPS = new Set(['gelatine', 'gelling-agent', 'gelatine-food', 'rennet', 'cheese', 'whey', 'casing', 'nucleotide', 'cysteine', 'stock', 'enzyme']);
+const MADE_OF_FAT = new Set(['fat-based', 'emulsifier', 'glycerine', 'any-fat', 'oil', 'lecithin', 'gum-base', 'rarely-animal', 'vitamin', 'helper']);
+const FROM = '(?:from|of|de|d|du|des|aus|von|vom|di|da|van|uit|av|af|från|fra|z|ze|din|origin|origine|based on|out of)';
+// Traces of these are an allergy note. Gelatine or E471 after "may contain" is a list.
+const TRACES = new Set(['pork', 'porkish', 'drink', 'meat', 'mixed-meat', 'cheese', 'whey', 'cider', 'stock', 'wine-grape', 'blood', 'mentioned']);
 const LINK = '(?:(?:type|style|like|natural|artificial|raisin|smoky|smoked|naturel|naturale|fum[ée]|de|di|du|d|a|au|à) )*';
 const FLAVOUR = '(?:flavou?r(?:ed|ing|ings|s)?|aromas?|aroması|aromalı|taste|smaak|smak|geschmack|seasoning)';
 const FLAVOUR_FIRST = '(?:ar[oô]mes?|aromas?|aromat|aromi|aromatisante?|aromatizantes?|saborizantes?|sabor|gusto|go[uû]t|sapore|perisa|flavou?r(?:ing)?s?(?: substances?)?)';
+const ENDS_IN_FLAVOUR = new RegExp(`(?:^| )${FLAVOUR}$`, 'u');
 /** "Bacon flavour" is a flavour. "Bacon with smoke flavour" is bacon. */
 function isFlavourOf(phrase, plain) {
   if (hasNoSpaces(phrase)) return new RegExp(`${phrase}(?:향|맛|風味|风味|味|フレーバー|香精|香料)`, 'u').test(plain.replace(/ /g, ''));
@@ -31,13 +40,19 @@ const CONTAINS_NO = '(?:do(?:es)? not contain|contains? no|(?:enthalten|beinhalt
 const BETWEEN = '(?: (?:any|added|or|and|of|the|alcohol|pork|pig|lard|animal|fat|gelatine?|based|extracted|from|derived|other|de|du|des|d|ou|et|oder|und|alcool|alkohol|porc))*';
 const isDenied = (phrase, plain) => new RegExp(`(?:^| )(?:${CONTAINS_NO}${BETWEEN} ${phrase}(?: |$)|${phrase}(?: \\S+){0,6} (?:içermez|içermemektedir|yoktur|bulunmaz))`, 'u').test(plain);
 const NO_ALCOHOL = /\balcohol free\b|\bde ?alcoholi[sz]ed\b|désalcoolisée?|sans alcool|alkoholfrei|entalkoholisiert|sin alcohol|analcolic|dealcolat|desalcoholizad|alkolsüz|(?:be|ne)zalkohol|nealkohol|безалкогольн|alkoholiton|alkoholfri|χωρ[ιί]ς αλκο[οό]λ/u;
-const IMITATION = /\b(?:imitation|artificial|mock|fake|meatless|meat free|plant based|soy|soya|soja|tofu|seitan|tempeh)\b/;
+const IMITATION = /\b(?:imitation|artificial|mock|fake|meatless|meat free|plant based)\b/;
+const SOY = '(?:soy|soya|soja|tofu|seitan|tempeh)';
+/** "Soy bacon" and "bacon bits (soy)". Not "ham … soja" far apart in a list without commas. */
+const isImitation = (phrase, plain) => IMITATION.test(plain) || new RegExp(`(?:^| )(?:${SOY} (?:\\S+ )?${phrase}|${phrase} (?:\\S+ )?${SOY})(?: |$)`, 'u').test(plain);
+// "Pancetta di suino" and "pepperoni (pork)" leave no doubt.
+const SAYS_PORK = /(?:^| )(?:pork|porcine|porc|porcin\S*|suin[oaei]|maiale|cerdo|porcin[oa]|porco|suín[oa]s?|schwein\S*|varken\S*|svin\S*|fläskkött|griskött|flæskekød|wieprz\S*|vepř\S*|bravč\S*|sertés\S*|disznó\S*|domuz\S*|свин(?!ец|ц)\S*|χοιρ\S*)(?= |$)/u;
 
 // Fixed expressions in which a dangerous word is harmless.
 const WINES = 'wine|sherry|champagne|brandy|cognac|port|burgundy|beer|sake|chardonnay|merlot|pinot noir|cabernet sauvignon';
 const VINS = 'vins?|vi|vino|vinho|blanc|blanco|branco|bianco|rouge|rosso|rojo|tinto|brandy|cognac|sherry|jerez|xérès|xeres|cidre|sidra|sidro|champagne|rioja|alcool|alcohol|alcol|álcool|aguardiente';
 const EXPRESSIONS = [
   [/\b(?:blood|blut) (?=orangen?)/g, ''],
+  [/\b(?:chicken|hens?|ducks?|quails?|goose|turkey) (?:s )?(?=eggs?\b)/g, ''],
   [/\b(?:avoid|drink|drinking|consume|consuming|with) (?:any )?alcoholic (?:beverages?|drinks?)\b/g, ' '],
   // health claims and warnings: "helps to produce red blood cells", "high blood pressure"
   [/^(?!.*\b(?:dried|spray|animal|powder\S*)\b)(?=.*\b(?:cells?|vessels?|pressure|sugar|glucose|chol?est\S*|cotest\S*|colest\S*|lipids?|flow|clot\S*|circulation|brain|levels?|globules|glóbulos|globuli|formation|formación|formazione|bildung|vorming|normal\S*)(?= |$)).*$/u, (text) => text.replace(/(?<=^| )(?:blood|bloed|blut|sang|sangre|sangue|h[ae]?[ée]?moglobin\S*|emoglobina|hämoglobin\S*)(?= |$)/gu, ' ')],
@@ -62,6 +77,9 @@ const withoutArticle = (phrase) => phrase.split(' ').map((word) => word.replace(
 // Short words that mean pork or alcohol wherever they turn up. Other short words
 // from a foreign language prove nothing: "gris" is pig in Swedish, grey in French.
 const ALWAYS_RISKY = new Set(['vin', 'porc', 'babi', 'svin', 'vino', 'wein', 'bier', 'wijn']);
+// "Tomatenpulver" is tomato, "Schinkenpulver" is ham.
+const COMPOUND = /^(\p{L}{3,}?)(?:pulver|poeder|püree|puree|mark|saftkonzentrat|konzentrat|concentraat|koncentrat|extrakt|extract|raspeln?|flocken|vlokken|stücke|stückchen|würfel|sirup|siroop|paste|pasta|sap|saft)$/u;
+const stems = (word) => { const stem = COMPOUND.exec(word)?.[1]; return stem ? [stem, `${stem}n`, `${stem}en`, `${stem}e`, ...(/[ns]$/.test(stem) ? [stem.slice(0, -1)] : [])] : []; };
 // In these languages the main word comes first: "vinaigre de vin". In the others it comes last: "wine vinegar".
 const MAIN_WORD_FIRST = new Set(['fr', 'es', 'it', 'pt', 'ro', 'ca', 'gl', 'id', 'ms', 'vi', 'ar', 'he', 'fa', 'ur']);
 const ADDS_S = new Set(['en', 'fr', 'es', 'pt']); // languages where a plural just adds an s
@@ -87,7 +105,13 @@ const OPEN = '([{（［【〔';
 const CLOSE = ')]}）］】〕';
 const SEPARATORS = ',;•·∙●▪■◆・|\n、，；،؛／';
 
-/** Splits "a, b (c, d), e: f" into nodes { text, head, inside }. */
+/** "Bacon (cured with salt) beef": the text goes on after the brackets, maybe because a comma is missing. */
+function goOn(node, text) {
+  node.parts = [...(node.parts ?? [node.text]), text];
+  node.text = `${node.text} ${text}`;
+}
+
+/** Splits "a, b (c, d), e: f" into nodes { text, head, inside, parts }. */
 function parseList(source) {
   const root = { inside: [] };
   const stack = [root];
@@ -98,7 +122,7 @@ function parseList(source) {
     const text = tidy(buffer);
     buffer = '';
     if (node) {
-      if (text) node.text = `${node.text} ${text}`;
+      if (text) goOn(node, text);
       node = null;
     } else if (text) current().inside.push(withHead({ text, inside: [] }));
   };
@@ -112,7 +136,7 @@ function parseList(source) {
       if (!node) {
         node = withHead({ text, inside: [] });
         current().inside.push(node);
-      } else if (text) node.text = `${node.text} ${text}`;
+      } else if (text) goOn(node, text);
       node.wide = '（［【〔'.includes(char);
       stack.push(node);
       node = null;
@@ -123,7 +147,8 @@ function parseList(source) {
       const decimal = (char === ',' || char === '，') && /\d/.test(before) && /\d/.test(after) && /^\d+\s*(%|％|m?g\b)/.test(source.slice(i + 1));
       if (decimal) buffer += char;
       else flush();
-    } else if (char === '.' && (after === '' || (/\s/.test(after) && !/\d/.test(before)) || /^\.\s+[\p{Lu}]/u.test(source.slice(i, i + 4)))) flush();
+    } else if (char === '.' && /\bno$/i.test(buffer) && /^\.\s*\d/.test(source.slice(i, i + 3))) buffer += ' '; // "Yellow No. 5"
+    else if (char === '.' && (after === '' || (/\s/.test(after) && !/\d/.test(before)) || /^\.\s+[\p{Lu}]/u.test(source.slice(i, i + 4)))) flush();
     else if (char === '。') flush();
     else if ((char === '-' || char === '–') && /\s/.test(before) && /\s/.test(after) && !JOINS_TWO.test(source.slice(i + 1, i + 7))) flush();
     else buffer += char;
@@ -146,24 +171,26 @@ const labelOf = (node) => (node.inside.length ? `${node.text}${node.wide ? '（'
 
 const ENTITIES = { quot: '', lt: '<', gt: '>', amp: '&', nbsp: ' ', '#39': "'", apos: "'" };
 
-/** Where a sentence stops: at a full stop, a new line, or the end of the brackets it is in. */
-function sentenceEnd(text, start) {
+/** Where a sentence stops: at a full stop, a new line, or the end of the brackets it is in. A remark also stops at a comma. */
+function sentenceEnd(text, start, isRemark) {
   let depth = 0;
   for (let i = start; i < text.length; i += 1) {
     if (OPEN.includes(text[i])) depth += 1;
     else if (CLOSE.includes(text[i])) {
       if (!depth) return i;
       depth -= 1;
-    } else if (text[i] === '\n' || text[i] === '。' || (text[i] === '.' && !/[\p{Ll}\p{N}]/u.test(text[i + 1] ?? ' '))) return i;
+    } else if (isRemark && !depth && /[,;]/.test(text[i])) return i;
+    else if (text[i] === '\n' || text[i] === '。' || (text[i] === '.' && !/[\p{Ll}\p{N}]/u.test(text[i + 1] ?? ' '))) return i;
   }
   return text.length;
 }
 
 /**
  * Splits label text into ingredients and the sentences around them. Nothing is
- * dropped: a second list, or a list after an allergy note, is still read.
+ * dropped: a second list, or a list after an allergy note, is still read. A
+ * sentence stays in the list too when `isList` finds ingredients in it.
  */
-function sections(text) {
+function sections(text, isList) {
   const plain = String(text)
     .replace(/<\/?(?:span|b|i|u|strong|em|p|br|div|sup|sub)\b[^<>]*>/gi, '') // <span class="allergen">
     .replace(/&(quot|lt|gt|amp|nbsp|#39|apos);?/g, (all, name) => ENTITIES[name])
@@ -179,10 +206,11 @@ function sections(text) {
   NOT_INGREDIENTS.lastIndex = 0;
   for (let hit = NOT_INGREDIENTS.exec(all); hit; hit = NOT_INGREDIENTS.exec(all)) {
     const start = hit.index + (/^[(]/.test(hit[0]) ? 1 : 0);
-    const end = sentenceEnd(all, hit.index + hit[0].length);
+    const isRemark = hit.groups.remark !== undefined;
+    const end = sentenceEnd(all, hit.index + hit[0].length, isRemark);
     const sentence = all.slice(start, end);
     warnings.push(sentence);
-    list += `${all.slice(from, start)}\n${RUNS_ON.test(sentence) ? `${sentence}\n` : ''}`;
+    list += `${all.slice(from, start)}\n${isList(sentence, isRemark) ? `${sentence}\n` : ''}`;
     from = end;
     NOT_INGREDIENTS.lastIndex = Math.max(end, hit.index + 1);
   }
@@ -230,9 +258,17 @@ export function createEngine({ groups, items, e: codes, names }) {
   function lookUp(phrase, langs) {
     for (const lang of langs) {
       const { exact, plain } = book(lang);
+      const whole = exact.get(phrase);
+      if (whole !== undefined) return { index: whole, inEnglish: lang === 'en' };
       for (const form of ADDS_S.has(lang) ? [phrase, ...singulars(phrase)] : lang === 'ar' ? [phrase, withoutArticle(phrase)] : [phrase]) {
         const index = exact.get(form) ?? (lang === 'vi' ? undefined : plain.get(fold(form)));
         if (index !== undefined) return { index, inEnglish: lang === 'en' };
+      }
+    }
+    for (const stem of phrase.includes(' ') ? [] : stems(phrase)) {
+      for (const lang of langs) {
+        const index = book(lang).exact.get(stem);
+        if (index !== undefined) return { index };
       }
     }
     return undefined;
@@ -265,7 +301,7 @@ export function createEngine({ groups, items, e: codes, names }) {
           if (taken.slice(start, start + size).some(Boolean)) continue;
           const phrase = words.slice(start, start + size).join(' ');
           if (size === 1 && isPlain(FILLERS, phrase, langs)) continue;
-          if (size === 1 && words.length > 1 && [phrase, ...singulars(phrase)].some((form) => ONLY_ALONE.has(form))) continue;
+          if (size === 1 && words.length > 1 && !(langs[0] === 'en' && start === words.length - 1 && /^(?:ale|stout|port|mead|scotch)$/.test(phrase)) && [phrase, ...singulars(phrase)].some((form) => ONLY_ALONE.has(form))) continue;
           const match = look(phrase, size === words.length);
           if (!match) continue;
           found.push({ ...match, phrase });
@@ -318,20 +354,20 @@ export function createEngine({ groups, items, e: codes, names }) {
   };
 
   /** Everything the list knows about one piece of text. */
-  function understand(text, lang, context = '') {
+  function understand(text, lang, context = {}) {
     const found = [];
     const left = [];
     // "Branntwein- und Weißweinessig" is two vinegars.
     let rest = tidy(text.replace(/\p{L}*wein-\s*(?:und|oder|u\.)\s+(?=\p{L}*essig)/giu, '')).replace(CODE, (all, lead, digits, letter, roman) => {
       const index = codeIndex(digits, letter?.toLowerCase(), roman);
       if (index === undefined) left.push(all.trim());
-      else found.push({ index });
+      else found.push({ index, code: normalize(all) });
       return `${lead} `;
     });
     const printed = normalize(rest);
     const phrase = lookUp(printed, languages(printed, lang)) ? printed : simplify(printed);
     if (/^\d{3,4}[a-z]?$/.test(phrase) && codes[phrase] !== undefined) {
-      found.push({ index: codes[phrase] }); // "(471)" on Asian and Australian packs
+      found.push({ index: codes[phrase], code: phrase }); // "(471)" on Asian and Australian packs
     } else if (phrase) {
       const langs = languages(phrase, lang);
       const whole = lookUp(phrase, langs) ?? (hasNoSpaces(phrase) ? undefined : lookUpAnywhere(phrase, true));
@@ -344,45 +380,100 @@ export function createEngine({ groups, items, e: codes, names }) {
           const source = [...sourcesIn(word)];
           if (sources.size && source.length && !source.some((name) => name === 'animal' || name === 'othermeat')) continue; // "palm", "vegetable": said where it comes from
           // Latin words inside Korean or Japanese text
-          const more = hasNoSpaces(phrase) && !hasNoSpaces(word) ? scanWords(word.split(' '), ['en', 'xx']) : { found: [], left: [word] };
+          const more = hasNoSpaces(phrase) && !hasNoSpaces(word) ? scanWords(word.split(' '), [...new Set([lang, 'en', 'xx'].filter(Boolean))]) : { found: [], left: [word] };
           found.push(...more.found);
           left.push(...more.left);
         }
       }
     }
+    // "Soy lecithin as an emulsifier" says which emulsifier it is.
+    const named = found.some((match) => match.code || NAMES_AN_ADDITIVE.test(items[match.index][1]));
+    const kept = named ? found.filter((match) => !JOB.has(items[match.index][2])) : found;
     const noise = hasNoSpaces(phrase)
       ? !phrase.replace(JOINED_NOISE, '').replace(/[\d\s]+/g, '')
       : phrase.split(' ').every((word) => !word || isPlain(NOISE, word, [lang]) || /^(\d+|[a-z])$/.test(word));
     if (!found.length && !left.length && !noise) left.push(phrase);
-    return { hits: weigh(found, text, context), left, empty: !found.length && !left.length };
+    return { hits: weigh(kept.length ? kept : found, text, lang, context), left, empty: !found.length && !left.length };
   }
 
   const joinsTwo = (text) => JOINS_TWO.test(` ${normalize(text)} `) || /&|\+/.test(text);
+  const joints = (lang) => `(?:${JOINING[lang] ?? 'et|und|y|och|og'}|and|or)`;
+  const monoDi = (phrase) => phrase.replace(/\bmono(?:gl[iy]c[ée]rides?)? (?:\S+ )?di/g, 'mono di');
 
-  /** Applies the words around a match: "fish gelatine", "turkey ham", "rum flavouring". */
-  function weigh(found, text, context = '') {
+  /**
+   * What the words right next to a match say about it: "soy lecithin", "E471 of
+   * vegetable origin". Not "E471 and soy lecithin", and not "potato starch
+   * gelatin", where a comma is missing.
+   */
+  function beside({ phrase, code }, group, text, lang) {
+    if (hasNoSpaces(text)) {
+      const joined = normalize(text).replace(/ /g, '');
+      const found = sourcesIn(text);
+      if (phrase && CROPS_JOINED.some((crop) => new RegExp(`${crop}(?:油|유|由来|유래)?${phrase}`, 'u').test(joined))) found.add('plant');
+      return found;
+    }
+    const all = ` ${monoDi(normalize(text.replace(/[&+]/g, ' and ')))} `;
+    const key = ` ${monoDi(phrase ?? code ?? '')} `;
+    const at = all.indexOf(key);
+    if (at < 0) return joinsTwo(text) ? new Set() : sourcesIn(text);
+    const joint = new RegExp(` ${joints(lang)} `, 'u');
+    const before = all.slice(0, at + 1).split(joint).at(-1).trim();
+    const after = all.slice(at + key.length - 1).split(joint)[0].trim();
+
+    const found = new Set([...sourcesIn(`${before} ; ${after}`)].filter((source) => ['halal', 'vegan', 'vegetarian'].includes(source)));
+    const take = (words, crops) => { for (const source of sourcesIn(words)) found.add(crops && isCrop(source, group) ? 'plant' : source); };
+    // directly in front, or with "oil" or "based" in between
+    if (phrase) take(phrase, true); // "hydrogenated palm oil" names it itself
+    const front = new RegExp(`(?:^| )((?:non |not )?\\S+)(?: (?:origin|origine|based|derived|source${MADE_OF_FAT.has(group) ? '|oil|oils|öl|fat|fruit|kernel' : ''}))?$`, 'u').exec(before);
+    if (front) take(front[1], !code);
+    take(after.split(' ')[0], false);
+    const from = new RegExp(`^(?:\\S+ ){0,4}?${FROM} ((?:\\S+ ?){1,4})`, 'u').exec(after);
+    if (from) take(from[1], true);
+    return found;
+  }
+
+  /** Palm can be made into an emulsifier. Wheat cannot, but it can be made into a protein. */
+  const isCrop = (source, group) => source === 'crop' || (source === 'starchy' && !MADE_OF_FAT.has(group));
+
+  /** "(palm, rapeseed)" says where it comes from. "(corn syrup)" is one more ingredient. */
+  const isOnlySource = (text) => normalize(text).split(' ').every((word) => !word || FILLERS.has(word) || /^(?:\d+|oils?|öl|fats?|based|derived|origine?|sources?)$/.test(word) || sourcesIn(word).size > 0);
+
+  /**
+   * Applies the words around a match: "fish gelatine", "turkey ham", "rum flavouring".
+   * `around` is what stands in front ("emulsifier:"), `inside` what stands in brackets.
+   */
+  function weigh(found, text, lang, { around = '', inside = '' } = {}) {
+    const title = joinsTwo(around) ? new Set() : sourcesIn(around);
+    const bracket = sourcesIn(inside);
+    const isShort = normalize(around).split(' ').length <= 3; // "palm oil emulsifier: E471", not a whole run-on list
+    const isSource = isOnlySource(inside);
     const own = sourcesIn(text);
-    const nearby = sourcesIn(context);
-    const sources = new Set([...own, ...nearby]);
-    const plain = simplify(normalize(`${text} ${context}`));
-    const named = normalize(text);
+    const everything = new Set([...own, ...sourcesIn(around), ...bracket]);
+    const plain = simplify(normalize(`${around} ${text} ${inside}`));
+    const alone = simplify(normalize(text));
+    const isFlesh = (group) => group === 'pork' || group === 'blood'; // "flavouring (pork)" holds pork, "pork flavouring" may not
     // "Turkey ham", or "ham (turkey)". Not "turkey and ham".
-    const otherMeat = own.has('othermeat') ? !joinsTwo(text) : nearby.has('othermeat') && !joinsTwo(`${text} ${context}`);
-    return [...new Map(found.map((match) => [match.index, match])).values()].map(({ index, inEnglish, phrase }) => {
+    const otherMeat = own.has('othermeat') ? !joinsTwo(text) : everything.has('othermeat') && !joinsTwo(`${text} ${around} ${inside}`);
+    return [...new Map(found.map((match) => [match.index, match])).values()].map((match) => {
+      const { index, inEnglish, phrase } = match;
       let group = items[index][2];
       if (phrase && RANK[groups[group].status] >= RANK.doubtful && isDenied(phrase, plain)) group = 'free-from';
-      else if (phrase && isFlavourOf(phrase, plain)) {
+      else if (phrase && !(isFlesh(group) && normalize(inside).includes(phrase)) && isFlavourOf(phrase, isFlesh(group) ? alone : plain)) {
         if (NAMED_AFTER_MEAT.has(group)) group = 'meat-flavour';
         else if (NAMED_AFTER_DRINK.has(group)) group = 'drink-flavour';
         else if (NAMED_AFTER_FOOD.has(group)) group = 'flavouring';
       } else if (group === 'drink' && NO_ALCOHOL.test(plain)) group = 'low-alcohol';
       const { fix, status } = groups[group];
       if (status !== 'ok') {
-        const blocked = sources.has('animal') || (sources.has('othermeat') && !FROM_MILK.has(group));
+        const sources = new Set([...beside(match, group, text, lang), ...title, ...bracket]);
+        if ((isShort && [...title].some((source) => isCrop(source, group))) || (isSource && [...bracket].some((source) => isCrop(source, group)))) sources.add('plant');
+        if (NOT_FROM_CROPS.has(group) && !sourcesIn(`${text} ${around} ${inside}`).has('plant')) sources.delete('plant');
+        const blocked = everything.has('animal') || (everything.has('othermeat') && !FROM_MILK.has(group));
         const settled = Object.keys(SETTLES).find((source) => fix.includes(source) && sources.has(source) && (source === 'halal' || source === 'vegan' || !blocked));
         if (settled) group = SETTLES[settled];
         else if (group === 'cheese' && RENNET.test(plain)) group = 'microbe';
-        else if (group === 'porkish' && IMITATION.test(named)) group = 'meat-flavour';
+        else if (group === 'porkish' && SAYS_PORK.test(normalize(`${text} ${inside}`))) group = 'pork';
+        else if (group === 'porkish' && isImitation(phrase ?? '', normalize(text))) group = 'meat-flavour';
         else if ((group === 'porkish' || group === 'cut') && otherMeat) group = 'meat';
       }
       return { group, status: groups[group].status, why: groups[group].why, name: items[index][1], inEnglish, phrase };
@@ -407,8 +498,33 @@ export function createEngine({ groups, items, e: codes, names }) {
     return left.length ? '' : [...new Set(hits.map((hit) => hit.name))].join(', ');
   };
 
+  const isComplete = ({ hits, left }) => hits.length > 0 && !left.length;
+
+  /** "E471 & soya lecithin" are two ingredients when each side makes sense by itself. */
+  function splitPair(node, lang) {
+    const text = node.head ? node.tail : node.text;
+    if (!text || lookUp(normalize(text), languages(normalize(text), lang))) return null;
+    for (const joint of text.matchAll(new RegExp(`\\s+(?:and/or|et/ou|und/oder|y/o|e/o|en/of|och/eller|og/eller|${joints(lang)})\\s+|\\s*[&+]\\s*`, 'giu'))) {
+      const left = text.slice(0, joint.index);
+      const right = text.slice(joint.index + joint[0].length);
+      // "mono & diglycerides", "Branntwein- und Weinessig" and "rum and raisin flavour" are one thing
+      if (/(?:\bmono|-)\s*$/i.test(left) || ENDS_IN_FLAVOUR.test(normalize(right))) continue;
+      // "vinaigre d'alcool et de vin": the second half still belongs to the first word
+      if (/^(?:de|du|des|di|del|della|do|da|of|from|von|vom|van|av|af|från|fra|z|ze)\s|^d['’]/i.test(right)) continue;
+      if (!left || !right || !isComplete(understand(left, lang)) || !isComplete(understand(right, lang))) continue;
+      const part = (words, inside) => (node.head ? { text: `${node.head}: ${words}`, head: node.head, tail: words, inside } : { text: words, inside });
+      return [part(left, []), part(right, node.inside)];
+    }
+    return null;
+  }
+
   /** Judges a parsed node and what sits inside it. */
   function judgeNode(node, lang) {
+    if (node.parts && !node.head && node.parts.every((part) => isComplete(understand(part, lang)))) {
+      return node.parts.flatMap((text, i) => judgeNode({ text, inside: i ? [] : node.inside, wide: node.wide }, lang));
+    }
+    const pair = splitPair(node, lang);
+    if (pair) return pair.flatMap((part) => judgeNode(part, lang));
     const { inside } = node;
     const isLabel = node.tail && !understand(node.tail, lang).empty; // "Wheat: USA" is wheat, not a kind of USA
     const head = isLabel ? understand(node.head, lang) : null;
@@ -419,21 +535,33 @@ export function createEngine({ groups, items, e: codes, names }) {
     if (inside.length > 1 || inside[0]?.inside.length) {
       const results = inside.flatMap((child) => judgeNode(child, lang));
       if (results.length) {
-        const read = understand(text, lang, labelOf(node));
+        const read = understand(text, lang, { around: node.head, inside: inside.map(labelOf).join(' ') });
         const itself = answer(read);
         if (RANK[itself.status] >= RANK.doubtful && !opens(itself, inside.length)) results.unshift(finding(node.text, englishOf(read, node.text), itself));
         return [...extra, ...results];
       }
     }
 
-    const child = inside.length === 1 ? inside[0].text : '';
-    const context = `${node.head ?? ''} ${inside.map(labelOf).join(' ')}`;
+    const child = inside.length === 1 && !(PURPOSE.test(inside[0].text) && isHarmless(understand(inside[0].text, lang))) ? inside[0].text : '';
+    const context = { around: isLabel ? node.head : '', inside: inside.map(labelOf).join(' ') };
     let read = understand(text, lang, context);
     if (child && !understand(child, lang).empty) {
       // "emulsifier (E471)" is E471. "gelatine (fish)" is read as one phrase.
-      read = !text || opens(answer(read), 1) ? understand(child, lang, `${text} ${context}`) : ONLY_ALONE.has(normalize(text)) ? read : understand(`${text} ${child}`, lang, context);
+      read = !text || opens(answer(read), 1) ? understand(child, lang, { around: `${context.around} ${text}`.trim() }) : ONLY_ALONE.has(normalize(text)) ? read : understand(`${text} ${child}`, lang, { ...context, around: `${context.around} ${text}`.trim() });
     }
-    return read.empty ? extra : [...extra, finding(labelOf(node), englishOf(read, labelOf(node)), answer(read))];
+    return read.empty || isSentence(node, read) ? extra : [...extra, finding(labelOf(node), englishOf(read, labelOf(node)), answer(read))];
+  }
+
+  const isHarmless = ({ hits }) => hits.every((hit) => RANK[hit.status] < RANK.doubtful);
+
+  /** "Store in a cool place" after the list is no ingredient. A sentence that names something risky is kept. */
+  function isSentence(node, read) {
+    if (!read.left.length || !isHarmless(read)) return false;
+    const text = labelOf(node);
+    if (/\bwww\.|https?:|@\S+\.|\b\d+ ?(?:kj|kcal)\b/i.test(text)) return true;
+    const list = normalize(text).split(' ');
+    const prose = list.filter((word) => PROSE.has(word)).length;
+    return prose >= 2 && (!read.hits.length || prose >= list.length / 4);
   }
 
   /** "Pork filling: ..." still counts, "Emulsifier: ..." and "Dough: ..." do not. */
@@ -444,9 +572,16 @@ export function createEngine({ groups, items, e: codes, names }) {
     return [finding(node.head, englishOf(head, node.head), result)];
   }
 
+  /** Finds ingredients in a sentence that looked like an allergy or storage note. */
+  const isList = (sentence, lang, isRemark) => {
+    const table = /nutrition|nährwert|valeurs? nutri|nutricional|brennwert|\bk(?:j|cal)\b/i.test(sentence); // lists fat and protein by weight
+    if (!isRemark && !table && RUNS_ON.test(sentence)) return true;
+    return parseList(sentence).some((node) => understand(labelOf(node), lang).hits.some((hit) => RANK[hit.status] >= RANK.doubtful && !TRACES.has(hit.group) && !(table && ['any-fat', 'protein'].includes(hit.group))));
+  };
+
   /** A typed or stored ingredient list. */
   function judgeText(text, lang) {
-    const { list, warnings } = sections(text);
+    const { list, warnings } = sections(text, (sentence, isRemark) => isList(sentence, lang, isRemark));
     return [...parseList(list).flatMap((node) => judgeNode(node, lang)), ...warnings.map((warning) => judgeWarning(warning, lang)).filter(Boolean)];
   }
 
@@ -488,7 +623,7 @@ export function createEngine({ groups, items, e: codes, names }) {
     return nodes.length === 1 ? nodes[0] : { text: '', inside: nodes };
   };
 
-  return { parse: (text) => parseList(sections(text).list), judge, judgeName, judgeText, judgeWarning, groups };
+  return { parse: (text) => parseList(sections(text, (sentence, isRemark) => isList(sentence, undefined, isRemark)).list), judge, judgeName, judgeText, judgeWarning, groups };
 }
 
 // --- The verdict -----------------------------------------------------------------------

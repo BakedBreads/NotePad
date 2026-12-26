@@ -17,6 +17,9 @@ const NAMED_AFTER_MEAT = new Set(['pork', 'porkish', 'meat', 'mixed-meat', 'bloo
 const NAMED_AFTER_DRINK = new Set(['drink', 'drink-trace', 'wine-grape', 'cider', 'low-alcohol']);
 const NAMED_AFTER_FOOD = new Set(['cheese', 'whey', 'shellfish', 'casein']);
 const FLAVOUR_WORD = /\b(flavou?r(ed|ing|ings|s)?|aroma(s|t)?|ar[oô]mes?|aromi|taste|smaak|smak|geschmack|gusto|sabor)\b|(?:향|맛)(?=$|\s|분말|시즈닝|베이스|오일|파우더)|風味|风味|フレーバー|味$/;
+// Short words that mean pork or alcohol wherever they turn up. Other short words
+// from a foreign language prove nothing: "gris" is pig in Swedish, grey in French.
+const ALWAYS_RISKY = new Set(['porc', 'babi', 'svin', 'vino', 'wein', 'bier', 'wijn']);
 const ADDS_S = new Set(['en', 'fr', 'es', 'pt']); // languages where a plural just adds an s
 const singulars = (phrase) => [[/ies$/, 'y'], [/es$/, ''], [/s$/, '']].filter(([end]) => end.test(phrase)).map(([end, to]) => phrase.replace(end, to));
 const JOINS_TWO = /[&+]|\b(and|und|et|y|e|og|och|en|i|ve|dan|và)\b/;
@@ -78,7 +81,7 @@ function parseList(source) {
       else flush();
     } else if (char === '.' && (after === '' || (/\s/.test(after) && !/\d/.test(before)) || /^\.\s+[\p{Lu}]/u.test(source.slice(i, i + 4)))) flush();
     else if (char === '。') flush();
-    else if ((char === '-' || char === '–') && /\s/.test(before) && /\s/.test(after)) flush();
+    else if ((char === '-' || char === '–') && /\s/.test(before) && /\s/.test(after) && !JOINS_TWO.test(source.slice(i + 1, i + 7))) flush();
     else buffer += char;
   }
   flush();
@@ -97,9 +100,14 @@ function withHead(node) {
 
 const labelOf = (node) => (node.inside.length ? `${node.text}${node.wide ? '（' : ' ('}${node.inside.map(labelOf).join(', ')}${node.wide ? '）' : ')'}` : node.text);
 
+const ENTITIES = { quot: '', lt: '<', gt: '>', amp: '&', nbsp: ' ', '#39': "'", apos: "'" };
+
 /** Cuts titles before the list and storage or allergy notes after it. */
 function sections(text) {
-  let list = String(text).replace(LESS_THAN, ' ; ');
+  let list = String(text)
+    .replace(/&(quot|lt|gt|amp|nbsp|#39|apos);?/g, (all, name) => ENTITIES[name])
+    .replace(/_/g, ' ') // the database marks allergens with underscores
+    .replace(LESS_THAN, ' ; ');
   const heading = HEADING.exec(list);
   if (heading) list = list.slice(heading.index + heading[0].length);
   list = list.replace(new RegExp(HEADING.source, 'giu'), ' ; ');
@@ -159,7 +167,7 @@ export function createEngine({ groups, items, e: codes, names }) {
     const found = [...(anywhere(phrase) ?? [])];
     if (!found.length) return undefined;
     const risky = found.filter((index) => RANK[statusOf(index)] >= RANK.doubtful);
-    if (risky.length === found.length) return alone || phrase.length >= 5 ? risky.reduce(worseIndex) : undefined;
+    if (risky.length === found.length) return alone || phrase.length >= 5 || ALWAYS_RISKY.has(phrase) ? risky.reduce(worseIndex) : undefined;
     return risky.length ? undefined : found.reduce(worseIndex);
   }
 
@@ -182,7 +190,7 @@ export function createEngine({ groups, items, e: codes, names }) {
     };
     sweep((phrase) => lookUp(phrase, langs), 8);
     sweep((phrase, alone) => lookUpAnywhere(phrase, alone), 4);
-    return { found, left: words.filter((word, i) => !taken[i] && !FILLERS.has(word) && !/^\d+$/.test(word)) };
+    return { found, left: words.filter((word, i) => !taken[i] && !FILLERS.has(word) && !/^(\d+|[a-z])$/.test(word)) };
   }
 
   /** The same for Korean, Japanese, Chinese and Thai, where words are not spaced. */
@@ -250,7 +258,7 @@ export function createEngine({ groups, items, e: codes, names }) {
     const said = `${text} ${context}`;
     const noise = hasNoSpaces(phrase)
       ? !phrase.replace(JOINED_NOISE, '').replace(/[\d\s]+/g, '')
-      : phrase.split(' ').every((word) => !word || NOISE.has(word) || /^\d+$/.test(word));
+      : phrase.split(' ').every((word) => !word || NOISE.has(word) || /^(\d+|[a-z])$/.test(word));
     if (!found.length && !left.length && !noise) left.push(phrase);
     return { hits: weigh(found, said), left, empty: !found.length && !left.length };
   }

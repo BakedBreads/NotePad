@@ -21,6 +21,7 @@ export const FILLERS = new Set([
     percent percentage pct weight w wt vol g kg mg ml l oz lb iu vitamin vitamins mineral minerals source this that is are it its contains
     inside outside also not all any each which where agent agents additive additives colour color coloured colored alkali processed treated
     stabilised stabilized instant quick double single triple concentrated drops chips nibs shell shells skin peel peeled seedless pitted stoned
+    shelled hulled husked grilled fried hydrogenated interesterified pre di tri mono hen hens cow cows preserve freshness protect maintain guaranteed
     unbleached bleached pregelatinized pregelatinised hydrolysed hydrolyzed deodorised deodorized winterized micronized agglomerated spray`),
   // Countries that follow an ingredient in brackets
   ...words(`australia australian brazil brazilian canada canadian china chinese france french germany german india indian indonesia indonesian ireland irish
@@ -31,7 +32,8 @@ export const FILLERS = new Set([
   ...words(`et ou de du des la le les l d un une a à au aux en avec par sur pour sans poudre concentré concentrée concentrés biologique biologiques bio entier entière
     entiers frais fraîche séché séchée déshydraté déshydratée déshydratés pasteurisé pasteurisée origine ue contient dont issu issus issue agriculture équitable moulu moulue grillé
     grillée broyé râpé fumé fumée fumés écrémé demi naturel naturelle naturels réhydraté raffiné teneur minimum total france non hydrogéné hydrogénée partiellement totalement blanc
-    blanche rouge noir noire vert jaune guérande qualité supérieure ingrédients morceaux`),
+    blanche rouge noir noire vert jaune guérande concentrées entières déshydratées séchées grillés grillées décortiqué décortiquée décortiqués décortiquées cru crue crus crues cuit cuite
+    cuits cuites précuit précuits réhydratés tranches rondelles copeaux filet filets queue queues arête arêtes hydrogénées fumées français française françaises qualité supérieure ingrédients morceaux`),
   // German
   ...words(`und oder aus mit von vom zum in im der die das den dem des ein eine einer einem pulver konzentrat getrocknet getrocknete getrockneter getrocknetes gemahlen gemahlene geröstet
     geröstete gerösteter frisch frische frischer frisches bio ganze ganz ganzes gehärtet gehärtetes teilweise raffiniert raffiniertes entölt entrahmt fettarm natürlich natürliches natürliche
@@ -88,4 +90,4 @@ export const HEADING = /(?:^|[\s.;])(?:ingredients?(?: list)?|ingr[ée]dients?|i
 export const LESS_THAN = /(?:contains?\s+)?(?:less than|up to)\s+\d+(?:\.\d+)?\s*%\s*(?:or less\s*)?(?:of)?(?:\s+(?:each|one or more))?(?:\s+of)?(?:\s+the following)?\s*:?|contains?\s+\d+(?:\.\d+)?\s*%\s*or less\s*(?:of)?(?:\s+the following)?\s*:?/gi;
 
 // Allergy, storage and address text that follows the list.
-export const NOT_INGREDIENTS = /(?:^|[.;,\n•\s])\s*(?:may (?:also )?contain|contains\s*:|allerg(?:y|en|ens|ie|ène|eni|enos)\b|for allergens|store in|storage|keep (?:cool|refrigerated|frozen|in)|best before|use by|nutrition|net (?:weight|wt)|manufactured|made in a|produced (?:in|by|on)|packed (?:in|by)|distributed by|imported by|suitable for|peut contenir|traces? (?:de|éventuelles|possibles)|à conserver|kann (?:spuren|enthalten)|enthält\s*:|puede contener|può contenere|pode conter|kan (?:sporen|spår|spor)|může obsahovat|może zawierać|içerebilir|mungkin mengandung|có thể chứa|이 제품은|본 제품은|알레르기|本製品|本品|致敏|过敏原|過敏原)/iu;
+export const NOT_INGREDIENTS = /(?:^|[.;,\n•\s])\s*(?:may (?:also )?contain|possible traces|traces of|contains\s*:|allerg(?:y|en|ens|ie|ène|eni|enos)\b|for allergens|store in|storage|keep (?:cool|refrigerated|frozen|in)|best before|use by|nutrition|net (?:weight|wt)|manufactured|made in a|produced (?:in|by|on)|packed (?:in|by)|distributed by|imported by|suitable for|peut contenir|traces? (?:de|éventuelles|possibles)|à conserver|kann (?:spuren|enthalten)|enthält\s*:|puede contener|può contenere|pode conter|kan (?:sporen|spår|spor)|může obsahovat|może zawierać|içerebilir|mungkin mengandung|có thể chứa|이 제품은|본 제품은|알레르기|本製品|本品|致敏|过敏原|過敏原)/iu;

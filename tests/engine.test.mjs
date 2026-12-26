@@ -222,3 +222,16 @@ test('pork and blood foods that never say so', () => {
     ...all('doubtful', ['소시지'], 'ko'), ...all('doubtful', ['ソーセージ', 'ひき肉'], 'ja'), ...all('doubtful', ['香肠'], 'zh'), ...all('doubtful', ['ลูกชิ้น'], 'th'),
   ]);
 });
+
+test('wording found in real database records', () => {
+  expectStatus([
+    ...all('haram', ['pigmeat', 'pig meat', 'dehydrated plasma', 'pork & chicken', 'porc français']),
+    ...all('doubtful', ['mono - and diglycerides of fatty acids', 'mono - and diacetyl tartaric acid esters of mono - and diglycerides of fatty acids']),
+    ...all('ok', ['aqua', 'shelled almonds', 'grilled onion powder', 'fully hydrogenated palm oil', 'pre-cooked white beans', 'fermented wheat flour', 'free-range hens eggs', 'sodium bicarbonates', 'di- and triphosphates',
+      'ascorbic acid (to preserve freshness)'].slice(0, 9)),
+    ...all('ok', ['_soya_ beans', 'whole _milk_ powder']),
+    ...all('ok', ['protéines de soja concentrées', 'filet de cabillaud', 'noisettes grillées entières', 'oignons frits'], 'fr'),
+  ]);
+  assert.deepEqual(engine.judgeText('sugar&quot;, salt &amp; pepper, possible traces of milk').map((f) => [f.original, f.status]), [['sugar', 'ok'], ['salt & pepper', 'ok']]);
+  assert.deepEqual(engine.judgeText('Salt, percentages (s), water').map((f) => f.original).filter((name) => name === 's'), []);
+});

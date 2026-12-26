@@ -2,6 +2,7 @@
 // text. Each one runs the fixed list first and asks the AIs only about what
 // is left over.
 import { AppError } from './errors.js';
+import { withIdentity } from './identity.js';
 
 const HARMLESS = new Set(['halal', 'not_an_ingredient']);
 const NAMED = { halal: 'halal', haram: 'haram', doubtful: 'doubtful', not_an_ingredient: 'not an ingredient' };
@@ -49,17 +50,21 @@ async function settle(findings, { ai, settings, onStep }, read) {
 }
 
 const RISKY = new Set(['haram', 'doubtful']);
+const HARMLESS_ON_LIST = new Set(['ok', 'note']);
 
-/** Judges a database record. When it has an English version, both are checked, in case one left something out. */
-export function readProduct({ lang, text, english }, engine) {
-  if (!english || !text || english === text) return { findings: engine.judgeText(english || text, english ? 'en' : lang), complete: true };
+/** When a record has an English version, both are read, in case one left something out. */
+function readList({ lang, text, english }, engine) {
+  if (!english || !text || english === text) return engine.judgeText(english || text, english ? 'en' : lang);
   const inEnglish = engine.judgeText(english, 'en');
   const inOriginal = engine.judgeText(text, lang);
   // An English version with clearly fewer ingredients is not a full translation.
   const [main, other] = inEnglish.length >= inOriginal.length * 0.75 ? [inEnglish, inOriginal] : [inOriginal, inEnglish];
   const groups = new Set(main.map((found) => found.group));
-  return { findings: [...main, ...other.filter((found) => RISKY.has(found.status) && !groups.has(found.group))], complete: true };
+  return [...main, ...other.filter((found) => RISKY.has(found.status) && !groups.has(found.group))];
 }
+
+/** Judges a database record: its ingredients and what the product itself is. */
+export const readProduct = (product, engine) => withIdentity(product, readList(product, engine), engine);
 
 const result = (kind, extra) => ({ kind, status: 'done', name: '', findings: [], complete: false, seen: { halal: '', vegan: false }, notices: [], ...extra });
 
@@ -69,9 +74,9 @@ export async function checkBarcode(code, ctx) {
   const about = { code, name: product.name, brand: product.brand, image: product.image, edited: product.edited, printed: product.text, seen: { halal: product.labels.halal ? 'database' : '', vegan: product.labels.vegan } };
   if (!product.found) return result('barcode', { ...about, status: 'not_found' });
   ctx.onStep?.('list');
-  const read = readProduct(product, ctx.engine);
-  if (!read.findings.length) return result('barcode', { ...about, status: 'no_ingredients' });
-  return result('barcode', { ...about, ...await settle(read.findings, ctx), complete: read.complete });
+  const findings = readProduct(product, ctx.engine);
+  if (!findings.length) return result('barcode', { ...about, status: 'no_ingredients' });
+  return result('barcode', { ...about, ...await settle(findings, ctx), complete: true });
 }
 
 export async function checkPhotos(photos, ctx) {
@@ -82,20 +87,27 @@ export async function checkPhotos(photos, ctx) {
   ctx.onStep?.('read');
   const label = await ai.readLabel(photos, { key: settings.googleCode });
   const about = { name: label.product, seen: { halal: label.halalLogo, vegan: label.veganLogo } };
-  if (label.found !== 'ingredients' || !label.items.length) return result('photo', { ...about, status: label.found === 'unreadable' ? 'unreadable' : 'no_ingredients' });
+  const product = { name: label.product, lang: label.language, kinds: label.drink ? ['drink'] : [], strength: label.strength };
+  if (label.found !== 'ingredients' || !label.items.length) {
+    const findings = withIdentity(product, [], engine);
+    if (findings.length) return result('photo', { ...about, findings, complete: true });
+    return result('photo', { ...about, status: label.found === 'unreadable' ? 'unreadable' : 'no_ingredients' });
+  }
 
   ctx.onStep?.('list', label.items.length);
   const read = new Map();
   const findings = label.items.map((item) => {
     const found = engine.judge({ original: item.original, english: item.english, lang: label.language });
     read.set(found, item);
-    return found;
+    // The list decides, but an AI may make it more careful. It never makes it less careful.
+    if (item.opinion !== 'haram' || !HARMLESS_ON_LIST.has(found.status)) return found;
+    return { ...found, status: 'doubtful', by: 'ai', group: undefined, why: `The list has this as fine, but Gemini says it is haram: ${item.why}` };
   });
   for (const warning of label.warnings) {
     const found = engine.judgeWarning(warning.english) ?? engine.judgeWarning(warning.original, label.language);
     if (found) findings.push({ ...found, original: warning.original || warning.english });
   }
-  return result('photo', { ...about, ...await settle(findings, ctx, read), complete: label.complete });
+  return result('photo', { ...about, ...await settle(withIdentity(product, findings, engine), ctx, read), complete: label.complete });
 }
 
 export async function checkText(text, ctx) {

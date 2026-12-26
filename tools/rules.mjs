@@ -26,6 +26,8 @@ export const GROUPS = {
 
   // doubtful
   meat: g('doubtful', 'Meat is only halal if the animal was slaughtered the halal way. Look for a halal logo.', { fix: ['halal', 'vegan'], animal: true }),
+  cut: g('doubtful', 'A cut of meat. The label does not say from which animal.', { fix: ['fish', 'halal', 'vegan', 'vegetarian'], animal: true }),
+  'two-meanings': g('doubtful', 'This word has two meanings, and one of them is haram.'),
   'mixed-meat': g('doubtful', 'Often made with pork. The label does not say which meat.', { fix: ['halal', 'vegan', 'vegetarian'], animal: true, opened: 2 }),
   'rare-animal': g('doubtful', 'Scholars differ on this animal, and most do not allow it.', { animal: true }),
   insect: g('doubtful', 'Most scholars do not allow eating insects, except locusts.', { animal: true }),
@@ -58,6 +60,7 @@ export const GROUPS = {
   'wine-grape': g('doubtful', 'The name of a wine grape, so this may be wine.'),
   cider: g('doubtful', 'Cider is alcoholic in many countries and plain apple juice in others.'),
   'low-alcohol': g('doubtful', 'Made from an alcoholic drink, or fermented so that some alcohol stays in it.'),
+  brewing: g('doubtful', 'Beer is brewed with this. Check that the product is not an alcoholic drink.'),
 
   // small doubts
   listed: g('note', "Usually fine. Singapore's official list marks it doubtful because of how it can be made."),
@@ -155,6 +158,7 @@ export const FAMILIES = {
   'en:fish': 'fish', 'en:shellfish': 'shellfish', 'en:oyster-sauce': 'shellfish', 'en:honey': 'honey', 'en:royal-jelly': 'bee', 'en:propolis': 'bee',
 
   // brewing and baking
+  'en:hops': 'brewing',
   'en:vinegar': 'vinegar', 'en:wine-vinegar': 'wine-vinegar', 'en:red-wine-vinegar': 'wine-vinegar', 'en:sherry-vinegar': 'wine-vinegar',
   'en:balsamic-vinegar': 'wine-vinegar', 'en:soy-sauce': 'soy-sauce', 'en:miso': 'soy-sauce',
   'en:teriyaki-sauce': 'drink-trace', 'en:yeast': 'microbe', 'en:brewer-s-yeast': 'yeast-left', 'en:yeast-extract': 'yeast-left', 'en:hops-yeast': 'yeast-left',
@@ -228,6 +232,8 @@ export const SAME_AS = { 441: '428' };
 
 /** Wrong or misleading synonyms in the food dictionary. */
 export const DROP_NAMES = [
+  // everyday words that the dictionary only knows as an animal, a cut of pork or a wine
+  ['en', 'bear'], ['en', 'donkey'], ['fr', 'ours'], ['fr', 'âne'], ['fr', 'carré'], ['sv', 'karré'], ['es', 'magro'], ['es', 'morro'], ['es', 'cea'], ['es', 'mechar'], ['es', 'papada'], ['da', 'slag'], ['*', 'rosé'], ['pt', 'lombo'], ['sq', 'vera'], ['li', 'wien'], ['ht', 'diven'], ['ja', '麩'], ['ja', 'ジン'],
   ['en', 'spirit'], ['sv', 'rom'], ['en', 'vegetable glycerine'], ['*', 'base'], ['*', 'alkali'], ['*', 'buffer'], ['*', 'filler'], ['*', 'tartness'], ['*', 'binder'], ['*', 'coating'], ['*', 'filling'],
 ];
 

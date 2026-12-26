@@ -45,7 +45,7 @@ export const FILLERS = new Set([
     do da dos das em com pó origem contém integral moído moída desidratado desidratada desnatado refinado`),
   // Italian
   ...words(`e o ed di del della dello dei delle degli da dal dalla in con per polvere concentrato concentrata biologico biologica fresco fresca contiene origine intero intera pastorizzato
-    pastorizzata disidratato disidratata raffinato naturale naturali minimo cotto cotta affumicato affumicata macinato scremato scremata ue italia parzialmente bianca bianco gialla giallo`),
+    pastorizzata disidratato disidratata raffinato naturale naturali minimo cotto cotta affumicato affumicata macinato scremato magro magra magri magre scremata ue italia parzialmente bianca bianco gialla giallo`),
   // Dutch and Nordic
   ...words(`en of van met uit in op poeder biologisch biologische gedroogd gedroogde gemalen vers verse geheel gedeeltelijk gehard volle magere natuurlijk natuurlijke oorsprong bevat
     och eller av från med i på pulver ekologisk ekologiskt torkad torkade malen färsk naturlig naturliga innehåller rökt og af fra økologisk tørret tørrede malet frisk naturlig røget
@@ -95,11 +95,20 @@ export const LESS_THAN = /(?:contains?\s+)?(?:less than|up to)\s+\d+(?:\.\d+)?\s
 // Sentences on a pack that are not part of the list. The checker sets them aside
 // one at a time and still searches them for pork and alcohol.
 const MAYBE = 'may (?:also )?contain|possible traces|traces? of|made in a|produced (?:in|on)|manufactured (?:in|on)|peut contenir|traces? (?:de|éventuelles|possibles)|kann (?:auch )?(?:spuren|enthalten)|puede contener|può contenere|pode conter|kan (?:sporen|spår|spor)|může obsahovat|może zawierać|μπορεί να περιέχει|может содержать|içerebilir|mungkin mengandung|có thể chứa|이 제품은|본 제품은|本製品|本品';
-const ASIDE = 'contains\\s*:|enthält\\s*:|contient\\s*:|allerg(?:y|en|ens|ie|ène|eni|enos)\\b|for allergens|store in|storage|keep (?:cool|refrigerated|frozen|in|out)|once opened|after opening|consume within|shake well|serving suggestion|best before|use by|nutrition|net (?:weight|wt)|manufactured by|produced by|packed (?:in|by)|distributed by|imported by|product of|suitable for|à conserver|알레르기|致敏|过敏原|過敏原';
-export const NOT_INGREDIENTS = new RegExp(`(?:^|[.;,\\n•\\s(])\\s*(?:${MAYBE}|${ASIDE})`, 'giu');
+const ASIDE = 'contains\\s*:|enthält\\s*:|contient\\s*:|allerg(?:y|en|ens|ie|ène|eni|enos)\\b|for allergens|store in|storage|keep (?:cool|refrigerated|frozen|in|out)|once opened|after opening|consume within|shake well|serving suggestion|best before|use by|nutrition|net (?:weight|wt)|manufactured by|produced by|packed (?:in|by)|distributed by|imported by|product of|suitable for|(?:our |these |this )?products? do(?:es)? not|do(?:es)? not contain|none of our|ne contient (?:pas|aucun)|ne contiennent (?:pas|aucun)|enthält kein|enthalten kein|beinhalte[nt] kein|no contienen?|non contiene|bevat geen|não contém|nie zawiera|à conserver|알레르기|致敏|过敏原|過敏原';
+// The warning Europe requires next to some colours: "may have an adverse effect on activity and attention in children".
+const COLOUR_WARNING = "may have an? adverse effect|peu(?:t|vent) avoir des effets|k(?:ann|önnen) (?:die )?aktivität|pued(?:e|en) tener efectos|(?:può|possono) influire|k(?:an|unnen) de activiteit|(?:może|mogą) mieć szkodliwy|pode(?:m)? causar efeitos|kan (?:ha|have) (?:en )?negativ|voi(?:vat)? vaikuttaa haitallisesti|(?:může|mohou) nepříznivě|(?:môže|môžu) mať nepriaznivý|poate afecta|pot afecta|може да има неблагоприятен|μπορεί να έχει ανεπιθύμητες|(?:može|mogu) imati negativan";
+export const NOT_INGREDIENTS = new RegExp(`(?:^|[.;,\\n•\\s(])\\s*(?:${MAYBE}|${ASIDE}|${COLOUR_WARNING})`, 'giu');
 
 /** An allergy note that runs on into more ingredients, because a full stop is missing. */
 export const RUNS_ON = /\b(?:sugar|salt|water|oil|syrup|starch|gelatine?|emulsifiers?|colou?rs?|flavou?r\w*|preservatives?|citric acid|e\s?\d{3}|zucker|salz|wasser|sucre|sel|eau|az[úu]car|agua|zucchero|acqua|[şs]eker|tuz|gula|garam)\b|설탕|소금|정제수|砂糖|食塩|白砂糖|食用盐|сахар|соль/iu;
+
+/**
+ * Everyday words, places and names that can also mean a drink. "Madeira" is wood
+ * in Portuguese, "lager" is storage in German, "cin" starts popcorn in Turkish.
+ * They only count when they are the whole ingredient.
+ */
+export const ONLY_ALONE = new Set(['ale', 'port', 'madeira', 'madera', 'lager', 'spirits', 'scotch', 'stout', 'mead', 'marc', 'cava', 'copa', 'cin', 'soju', 'spec', 'plasma']);
 
 /** "May contain" and "made in the same factory as": a small doubt, not an ingredient. */
 export const ONLY_NEARBY = new RegExp(`${MAYBE}|\\btraces?\\b|same (?:facility|factory|line|equipment|site|place)|\\b(?:facility|factory|equipment)\\b|also (?:processes|handles|produces|makes)|같은 (?:제조)?시설|同じ(?:工場|設備)|同一(?:生产线|工厂)`, 'iu');

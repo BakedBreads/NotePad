@@ -9,7 +9,7 @@ import { readProduct } from '../app/js/check.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const engine = createEngine(read('../app/data/ingredients.json'));
-const products = read('./fixtures/products.json').map((product) => ({ ...product, answer: verdict(readProduct(product, engine).findings, { complete: true }).verdict }));
+const products = read('./fixtures/products.json').map((product) => ({ ...product, answer: verdict(readProduct(product, engine), { complete: true }).verdict }));
 const named = (list) => list.map((product) => `${product.code} ${product.name} [${product.lang}]`);
 
 test('the sample is large enough to mean something', () => {

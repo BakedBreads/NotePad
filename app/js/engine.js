@@ -4,7 +4,7 @@
 // Anything it does not fully understand is "unknown". It is never "ok".
 import { normalize, fold, hasNoSpaces } from './words.js';
 import { sourcesIn } from './sources.js';
-import { FILLERS, HEADING, JOINED_FILLERS, JOINED_NOISE, LESS_THAN, NOISE, NOT_INGREDIENTS, ONLY_NEARBY, RUNS_ON, SAYS_CONTAINS } from './label-words.js';
+import { FILLERS, HEADING, JOINED_FILLERS, JOINED_NOISE, LESS_THAN, NOISE, NOT_INGREDIENTS, ONLY_ALONE, ONLY_NEARBY, RUNS_ON, SAYS_CONTAINS } from './label-words.js';
 
 const RANK = { ok: 0, note: 1, unknown: 2, doubtful: 3, haram: 4 };
 const worst = (list) => list.reduce((a, b) => (RANK[b.status] > RANK[a.status] ? b : a));
@@ -16,15 +16,43 @@ const PORK = new Set(['pork', 'porkish']);
 const NAMED_AFTER_MEAT = new Set(['pork', 'porkish', 'meat', 'mixed-meat', 'blood', 'animal-part']);
 const NAMED_AFTER_DRINK = new Set(['drink', 'drink-trace', 'wine-grape', 'cider', 'low-alcohol']);
 const NAMED_AFTER_FOOD = new Set(['cheese', 'whey', 'shellfish', 'casein']);
-const LINK = '(?:(?:and|type|style|like|natural|artificial|raisin|smoky|smoked|naturel|fum[ée]|de|di|du|d|a|au|à) )*';
-const FLAVOUR = '(?:flavou?r(?:ed|ing|ings|s)?|aromas?|taste|smaak|smak|geschmack|seasoning)';
-const FLAVOUR_FIRST = '(?:ar[oô]mes?|aromas?|aromi|sabor|gusto|go[uû]t|sapore)';
+const LINK = '(?:(?:type|style|like|natural|artificial|raisin|smoky|smoked|naturel|naturale|fum[ée]|de|di|du|d|a|au|à) )*';
+const FLAVOUR = '(?:flavou?r(?:ed|ing|ings|s)?|aromas?|aroması|aromalı|taste|smaak|smak|geschmack|seasoning)';
+const FLAVOUR_FIRST = '(?:ar[oô]mes?|aromas?|aromat|aromi|aromatisante?|aromatizantes?|saborizantes?|sabor|gusto|go[uû]t|sapore|perisa|flavou?r(?:ing)?s?(?: substances?)?)';
 /** "Bacon flavour" is a flavour. "Bacon with smoke flavour" is bacon. */
 function isFlavourOf(phrase, plain) {
   if (hasNoSpaces(phrase)) return new RegExp(`${phrase}(?:향|맛|風味|风味|味|フレーバー|香精|香料)`, 'u').test(plain.replace(/ /g, ''));
-  return new RegExp(`(?:^| )(?:${phrase} ${LINK}${FLAVOUR}|${FLAVOUR_FIRST} ${LINK}${phrase})(?: |$)`, 'u').test(plain);
+  return new RegExp(`(?:^| )(?:${phrase} (?:and )?${LINK}${FLAVOUR}|${FLAVOUR_FIRST} ${LINK}${phrase})(?: |$)`, 'u').test(plain);
 }
+
+// "Our products do not contain any alcohol or pork". Only these words may stand
+// in between, because in "no nitrates added bacon" the bacon is real.
+const CONTAINS_NO = '(?:do(?:es)? not contain|contains? no|(?:enthalten|beinhalte[nt]) kein\\S*|none of (?:our|the|these) products contains?|ne contien(?:t|nent) (?:pas|aucune?)|enthält kein\\S*|no contienen?|non conten?g?[io]\\S*|bevat(?:ten)? geen|não contém|nie zawiera|خالي? من|tidak mengandungi?|không chứa)';
+const BETWEEN = '(?: (?:any|added|or|and|of|the|alcohol|pork|pig|lard|animal|fat|gelatine?|based|extracted|from|derived|other|de|du|des|d|ou|et|oder|und|alcool|alkohol|porc))*';
+const isDenied = (phrase, plain) => new RegExp(`(?:^| )(?:${CONTAINS_NO}${BETWEEN} ${phrase}(?: |$)|${phrase}(?: \\S+){0,6} (?:içermez|içermemektedir|yoktur|bulunmaz))`, 'u').test(plain);
+const NO_ALCOHOL = /\balcohol free\b|\bde ?alcoholi[sz]ed\b|désalcoolisée?|sans alcool|alkoholfrei|entalkoholisiert|sin alcohol|analcolic|dealcolat|desalcoholizad|alkolsüz|(?:be|ne)zalkohol|nealkohol|безалкогольн|alkoholiton|alkoholfri|χωρ[ιί]ς αλκο[οό]λ/u;
+const IMITATION = /\b(?:imitation|artificial|mock|fake|meatless|meat free|plant based|soy|soya|soja|tofu|seitan|tempeh)\b/;
+
+// Fixed expressions in which a dangerous word is harmless.
+const WINES = 'wine|sherry|champagne|brandy|cognac|port|burgundy|beer|sake|chardonnay|merlot|pinot noir|cabernet sauvignon';
+const VINS = 'vins?|vi|vino|vinho|blanc|blanco|branco|bianco|rouge|rosso|rojo|tinto|brandy|cognac|sherry|jerez|xérès|xeres|cidre|sidra|sidro|champagne|rioja|alcool|alcohol|alcol|álcool|aguardiente';
+const EXPRESSIONS = [
+  [/\b(?:blood|blut) (?=orangen?)/g, ''],
+  [/\b(?:avoid|drink|drinking|consume|consuming|with) (?:any )?alcoholic (?:beverages?|drinks?)\b/g, ' '],
+  // health claims and warnings: "helps to produce red blood cells", "high blood pressure"
+  [/^(?!.*\b(?:dried|spray|animal|powder\S*)\b)(?=.*\b(?:cells?|vessels?|pressure|sugar|glucose|chol?est\S*|cotest\S*|colest\S*|lipids?|flow|clot\S*|circulation|brain|levels?|globules|glóbulos|globuli|formation|formación|formazione|bildung|vorming|normal\S*)(?= |$)).*$/u, (text) => text.replace(/(?<=^| )(?:blood|bloed|blut|sang|sangre|sangue|h[ae]?[ée]?moglobin\S*|emoglobina|hämoglobin\S*)(?= |$)/gu, ' ')],
+  [new RegExp(`\\b(?:(?:organic|red|white|rice|grande) )*(?:(?:${WINES}) )+vinegars?(?: powder)?\\b`, 'g'), 'wine vinegar'],
+  [new RegExp(`(?<=^| )(?:vinaigres?|aceto|vinagre)(?: balsami(?:que|co))?(?:(?: (?:et|e|y))? (?:de|d|di|del|du)(?: (?:${VINS}))+)+(?= |$)`, 'gu'), 'wine vinegar'],
+  [/(?<=^| )(?:\S*wein \S*essig|\S*essig aus \S*wein)(?= |$)/gu, 'wine vinegar'],
+];
+/** "Bourbon vanilla" comes from an island, not from a bottle. */
+const simplify = (phrase) => EXPRESSIONS.reduce((text, [pattern, to]) => text.replace(pattern, to), /[vw]anil|vanigl|vainill|baunilh|ванил/u.test(phrase) && !/whisk/.test(phrase) ? phrase.replace(/\bbourbon\b/g, ' ') : phrase).replace(/ +/g, ' ').trim();
+
 const RENNET = /\b(?:microbial|vegetable|vegetarian|plant|non animal) (?:rennet|enzymes?|coagulant)\b/;
+
+// "Peppa Pig" is a cartoon, "Port Royal" a town, "Boar's Head" a brand, and a
+// "coating mix for pork" holds none. On an ingredient list the same words count.
+const ONLY_A_NAME = /\b(?:pigs?|piglets?|port|boar s head|bourbons?|kirsch|rillettes)\b|\b(?:for|pour|für|para|per|voor|til) (?:\S+ (?:and|or|et|und|y|e|en|og) )?\S+/gu;
 
 // Pork inside a longer word, as in "Schweinebratenjus". "Свинец" is lead, the metal.
 const PORK_INSIDE = /^(?:schweine|schweins|varkens|fläsk|svine|svinj|flæsk|flesk|sianl|sertés|disznó|wieprz|vepř|bravč|свин(?!ец|ц)|χοιρ|kiaul|cūk|domuz)/;
@@ -33,7 +61,9 @@ const withoutArticle = (phrase) => phrase.split(' ').map((word) => word.replace(
 
 // Short words that mean pork or alcohol wherever they turn up. Other short words
 // from a foreign language prove nothing: "gris" is pig in Swedish, grey in French.
-const ALWAYS_RISKY = new Set(['porc', 'babi', 'svin', 'vino', 'wein', 'bier', 'wijn']);
+const ALWAYS_RISKY = new Set(['vin', 'porc', 'babi', 'svin', 'vino', 'wein', 'bier', 'wijn']);
+// In these languages the main word comes first: "vinaigre de vin". In the others it comes last: "wine vinegar".
+const MAIN_WORD_FIRST = new Set(['fr', 'es', 'it', 'pt', 'ro', 'ca', 'gl', 'id', 'ms', 'vi', 'ar', 'he', 'fa', 'ur']);
 const ADDS_S = new Set(['en', 'fr', 'es', 'pt']); // languages where a plural just adds an s
 const singulars = (phrase) => [[/ies$/, 'y'], [/es$/, ''], [/s$/, '']].filter(([end]) => end.test(phrase)).map(([end, to]) => phrase.replace(end, to));
 const JOINS_TWO = /[&+]|\b(and|und|et|y|e|og|och|en|i|ve|dan|và)\b/;
@@ -55,7 +85,7 @@ function tidy(text) {
 
 const OPEN = '([{（［【〔';
 const CLOSE = ')]}）］】〕';
-const SEPARATORS = ',;•|\n、，；،؛／';
+const SEPARATORS = ',;•·∙●▪■◆・|\n、，；،؛／';
 
 /** Splits "a, b (c, d), e: f" into nodes { text, head, inside }. */
 function parseList(source) {
@@ -135,6 +165,7 @@ function sentenceEnd(text, start) {
  */
 function sections(text) {
   const plain = String(text)
+    .replace(/<\/?(?:span|b|i|u|strong|em|p|br|div|sup|sub)\b[^<>]*>/gi, '') // <span class="allergen">
     .replace(/&(quot|lt|gt|amp|nbsp|#39|apos);?/g, (all, name) => ENTITIES[name])
     .replace(/_/g, ' ') // the database marks allergens with underscores
     .replace(LESS_THAN, ' ; ');
@@ -212,7 +243,7 @@ export function createEngine({ groups, items, e: codes, names }) {
     const found = [...(anywhere(phrase) ?? [])];
     if (!found.length) return undefined;
     const risky = found.filter((index) => RANK[statusOf(index)] >= RANK.doubtful);
-    if (risky.length === found.length) return alone || phrase.length >= 5 || ALWAYS_RISKY.has(phrase) ? { index: risky.reduce(worseIndex) } : undefined;
+    if (risky.length === found.length) return phrase.length >= (alone ? 4 : 5) || hasNoSpaces(phrase) || ALWAYS_RISKY.has(phrase) ? { index: risky.reduce(worseIndex) } : undefined;
     return risky.length ? undefined : { index: found.reduce(worseIndex) };
   }
 
@@ -224,15 +255,17 @@ export function createEngine({ groups, items, e: codes, names }) {
   }
 
   /** Finds the longest known phrases first, so "wine vinegar" is never read as "wine". */
-  function scanWords(words, langs) {
+  function scanWords(words, langs, { everyLanguage = true } = {}) {
     const taken = new Array(words.length).fill(false);
     const found = [];
     const sweep = (look, longest) => {
       for (let size = Math.min(words.length, longest); size > 0; size -= 1) {
-        for (let start = 0; start + size <= words.length; start += 1) {
+        for (let i = 0; i + size <= words.length; i += 1) {
+          const start = MAIN_WORD_FIRST.has(langs[0]) ? i : words.length - size - i;
           if (taken.slice(start, start + size).some(Boolean)) continue;
           const phrase = words.slice(start, start + size).join(' ');
           if (size === 1 && isPlain(FILLERS, phrase, langs)) continue;
+          if (size === 1 && words.length > 1 && [phrase, ...singulars(phrase)].some((form) => ONLY_ALONE.has(form))) continue;
           const match = look(phrase, size === words.length);
           if (!match) continue;
           found.push({ ...match, phrase });
@@ -241,7 +274,7 @@ export function createEngine({ groups, items, e: codes, names }) {
       }
     };
     sweep((phrase) => lookUp(phrase, langs), 8);
-    sweep((phrase, alone) => lookUpAnywhere(phrase, alone), 4);
+    if (everyLanguage) sweep((phrase, alone) => lookUpAnywhere(phrase, alone), 4);
     words.forEach((word, i) => {
       if (taken[i] || !PORK_INSIDE.test(word)) return;
       found.push({ index: pork, phrase: word });
@@ -260,6 +293,8 @@ export function createEngine({ groups, items, e: codes, names }) {
         const phrase = text.slice(start, start + size);
         const index = langs.map((lang) => book(lang).joined.get(phrase)).find((value) => value !== undefined);
         if (index === undefined) continue;
+        // Japanese "ラム" (rum) is also the end of "グラム" (gram).
+        if (phrase.length <= 3 && /^[ァ-ヺー]+$/.test(phrase) && /[ァ-ヺー]/.test(text[start - 1] ?? '')) continue;
         // Thai "หมู่" (group) is not "หมู" (pork): the next mark changes the word.
         if (/^\p{M}/u.test(text.slice(start + size))) continue;
         found.push({ index, phrase });
@@ -286,13 +321,15 @@ export function createEngine({ groups, items, e: codes, names }) {
   function understand(text, lang, context = '') {
     const found = [];
     const left = [];
-    let rest = tidy(text).replace(CODE, (all, lead, digits, letter, roman) => {
+    // "Branntwein- und Weißweinessig" is two vinegars.
+    let rest = tidy(text.replace(/\p{L}*wein-\s*(?:und|oder|u\.)\s+(?=\p{L}*essig)/giu, '')).replace(CODE, (all, lead, digits, letter, roman) => {
       const index = codeIndex(digits, letter?.toLowerCase(), roman);
       if (index === undefined) left.push(all.trim());
       else found.push({ index });
       return `${lead} `;
     });
-    const phrase = normalize(rest);
+    const printed = normalize(rest);
+    const phrase = lookUp(printed, languages(printed, lang)) ? printed : simplify(printed);
     if (/^\d{3,4}[a-z]?$/.test(phrase) && codes[phrase] !== undefined) {
       found.push({ index: codes[phrase] }); // "(471)" on Asian and Australian packs
     } else if (phrase) {
@@ -313,34 +350,42 @@ export function createEngine({ groups, items, e: codes, names }) {
         }
       }
     }
-    const said = `${text} ${context}`;
     const noise = hasNoSpaces(phrase)
       ? !phrase.replace(JOINED_NOISE, '').replace(/[\d\s]+/g, '')
       : phrase.split(' ').every((word) => !word || isPlain(NOISE, word, [lang]) || /^(\d+|[a-z])$/.test(word));
     if (!found.length && !left.length && !noise) left.push(phrase);
-    return { hits: weigh(found, said), left, empty: !found.length && !left.length };
+    return { hits: weigh(found, text, context), left, empty: !found.length && !left.length };
   }
 
+  const joinsTwo = (text) => JOINS_TWO.test(` ${normalize(text)} `) || /&|\+/.test(text);
+
   /** Applies the words around a match: "fish gelatine", "turkey ham", "rum flavouring". */
-  function weigh(found, said) {
-    const sources = sourcesIn(said);
-    const plain = normalize(said);
+  function weigh(found, text, context = '') {
+    const own = sourcesIn(text);
+    const nearby = sourcesIn(context);
+    const sources = new Set([...own, ...nearby]);
+    const plain = simplify(normalize(`${text} ${context}`));
+    const named = normalize(text);
+    // "Turkey ham", or "ham (turkey)". Not "turkey and ham".
+    const otherMeat = own.has('othermeat') ? !joinsTwo(text) : nearby.has('othermeat') && !joinsTwo(`${text} ${context}`);
     return [...new Map(found.map((match) => [match.index, match])).values()].map(({ index, inEnglish, phrase }) => {
       let group = items[index][2];
-      if (phrase && isFlavourOf(phrase, plain)) {
+      if (phrase && RANK[groups[group].status] >= RANK.doubtful && isDenied(phrase, plain)) group = 'free-from';
+      else if (phrase && isFlavourOf(phrase, plain)) {
         if (NAMED_AFTER_MEAT.has(group)) group = 'meat-flavour';
         else if (NAMED_AFTER_DRINK.has(group)) group = 'drink-flavour';
         else if (NAMED_AFTER_FOOD.has(group)) group = 'flavouring';
-      }
+      } else if (group === 'drink' && NO_ALCOHOL.test(plain)) group = 'low-alcohol';
       const { fix, status } = groups[group];
       if (status !== 'ok') {
         const blocked = sources.has('animal') || (sources.has('othermeat') && !FROM_MILK.has(group));
         const settled = Object.keys(SETTLES).find((source) => fix.includes(source) && sources.has(source) && (source === 'halal' || source === 'vegan' || !blocked));
         if (settled) group = SETTLES[settled];
         else if (group === 'cheese' && RENNET.test(plain)) group = 'microbe';
-        else if (group === 'porkish' && sources.has('othermeat') && !JOINS_TWO.test(` ${plain} `) && !/&|\+/.test(said)) group = 'meat';
+        else if (group === 'porkish' && IMITATION.test(named)) group = 'meat-flavour';
+        else if ((group === 'porkish' || group === 'cut') && otherMeat) group = 'meat';
       }
-      return { group, status: groups[group].status, why: groups[group].why, name: items[index][1], inEnglish };
+      return { group, status: groups[group].status, why: groups[group].why, name: items[index][1], inEnglish, phrase };
     });
   }
 
@@ -386,7 +431,7 @@ export function createEngine({ groups, items, e: codes, names }) {
     let read = understand(text, lang, context);
     if (child && !understand(child, lang).empty) {
       // "emulsifier (E471)" is E471. "gelatine (fish)" is read as one phrase.
-      read = !text || opens(answer(read), 1) ? understand(child, lang, `${text} ${context}`) : understand(`${text} ${child}`, lang, context);
+      read = !text || opens(answer(read), 1) ? understand(child, lang, `${text} ${context}`) : ONLY_ALONE.has(normalize(text)) ? read : understand(`${text} ${child}`, lang, context);
     }
     return read.empty ? extra : [...extra, finding(labelOf(node), englishOf(read, labelOf(node)), answer(read))];
   }
@@ -415,6 +460,18 @@ export function createEngine({ groups, items, e: codes, names }) {
     return finding(tidy(text), danger.name, { status: 'doubtful', why: `The pack mentions ${what} outside the ingredient list.`, group: 'mentioned' });
   }
 
+  /**
+   * What the words in a product's name mean. Brand names are full of chance
+   * matches, so only the pack's own language and English count.
+   */
+  function judgeName(name, lang) {
+    const phrase = simplify(normalize(name)).replace(ONLY_A_NAME, ' ').replace(/ +/g, ' ').trim();
+    if (!phrase) return [];
+    const langs = languages(phrase, lang);
+    const { found } = hasNoSpaces(phrase) ? scanJoined(phrase.replace(/ /g, ''), langs) : scanWords(phrase.split(' '), langs, { everyLanguage: false });
+    return weigh(found, name);
+  }
+
   /** One ingredient, in its own language, in English, or both. */
   function judge({ original = '', english = '', lang } = {}) {
     // Each side is only as good as its worst part.
@@ -431,7 +488,7 @@ export function createEngine({ groups, items, e: codes, names }) {
     return nodes.length === 1 ? nodes[0] : { text: '', inside: nodes };
   };
 
-  return { parse: (text) => parseList(sections(text).list), judge, judgeText, judgeWarning, groups };
+  return { parse: (text) => parseList(sections(text).list), judge, judgeName, judgeText, judgeWarning, groups };
 }
 
 // --- The verdict -----------------------------------------------------------------------
@@ -445,7 +502,8 @@ const nameOf = (found) => found.english || found.original;
  */
 export function verdict(findings, { strict = false, halalLogo = false, veganLogo = false, complete = false } = {}) {
   const weighed = findings.map((found) => {
-    if (found.status === 'haram') return found;
+    // Ham and pepperoni are normally pork, but a halal pack makes them from something else.
+    if (found.status === 'haram' && found.group !== 'porkish') return found;
     if (halalLogo && found.status !== 'ok') return { ...found, status: 'ok', settled: true, why: 'Covered by the halal logo on the pack.' };
     if (veganLogo && found.status !== 'ok' && found.animal) return { ...found, status: 'ok', settled: true, why: 'Not from an animal: the pack has a vegan logo.' };
     if (strict && found.status === 'note') return { ...found, status: 'doubtful' };
@@ -456,6 +514,7 @@ export function verdict(findings, { strict = false, halalLogo = false, veganLogo
   const answer = (name, headline) => ({ verdict: name, headline, findings: sorted, inOrder: weighed });
 
   if (first?.status === 'haram') {
+    if (first.itself) return answer('haram', first.why);
     const logo = halalLogo ? 'The pack has a halal logo, but the list names ' : 'Contains ';
     return answer('haram', `${logo}${nameOf(first)}. ${first.why}`);
   }

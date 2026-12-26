@@ -29,6 +29,8 @@ ingredients: every ingredient in order, one entry each. If a group lists its par
 warnings: sentences such as "may contain" or "made in a factory that also handles pork". Empty if there are none.
 halal_logo: the name in a halal logo or certificate you can clearly see, "halal" if the mark has no name, or "" if there is none.
 vegan_logo: true only if you can clearly see a vegan mark.
+alcoholic_drink: true if the product itself is an alcoholic drink, such as beer, wine, cider or spirits. false for drinks marked 0.0% or alcohol-free. Fill this in even when you cannot see an ingredient list.
+alcohol_percent: the alcohol strength printed on the pack, such as 4.5, or 0 if the pack shows none.
 Never add an ingredient you cannot see.`;
 
 const JUDGE = 'Judge these ingredients from a food pack. Answer for every number. Also give the plain English name of each one.';
@@ -46,6 +48,8 @@ const LABEL_SCHEMA = object({
   warnings: { type: 'array', items: object({ original: text(), english: text() }) },
   halal_logo: text(),
   vegan_logo: { type: 'boolean' },
+  alcoholic_drink: { type: 'boolean' },
+  alcohol_percent: { type: 'number' },
 });
 const JUDGE_SCHEMA = object({
   results: { type: 'array', items: object({ number: { type: 'integer' }, english: text(), opinion, why: text() }) },
@@ -150,6 +154,8 @@ export async function readLabel(photos, options) {
     warnings: (answer.warnings ?? []).map(({ original, english }) => ({ original: String(original ?? ''), english: String(english ?? '') })),
     halalLogo: String(answer.halal_logo ?? ''),
     veganLogo: answer.vegan_logo === true,
+    drink: answer.alcoholic_drink === true,
+    strength: answer.alcohol_percent > 0 ? answer.alcohol_percent : null,
     model: 'Gemini',
   };
 }

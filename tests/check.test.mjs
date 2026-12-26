@@ -88,7 +88,7 @@ test('the AIs only hear about the ingredients the list does not know', async () 
 // --- photos -----------------------------------------------------------------------------
 
 test('the fixed list overrules an AI that calls pork halal', async () => {
-  const result = await checkPhotos([photo], context({ ai: { readLabel: label([seen('lard', 'halal'), seen('sugar', 'haram')]) } }));
+  const result = await checkPhotos([photo], context({ ai: { readLabel: label([seen('lard', 'halal'), seen('sugar', 'doubtful')]) } }));
   assert.equal(statusOf(result, 'lard'), 'haram');
   assert.equal(statusOf(result, 'sugar'), 'ok');
   assert.equal(outcome(result), 'haram');
@@ -161,13 +161,13 @@ test('an unknown barcode and a product without ingredients ask for a photo', asy
 });
 
 test('the original text is checked even when the database has an English version', () => {
-  const { findings } = readProduct({ lang: 'it', text: 'zucchero, strutto', english: 'sugar, fat' }, engine);
+  const findings = readProduct({ lang: 'it', text: 'zucchero, strutto', english: 'sugar, fat' }, engine);
   assert.ok(findings.some((found) => found.status === 'haram'), JSON.stringify(findings));
 });
 
 test('the real Haribo record is doubtful because of gelatine', async () => {
   const { product } = JSON.parse(readFileSync(new URL('./fixtures/off-4001686301265.json', import.meta.url), 'utf8'));
-  const { findings } = readProduct({ lang: product.lang, text: product.ingredients_text, english: product.ingredients_text_en }, engine);
+  const findings = readProduct({ lang: product.lang, text: product.ingredients_text, english: product.ingredients_text_en }, engine);
   assert.ok(findings.some((found) => found.group === 'gelatine' && found.status === 'doubtful'));
 });
 
@@ -216,6 +216,6 @@ test('a full phone does not stop a check', () => {
 });
 
 test('an English version that leaves things out is not trusted', () => {
-  const { findings } = readProduct({ lang: 'de', text: 'Zucker, Weizenmehl, Zyxamin, Palmöl, Salz, Glukosesirup', english: 'sugar, salt' }, engine);
+  const findings = readProduct({ lang: 'de', text: 'Zucker, Weizenmehl, Zyxamin, Palmöl, Salz, Glukosesirup', english: 'sugar, salt' }, engine);
   assert.ok(findings.some((found) => found.status === 'unknown'), 'the unknown German word must still count');
 });

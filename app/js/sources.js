@@ -13,7 +13,9 @@ const WORDS = {
   microbe: `microbial microbe microbes fermentation fungal bacterial yeast microbien microbienne mikrobiell mikrobielles mikrobielle
     microbiano microbico microbieel микробный микробиальный`,
   synthetic: `synthetic synthetique synthétique synthetisch synthetische sintetico sintetica sintético sintética syntetisk syntetyczny синтетический`,
-  fish: `fish salmon tilapia tuna marine poisson fisch pescado pesce peixe vis fisk kala ryba rybí rybia рыба рыбный balık سمك ikan`,
+  fish: `fish salmon tilapia tuna marine poisson fisch pescado pesce peixe vis fisk kala ryba rybí rybia рыба рыбный balık سمك ikan
+    thon saumon morue cabillaud maquereau truite lachs thunfisch kabeljau forelle atún salmón merluza bacalao trucha atum salmão bacalhau pescada truta
+    tonno salmone merluzzo trota tonijn zalm kabeljauw forel lax torsk laks hake haddock trout mackerel łosoś tuńczyk dorsz`,
   egg: `egg eggs oeuf œuf ei eier huevo uovo uova ovo ägg æg egg muna jajo jaja vejce vajce tojás ou jaje яйцо яичный yumurta بيض telur`,
   halal: `halal halaal helal حلال халяль халал zabiha zabihah`,
   vegan: `vegan vegane veganer veganes vegano vegana végane végétalien végétalienne vegaani vegaaninen veganistisch vegansk wegański веганский веган`,
@@ -26,7 +28,7 @@ const WORDS = {
     frango vaca novilho kip kalkoen rund runder kalkon nöt nötkött kyckling kylling okse oksekød kalkun nauta kana kalkkuna indyk indyka
     wołowina wołowy wołowe drobiowy drobiowe kurczak kurczaka krůta krůtí kuře kuřecí hovězí morčacie kuracie hovädzie pulyka csirke marha
     curcan pui vită junetina piletina puretina говядина говяжий говяжье курица куриный индейка баранина пилешко говеждо телешко яловичина
-    курятина hindi dana sığır tavuk kuzu بقري دجاج غنم sapi ayam lembu kambing`,
+    курятина kurczaka kurcząt indyka indycze wołowiny wołowa drobiowa drobiu cielęcina galinha faisão borrego hindi dana sığır tavuk kuzu بقري دجاج غنم sapi ayam lembu kambing`,
 };
 
 // Vietnamese tone marks carry the meaning, so these must match exactly:

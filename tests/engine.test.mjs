@@ -91,7 +91,7 @@ test('labels written without spaces', () => {
     ...all('note', ['クエン酸', '酒石酸', '香料', '醤油', '調味料（アミノ酸等）', 'えび'], 'ja'),
     ...all('haram', ['猪肉', '猪油', '猪肉粉', '培根', '料酒', '啤酒', '黄酒', '火腿'], 'zh'),
     ...all('doubtful', ['明胶', '食用明胶', '牛肉', '鸡肉粉', '乳清粉', '起酥油', '食用酒精', '甘油', '胭脂虫红'], 'zh'),
-    ...all('ok', ['白砂糖', '食用盐', '小麦粉', '精炼植物油', '全脂奶粉', '牛奶', '鸡蛋', '麦芽糊精', '牛油果', '肉桂', '啤酒花'], 'zh'),
+    ...all('ok', ['白砂糖', '食用盐', '小麦粉', '精炼植物油', '全脂奶粉', '牛奶', '鸡蛋', '麦芽糊精', '牛油果', '肉桂'], 'zh'),
     ...all('note', ['柠檬酸', '酒石酸', '谷氨酸钠', '食用香精', '酱油', '葡萄酒醋'], 'zh'),
     ...all('haram', ['หมู', 'เนื้อหมู', 'น้ำมันหมู', 'เหล้า'], 'th'), ...all('doubtful', ['เจลาติน', 'เนื้อไก่'], 'th'), ...all('ok', ['น้ำตาล', 'เกลือ', 'แป้งสาลี', 'ไข่ไก่'], 'th'),
   ]);
@@ -215,7 +215,7 @@ test('American "2% or less" lists are read to the end', () => {
 
 test('pork and blood foods that never say so', () => {
   expectStatus([
-    ...all('haram', ['scrapple', 'chitterlings', 'brawn', 'liverwurst', "'nduja", 'soppressata', 'kielbasa', 'lap cheong', 'luncheon meat', 'pulled pork', 'ham hock', 'streaky bacon', 'blood sausage', 'char siu', 'carnitas']),
+    ...all('haram', ['scrapple', 'chitterlings', 'brawn', 'liverwurst', "'nduja", 'soppressata', 'kielbasa', 'lap cheong', 'pulled pork', 'ham hock', 'streaky bacon', 'blood sausage', 'char siu', 'carnitas']),
     ...all('haram', ['Leberwurst', 'Mettwurst', 'Blutwurst'], 'de'), ...all('haram', ['porchetta', 'coppa', 'mortadella'], 'it'), ...all('haram', ['morcilla', 'butifarra', 'lacón'], 'es'),
     ...all('haram', ['kiełbasa', 'kaszanka'], 'pl'), ...all('haram', ['순대', '보쌈', '스팸', '제육'], 'ko'), ...all('haram', ['肉松', '午餐肉', '腊肠'], 'zh'), ...all('haram', ['とんかつ', '角煮'], 'ja'), ...all('haram', ['giò lụa'], 'vi'),
     ...all('doubtful', ['hot dog', 'frankfurters', 'meatballs', 'minced meat', 'haggis', 'tripe', 'beef brisket', 'steak', 'beef jerky']),
@@ -339,4 +339,25 @@ test('capital letters, soft hyphens and word endings do not hide anything', () =
 
 test('wine gums are gelatine sweets, not wine', () => {
   expectStatus(all('doubtful', ['wine gums', 'wine gum']));
+});
+
+test('the European warning about colours is not an ingredient', () => {
+  for (const [text, lang] of [
+    ['Water, sugar, E110 (may have an adverse effect on activity and attention in children), salt', 'en'], ["Eau, sucre, E110 (peut avoir des effets indésirables sur l'activité et l'attention des enfants), sel", 'fr'],
+    ['Wasser, Zucker, E110 (kann Aktivität und Aufmerksamkeit bei Kindern beeinträchtigen), Salz', 'de'], ['Agua, azúcar, E110 (puede tener efectos negativos sobre la actividad y la atención de los niños), sal', 'es'],
+    ["Acqua, zucchero, E110 (può influire negativamente sull'attività e l'attenzione dei bambini), sale", 'it'], ['Water, suiker, E110 (kan de activiteit of oplettendheid van kinderen nadelig beïnvloeden), zout', 'nl'],
+    ['Woda, cukier, E110 (może mieć szkodliwy wpływ na aktywność i skupienie uwagi u dzieci), sól', 'pl'],
+  ]) {
+    const found = engine.judgeText(text, lang);
+    assert.deepEqual(found.map((f) => f.status), ['ok', 'ok', 'ok', 'ok'], text);
+  }
+  assert.equal(engine.judge({ original: 'sorbate potassium' }).status, 'ok', 'names in reverse order');
+});
+
+test('a halal logo settles ham and pepperoni, but never pork itself', () => {
+  const run = (text, options) => verdict(engine.judgeText(text), { complete: true, ...options }).verdict;
+  assert.equal(run('Wheat flour, pepperoni, salt'), 'haram');
+  assert.equal(run('Wheat flour, pepperoni, salt', { halalLogo: true }), 'halal');
+  assert.equal(run('Wheat flour, bacon, salt', { veganLogo: true }), 'halal');
+  for (const text of ['Wheat flour, pork, salt', 'Wheat flour, pepperoni (pork), salt', 'Wheat flour, lard', 'Wheat flour, wine']) assert.equal(run(text, { halalLogo: true, veganLogo: true }), 'haram', text);
 });

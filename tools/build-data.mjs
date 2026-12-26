@@ -193,11 +193,12 @@ for (const line of readFileSync(new URL('extra-names.txt', import.meta.url), 'ut
   if (!GROUPS[group]) throw new Error(`extra-names.txt: unknown group in "${line.slice(0, 60)}"`);
   const known = names.en[normalize(label)];
   let id = known === undefined ? undefined : items[known][0];
-  if (id === undefined || GROUPS[items[known][2]].status !== GROUPS[group].status) {
+  if (id === undefined || items[known][2] !== group) {
     id = `x:${normalize(label).replace(/ /g, '-')}`;
     addItem(id, label, group);
+    if (known === undefined || GROUPS[items[known][2]].status !== GROUPS[group].status) addName('en', label, id, true);
+    else if (process.argv.includes('--review')) console.log(`own group for "${label}": ${group}, the dictionary says ${items[known][2]}`);
   }
-  addName('en', label, id, true);
   for (const part of byLang) {
     const [lang, list] = part.split(/:(.*)/s);
     for (const word of list.split(',')) addName(lang.trim(), word, id, true);

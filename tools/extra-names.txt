@@ -3,7 +3,7 @@
 # If the dictionary already has that English name, the words are added to it.
 
 # --- pork -------------------------------------------------------------------
-pork | pork | en: pig, pigs, swine, porcine, hog, pork meat, pork powder, pork derived, ground pork, suckling pig, porcine plasma, piglet, pork seasoning, pork floss, pigmeat, pig meat, pork lean, pork trimmings, boar meat | de: schweinefleisch, schwein | fr: porc, porcin, porcine, viande de porc, cochon, maigre de porc, gorge de porc | es: cerdo, porcino, porcina, carne de cerdo, puerco, magro de cerdo | it: suino, suina, suini, maiale, carne di suino, carne suina | pt: porco, suíno, suína, carne de porco, carne suína | nl: varkensvlees, varken, varkens | sv: fläskkött, griskött, svinkött | da: svinekød, svin, grisekød | nb: svinekjøtt, svin | fi: sianliha, sianlihaa, sika, porsaanliha | is: svínakjöt, svín | pl: wieprzowina, wieprzowy, wieprzowa, wieprzowe, mięso wieprzowe, świnia | cs: vepřové, vepřové maso, vepřový, vepřová, prase | sk: bravčové, bravčové mäso, bravčová, bravčový | hu: sertés, sertéshús, disznó | ro: porc, carne de porc | hr: svinjetina, svinjsko meso, svinjska | sr: svinjetina, свињетина, svinjsko meso, свињско месо | sl: svinjina, svinjsko meso, svinjska | bs: svinjetina, svinjsko meso | mk: свинско месо, свинско | bg: свинско, свинско месо | ru: свинина, свиной, свиная, свиное | uk: свинина, свинячий, свиняча | el: χοιρινό, χοιρινή, χοιρινό κρέας, χοίρος | tr: domuz, domuz eti | sq: derri, mish derri | et: sealiha, sea | lv: cūkgaļa, cūku, cūkas gaļa | lt: kiauliena, kiaulių, kiaulienos | ar: خنزير, الخنزير, لحم الخنزير, لحم خنزير | fa: خوک, گوشت خوک | ur: سور, خنزیر, سور کا گوشت, خنزیر کا گوشت | he: חזיר, בשר חזיר | hi: सूअर, सुअर, सूअर का मांस, पोर्क | bn: শূকর, শুকর, শূকরের মাংস | ta: பன்றி, பன்றி இறைச்சி | id: babi, daging babi | ms: babi, khinzir, daging babi, daging khinzir | tl: baboy, karne ng baboy | vi: thịt heo, thịt lợn, heo, lợn | th: หมู, เนื้อหมู, สุกร, เนื้อสุกร | ja: 豚, 豚肉, ポーク, 豚由来 | ko: 돼지, 돼지고기, 돈육, 포크 | zh: 猪, 豬, 猪肉, 豬肉, 猪肉粉 | xx: sus scrofa
+pork | pork | en: pig, pigs, swine, porcine, hog, pork meat, pork powder, pork derived, ground pork, suckling pig, porcine plasma, piglet, pork seasoning, pork floss, pigmeat, pig meat, pork lean, pork trimmings, boar meat | de: schweinefleisch, schwein | fr: porc, porcin, porcine, viande de porc, cochon, maigre de porc, gorge de porc | es: cerdo, porcino, porcina, carne de cerdo, puerco, magro de cerdo | it: suino, suina, suini, maiale, carne di suino, carne suina | pt: porco, suíno, suína, carne de porco, carne suína | nl: varkensvlees, varken, varkens | sv: fläskkött, griskött, svinkött | da: svinekød, svin, grisekød | nb: svinekjøtt, svin | fi: sianliha, sianlihaa, sika, porsaanliha | is: svínakjöt, svín | pl: wieprzowina, wieprzowy, wieprzowa, wieprzowe, mięso wieprzowe, świnia | cs: vepřové, vepřové maso, vepřový, vepřová, prase | sk: bravčové, bravčové mäso, bravčová, bravčový | hu: sertés, sertéshús, disznó | ro: porc, carne de porc | hr: svinjetina, svinjsko meso, svinjska | sr: svinjetina, свињетина, svinjsko meso, свињско месо | sl: svinjina, svinjsko meso, svinjska | bs: svinjetina, svinjsko meso | mk: свинско месо, свинско | bg: свинско, свинско месо | ru: свинина, свиной, свиная, свиное | uk: свинина, свинячий, свиняча | el: χοιρινό, χοιρινή, χοιρινό κρέας, χοίρος | tr: domuz, domuz eti | sq: derri, mish derri | et: sealiha, sea | lv: cūkgaļa, cūku, cūkas gaļa | lt: kiauliena, kiaulių, kiaulienos | ar: خنزير, الخنزير, لحم الخنزير, لحم خنزير | fa: خوک, گوشت خوک | ur: سور, خنزیر, سور کا گوشت, خنزیر کا گوشت | he: חזיר, בשר חזיר | hi: सूअर, सुअर, सूअर का मांस, पोर्क | bn: শূকর, শুকর, শূকরের মাংস | ta: பன்றி, பன்றி இறைச்சி | id: babi, daging babi | ms: babi, khinzir, daging babi, daging khinzir | tl: baboy, karne ng baboy | vi: thịt heo, thịt lợn, heo, lợn | th: หมู, เนื้อหมู, สุกร, เนื้อสุกร | ja: 豚, 豚肉, ポーク, 豚由来 | ko: 돼지, 돼지고기, 돈육 | zh: 猪, 豬, 猪肉, 豬肉, 猪肉粉 | xx: sus scrofa
 lard | pork | en: pork fat, pig fat, hog fat, leaf lard, refined lard, rendered pork fat | de: schweinefett, schweineschmalz, schmalz, schweinespeck | fr: saindoux, gras de porc, lard | es: manteca de cerdo, grasa de cerdo | it: strutto, sugna, grasso di suino | pt: banha, banha de porco, gordura de porco | nl: varkensvet, reuzel | sv: grisfett, ister | da: svinefedt | nb: svinefett, smult | fi: sianihra, laardi | pl: smalec, tłuszcz wieprzowy | cs: sádlo, vepřové sádlo | sk: bravčová masť | hu: sertészsír | ro: untură, grăsime de porc | hr: svinjska mast | sr: svinjska mast | bg: свинска мас | ru: свиной жир, смалец | uk: свинячий жир, смалець | el: χοιρινό λίπος | tr: domuz yağı | et: searasv | lv: cūku tauki | lt: kiaulių taukai | ar: شحم الخنزير, دهن الخنزير | fa: چربی خوک | he: שומן חזיר | hi: लार्ड | id: minyak babi, lemak babi, lard | ms: lemak babi, lemak khinzir, minyak babi, lard | tl: mantika ng baboy | vi: mỡ heo, mỡ lợn | th: น้ำมันหมู, มันหมู, ไขมันสุกร | ja: 豚脂, ラード | ko: 돈지, 정제돈지, 라드, 돼지기름, 돈지방 | zh: 猪油, 豬油, 猪脂
 pork gelatin | pork | en: pork gelatine, porcine gelatin, porcine gelatine, gelatin pork, porcine collagen | de: schweinegelatine, gelatine vom schwein | fr: gélatine de porc, gélatine porcine | es: gelatina porcina, gelatina de cerdo | it: gelatina suina, gelatina di suino | pt: gelatina suína | nl: varkensgelatine | sv: gelatin gris | da: svinegelatine | nb: svinegelatin | fi: liivate sika | pl: żelatyna wieprzowa | cs: vepřová želatina | sk: bravčová želatína | hu: sertészselatin | ro: gelatină de porc | hr: svinjska želatina | bg: свински желатин | ru: свиной желатин, желатин свиной | el: χοιρινή ζελατίνη | tr: domuz jelatini | ar: جيلاتين خنزير, جيلاتين الخنزير | fa: ژلاتین خوک | id: gelatin babi | ms: gelatin babi, gelatin khinzir | vi: gelatin heo | ja: 豚ゼラチン | zh: 猪明胶
 pork bone | pork | en: pork bone extract, tonkotsu | vi: xương heo | th: กระดูกหมู | ja: 豚骨, とんこつ, とんこつスープ, 豚骨エキス | ko: 돈골, 돈골엑기스, 돈골농축액, 돼지뼈 | zh: 猪骨, 豬骨, 猪骨粉
@@ -17,18 +17,18 @@ pork blood | pork | zh: 猪血, 猪血糕
 pork and beef | pork | zh: 猪牛肉
 wild boar | pork | en: boar | fr: sanglier | de: wildschwein | es: jabalí | it: cinghiale
 bacon | porkish | en: streaky bacon, back bacon, canadian bacon, bacon fat, bacon powder, fatback, fat back, rasher, lardons | de: speck, räucherspeck, bauchspeck | fr: lardons | es: tocino, panceta, tocino de cerdo | it: pancetta, speck, lardo | pt: toucinho | nl: spek, spekjes | sv: fläsk, späck | da: flæsk, spæk | nb: flesk, spekk | fi: pekoni, silava | is: beikon | pl: boczek, słonina | cs: slanina, anglická slanina | sk: slanina | hu: szalonna, sertésszalonna | ro: slănină | hr: slanina | sr: сланина, slanina | sl: slanina | bg: сланина, бекон | ru: бекон, сало, шпик, грудинка | uk: бекон, сало, шпик | el: μπέικον, λαρδί | et: peekon, pekk | lv: bekons, speķis | lt: šoninė, lašiniai | ko: 베이컨 | ja: ベーコン | zh: 培根, 腊肉, 臘肉 | th: เบคอน | vi: thịt xông khói | tl: tocino, bacon | id: bakon | ms: bakon | hi: बेकन
-ham | porkish | en: gammon, prosciutto, serrano ham, parma ham, jamon, jamon iberico, ham powder, ham hock, pork hock, culatello, lonza, tasso | de: schinken, schinkenspeck, kassler, eisbein | fr: jambon, jambon cru | es: jamón, jamón serrano, jamón ibérico, lacón, paleta ibérica, lomo, lomo embuchado | it: prosciutto, culatello | pt: presunto, fiambre | nl: ham | sv: skinka | da: skinke | nb: skinke | fi: kinkku | is: skinka | pl: szynka, golonka | cs: šunka | sk: šunka | hu: sonka | ro: șuncă | hr: šunka, pršut | sr: шунка, šunka, pršut | sl: šunka, pršut | bg: шунка | ru: ветчина | uk: шинка | el: ζαμπόν | et: sink | lv: šķiņķis | lt: kumpis | ko: 햄, 스팸 | ja: ハム | zh: 火腿, 火腿肠, 午餐肉 | th: แฮม | vi: giăm bông | tl: hamon | id: ham | ms: ham | hi: हैम
+ham | porkish | en: gammon, prosciutto, serrano ham, parma ham, jamon, jamon iberico, ham powder, ham hock, pork hock, culatello, lonza, tasso | de: schinken, schinkenspeck, kassler, eisbein | fr: jambon, jambon cru | es: jamón, jamón serrano, jamón ibérico, lacón, paleta ibérica, lomo embuchado, lomo ibérico | it: prosciutto, culatello | pt: presunto, fiambre | nl: ham | sv: skinka | da: skinke | nb: skinke | fi: kinkku | is: skinka | pl: szynka, golonka | cs: šunka | sk: šunka | hu: sonka | ro: șuncă | hr: šunka, pršut | sr: шунка, šunka, pršut | sl: šunka, pršut | bg: шунка | ru: ветчина | uk: шинка | el: ζαμπόν | et: sink | lv: šķiņķis | lt: kumpis | ko: 햄, 스팸 | ja: ハム, ロースハム, ボンレスハム, プレスハム, チョップドハム, ショルダーハム, ハムエキス | zh: 火腿, 火腿肠, 午餐肉 | th: แฮม | vi: giăm bông | tl: hamon | id: ham | ms: ham | hi: हैम
 pancetta | porkish | en: pancetta, speck, guanciale
 pork sausage | porkish | en: bratwurst, andouille, knackwurst, weisswurst, bockwurst, kielbasa, linguica, saveloy, longaniza, sobrasada, fuet, soppressata, sopressata, finocchiona, nduja, cotechino, zampone, butifarra, chistorra, chinese sausage, lap cheong, lap xuong, capicola | de: bratwurst, bockwurst, weißwurst, jagdwurst, krakauer, landjäger, cervelatwurst, teewurst, mettwurst, mett, leberkäse | fr: andouille, andouillette, cervelas, saucisson, saucisson sec | es: butifarra, longaniza, salchichón, mortadela, sobrasada, chistorra, fuet | it: salsiccia, salame, mortadella, coppa, capocollo, soppressata, nduja, cotechino, zampone, porchetta, guanciale | pt: linguiça, chouriço, paio, salpicão, mortadela, copa | pl: kiełbasa, kabanos, kabanosy | tl: longganisa | zh: 腊肠, 臘腸 | th: กุนเชียง, แหนม | vi: lạp xưởng, chả lụa, giò lụa, giò chả, nem chua
 liver sausage | porkish | en: liverwurst, braunschweiger | de: leberwurst
 roast pork | porkish | en: char siu, siu yuk, pulled pork, carnitas, al pastor, lechon | es: cochinita, carnitas | it: porchetta | ko: 차슈, 보쌈, 수육, 제육, 족발 | ja: チャーシュー, 焼豚, 叉焼 | zh: 叉烧, 叉燒 | th: หมูแดง, หมูกรอบ | tl: lechon, sisig
 pork crackling | porkish | en: chicharron, chicharrones, pork scratchings, crackling | es: chicharrón, torrezno | pt: torresmo | hu: tepertő | ro: jumări | tl: chicharon | it: cotenna | fr: couenne
 pork floss | porkish | zh: 肉松, 肉鬆 | vi: chà bông | th: หมูหย็อง
-pork roll or loaf | porkish | en: spam, luncheon meat, brawn, head cheese, headcheese, scrapple, haslet, trotters | fr: fromage de tête, pâté de campagne, rillettes, rillons, cretons | pl: salceson, pasztet wieprzowy | th: หมูยอ | zh: 狮子头, 里脊肉
+pork roll or loaf | porkish | en: spam, brawn, head cheese, headcheese, scrapple, haslet, trotters | fr: fromage de tête, pâté de campagne, rillettes, rillons, cretons | pl: salceson, pasztet wieprzowy | th: หมูยอ | zh: 狮子头, 里脊肉
 
 # --- blood --------------------------------------------------------------------
 blood sausage | blood | en: blood pudding, black pudding, morcilla | de: blutwurst | fr: boudin noir, boudin | es: morcilla | pl: kaszanka | ko: 순대
-blood | blood | en: dried blood, blood powder, blood curd, blood tofu | ko: 선지 | zh: 血, 血豆腐, 鸭血 | vi: tiết, huyết | id: darah | ms: darah | tl: dinuguan | th: เลือด
+blood | blood | en: dried blood, blood powder, blood curd, blood tofu | ko: 선지 | zh: 血豆腐, 鸭血, 鸡血, 猪血, 血块, 血粉, 血浆 | vi: tiết canh, tiết heo, tiết lợn, tiết vịt, tiết gà, huyết heo, huyết lợn, huyết vịt, huyết gà | id: darah | ms: darah | tl: dinuguan | th: เลือด
 blood plasma | blood | en: plasma, plasma protein, dehydrated plasma, dried plasma, plasma powder | de: blutplasma | fr: plasma, plasma sanguin, plasma déshydraté | ko: 혈장단백
 
 # --- alcoholic drinks -------------------------------------------------------------
@@ -36,7 +36,6 @@ wine | drink | en: wines, dessert wine, ice wine, fortified wine, mulled wine | 
 white wine | drink | de: weißwein | nl: witte wijn | sv: vitt vin | da: hvidvin | nb: hvitvin | fi: valkoviini | ja: 白ワイン | zh: 白葡萄酒 | ko: 화이트와인
 red wine | drink | de: rotwein | nl: rode wijn | sv: rött vin | da: rødvin | nb: rødvin | fi: punaviini | ja: 赤ワイン | zh: 红酒, 紅酒, 红葡萄酒 | ko: 레드와인 | id: anggur merah
 sparkling wine | drink | en: prosecco | de: sekt | it: prosecco, spumante | es: cava
-port wine | drink | en: port wine
 sherry | drink | es: jerez
 beer | drink | en: ale, lager | tr: bira | ru: пиво | uk: пиво | ar: بيرة, جعة | fa: آبجو | ko: 맥주 | ja: ビール | zh: 啤酒 | vi: bia | th: เบียร์ | id: bir | ms: bir | pl: piwo | cs: pivo | sk: pivo | hu: sör | ro: bere | fi: olut | el: μπύρα | hr: pivo | sv: öl | da: øl | nb: øl
 cooking wine | drink | en: chinese cooking wine, shaoxing wine, shao hsing wine, huangjiu, yellow wine, rice cooking wine, cooking sake | zh: 料酒, 黄酒, 黃酒, 绍兴酒, 紹興酒, 花雕酒 | ja: 料理酒, 紹興酒 | ko: 맛술, 요리술, 미향 | vi: rượu nấu ăn | id: arak masak, angciu | ms: arak masak, wain masak
@@ -71,6 +70,7 @@ turkey | meat | ru: индейка
 lamb | meat | en: mutton, goat meat, venison, buffalo meat, bison | ko: 양고기 | ja: 羊肉, ラム肉 | zh: 羊肉 | ar: لحم غنم | ru: баранина
 meat extract | meat | en: bone broth, bone extract, beef bouillon, pate, foie gras, duck liver, chicken liver | ko: 육수 | ja: 肉エキス, 畜肉エキス, 食肉 | zh: 肉类提取物, 肉粉 | id: ekstrak daging, kaldu sapi
 meat | mixed-meat | en: meat powder, meat product, meat pie, minced meat, ground meat, mince, spreadable meat, cold cuts, deli meat, meatloaf | ko: 고기, 분쇄육, 육류 | ja: ひき肉, 挽肉, 合挽肉, 肉 | zh: 肉末, 肉馅, 碎肉, 肉酱 | th: เนื้อสัตว์ | vi: thịt | id: daging | ms: daging | de: hackfleisch, fleisch | fr: viande, viande hachée, charcuterie | es: carne, carne picada | it: carne | pt: carne | pl: mięso | ru: мясо, фарш | tr: et | ar: لحم | hi: मांस
+luncheon meat | mixed-meat | en: luncheon meat, lunch meat | ko: 런천미트
 sausage | mixed-meat | en: hot dog, hotdog, corn dog, frankfurter, wiener, vienna sausage, bologna, polony, salami | ko: 소시지 | ja: ソーセージ, ウインナー, フランクフルト, サラミ | zh: 香肠, 香腸, 热狗 | th: ไส้กรอก | vi: xúc xích | id: sosis | ms: sosej | de: wurst, würstchen | fr: saucisse | es: salchicha, embutido | it: wurstel, insaccati | pt: salsicha, enchidos | pl: parówki, parówka | ru: сосиски, колбаса, сардельки | tr: sosis, salam
 meatball | mixed-meat | en: burger patty | ko: 미트볼 | ja: ミートボール, ハンバーグ | zh: 肉丸 | th: ลูกชิ้น | vi: thịt viên | id: bakso | ms: bebola daging | de: frikadelle | es: albóndigas | it: polpette
 pate | mixed-meat | en: liver pate | fr: pâté | vi: pate, pa tê
@@ -86,7 +86,11 @@ shortening | any-fat | ja: ショートニング | ko: 쇼트닝 | zh: 起酥油
 margarine | any-fat | en: cake margarine | ja: マーガリン, ファットスプレッド | ko: 마가린 | zh: 人造奶油
 insect flour | insect | en: cricket flour, cricket powder, crickets, mealworm, mealworms, insect protein, insect powder, insects, acheta domesticus, tenebrio molitor, alphitobius diaperinus, silkworm, silkworm pupae | fr: poudre de grillon | de: grillenpulver | ko: 번데기
 locust | fish | en: locusts
-crocodile, snake or similar | beast | en: crocodile, alligator, snake, monkey, lion, tiger | zh: 蛇 | vi: rắn | ko: 뱀
+crocodile meat | beast | en: alligator meat, alligator tail, alligator sausage | fr: viande de crocodile, filet de crocodile, filets de crocodile
+snake meat | beast | en: snake wine | zh: 蛇肉, 蛇胆, 蛇羹 | vi: thịt rắn, rượu rắn | ko: 뱀고기
+monkey, lion, tiger or bear meat | beast | en: monkey meat, lion meat, tiger meat, bear meat | fr: viande d'ours
+donkey meat | beast | fr: viande d'âne, saucisson d'âne | it: carne d'asino | zh: 驴肉, 驢肉
+donkey-hide gelatine | beast | en: ejiao, donkey hide gelatin | zh: 阿胶, 阿膠
 dog meat | beast | en: cat meat | zh: 狗肉 | vi: thịt chó | ko: 개고기
 
 # --- gelatine, cheese, enzymes ---------------------------------------------------------
@@ -127,6 +131,8 @@ flavouring | flavouring | en: flavour, flavor, flavours, flavors, flavoring, fla
 artificial flavouring | flavouring | en: artificial flavour, artificial flavor, artificial flavours, artificial flavors | ko: 합성향료 | id: perisa sintetik | ms: perisa tiruan, perasa tiruan
 natural flavouring | flavouring | en: natural flavour, natural flavor, natural flavours, natural flavors | id: perisa alami | tr: doğal aroma verici | ar: نكهة طبيعية | ru: натуральный ароматизатор
 vanilla flavouring | flavouring | en: vanilla flavour, vanilla flavor | ko: 바닐라향 | ja: バニラ香料
+potassium sorbate | additive | en: sorbate potassium
+sodium benzoate | additive | en: benzoate sodium
 vanillin | additive | ko: 바닐린 | ja: バニリン | zh: 香兰素
 
 # --- brewing ------------------------------------------------------------------------------
@@ -198,7 +204,38 @@ bay leaves | plant | fr: feuilles de laurier
 button mushrooms | plant | fr: champignons de paris
 mineral | mineral | en: bicarbonate, bicarbonates, chloride, chlorides, sulfate, sulfates, sulphate, sulphates, nitrate, nitrates, fluoride, silica, calcium, magnesium, potassium, sodium, iron, zinc, iodine, phosphate, phosphates, phosphorus, selenium, copper, manganese | fr: bicarbonate, chlorure, chlorures, sulfates, nitrates, fluor, silice
 
+# --- words with two meanings -----------------------------------------------------------------------
+cocoa mass or cocoa liqueur | two-meanings | en: chocolate liqueur, cocoa liqueur, cacao liqueur, coca liquor, liquor de cacau, liquor de cacao | es: licor de cacao, licor de chocolate, licor de cocoa | pt: licor de cacau, licor de chocolate | fr: liqueur de cacao, liqueur de chocolat
+fish roe or rum | two-meanings | sv: rom
+chilli pepper or pepperoni sausage | two-meanings | de: pepperoni | fi: pepperoni
+pork or a fork | two-meanings | ko: 포크
+cut of meat | cut | es: lomo, lomos, papada, morro | pt: lombo, lombos, lombinhos | fr: carré, carrés | sv: karré, karre | pl: polędwiczka, polędwiczki | ru: шея, корейка, пашина
+
 # --- harmless words that contain a dangerous-looking one -------------------------------------------
+prawns | shellfish | en: tiger prawns, tiger prawn, black tiger prawns, tiger shrimp, tiger shrimps, black tiger shrimp, black tiger shrimps
+snakehead fish | fish | en: snake head fish, snakehead, snake head | vi: cá lóc
+nuts, beans, fruit and leaves | plant | en: tiger nut, tiger nuts, tiger nut flour, monkey nuts, snake beans, snake bean, snake fruit, snake gourd, bear garlic, bear's garlic, bear leek, hog plum, hog plums, lion's mane, lions mane, lions mane mushroom, champagne mango, champagne mangoes, champagne grapes, champagne currants, campari tomato, campari tomatoes, scotch bonnet, scotch bonnet pepper, scotch bonnet chilli, scotch bonnet chili, wine grape, scotch broom | zh: 蛇果, 血橙, 血糯米, 猪苓, 白花蛇舌草 | tr: cin mısırı, cin mısır, cin darı, cin darısı | ko: 맥주보리, 포도주스, 포도주스농축액
+rose | plant | en: rose, roses, rose bud, rose buds, rose petal, rose extract, rose water, rose hip, rose hips | fr: rose, roses, baie rose, baies roses, poivre rose, eau de rose, pétales de rose, haricots roses, haricots rosés | de: rose, rosen, rosenwasser | es: rosa, rosas | it: rosa, rose
+crackling candy | plant | en: popping candy, crackling sugar, popping sugar
+specks | plant | en: specks, vanilla specks, vanilla bean specks, vanilla seeds
+garam masala | plant | en: garam marsala, marsala spice, marsala spices, marsala powder, tikka marsala, chaat marsala, marsala mix, marsala seasoning
+soy | plant | hr: soju, soja, soje | sr: soju, soja, soje | bs: soju, soja, soje | lv: soju, soja, sojas | sl: sojo, soja, soje
+chilli pepper | plant | hr: feferoni, feferon, feferona | sr: feferoni, feferon | bs: feferoni
+non-fat milk solids | milk | vi: chất rắn sữa không béo, chất rắn không béo của sữa, chất rắn sữa
+solids | plant | vi: chất rắn, tổng chất rắn, chất rắn hòa tan
+gummy bears | gelatine-food | en: gummy bear, gummi bears, gummi bear, jelly bears, gummy pigs | de: gummibärchen, goldbären | zh: 小熊软糖
+chocolate salami | no-meat | it: salame di cioccolato, salame al cioccolato | pt: salame de chocolate
+fish rillettes | fish | fr: ventrèche de thon, ventrêche de thon, rillettes de thon, rillettes de saumon, rillettes de maquereau, rillettes de sardine, rillettes de sardines, rillettes de poisson, rillettes de truite, rillettes de cabillaud, cervelas de poisson, saucisses de poisson
+maraschino cherries | drink-flavour | en: maraschino cherry, maraschino cherries with stems, blue curacao syrup, blue curaçao syrup, curacao syrup, brandy snaps, brandy snap, madeira cake
+cocoa mass | plant | en: chocolate liqueur processed with alkali, chocolate liquor processed with alkali, unsweetened chocolate liquor, organic chocolate liquor, organic cocoa liquor, chocolate liqueur processed with potassium carbonate
+wine yeast | yeast-left | en: beer yeast, champagne yeast, ale yeast, distillers yeast | tr: bira mayası | vi: men bia, men rượu | es: levadura de cerveza | fr: levure de bière, levures de bière | it: lievito di birra | pl: drożdże piwne | ru: пивные дрожжи, дрожжи пивные
+wine vinegar | wine-vinegar | tr: şarap sirkesi, üzüm sirkesi | vi: giấm rượu, giấm rượu vang, giấm vang | en: brandy vinegar
+turkey or chicken ham | meat | pt: fiambre de peru, peito de peru, peru, presunto de peru, fiambre de frango, chouriço de peru, chouriço de frango, linguiça de frango, mortadela de frango
+boudin blanc | porkish | fr: boudin blanc, boudins blancs
+pomace brandy | drink | fr: marc de bourgogne, marc de champagne, marc de gewurztraminer, eau de vie de marc | en: marc de champagne, marc de bourgogne
+ale or lager | drink | en: pale ale, brown ale, amber ale, dark ale, golden ale, red ale, wheat ale, real ale, strong ale, india pale ale, lager beer, pale lager, dark lager, premium lager
+port wine | drink | en: ruby port, tawny port, white port, port reduction, port sauce
+madeira wine | drink | en: madeira wine, madeira sauce, scotch whisky, scotch whiskey, irish stout, cooking spirits
 hamburger bun | plant | en: burger bun | ja: ハンバーガーバンズ | ko: 햄버거 | th: แฮมเบอร์เกอร์
 root beer | plant | en: ginger beer, ginger ale, cream soda | th: รูทเบียร์
 beans and berries | plant | en: butter beans, kidney beans, red kidney beans, goose berries, gooseberry, pigeon peas, turkey berry, cashew apple, locust bean gum, carob, chickpeas, jackfruit, wine grapes, grape must, ox eye daisy, duckweed, lambs lettuce, lamb's lettuce, beef tomato, beefsteak tomato, bee pollen
@@ -207,7 +244,20 @@ graham flour | plant | en: graham flour, graham crackers | ja: グラハム, グ
 hemp seed | plant | ko: 햄프, 햄프씨드
 crumble | plant | ko: 크럼블, 크럼, 빵가루
 burdock | plant | ja: 牛蒡 | zh: 牛蒡
-hops | plant | de: hopfen | zh: 啤酒花
+hops | brewing | en: hop pellets, hop extracts, isomerised hop extract | de: hopfen, hopfenextrakt | fr: houblon, extrait de houblon, extraits de houblon | es: lúpulo, extracto de lúpulo | it: luppolo, estratto di luppolo | nl: hop, hopextract | tr: şerbetçiotu | el: λυκίσκος | he: כשות | ar: جنجل, حشيشة الدينار | fa: رازک | uk: хміль | hr: hmelj | sr: hmelj, хмељ | sl: hmelj | et: humal | lv: apiņi | lt: apyniai | ko: 홉, 호프, 호프추출물, 홉추출물 | ja: ホップ | zh: 啤酒花, 酒花, 酒花制品 | vi: hoa bia, hublong | th: ฮ็อป, ฮอปส์, ดอกฮ็อป
+fermented fruit juice | low-alcohol | en: fermented apple juice, fermented grape juice, fermented pear juice, partially fermented grape must, fermented grape must | de: teilweise gegorener traubenmost | fr: jus de pomme fermenté, moût de raisin partiellement fermenté | es: mosto de uva parcialmente fermentado | it: mosto di uve parzialmente fermentato
+raw | plant | tr: ham
+ginger candy | plant | en: gin gins
+bourbon vanilla | plant | en: bourbon creams, bourbon cream, bourbon biscuits, bourbon biscuit, bourbon vanilla bean | de: bourbon vanille, bourbonvanille, vanille bourbon | fr: vanille bourbon | nl: bourbon vanille | it: vaniglia bourbon | es: vainilla bourbon
+ice cream bar | no-meat | ko: 돼지바
+soft drink | plant | en: non alcoholic drink, non alcoholic beverage, non alcoholic soft drink, alcohol free drink | fr: boisson non alcoolisée, boisson sans alcool | de: alkoholfreies getränk, alkoholfreies erfrischungsgetränk | es: bebida no alcohólica, bebida sin alcohol | it: bevanda analcolica | pt: bebida não alcoólica | nl: alcoholvrije drank, niet alcoholische drank | ja: ラムネ
+gin | drink | ja: ドライジン, クラフトジン
+wheat gluten | plant | ja: 麩 | zh: 麩質, 麸质, 面筋, 麵筋
+may also contain | plant | uz: ham bo'lishi mumkin | xx: ham bo'lishi mumkin
+alcoholic drink | drink | en: alcoholic drink, alcoholic beverage, alcoholic beverages | fr: boisson alcoolisée, boisson alcoolique, boisson spiritueuse | de: alkoholisches getränk, spirituose | es: bebida alcohólica, bebida espirituosa | it: bevanda alcolica, bevanda spiritosa | pt: bebida alcoólica | nl: alcoholische drank, gedistilleerde drank
+mixed alcoholic drink | drink | en: sangria, radler, hard seltzer, alcopop | de: radler | es: sangría | fr: sangria | it: sangria | pt: sangria
+kombucha | low-alcohol | en: kombucha, kvass, kombucha culture | ru: квас, комбуча | de: kombucha, kwass | fr: kombucha | ko: 콤부차 | ja: コンブチャ | zh: 康普茶
+port salut | cheese | en: port salut cheese, port du salut | fr: port salut, port du salut
 grapes | plant | de: weintrauben | zh: 葡萄 | id: anggur
 avocado | plant | zh: 牛油果
 cinnamon | plant | zh: 肉桂

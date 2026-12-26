@@ -56,3 +56,14 @@ test('no signal, a slow reply and a busy server each say what is wrong', async (
   await assert.rejects(lookup('1', { fetch: replies('nope', 503) }), { kind: 'busy' });
   await assert.rejects(lookup('1', { fetch: replies('<html>') }), { kind: 'busy' });
 });
+
+test('reads what kind of product it is, and how strong it is', async () => {
+  const kind = async (categories, alcohol) => { const { kinds, strength } = await lookup('1', { fetch: replies(JSON.stringify({ status: 1, product: { product_name: 'x', categories_tags: categories, nutriments: alcohol === undefined ? {} : { alcohol } } })) }); return [kinds, strength]; };
+  assert.deepEqual(await kind(['en:beverages', 'en:alcoholic-beverages', 'en:beers'], 5), [['drink'], 5]);
+  assert.deepEqual(await kind(['en:alcoholic-beverages', 'en:beers', 'en:non-alcoholic-beers'], 0), [['alcohol-free'], 0]);
+  assert.deepEqual(await kind(['en:beverages', 'en:non-alcoholic-beverages', 'en:sodas']), [[], null]);
+  assert.deepEqual(await kind(['en:dairies', 'en:cheeses', 'en:goudas']), [['cheese'], null]);
+  assert.deepEqual(await kind(['en:meats-and-their-products', 'en:hams']), [['pork', 'meat'], null]);
+  assert.deepEqual(await kind(['en:meats-and-their-products', 'en:meats', 'en:meat-alternatives']), [[], null], 'veggie burgers are filed under meat too');
+  assert.deepEqual(await kind(undefined, 'oops'), [[], null]);
+});

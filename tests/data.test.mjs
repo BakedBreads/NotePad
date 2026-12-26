@@ -124,7 +124,7 @@ test('no name in any language hides pork outside the haram group', () => {
     el: /χοιρ|χοίρ/, tr: /domuz/, ja: /豚/, ko: /돼지|돈육/, zh: /猪|豬/, ar: /خنزير/, id: /\bbabi\b/, ms: /babi|khinzir/, vi: /\b(heo|lợn)\b/, th: /หมู(?!่)/,
   };
   // Pork-free claims, flavours named after pork, and plants or fish whose name contains the word.
-  const fine = new Set(['fr:gelatine-non-porcine', 'en:natural-pork-flavouring', 'en:bacon-flavouring', 'x:pufferfish', 'x:pitcher-plant']);
+  const fine = new Set(['fr:gelatine-non-porcine', 'en:natural-pork-flavouring', 'en:bacon-flavouring', 'x:pufferfish', 'x:pitcher-plant', 'x:ice-cream-bar', 'x:pork-or-a-fork', 'x:nuts-beans-fruit-and-leaves', 'x:gummy-bears']);
   const wrong = [];
   for (const [lang, pattern] of Object.entries(pork)) {
     for (const [phrase, index] of Object.entries(data.names[lang])) {

@@ -102,10 +102,35 @@ test('the camera reads a barcode and the answer fills the screen', { video: 'bar
   await shown(page.getByText(/^Sciroppo di glucosio/));
   await shown(page.locator('.thumb'));
   await shown(page.getByText(/anyone can edit/));
-  await shown(button(page, 'Check with a photo'));
+  for (const name of ['Use a photo', 'Scan another']) assert.ok((await button(page, name).boundingBox()).height < 60, `"${name}" fits on one line`);
   await shot('result-doubtful');
   await page.mouse.wheel(0, 700);
   await shot('result-doubtful-list');
+});
+
+test('halal pepperoni can be settled by the logo on the pack', { video: 'barcode.mjpeg', food: product({ product_name: 'Pepperoni pizza', ingredients_text: 'Wheat flour, tomatoes, pepperoni, salt' }) }, async ({ page }) => {
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }));
+  await button(page, 'Halal logo').click();
+  await shown(answerOf(page).filter({ hasText: /^Halal$/ }));
+});
+
+test('a beer is haram although its ingredients are harmless', { video: 'barcode.mjpeg', food: product({ product_name: 'Pale Ale', ingredients_text: 'Water, malted barley, hops, yeast', categories_tags: ['en:beverages', 'en:alcoholic-beverages', 'en:beers'], nutriments: { alcohol: 5 } }) }, async ({ page, shot }) => {
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }));
+  await shown(page.getByText('This is an alcoholic drink (5%).').first());
+  await shot('result-beer');
+});
+
+test('a photo of a can without any ingredient list still shows it is alcohol', { codes: true, google: gemini(label([], { found: 'no_ingredients', product: 'Golden', alcoholic_drink: true, alcohol_percent: 4.8 })) }, async ({ page }) => {
+  await takePhoto(page);
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }));
+  await shown(page.getByText('This is an alcoholic drink (4.8%).').first());
+});
+
+test('Settings says truthfully what leaves the phone', {}, async ({ page }) => {
+  await button(page, 'Settings').click();
+  await shown(page.getByText(/Photos you take are sent to Google/));
+  await shown(page.getByText(/Barcodes are sent to Open Food Facts/));
+  await shown(page.getByText(/ingredients that are not on the list go to Google and OpenRouter/));
 });
 
 test('the waiting camera screen offers a photo and typing', {}, async ({ page, shot }) => {

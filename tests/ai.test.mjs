@@ -49,6 +49,16 @@ test('a label photo goes to Gemini in the documented format', async () => {
   assert.equal(read.model, 'Gemini');
 });
 
+test('Gemini is asked what the product is, not only what is in it', async () => {
+  const { fetch, asked } = server(gemini({ ...label, alcoholic_drink: true, alcohol_percent: 4.5 }));
+  const read = await readLabel([photo], { key: 'k', fetch });
+  assert.deepEqual([read.drink, read.strength], [true, 4.5]);
+  const { required } = asked[0].body.generationConfig.responseJsonSchema;
+  assert.ok(required.includes('alcoholic_drink') && required.includes('alcohol_percent'));
+  const plain = await readLabel([photo], { key: 'k', fetch: server(gemini({ ...label, alcoholic_drink: false, alcohol_percent: 0 })).fetch });
+  assert.deepEqual([plain.drink, plain.strength], [false, null]);
+});
+
 test('the code is never put in the web address', async () => {
   const { fetch, asked } = server(gemini(label));
   await readLabel([photo], { key: 'secret-code', fetch });

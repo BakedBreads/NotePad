@@ -88,7 +88,9 @@ const group = (title, list, make) => list.length > 0 && h('section', { class: 'g
 
 function logoQuestion(entry, result, onLogo) {
   const answered = entry.halalLogo || entry.veganLogo;
-  if (result.verdict === 'haram' || (result.verdict === 'halal' && !answered) || !entry.complete) return null;
+  // Nothing talks away pork or wine. "Pepperoni" can be beef when the pack is halal.
+  const final = result.findings.some((found) => found.status === 'haram' && found.group !== 'porkish');
+  if (final || (result.verdict === 'halal' && !answered) || !entry.complete) return null;
   const { halal, vegan } = entry.seen ?? {};
   const question = halal === 'database' ? 'The food database says this has a halal label. Can you see it on your pack?'
     : halal ? `The photo seems to show a halal logo${same(halal, 'halal') ? '' : ` (${halal})`}. Can you see it on the pack?`
@@ -127,7 +129,7 @@ export function resultScreen(entry, { settings, onLogo, onPhoto, onMore, onClose
       notices(entry.notices ?? [], onAction),
       h('div', { class: 'small-print' }, h('p', {}, sourceNote(entry)), h('p', {}, `This app only knows what the label says. It is not a halal certificate.${settings.strict ? ' Strict is on, so small doubts count as doubtful.' : ''}`))),
     h('footer', { class: 'actions' },
-      entry.kind === 'barcode' && button('Check with a photo', onPhoto, { icon: 'camera' }),
+      entry.kind === 'barcode' && button('Use a photo', onPhoto, { icon: 'camera' }),
       button('Scan another', onAgain, { icon: 'barcode', kind: 'main' })));
   return { node, focus: word, verdict: result.verdict };
 }
@@ -233,7 +235,7 @@ export function settingsScreen(settings, { count, onTestGoogle, onTestRouter, on
       h('div', { class: 'content' }, title,
         !installed && h('section', { class: 'card' }, h('h2', {}, 'Put it on your phone first'), h('p', {}, appleBrowser ? 'On an iPhone, codes you add here do not move to the installed app. Install it first, then add them there.' : 'Install the app, then add your codes.'), button('How to install', onInstall, { icon: 'download' })),
         h('h2', {}, 'AI codes'),
-        h('p', {}, 'Barcodes work without any setup. For photos and unusual ingredients, the app uses two free AIs, and each needs a code from you. The codes stay on this phone.'),
+        h('p', {}, 'Barcodes work without any setup. For photos and unusual ingredients, the app uses two free AIs, and each needs a code from you. The codes are saved only on this phone.'),
         codeForm({ id: 'google', title: 'Gemini, by Google', about: 'Reads and translates label photos.', label: 'Google code', value: settings.googleCode, onTest: onTestGoogle,
           steps: ['Open Google AI Studio and sign in. You must be 18 or older.', 'Tap “Create API key” and copy it.', 'Paste it here.'], link: { label: 'Open Google AI Studio', href: 'https://aistudio.google.com/api-keys' } }),
         codeForm({ id: 'router', title: 'GLM-5.3, through OpenRouter', about: 'Gives the second opinion, up to 50 times a day.', label: 'OpenRouter code', value: settings.routerCode, onTest: onTestRouter,
@@ -246,7 +248,7 @@ export function settingsScreen(settings, { count, onTestGoogle, onTestRouter, on
         h('ul', { class: 'links' },
           h('li', {}, outside('Singapore’s official halal additive list (MUIS, 2016)', 'https://www.muis.gov.sg/halal/Religious-Guidelines/Food-Additives-Listing')),
           h('li', {}, outside('Open Food Facts, for products and ingredient names (Open Database Licence)', 'https://world.openfoodfacts.org'))),
-        h('p', {}, 'Photos you take are sent to Google to be read. On its free plan Google may keep them and people there may look at them, so only photograph food labels. Everything else stays on this phone.'))),
+        h('p', {}, 'Photos you take are sent to Google to be read. On its free plan Google may keep them and people there may look at them, so only photograph food labels. Barcodes are sent to Open Food Facts, and ingredients that are not on the list go to Google and OpenRouter. Your history stays on this phone, and each code is only sent to the AI it belongs to.'))),
   };
 }
 

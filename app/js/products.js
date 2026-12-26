@@ -2,12 +2,27 @@
 // edit. Its data can be wrong or old, so the app always says where it came from.
 import { AppError, request } from './errors.js';
 
-const FIELDS = ['code', 'product_name', 'product_name_en', 'brands', 'lang', 'ingredients_text', 'ingredients_text_en', 'labels_tags', 'image_front_small_url', 'last_modified_t'];
+const FIELDS = ['code', 'product_name', 'product_name_en', 'brands', 'lang', 'ingredients_text', 'ingredients_text_en', 'labels_tags', 'categories_tags', 'nutriments', 'image_front_small_url', 'last_modified_t'];
 const HALAL = /(^|:)(.*-)?halal(-.*)?$/;
 const NOT_HALAL = /non-halal|not-halal/;
 const VEGAN = /(^|:)(vegan|certified-vegan|the-vegan-society|vegan-society|european-vegetarian-union-vegan)$/;
 
-const empty = (code) => ({ found: false, code, name: '', brand: '', image: '', lang: '', text: '', english: '', labels: { halal: false, vegan: false }, edited: null });
+// The database files every product in a tree of categories, parents included.
+const KINDS = [
+  ['drink', /^en:alcoholic-beverages$/], ['alcohol-free', /^en:non-alcoholic-(?!beverages$)/], ['cheese', /^en:cheeses$/],
+  ['pork', /^en:(pork|pork-and-its-products|hams|bacon)$/], ['meat', /^en:meats-and-their-products$/],
+];
+const NOT_MEAT = /^en:meat-(alternatives|analogues)$/;
+export function kindsOf(categories = []) {
+  const kinds = KINDS.filter(([, pattern]) => categories.some((tag) => pattern.test(tag))).map(([kind]) => kind);
+  const wrong = new Set([
+    ...(kinds.includes('alcohol-free') ? ['drink'] : []), // alcohol-free beer is filed under beer too
+    ...(categories.some((tag) => NOT_MEAT.test(tag)) ? ['pork', 'meat'] : []), // and veggie burgers under meat
+  ]);
+  return kinds.filter((kind) => !wrong.has(kind));
+}
+
+const empty = (code) => ({ found: false, code, name: '', brand: '', image: '', lang: '', text: '', english: '', labels: { halal: false, vegan: false }, kinds: [], strength: null, edited: null });
 
 function toProduct(code, raw) {
   const labels = raw.labels_tags ?? [];
@@ -25,6 +40,8 @@ function toProduct(code, raw) {
       halal: labels.some((label) => HALAL.test(label) && !NOT_HALAL.test(label)),
       vegan: labels.some((label) => VEGAN.test(label)),
     },
+    kinds: kindsOf(raw.categories_tags),
+    strength: Number.isFinite(raw.nutriments?.alcohol) ? raw.nutriments.alcohol : null, // percent
     edited: raw.last_modified_t ? new Date(raw.last_modified_t * 1000) : null,
   };
 }

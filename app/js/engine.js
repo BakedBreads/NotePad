@@ -4,7 +4,7 @@
 // Anything it does not fully understand is "unknown". It is never "ok".
 import { normalize, fold, hasNoSpaces } from './words.js';
 import { sourcesIn } from './sources.js';
-import { FILLERS, HEADING, JOINED_FILLERS, JOINED_NOISE, LESS_THAN, NOISE, NOT_INGREDIENTS } from './label-words.js';
+import { FILLERS, HEADING, JOINED_FILLERS, JOINED_NOISE, LESS_THAN, NOISE, NOT_INGREDIENTS, ONLY_NEARBY, SAYS_CONTAINS } from './label-words.js';
 
 const RANK = { ok: 0, note: 1, unknown: 2, doubtful: 3, haram: 4 };
 const worst = (list) => list.reduce((a, b) => (RANK[b.status] > RANK[a.status] ? b : a));
@@ -102,17 +102,45 @@ const labelOf = (node) => (node.inside.length ? `${node.text}${node.wide ? '（'
 
 const ENTITIES = { quot: '', lt: '<', gt: '>', amp: '&', nbsp: ' ', '#39': "'", apos: "'" };
 
-/** Cuts titles before the list and storage or allergy notes after it. */
+/** Where a sentence stops: at a full stop, a new line, or the end of the brackets it is in. */
+function sentenceEnd(text, start) {
+  let depth = 0;
+  for (let i = start; i < text.length; i += 1) {
+    if (OPEN.includes(text[i])) depth += 1;
+    else if (CLOSE.includes(text[i])) {
+      if (!depth) return i;
+      depth -= 1;
+    } else if (text[i] === '\n' || text[i] === '。' || (text[i] === '.' && !/[\p{L}\p{N}]/u.test(text[i + 1] ?? ' '))) return i;
+  }
+  return text.length;
+}
+
+/**
+ * Splits label text into ingredients and the sentences around them. Nothing is
+ * dropped: a second list, or a list after an allergy note, is still read.
+ */
 function sections(text) {
-  let list = String(text)
+  const plain = String(text)
     .replace(/&(quot|lt|gt|amp|nbsp|#39|apos);?/g, (all, name) => ENTITIES[name])
     .replace(/_/g, ' ') // the database marks allergens with underscores
     .replace(LESS_THAN, ' ; ');
-  const heading = HEADING.exec(list);
-  if (heading) list = list.slice(heading.index + heading[0].length);
-  list = list.replace(new RegExp(HEADING.source, 'giu'), ' ; ');
-  const end = NOT_INGREDIENTS.exec(list);
-  return end ? { list: list.slice(0, end.index), also: list.slice(end.index) } : { list, also: '' };
+  const heading = HEADING.exec(plain);
+  const isTitle = heading && !/[,;،、，(（]/.test(plain.slice(0, heading.index)); // "Crunchy snack Ingredients:"
+  const all = (isTitle ? plain.slice(heading.index + heading[0].length) : plain).replace(new RegExp(HEADING.source, 'giu'), '\n');
+
+  const warnings = [];
+  let list = '';
+  let from = 0;
+  NOT_INGREDIENTS.lastIndex = 0;
+  for (let hit = NOT_INGREDIENTS.exec(all); hit; hit = NOT_INGREDIENTS.exec(all)) {
+    const start = hit.index + (/^[(]/.test(hit[0]) ? 1 : 0);
+    const end = sentenceEnd(all, hit.index + hit[0].length);
+    warnings.push(all.slice(start, end));
+    list += `${all.slice(from, start)}\n`;
+    from = end;
+    NOT_INGREDIENTS.lastIndex = Math.max(end, hit.index + 1);
+  }
+  return { list: list + all.slice(from), warnings };
 }
 
 // --- The checker -------------------------------------------------------------------
@@ -339,17 +367,18 @@ export function createEngine({ groups, items, e: codes, names }) {
 
   /** A typed or stored ingredient list. */
   function judgeText(text, lang) {
-    const { list, also } = sections(text);
-    const findings = parseList(list).flatMap((node) => judgeNode(node, lang));
-    const warning = also && judgeWarning(also, lang);
-    return warning ? [...findings, warning] : findings;
+    const { list, warnings } = sections(text);
+    return [...parseList(list).flatMap((node) => judgeNode(node, lang)), ...warnings.map((warning) => judgeWarning(warning, lang)).filter(Boolean)];
   }
 
-  /** "Made in a factory that also handles pork" is a small doubt of its own. */
+  /** Looks for pork and alcohol in a sentence next to the list. */
   function judgeWarning(text, lang) {
     const danger = understand(text, lang).hits.find((hit) => PORK.has(hit.group) || hit.group === 'drink');
     if (!danger) return null;
-    return { ...finding(tidy(text), danger.name, { status: 'note', why: `Made in a place that also handles ${danger.group === 'drink' ? 'alcohol' : 'pork'}.`, group: 'shared' }) };
+    const what = danger.group === 'drink' ? 'alcohol' : 'pork';
+    if (ONLY_NEARBY.test(text)) return finding(tidy(text), danger.name, { status: 'note', why: `Made in a place that also handles ${what}.`, group: 'shared' });
+    if (SAYS_CONTAINS.test(text)) return finding(tidy(text), danger.name, danger);
+    return finding(tidy(text), danger.name, { status: 'doubtful', why: `The pack mentions ${what} outside the ingredient list.`, group: 'mentioned' });
   }
 
   /** One ingredient, in its own language, in English, or both. */
@@ -384,7 +413,7 @@ const nameOf = (found) => found.english || found.original;
  * Turns findings into one result. `complete` must be true: a list that may be
  * missing something, or is empty, is never halal.
  */
-export function verdict(findings, { strict = false, halalLogo = false, veganLogo = false, complete = false, groups = {} } = {}) {
+export function verdict(findings, { strict = false, halalLogo = false, veganLogo = false, complete = false } = {}) {
   const weighed = findings.map((found) => {
     if (found.status === 'haram') return found;
     if (halalLogo && found.status !== 'ok') return { ...found, status: 'ok', why: 'Covered by the halal logo on the pack.' };

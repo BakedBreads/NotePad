@@ -235,3 +235,44 @@ test('wording found in real database records', () => {
   assert.deepEqual(engine.judgeText('sugar&quot;, salt &amp; pepper, possible traces of milk').map((f) => [f.original, f.status]), [['sugar', 'ok'], ['salt & pepper', 'ok']]);
   assert.deepEqual(engine.judgeText('Salt, percentages (s), water').map((f) => f.original).filter((name) => name === 's'), []);
 });
+
+test('no part of a list is ever thrown away', () => {
+  const run = (text, lang) => verdict(engine.judgeText(text, lang), { complete: true }).verdict;
+  // Real record 5998003127570: the list is followed by a second, garbled "Ingredients:".
+  assert.equal(run('Sertéshús (63%), víz, étkezési só, aromák. HU 7. Összetevők: víz, só', 'hu'), 'haram');
+  assert.equal(run('Sugar, lard, salt. Ingredients: sugar, salt'), 'haram');
+  // A second list after an allergy note.
+  assert.equal(run('Sugar, salt. May contain nuts. Zutaten: Zucker, Schweinefleisch, Salz'), 'haram');
+  assert.equal(run('Sugar, salt. Store in a cool place. Filling: pork, onion'), 'haram');
+  assert.equal(run('Sugar, salt. Contains: pork, milk'), 'haram');
+  assert.equal(run('Sugar, salt. Contains: milk, soy'), 'halal');
+  assert.equal(run('Sugar, salt. May contain traces of pork.'), 'halal'); // a note, yellow in Strict
+  assert.equal(verdict(engine.judgeText('Sugar, salt. May contain traces of pork.'), { complete: true, strict: true }).verdict, 'doubtful');
+});
+
+test('a title before the list is not an ingredient', () => {
+  assert.deepEqual(engine.judgeText('Crunchy snack 100g Ingredients: sugar, salt').map((f) => f.original), ['sugar', 'salt']);
+});
+
+test('cocoa liquor is cocoa, not alcohol', () => {
+  expectStatus(all('ok', ['cocoa liquor', 'chocolate liquor', 'cacao liquor', 'unsweetened chocolate liquor']));
+  expectStatus(all('haram', ['liquor', 'chocolate liqueur']));
+});
+
+test('Greek pork is caught', () => {
+  expectStatus(all('haram', ['χοιρινή ωμοπλάτη 5% (χοιρινό κρέας 50%, νερό)', 'χοιρινό κρέας', 'χοιρινή ζελατίνη'], 'el'));
+});
+
+test('a warning only counts as "same factory" when it says so', () => {
+  assert.equal(engine.judgeWarning('Contains pork gelatine')?.status, 'haram');
+  assert.equal(engine.judgeWarning('May contain traces of pork')?.status, 'note');
+  assert.equal(engine.judgeWarning('Made in the same facility as products using pork')?.status, 'note');
+  assert.equal(engine.judgeWarning('Imported by Smith Wine Company')?.status, 'doubtful');
+  assert.equal(engine.judgeWarning('Contains milk and soy'), null);
+});
+
+test('a note in brackets does not swallow the rest of the list', () => {
+  const run = (text) => verdict(engine.judgeText(text), { complete: true }).verdict;
+  assert.equal(run('Chocolate (may contain traces of nuts), pork, salt'), 'haram');
+  assert.equal(run('Sugar (traces of milk), salt'), 'halal');
+});

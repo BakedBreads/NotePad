@@ -89,5 +89,14 @@ export const HEADING = /(?:^|[\s.;])(?:ingredients?(?: list)?|ingr[ée]dients?|i
 // "Contains 2% or less of:" on American packs introduces more ingredients.
 export const LESS_THAN = /(?:contains?\s+)?(?:less than|up to)\s+\d+(?:\.\d+)?\s*%\s*(?:or less\s*)?(?:of)?(?:\s+(?:each|one or more))?(?:\s+of)?(?:\s+the following)?\s*:?|contains?\s+\d+(?:\.\d+)?\s*%\s*or less\s*(?:of)?(?:\s+the following)?\s*:?/gi;
 
-// Allergy, storage and address text that follows the list.
-export const NOT_INGREDIENTS = /(?:^|[.;,\n•\s])\s*(?:may (?:also )?contain|possible traces|traces of|contains\s*:|allerg(?:y|en|ens|ie|ène|eni|enos)\b|for allergens|store in|storage|keep (?:cool|refrigerated|frozen|in)|best before|use by|nutrition|net (?:weight|wt)|manufactured|made in a|produced (?:in|by|on)|packed (?:in|by)|distributed by|imported by|suitable for|peut contenir|traces? (?:de|éventuelles|possibles)|à conserver|kann (?:spuren|enthalten)|enthält\s*:|puede contener|può contenere|pode conter|kan (?:sporen|spår|spor)|může obsahovat|może zawierać|içerebilir|mungkin mengandung|có thể chứa|이 제품은|본 제품은|알레르기|本製品|本品|致敏|过敏原|過敏原)/iu;
+// Sentences on a pack that are not part of the list. The checker sets them aside
+// one at a time and still searches them for pork and alcohol.
+const MAYBE = 'may (?:also )?contain|possible traces|traces? of|made in a|produced (?:in|on)|manufactured (?:in|on)|peut contenir|traces? (?:de|éventuelles|possibles)|kann (?:auch )?(?:spuren|enthalten)|puede contener|può contenere|pode conter|kan (?:sporen|spår|spor)|může obsahovat|może zawierać|μπορεί να περιέχει|может содержать|içerebilir|mungkin mengandung|có thể chứa|이 제품은|본 제품은|本製品|本品';
+const ASIDE = 'contains\\s*:|enthält\\s*:|contient\\s*:|allerg(?:y|en|ens|ie|ène|eni|enos)\\b|for allergens|store in|storage|keep (?:cool|refrigerated|frozen|in|out)|once opened|after opening|consume within|shake well|serving suggestion|best before|use by|nutrition|net (?:weight|wt)|manufactured by|produced by|packed (?:in|by)|distributed by|imported by|product of|suitable for|à conserver|알레르기|致敏|过敏原|過敏原';
+export const NOT_INGREDIENTS = new RegExp(`(?:^|[.;,\\n•\\s(])\\s*(?:${MAYBE}|${ASIDE})`, 'giu');
+
+/** "May contain" and "made in the same factory as": a small doubt, not an ingredient. */
+export const ONLY_NEARBY = new RegExp(`${MAYBE}|\\btraces?\\b|same (?:facility|factory|line|equipment|site|place)|\\b(?:facility|factory|equipment)\\b|also (?:processes|handles|produces|makes)|같은 (?:제조)?시설|同じ(?:工場|設備)|同一(?:生产线|工厂)`, 'iu');
+
+/** The pack says outright that something is in it. */
+export const SAYS_CONTAINS = /\bcontain(?:s|ing)?\b|enthält|contient|contiene|contém|bevat|innehåller|indeholder|zawiera|obsahuje|содержит|περιέχει|içerir|mengandung|함유|含有|含む/iu;

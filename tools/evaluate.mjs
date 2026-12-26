@@ -20,6 +20,26 @@ const SEARCHES = [
     .map((country) => [`pork-${country}`, `ingredients_tags=en:pork-meat&countries_tags=en:${country}`]),
 ];
 
+// A second opinion that shares no code with the checker.
+const PORK = /(?<![\p{L}])(pork|porcine|lard|bacon|pancetta|prosciutto|jambon|porc|lardons?|saindoux|schweine?\p{L}*|speck|cerdo|tocino|jam[oó]n|suino|maiale|strutto|varkens?\p{L}*|domuz|wieprz\p{L}*|fläsk\p{L}*|griskött|svin\p{L}*|flæsk\p{L}*|sian\p{L}*|porco|suín\p{L}|vepř\p{L}*|sertés\p{L}*|свин\p{L}*|χοιρ\p{L}*)(?![\p{L}])|돼지|돈지|돈육|豚|ポーク|ラード|猪|豬|หมู/iu;
+const DRINK = /(?<![\p{L}])(wine|rum|brandy|whisky|whiskey|beer|vin blanc|vin rouge|rhum|wei(ß|ss)wein|rotwein|vino|cognac|liqueur|mirin|sake)(?![\p{L}])|みりん|清酒|料理酒|맛술|미림|料酒/iu;
+const EXCUSED = /(sans|without|no|non|free of|free from|contains no|ohne|kein|sin|senza)\s+(added\s+)?(pork|porc|lard|wine|alcohol|cerdo|schwein)|(wine|vin|vino|wein|cider|sherry|rice wine)\s*-?\s*(vinegar|essig)|vinaigre de vin|aceto di vino|vinagre de vino|(rum|wine|beer|brandy|bacon|cognac|whisky)\s*(natural |artificial )?-?(flavou?r|aroma|taste)|(ar[oô]me|aroma|sabor|gout|goût)\w*\s+(naturel )?(de |di |a |à )?(rhum|rum|bacon|vin)|lard-?free|bacon flavou?r/ig;
+
+const tagsSay = (product, pattern) => (product.ingredients_tags ?? []).some((tag) => pattern.test(tag));
+
+/** Keeps only what the check needs, plus what the second opinion says about it. */
+function slim(kind, product) {
+  const text = product.ingredients_text ?? '';
+  const english = product.ingredients_text_en ?? '';
+  const plain = `${text} ; ${english}`.replace(EXCUSED, ' ');
+  return {
+    code: product.code, kind, name: (product.product_name_en || product.product_name || '').slice(0, 60), lang: product.lang, text, english,
+    halal: (product.labels_tags ?? []).some((tag) => /halal/.test(tag) && !/non|not/.test(tag)),
+    pork: PORK.test(plain) || tagsSay(product, /^en:(pork|bacon|ham|lard|pork-.*)$/),
+    drink: DRINK.test(plain) || tagsSay(product, /^en:(wine|white-wine|red-wine|rum|beer|brandy|liqueur|whisky|mirin|sake)$/),
+  };
+}
+
 const wait = (seconds) => new Promise((resolve) => { setTimeout(resolve, seconds * 1000); });
 
 /** Adds products for every search that has none yet, so a busy server only costs a re-run. */
@@ -32,7 +52,7 @@ async function download() {
       const reply = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }).catch(() => ({ ok: false, status: 'no reply' }));
       const list = reply.ok ? (await reply.json()).products ?? [] : [];
       console.log(`${kind}: ${reply.status}, ${list.length}`);
-      for (const product of list) if (product.ingredients_text && !products.has(product.code)) products.set(product.code, { kind, ...product });
+      for (const product of list) if (product.ingredients_text && !products.has(product.code)) products.set(product.code, slim(kind, product));
       await wait(6.5);
       if (reply.ok) break;
     }
@@ -47,25 +67,12 @@ if (process.argv.includes('--fetch') || !existsSync(sampleFile)) await download(
 const engine = createEngine(JSON.parse(readFileSync(at('../app/data/ingredients.json'), 'utf8')));
 const sample = JSON.parse(readFileSync(sampleFile, 'utf8'));
 
-// A second opinion that shares no code with the checker.
-const PORK = /(?<![\p{L}])(pork|porcine|lard|bacon|pancetta|prosciutto|jambon|porc|lardons?|saindoux|schweine?\p{L}*|speck|cerdo|tocino|jam[oó]n|suino|maiale|strutto|varkens?\p{L}*|domuz|wieprz\p{L}*|fläsk\p{L}*|griskött|svin\p{L}*|flæsk\p{L}*|sian\p{L}*|porco|suín\p{L}|vepř\p{L}*|sertés\p{L}*|свин\p{L}*|χοιρ\p{L}*)(?![\p{L}])|돼지|돈지|돈육|豚|ポーク|ラード|猪|豬|หมู/iu;
-const DRINK = /(?<![\p{L}])(wine|rum|brandy|whisky|whiskey|beer|vin blanc|vin rouge|rhum|wei(ß|ss)wein|rotwein|vino|cognac|liqueur|mirin|sake)(?![\p{L}])|みりん|清酒|料理酒|맛술|미림|料酒/iu;
-const EXCUSED = /(sans|without|no|non|free of|free from|contains no|ohne|kein|sin|senza)\s+(added\s+)?(pork|porc|lard|wine|alcohol|cerdo|schwein)|(wine|vin|vino|wein|cider|sherry|rice wine)\s*-?\s*(vinegar|essig)|vinaigre de vin|aceto di vino|vinagre de vino|(rum|wine|beer|brandy|bacon|cognac|whisky)\s*(natural |artificial )?-?(flavou?r|aroma|taste)|(ar[oô]me|aroma|sabor|gout|goût)\w*\s+(naturel )?(de |di |a |à )?(rhum|rum|bacon|vin)|lard-?free|bacon flavou?r/ig;
-
-const tagsSay = (product, pattern) => (product.ingredients_tags ?? []).some((tag) => pattern.test(tag));
 const rows = sample.map((product) => {
-  const read = readProduct({ lang: product.lang, text: product.ingredients_text ?? '', english: product.ingredients_text_en ?? '' }, engine);
-  const text = `${product.ingredients_text} ; ${product.ingredients_text_en ?? ''}`;
-  const plain = text.replace(EXCUSED, ' ');
-  return {
-    product, read, text, verdict: verdict(read.findings, { complete: true }).verdict,
-    pork: PORK.test(plain) || tagsSay(product, /^en:(pork|bacon|ham|lard|pork-.*)$/),
-    drink: DRINK.test(plain) || tagsSay(product, /^en:(wine|white-wine|red-wine|rum|beer|brandy|liqueur|whisky|mirin|sake)$/),
-    halal: (product.labels_tags ?? []).some((tag) => /halal/.test(tag) && !/non|not/.test(tag)),
-  };
+  const read = readProduct(product, engine);
+  return { product, read, text: `${product.text} ; ${product.english}`, verdict: verdict(read.findings, { complete: true }).verdict, pork: product.pork, drink: product.drink, halal: product.halal };
 });
 
-const name = (row) => `${row.product.code} ${(row.product.product_name_en || row.product.product_name || '').slice(0, 40)} [${row.product.lang}]`;
+const name = (row) => `${row.product.code} ${row.product.name.slice(0, 40)} [${row.product.lang}]`;
 const around = (text, pattern) => { const hit = pattern.exec(text); return hit ? `…${text.slice(Math.max(0, hit.index - 30), hit.index + 45).replace(/\s+/g, ' ')}…` : '(database tag only)'; };
 const show = (title, list, detail, most = 40) => { console.log(`\n${title}: ${list.length}`); for (const row of list.slice(0, most)) console.log(`  ${name(row)}  ${detail(row)}`); };
 

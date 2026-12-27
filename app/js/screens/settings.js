@@ -72,7 +72,7 @@ export function installScreen({ apple, canPrompt, onInstall, onClose }) {
 
 export function aboutScreen({ count, version, mail, onClose }) {
   const links = [['MUIS, Singapore: halal additive list', 'https://www.muis.gov.sg/halal/Religious-Guidelines/Food-Additives-Listing'], ['Open Food Facts (Open Database Licence)', 'https://world.openfoodfacts.org'], ['JAKIM, Malaysia: recognised halal bodies', 'https://www.halal.gov.my'], ['PaddleOCR (Apache Licence)', 'https://github.com/PaddlePaddle/PaddleOCR'], ['Circle Flags (MIT)', 'https://github.com/HatScripts/circle-flags'], ['OpenCC (Apache Licence)', 'https://github.com/BYVoid/OpenCC']];
-  return page(t('set.about'), onClose, createBao({ size: 112, mood: 'talk' }).node,
+  return page(t('set.about'), onClose, createBao({ size: 112, mood: 'ask' }).node,
     h('p', {}, t('about.how', { n: number(count) })), h('p', {}, t('smallprint')), h('p', {}, t('about.private')), h('p', {}, t('about.ai')),
     h('h2', {}, t('about.sources')), h('ul', { style: { display: 'grid', gap: '10px' } }, links.map(([label, href]) => h('li', {}, outside(label, href)))),
     mail && button(t('set.mail'), undefined, { href: mail, icon: 'mail', wide: true }),

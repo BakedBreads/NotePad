@@ -673,6 +673,19 @@ test('after one visit the app opens and judges with no connection at all', { off
   await shown(page.getByText('Pork', { exact: true }).first());
 });
 
+test('while something is checked, nothing is written on the tea', { site: slowServer.address, size: { width: 320, height: 568 } }, async ({ page, shot }) => {
+  await givePhoto(page, await photoOf('Ingredients: sugar, wheat flour, pork fat, salt.'));
+  await shown(page.getByText('Getting the photo reader ready'));
+  await shown(page.getByText(/This happens only once/));
+  await page.waitForTimeout(600);
+  const lowest = await page.evaluate(() => Math.max(...[...document.querySelectorAll('.work .title, .work .more, .work progress')].map((node) => node.getBoundingClientRect().bottom)));
+  const highest = await page.evaluate(() => document.querySelector('.work .bao').getBoundingClientRect().top);
+  const tea = await page.evaluate(() => { const canvas = document.querySelector('#tea'); const pen = canvas.getContext('2d'); const scale = canvas.height / canvas.clientHeight; for (let y = 0; y < canvas.clientHeight; y += 1) if (pen.getImageData(canvas.width / 2, Math.round(y * scale), 1, 1).data[3] > 200) return y; return 0; });
+  assert.ok(lowest < tea, `the text ends at ${Math.round(lowest)}, the tea starts at ${tea}`);
+  assert.ok(highest >= 0, 'and Bao is not cut off');
+  await shot('checking');
+});
+
 // --- A blocked address: requests hang and never answer ---
 
 const kept = (page) => page.evaluate(async () => { await navigator.serviceWorker.ready; while (!(await caches.keys()).length || !navigator.serviceWorker.controller) await new Promise((resolve) => { setTimeout(resolve, 100); }); });

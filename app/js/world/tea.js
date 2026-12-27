@@ -5,7 +5,7 @@ import { isCalm, move, spring } from './loop.js';
 
 const COLUMNS = 44;
 /** How high the tea stands on each kind of screen, as a part of the screen. */
-export const LEVELS = { home: 0.47, page: 0.075, work: 0.36, answer: 1.12, low: -0.05, first: 0.1, city: 0.24 };
+export const LEVELS = { home: 0.47, page: 0.075, work: 0.14, answer: 1.12, low: -0.05, first: 0.1, city: 0.24 };
 
 export function createTea(canvas) {
   const pen = canvas.getContext('2d');

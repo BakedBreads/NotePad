@@ -28,11 +28,12 @@ export function workingScreen({ photo, code, onCancel }) {
   };
 }
 
+/** Nothing talks away pork or wine. "Pepperoni" can be beef when the pack is halal. */
+const isFinal = (result) => result.findings.some((found) => found.status === 'haram' && found.group !== 'porkish');
+
 function logoQuestion(entry, result, onLogo) {
   const answered = entry.halalLogo || entry.veganLogo;
-  // Nothing talks away pork or wine. "Pepperoni" can be beef when the pack is halal.
-  const final = result.findings.some((found) => found.status === 'haram' && found.group !== 'porkish');
-  if (final || (result.verdict === 'halal' && !answered) || !entry.complete) return null;
+  if (isFinal(result) || (result.verdict === 'halal' && !answered) || !entry.complete) return null;
   const { halal, vegan } = entry.seen ?? {};
   const question = halal === 'database' ? t('logo.db') : halal ? t('logo.seen', { x: halal }) : vegan ? t('logo.vegan') : t('logo.ask');
   const toggle = (label, key) => onJelly(h('button', { type: 'button', class: 'button', 'aria-pressed': String(Boolean(entry[key])), onclick: () => onLogo(key) }, h('span', { class: 'on' }, icon(entry[key] ? 'check' : 'plus'), h('span', {}, label))), entry[key] ? 'plain' : 'rgb(255 255 255 / .55)');
@@ -56,12 +57,13 @@ export function answerScreen(entry, { settings, onLogo, onPhoto, onMore, onWhole
   const name = t(VERDICTS[result.verdict]);
   const word = h('h1', { class: 'word', tabindex: '-1' }, name);
   const bao = createBao({ size: 112, mood: result.verdict });
+  const open = !entry.complete && !isFinal(result); // the rest of the list could still change the answer
   const node = h('section', { class: `screen answer ${result.verdict}` },
     top([entry.image && h('img', { class: 'thumb', src: entry.image, alt: '', crossorigin: 'anonymous' }), h('span', { dir: 'auto' }, entry.name || t('yours'))], onClose),
     h('div', { class: 'verdict' }, bao.node, word, h('p', { class: 'reason rise', style: { '--i': 3 } }, headline(result, entry)),
       logoQuestion(entry, result, onLogo),
-      !entry.complete && button(t(entry.from === 'machine' ? 'same' : 'whole'), onWhole, { icon: 'check', kind: 'main', wide: true }),
-      !entry.complete && button(t(entry.from === 'machine' ? 'usePhoto' : 'more'), entry.from === 'machine' ? onPhoto : onMore, { icon: 'camera', wide: true })),
+      open && button(t(entry.from === 'machine' ? 'same' : 'whole'), onWhole, { icon: 'check', kind: 'main', wide: true }),
+      open && button(t(entry.from === 'machine' ? 'usePhoto' : 'more'), entry.from === 'machine' ? onPhoto : onMore, { icon: 'camera', wide: true })),
     h('div', { class: 'sheet' }, shape('svg', { class: 'edge', viewBox: '0 0 400 22', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [shape('path', { d: 'M0 22V12C30 -4 62 -2 100 9C140 21 168 18 204 7C244 -5 280 0 312 10C346 20 374 16 400 6V22Z' })]),
       group(t('haram'), by('haram')), group(t('doubtful'), by('doubtful', 'unknown')), group(t('note'), by('note')), group(t('fine'), by('ok')),
       entry.printed && h('section', { class: 'group' }, h('h2', {}, t(entry.kind === 'photo' || entry.from === 'machine' ? 'read' : 'printed')), h('p', { class: 'printed', dir: 'auto' }, entry.printed),

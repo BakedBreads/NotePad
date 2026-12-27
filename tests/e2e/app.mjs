@@ -686,6 +686,17 @@ test('while something is checked, nothing is written on the tea', { site: slowSe
   await shot('checking');
 });
 
+test('a mail to support is one tap away, and says which version it is about', {}, async ({ page, shot }) => {
+  await button(page, 'Settings').click();
+  const link = page.getByRole('link', { name: /Send an email/ });
+  await shown(link);
+  const mail = new URL(await link.getAttribute('href'));
+  assert.equal(mail.protocol + mail.pathname, 'mailto:parkseoyeon2026@gmail.com');
+  assert.match(decodeURIComponent(mail.search), /Is this halal\?/);
+  assert.match(decodeURIComponent(mail.search), /2\.0/);
+  await shot('support');
+});
+
 // --- A blocked address: requests hang and never answer ---
 
 const kept = (page) => page.evaluate(async () => { await navigator.serviceWorker.ready; while (!(await caches.keys()).length || !navigator.serviceWorker.controller) await new Promise((resolve) => { setTimeout(resolve, 100); }); });

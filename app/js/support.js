@@ -1,6 +1,6 @@
-// Where people can write to. Empty until the owner has said which address may
-// be shown to everyone. Then the app shows "Send an email" in the settings.
-export const MAIL = '';
+// Where people can write to. The owner chose this address for everyone to see.
+// Without one the app shows no "Send an email".
+export const MAIL = 'parkseoyeon2026@gmail.com';
 export const VERSION = '2.0';
 
 /** A mail to the support address with what helps to find a problem. Nothing is sent before the person taps "Send". */

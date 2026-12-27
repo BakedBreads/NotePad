@@ -182,6 +182,7 @@ t.campus=Büyük üniversitelerde çoğu zaman helal yemekhane ({x}) vardır.
 t.market=Büyük marketler helal et satar. Paketteki işareti ara.
 t.app=Harita veya yemek uygulamanda {x} ara.
 t.law=Burada paketler her maddeyi yazmak zorunda. E120, E441 ve E542 hayvandan gelir, E471 de gelebilir.
+t.import=İthal paketlerde listeyi oku. Jelatin ({x}), E471 ve peynir mayası domuzdan veya başka hayvanlardan gelebilir.
 t.kosher=Koşer yemekte domuz yoktur ama şarap olabilir.
 snack.title=Çin atıştırmalıkları
 snack.text=Çin barkodlu {n} gerçek pakette bulduklarımız. Çubuk kaçının helal, şüpheli ve haram olduğunu gösterir.

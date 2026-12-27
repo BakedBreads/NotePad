@@ -1,0 +1,142 @@
+# What common ingredients are called. These come before the names of the Open Food Facts dictionary, which has gaps and slips.
+# English | ms | ar | tr | ur | fa | bn | hi | th | vi | ko | id
+sugar | gula | سكر | şeker | چینی | شکر | চিনি | चीनी | น้ำตาล | đường | 설탕 | gula
+white sugar | gula putih | سكر أبيض | beyaz şeker | سفید چینی | شکر سفید | সাদা চিনি | सफ़ेद चीनी | น้ำตาลทราย | đường trắng | 백설탕 | gula putih
+salt | garam | ملح | tuz | نمک | نمک | লবণ | नमक | เกลือ | muối | 소금 | garam
+water | air | ماء | su | پانی | آب | পানি | पानी | น้ำ | nước | 물 | air
+citric acid | asid sitrik | حمض الستريك | sitrik asit | سٹرک ایسڈ | اسید سیتریک | সাইট্রিক অ্যাসিড | साइट्रिक एसिड | กรดซิตริก | axit citric | 구연산 | asam sitrat
+wheat flour | tepung gandum | طحين القمح | buğday unu | گندم کا آٹا | آرد گندم | গমের আটা | गेहूँ का आटा | แป้งสาลี | bột mì | 밀가루 | tepung terigu
+wheat | gandum | قمح | buğday | گندم | گندم | গম | गेहूँ | ข้าวสาลี | lúa mì | 밀 | gandum
+flavouring | perisa | نكهة | aroma verici | فلیور | طعم‌دهنده | ফ্লেভার | फ़्लेवर | สารแต่งกลิ่นรส | hương liệu | 향료 | perisa
+monosodium glutamate | mononatrium glutamat (MSG) | غلوتامات أحادي الصوديوم | monosodyum glutamat | مونوسوڈیم گلوٹامیٹ | مونوسدیم گلوتامات | মনোসোডিয়াম গ্লুটামেট | मोनोसोडियम ग्लूटामेट | ผงชูรส | bột ngọt | L-글루탐산나트륨 | mononatrium glutamat (MSG)
+palm oil | minyak sawit | زيت النخيل | palm yağı | پام آئل | روغن پالم | পাম তেল | पाम तेल | น้ำมันปาล์ม | dầu cọ | 팜유 | minyak sawit
+vegetable oil | minyak sayuran | زيت نباتي | bitkisel yağ | نباتاتی تیل | روغن گیاهی | উদ্ভিজ্জ তেল | वनस्पति तेल | น้ำมันพืช | dầu thực vật | 식물성 기름 | minyak nabati
+potassium sorbate | kalium sorbat | سوربات البوتاسيوم | potasyum sorbat | پوٹاشیم سوربیٹ | سوربات پتاسیم | পটাশিয়াম সরবেট | पोटैशियम सॉर्बेट | โพแทสเซียมซอร์เบต | kali sorbat | 소르빈산칼륨 | kalium sorbat
+maltodextrin | maltodekstrin | مالتوديكسترين | maltodekstrin | مالٹوڈیکسٹرن | مالتودکسترین | মল্টোডেক্সট্রিন | माल्टोडेक्सट्रिन | มอลโทเดกซ์ตริน | maltodextrin | 말토덱스트린 | maltodekstrin
+spice | rempah | توابل | baharat | مسالا | ادویه | মসলা | मसाला | เครื่องเทศ | gia vị | 향신료 | rempah
+mono- and diglycerides of fatty acids | mono- dan digliserida asid lemak | أحادي وثنائي جليسريد الأحماض الدهنية | yağ asitlerinin mono ve digliseritleri | مونو اور ڈائی گلیسرائیڈز | مونو و دی‌گلیسرید اسیدهای چرب | মনো ও ডাইগ্লিসারাইড | मोनो और डाइग्लिसराइड | โมโนและไดกลีเซอไรด์ของกรดไขมัน | mono và diglycerid của axit béo | 글리세린지방산에스테르 | mono- dan digliserida asam lemak
+soya | soya | صويا | soya | سویا | سویا | সয়া | सोया | ถั่วเหลือง | đậu nành | 대두 | kedelai
+soya bean | kacang soya | فول الصويا | soya fasulyesi | سویا بین | دانهٔ سویا | সয়াবিন | सोयाबीन | ถั่วเหลือง | hạt đậu nành | 콩 | kacang kedelai
+soya oil | minyak soya | زيت الصويا | soya yağı | سویا تیل | روغن سویا | সয়াবিন তেল | सोयाबीन तेल | น้ำมันถั่วเหลือง | dầu đậu nành | 콩기름 | minyak kedelai
+glucose syrup | sirap glukosa | شراب الجلوكوز | glikoz şurubu | گلوکوز سیرپ | شربت گلوکز | গ্লুকোজ সিরাপ | ग्लूकोज़ सिरप | น้ำเชื่อมกลูโคส | xi-rô glucose | 포도당 시럽 | sirup glukosa
+glucose | glukosa | جلوكوز | glikoz | گلوکوز | گلوکز | গ্লুকোজ | ग्लूकोज़ | กลูโคส | glucose | 포도당 | glukosa
+maltose | maltosa | مالتوز | maltoz | مالٹوز | مالتوز | মল্টোজ | माल्टोज़ | มอลโทส | maltose | 맥아당 | maltosa
+fructose | fruktosa | فركتوز | fruktoz | فرکٹوز | فروکتوز | ফ্রুক্টোজ | फ्रुक्टोज़ | ฟรุกโทส | fructose | 과당 | fruktosa
+lactose | laktosa | لاكتوز | laktoz | لیکٹوز | لاکتوز | ল্যাকটোজ | लैक्टोज़ | แล็กโทส | lactose | 유당 | laktosa
+chili pepper | cili | فلفل حار | acı biber | مرچ | فلفل تند | মরিচ | मिर्च | พริก | ớt | 고추 | cabai
+xanthan gum | gam xanthan | صمغ الزانثان | ksantan gam | زینتھن گم | صمغ زانتان | জ্যান্থান গাম | ज़ैंथन गम | แซนแทนกัม | gôm xanthan | 잔탄검 | gom xanthan
+guar gum | gam guar | صمغ الغوار | guar gam | گوار گم | صمغ گوار | গুয়ার গাম | ग्वार गम | กัวกัม | gôm guar | 구아검 | gom guar
+yeast extract | ekstrak yis | خلاصة الخميرة | maya özütü | خمیر کا عرق | عصارهٔ مخمر | ইস্ট নির্যাস | ख़मीर का अर्क | สารสกัดยีสต์ | chiết xuất nấm men | 효모추출물 | ekstrak ragi
+yeast | yis | خميرة | maya | خمیر | مخمر | ইস্ট | ख़मीर | ยีสต์ | men | 효모 | ragi
+starch | kanji | نشا | nişasta | نشاستہ | نشاسته | স্টার্চ | स्टार्च | แป้ง | tinh bột | 전분 | pati
+corn starch | kanji jagung | نشا الذرة | mısır nişastası | مکئی کا نشاستہ | نشاستهٔ ذرت | কর্ন স্টার্চ | मक्के का स्टार्च | แป้งข้าวโพด | tinh bột ngô | 옥수수 전분 | pati jagung
+potato starch | kanji kentang | نشا البطاطس | patates nişastası | آلو کا نشاستہ | نشاستهٔ سیب‌زمینی | আলুর স্টার্চ | आलू का स्टार्च | แป้งมันฝรั่ง | tinh bột khoai tây | 감자 전분 | pati kentang
+tapioca | ubi kayu | تابيوكا | tapyoka | ٹیپیوکا | تاپیوکا | ট্যাপিওকা | टैपिओका | แป้งมันสำปะหลัง | bột năng | 타피오카 | tapioka
+sucralose | sukralosa | سكرالوز | sukraloz | سکرالوز | سوکرالوز | সুক্রালোজ | सुक्रालोज़ | ซูคราโลส | sucralose | 수크랄로스 | sukralosa
+acesulfame k | asesulfam K | أسيسولفام البوتاسيوم | asesülfam K | ایسیسلفیم کے | آسه‌سولفام پتاسیم | এসিসালফেম কে | एसेसल्फ़ेम के | อะซีซัลเฟมเค | acesulfame K | 아세설팜칼륨 | asesulfam K
+aspartame | aspartam | أسبارتام | aspartam | ایسپارٹیم | آسپارتام | অ্যাসপারটেম | एस्पार्टेम | แอสปาร์แตม | aspartame | 아스파탐 | aspartam
+egg | telur | بيض | yumurta | انڈا | تخم‌مرغ | ডিম | अंडा | ไข่ | trứng | 달걀 | telur
+milk | susu | حليب | süt | دودھ | شیر | দুধ | दूध | นม | sữa | 우유 | susu
+milk powder | susu tepung | حليب مجفف | süt tozu | خشک دودھ | شیر خشک | গুঁড়া দুধ | दूध पाउडर | นมผง | sữa bột | 분유 | susu bubuk
+whole milk powder | susu tepung penuh krim | حليب كامل الدسم مجفف | tam yağlı süt tozu | خشک فل کریم دودھ | شیر خشک پرچرب | পূর্ণ ননিযুক্ত গুঁড়া দুধ | फुल क्रीम दूध पाउडर | นมผงเต็มมันเนย | sữa bột nguyên kem | 전지분유 | susu bubuk
+skimmed milk powder | susu tepung skim | حليب خالي الدسم مجفف | yağsız süt tozu | خشک بغیر چکنائی دودھ | شیر خشک بدون چربی | ননিমুক্ত গুঁড়া দুধ | स्किम्ड दूध पाउडर | นมผงพร่องมันเนย | sữa bột tách béo | 탈지분유 | susu bubuk skim
+malic acid | asid malik | حمض الماليك | malik asit | میلک ایسڈ | اسید مالیک | ম্যালিক অ্যাসিড | मैलिक एसिड | กรดมาลิก | axit malic | 사과산 | asam malat
+lactic acid | asid laktik | حمض اللاكتيك | laktik asit | لیکٹک ایسڈ | اسید لاکتیک | ল্যাকটিক অ্যাসিড | लैक्टिक एसिड | กรดแล็กติก | axit lactic | 젖산 | asam laktat
+ascorbic acid | asid askorbik | حمض الأسكوربيك | askorbik asit | ایسکوربک ایسڈ | اسید آسکوربیک | অ্যাসকরবিক অ্যাসিড | एस्कॉर्बिक एसिड | กรดแอสคอร์บิก | axit ascorbic | 아스코르브산 | asam askorbat
+disodium 5'-ribonucleotide | dinatrium 5'-ribonukleotida | 5'-ريبونوكليوتيدات ثنائية الصوديوم | disodyum 5'-ribonükleotid | ڈائی سوڈیم رائبونیوکلیوٹائیڈ | دی‌سدیم ریبونوکلئوتید | ডাইসোডিয়াম রাইবোনিউক্লিওটাইড | डाइसोडियम राइबोन्यूक्लियोटाइड | ไดโซเดียมไรโบนิวคลีโอไทด์ | dinatri ribonucleotid | 5'-리보뉴클레오티드이나트륨 | dinatrium 5'-ribonukleotida
+disodium inosinate | dinatrium inosinat | إينوزينات ثنائي الصوديوم | disodyum inosinat | ڈائی سوڈیم انوسینیٹ | دی‌سدیم اینوزینات | ডাইসোডিয়াম ইনোসিনেট | डाइसोडियम इनोसिनेट | ไดโซเดียมไอโนซิเนต | dinatri inosinat | 5'-이노신산이나트륨 | dinatrium inosinat
+disodium guanylate | dinatrium guanilat | غوانيلات ثنائي الصوديوم | disodyum guanilat | ڈائی سوڈیم گوانیلیٹ | دی‌سدیم گوانیلات | ডাইসোডিয়াম গুয়ানিলেট | डाइसोडियम ग्वानिलेट | ไดโซเดียมกัวนิเลต | dinatri guanylat | 5'-구아닐산이나트륨 | dinatrium guanilat
+garlic | bawang putih | ثوم | sarımsak | لہسن | سیر | রসুন | लहसुन | กระเทียม | tỏi | 마늘 | bawang putih
+garlic powder | serbuk bawang putih | مسحوق الثوم | sarımsak tozu | لہسن پاؤڈر | پودر سیر | রসুনের গুঁড়া | लहसुन पाउडर | กระเทียมผง | bột tỏi | 마늘가루 | bubuk bawang putih
+onion | bawang besar | بصل | soğan | پیاز | پیاز | পেঁয়াজ | प्याज़ | หัวหอม | hành tây | 양파 | bawang bombai
+onion powder | serbuk bawang | مسحوق البصل | soğan tozu | پیاز پاؤڈر | پودر پیاز | পেঁয়াজের গুঁড়া | प्याज़ पाउडर | หอมหัวใหญ่ผง | bột hành | 양파가루 | bubuk bawang bombai
+ginger | halia | زنجبيل | zencefil | ادرک | زنجبیل | আদা | अदरक | ขิง | gừng | 생강 | jahe
+pepper | lada | فلفل | biber | کالی مرچ | فلفل | গোলমরিচ | काली मिर्च | พริกไทย | hạt tiêu | 후추 | lada
+sichuan pepper | lada Sichuan | فلفل سيتشوان | Siçuan biberi | سیچوان مرچ | فلفل سیچوان | সিচুয়ান মরিচ | सिचुआन मिर्च | พริกไทยเสฉวน | hoa tiêu | 화자오 | lada Sichuan
+cinnamon | kayu manis | قرفة | tarçın | دارچینی | دارچین | দারুচিনি | दालचीनी | อบเชย | quế | 계피 | kayu manis
+turmeric | kunyit | كركم | zerdeçal | ہلدی | زردچوبه | হলুদ | हल्दी | ขมิ้น | nghệ | 강황 | kunyit
+sodium citrate | natrium sitrat | سترات الصوديوم | sodyum sitrat | سوڈیم سٹریٹ | سیترات سدیم | সোডিয়াম সাইট্রেট | सोडियम साइट्रेट | โซเดียมซิเตรต | natri citrat | 구연산나트륨 | natrium sitrat
+sorbitol | sorbitol | سوربيتول | sorbitol | سوربیٹول | سوربیتول | সরবিটল | सॉर्बिटॉल | ซอร์บิทอล | sorbitol | 소르비톨 | sorbitol
+sodium hydrogen carbonate | natrium bikarbonat | بيكربونات الصوديوم | sodyum bikarbonat | میٹھا سوڈا | جوش شیرین | বেকিং সোডা | खाने का सोडा | โซเดียมไบคาร์บอเนต | natri bicacbonat | 탄산수소나트륨 | natrium bikarbonat
+silicon dioxide | silikon dioksida | ثاني أكسيد السيليكون | silisyum dioksit | سلیکون ڈائی آکسائیڈ | سیلیسیم دی‌اکسید | সিলিকন ডাইঅক্সাইড | सिलिकॉन डाइऑक्साइड | ซิลิกอนไดออกไซด์ | silic dioxit | 이산화규소 | silikon dioksida
+rice | beras | أرز | pirinç | چاول | برنج | চাল | चावल | ข้าว | gạo | 쌀 | beras
+glutinous rice | beras pulut | أرز دبق | yapışkan pirinç | چپچپا چاول | برنج چسبناک | আঠালো চাল | चिपचिपा चावल | ข้าวเหนียว | gạo nếp | 찹쌀 | beras ketan
+carrageenan | karagenan | كاراجينان | karagenan | کیراجینن | کاراگینان | ক্যারাজিনান | कैरेजीनन | คาร์ราจีแนน | carrageenan | 카라기난 | karagenan
+peanut | kacang tanah | فول سوداني | yer fıstığı | مونگ پھلی | بادام‌زمینی | চিনাবাদাম | मूँगफली | ถั่วลิสง | đậu phộng | 땅콩 | kacang tanah
+sesame | bijan | سمسم | susam | تل | کنجد | তিল | तिल | งา | mè | 참깨 | wijen
+sesame seeds | biji bijan | بذور السمسم | susam tohumu | تل کے بیج | دانهٔ کنجد | তিলের বীজ | तिल के बीज | เมล็ดงา | hạt mè | 참깨 | biji wijen
+sesame oil | minyak bijan | زيت السمسم | susam yağı | تل کا تیل | روغن کنجد | তিলের তেল | तिल का तेल | น้ำมันงา | dầu mè | 참기름 | minyak wijen
+fruit | buah | فواكه | meyve | پھل | میوه | ফল | फल | ผลไม้ | trái cây | 과일 | buah
+potato | kentang | بطاطس | patates | آلو | سیب‌زمینی | আলু | आलू | มันฝรั่ง | khoai tây | 감자 | kentang
+rapeseed oil | minyak kanola | زيت الكانولا | kolza yağı | کینولا تیل | روغن کانولا | ক্যানোলা তেল | कैनोला तेल | น้ำมันคาโนลา | dầu hạt cải | 유채유 | minyak kanola
+coconut oil | minyak kelapa | زيت جوز الهند | hindistan cevizi yağı | ناریل کا تیل | روغن نارگیل | নারকেল তেল | नारियल तेल | น้ำมันมะพร้าว | dầu dừa | 코코넛 오일 | minyak kelapa
+sunflower oil | minyak bunga matahari | زيت دوار الشمس | ayçiçek yağı | سورج مکھی کا تیل | روغن آفتابگردان | সূর্যমুখী তেল | सूरजमुखी तेल | น้ำมันดอกทานตะวัน | dầu hướng dương | 해바라기유 | minyak bunga matahari
+carotene | karotena | كاروتين | karoten | کیروٹین | کاروتن | ক্যারোটিন | कैरोटीन | แคโรทีน | caroten | 카로틴 | karoten
+butter | mentega | زبدة | tereyağı | مکھن | کره | মাখন | मक्खन | เนย | bơ | 버터 | mentega
+tea | teh | شاي | çay | چائے | چای | চা | चाय | ชา | trà | 차 | teh
+green tea | teh hijau | شاي أخضر | yeşil çay | سبز چائے | چای سبز | গ্রিন টি | ग्रीन टी | ชาเขียว | trà xanh | 녹차 | teh hijau
+glycerol | gliserol | غليسرين | gliserin | گلیسرین | گلیسیرین | গ্লিসারিন | ग्लिसरीन | กลีเซอรีน | glycerin | 글리세린 | gliserol
+cocoa powder | serbuk koko | مسحوق الكاكاو | kakao tozu | کوکو پاؤڈر | پودر کاکائو | কোকো পাউডার | कोको पाउडर | ผงโกโก้ | bột ca cao | 코코아가루 | kakao bubuk
+cocoa butter | mentega koko | زبدة الكاكاو | kakao yağı | کوکو بٹر | کرهٔ کاکائو | কোকো বাটার | कोको बटर | เนยโกโก้ | bơ ca cao | 코코아버터 | lemak kakao
+cocoa | koko | كاكاو | kakao | کوکو | کاکائو | কোকো | कोको | โกโก้ | ca cao | 코코아 | kakao
+chocolate | coklat | شوكولاتة | çikolata | چاکلیٹ | شکلات | চকলেট | चॉकलेट | ช็อกโกแลต | sô-cô-la | 초콜릿 | cokelat
+soy sauce | kicap | صلصة الصويا | soya sosu | سویا ساس | سس سویا | সয়া সস | सोया सॉस | ซีอิ๊ว | nước tương | 간장 | kecap asin
+whey powder | serbuk whey | مسحوق مصل اللبن | peyniraltı suyu tozu | وے پاؤڈر | پودر آب پنیر | হুই পাউডার | व्हे पाउडर | เวย์ผง | bột whey | 유청분말 | bubuk whey
+fish | ikan | سمك | balık | مچھلی | ماهی | মাছ | मछली | ปลา | cá | 생선 | ikan
+shrimp | udang | روبيان | karides | جھینگا | میگو | চিংড়ি | झींगा | กุ้ง | tôm | 새우 | udang
+vinegar | cuka | خل | sirke | سرکہ | سرکه | ভিনেগার | सिरका | น้ำส้มสายชู | giấm | 식초 | cuka
+gelatine | gelatin | جيلاتين | jelatin | جیلاٹن | ژلاتین | জেলাটিন | जिलेटिन | เจลาติน | gelatin | 젤라틴 | gelatin
+pectins | pektin | بكتين | pektin | پیکٹن | پکتین | পেকটিন | पेक्टिन | เพกติน | pectin | 펙틴 | pektin
+lecithin | lesitin | ليسيثين | lesitin | لیسیتھین | لسیتین | লেসিথিন | लेसिथिन | เลซิทิน | lecithin | 레시틴 | lesitin
+lecithins | lesitin | ليسيثين | lesitin | لیسیتھین | لسیتین | লেসিথিন | लेसिथिन | เลซิทิน | lecithin | 레시틴 | lesitin
+soya lecithin | lesitin soya | ليسيثين الصويا | soya lesitini | سویا لیسیتھین | لسیتین سویا | সয়া লেসিথিন | सोया लेसिथिन | เลซิทินจากถั่วเหลือง | lecithin đậu nành | 대두 레시틴 | lesitin kedelai
+soy lecithin | lesitin soya | ليسيثين الصويا | soya lesitini | سویا لیسیتھین | لسیتین سویا | সয়া লেসিথিন | सोया लेसिथिन | เลซิทินจากถั่วเหลือง | lecithin đậu nành | 대두 레시틴 | lesitin kedelai
+wheat gluten | gluten gandum | غلوتين القمح | buğday gluteni | گندم کا گلوٹن | گلوتن گندم | গমের গ্লুটেন | गेहूँ का ग्लूटेन | กลูเตนข้าวสาลี | gluten lúa mì | 밀 글루텐 | gluten gandum
+gluten | gluten | غلوتين | gluten | گلوٹن | گلوتن | গ্লুটেন | ग्लूटेन | กลูเตน | gluten | 글루텐 | gluten
+sodium benzoate | natrium benzoat | بنزوات الصوديوم | sodyum benzoat | سوڈیم بینزوایٹ | بنزوات سدیم | সোডিয়াম বেনজোয়েট | सोडियम बेंज़ोएट | โซเดียมเบนโซเอต | natri benzoat | 안식향산나트륨 | natrium benzoat
+carrot | lobak merah | جزر | havuç | گاجر | هویج | গাজর | गाजर | แครอท | cà rốt | 당근 | wortel
+cabbage | kubis | ملفوف | lahana | بند گوبھی | کلم | বাঁধাকপি | पत्तागोभी | กะหล่ำปลี | bắp cải | 양배추 | kol
+pork | daging babi | لحم خنزير | domuz eti | سور کا گوشت | گوشت خوک | শূকরের মাংস | सूअर का मांस | หมู | thịt heo | 돼지고기 | daging babi
+lard | lemak babi | شحم الخنزير | domuz yağı | سور کی چربی | چربی خوک | শূকরের চর্বি | सूअर की चर्बी | น้ำมันหมู | mỡ heo | 돼지기름(라드) | lemak babi
+ham | ham | هام (لحم خنزير) | jambon | ہیم | ژامبون | হ্যাম | हैम | แฮม | giăm bông | 햄 | ham
+bacon | bakon | بيكون | bacon | بیکن | بیکن | বেকন | बेकन | เบคอน | thịt xông khói | 베이컨 | bacon
+beef | daging lembu | لحم بقري | sığır eti | گائے کا گوشت | گوشت گاو | গরুর মাংস | बीफ़ (गोमांस) | เนื้อวัว | thịt bò | 소고기 | daging sapi
+chicken | ayam | دجاج | tavuk | مرغی | مرغ | মুরগি | चिकन | ไก่ | thịt gà | 닭고기 | ayam
+meat | daging | لحم | et | گوشت | گوشت | মাংস | मांस | เนื้อสัตว์ | thịt | 고기 | daging
+blood | darah | دم | kan | خون | خون | রক্ত | ख़ून | เลือด | huyết | 피 | darah
+alcohol | alkohol | كحول | alkol | الکحل | الکل | অ্যালকোহল | अल्कोहल | แอลกอฮอล์ | cồn | 알코올 | alkohol
+wine | wain | نبيذ | şarap | وائن (شراب) | شراب | ওয়াইন | वाइन | ไวน์ | rượu vang | 와인 | wine (anggur)
+beer | bir | بيرة | bira | بیئر | آبجو | বিয়ার | बीयर | เบียร์ | bia | 맥주 | bir
+rum | rum | روم | rom | رم | رام | রাম | रम | รัม | rượu rum | 럼 | rum
+cheese | keju | جبن | peynir | پنیر | پنیر | চিজ | चीज़ | ชีส | phô mai | 치즈 | keju
+rennet | rennet | منفحة | peynir mayası | رینٹ | مایهٔ پنیر | রেনেট | रेनेट | เรนเนต | men dịch vị | 레닛 | rennet
+enzyme | enzim | إنزيم | enzim | اینزائم | آنزیم | এনজাইম | एंज़ाइम | เอนไซม์ | enzyme | 효소 | enzim
+emulsifier | pengemulsi | مستحلب | emülgatör | ایملسیفائر | امولسیفایر | ইমালসিফায়ার | इमल्सीफ़ायर | อิมัลซิไฟเออร์ | chất nhũ hóa | 유화제 | pengemulsi
+carmine | karmin | كارمين | karmin | کارمائن | کارمین | কারমাইন | कारमाइन | คาร์มีน | carmine | 카민 | karmin
+cochineal | karmin (kokinil) | قرمز (كوشينيل) | koşnil | کوچنیل (کیڑوں کا رنگ) | قرمزدانه | কোচিনিয়াল (পোকার রং) | कोचिनियल (कीड़ों का रंग) | โคชินีล | cochineal | 코치닐 | karmin (cochineal)
+shellac | syelek | شيلاك | şellak | شیلک | شلاک | শেলাক | शेलैक | เชลแล็ก | shellac | 셸락 | lak (shellac)
+shortening | lelemak | شورتنينغ | katı yağ (shortening) | شارٹننگ | روغن شورتنینگ | শর্টেনিং | शॉर्टनिंग | เนยขาว | mỡ trừu (shortening) | 쇼트닝 | shortening
+animal fat | lemak haiwan | دهن حيواني | hayvansal yağ | جانور کی چربی | چربی حیوانی | প্রাণীর চর্বি | जानवर की चर्बी | ไขมันสัตว์ | mỡ động vật | 동물성 지방 | lemak hewani
+colour | pewarna | ملون | renklendirici | رنگ | رنگ | রং | रंग | สี | màu | 색소 | pewarna
+preservative | pengawet | مادة حافظة | koruyucu | پریزرویٹو | نگهدارنده | সংরক্ষক | परिरक्षक | วัตถุกันเสีย | chất bảo quản | 보존료 | pengawet
+meat flavouring | perisa daging | نكهة لحم | et aroması | گوشت کا فلیور | طعم گوشت | মাংসের ফ্লেভার | मांस का फ़्लेवर | สารแต่งกลิ่นเนื้อ | hương thịt | 고기향 | perisa daging
+vanilla extract | ekstrak vanila | مستخلص الفانيليا | vanilya özütü | ونیلا ایکسٹریکٹ | عصارهٔ وانیل | ভ্যানিলা এক্সট্র্যাক্ট | वनीला एक्सट्रैक्ट | สารสกัดวานิลลา | chiết xuất vani | 바닐라 추출물 | ekstrak vanila
+sausage | sosej | نقانق | sosis | ساسیج | سوسیس | সসেজ | सॉसेज | ไส้กรอก | xúc xích | 소시지 | sosis
+honey | madu | عسل | bal | شہد | عسل | মধু | शहद | น้ำผึ้ง | mật ong | 꿀 | madu
+corn | jagung | ذرة | mısır | مکئی | ذرت | ভুট্টা | मक्का | ข้าวโพด | ngô | 옥수수 | jagung
+seaweed | rumpai laut | أعشاب بحرية | deniz yosunu | سمندری گھاس | جلبک دریایی | সামুদ্রিক শৈবাল | समुद्री शैवाल | สาหร่าย | rong biển | 해조류 | rumput laut
+nut | kekacang | مكسرات | kuruyemiş | میوہ | مغزها | বাদাম | मेवा | ถั่ว | hạt | 견과 | kacang
+oat | oat | شوفان | yulaf | جئی | جو دوسر | ওট | जई (ओट) | ข้าวโอ๊ต | yến mạch | 귀리 | oat
+red bean | kacang merah | فاصولياء حمراء | kırmızı fasulye | سرخ لوبیا | لوبیا قرمز | লাল শিম | लाल बीन | ถั่วแดง | đậu đỏ | 팥 | kacang merah
+caramel colour | pewarna karamel | لون الكراميل | karamel rengi | کیریمل رنگ | رنگ کارامل | ক্যারামেল রং | कैरेमल रंग | สีคาราเมล | màu caramel | 캐러멜색소 | pewarna karamel
+carbon dioxide | karbon dioksida | ثاني أكسيد الكربون | karbondioksit | کاربن ڈائی آکسائیڈ | دی‌اکسید کربن | কার্বন ডাইঅক্সাইড | कार्बन डाइऑक्साइड | คาร์บอนไดออกไซด์ | cacbon dioxit | 이산화탄소 | karbon dioksida
+# Languages whose dictionary is good, and only these words are missing or wrong
+@de gelatine=Gelatine; rum=Rum; shortening=Backfett; butter=Butter; lecithin=Lecithin; chicken=Huhn; pork=Schweinefleisch; beef=Rindfleisch; vegetable oil=Pflanzenöl; salt=Salz; colour=Farbstoff; carmine=Karmin; meat flavouring=Fleischaroma; soya lecithin=Sojalecithin
+@es alcohol=alcohol; shortening=grasa (shortening); chocolate=chocolate; yeast=levadura; bacon=beicon; beef=carne de vaca; carmine=carmín; meat flavouring=aroma de carne; soy sauce=salsa de soja; salt=sal; rum=ron
+@fr bacon=bacon; enzyme=enzyme; carmine=carmin; shortening=graisse alimentaire (shortening); meat flavouring=arôme de viande; soy sauce=sauce soja; rum=rhum
+@it chicken=pollo; carmine=carminio; shortening=grasso alimentare (shortening); meat flavouring=aroma di carne; animal fat=grasso animale; pork=maiale; wheat flour=farina di grano; rum=rum
+@nl chicken=kip; beef=rundvlees; pork=varkensvlees; ham=ham; gelatine=gelatine; alcohol=alcohol; glycerol=glycerine; water=water; shortening=bakvet (shortening); meat flavouring=vleesaroma; colour=kleurstof; carmine=karmijn; rum=rum
+@pt beer=cerveja; rum=rum; bacon=bacon; chicken=frango; pork=carne de porco; chocolate=chocolate; shortening=gordura (shortening); meat flavouring=aroma de carne; carmine=carmim; emulsifier=emulsificante; mono- and diglycerides of fatty acids=mono e diglicerídeos de ácidos graxos
+@ru blood=кровь; carmine=кармин; shortening=кулинарный жир (шортенинг); meat flavouring=мясной ароматизатор; animal fat=животный жир; vegetable oil=растительное масло; flavouring=ароматизатор; rum=ром
+@ja pork=豚肉; beef=牛肉; chicken=鶏肉; blood=血; meat flavouring=肉の香料; animal fat=動物性の脂; shortening=ショートニング; rum=ラム酒; carmine=カルミン（コチニール色素）
+@zh meat flavouring=肉味香精; soy lecithin=大豆磷脂; soya bean=大豆

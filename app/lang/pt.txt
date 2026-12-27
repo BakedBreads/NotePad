@@ -182,6 +182,7 @@ t.campus=Universidades grandes costumam ter um refeitório halal ({x}).
 t.market=Supermercados grandes vendem carne halal. Procure o selo na embalagem.
 t.app=Procure {x} no app de mapas ou de entrega.
 t.law=Aqui a embalagem precisa listar todos os ingredientes. E120, E441 e E542 vêm de animais, e E471 pode vir.
+t.import=Leia a lista nas embalagens importadas. Gelatina ({x}), E471 e coalho podem vir do porco ou de outros animais.
 t.kosher=Comida kosher não tem porco, mas pode ter vinho.
 snack.title=Lanches chineses
 snack.text=O que achamos em {n} embalagens reais com código de barras chinês. A barra mostra quantas eram halal, duvidosas e haram.

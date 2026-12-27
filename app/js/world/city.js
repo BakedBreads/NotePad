@@ -1,6 +1,6 @@
 // Travelling to a country: its skyline grows out of the tea. The buildings are
 // jelly too, so they can be poked and pulled. Shanghai stands for China.
-import { button, h, shape } from '../dom.js';
+import { button, fit, h, shape } from '../dom.js';
 import { placeName, t } from '../i18n.js';
 import { oval, round, wobbly } from './jelly.js';
 import { isCalm, move, wait } from './loop.js';
@@ -140,6 +140,7 @@ export async function showCity({ place, x = 0, y = 0, unknown, changed, under })
   let go;
   const gone = new Promise((resolve) => { go = resolve; });
   greeting.append(h('p', { class: 'huge' }, t('city.hi', { place: placeName(place) })), h('p', { class: 'rise', style: { '--i': 5 } }, unknown ? t('place.other', { place: placeName(place) }) : t('city.poke')));
+  fit(greeting.querySelector('.huge'));
   stage.append(h('div', { class: 'go rise', style: { '--i': 9 } }, button(t('go'), () => go(), { kind: 'main', icon: 'next' })));
   const watch = setInterval(() => { if (performance.now() - touched > 3600) go(); }, 200);
   await gone;

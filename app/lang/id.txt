@@ -182,6 +182,7 @@ t.campus=Universitas besar sering punya kantin halal ({x}).
 t.market=Supermarket besar menjual daging halal. Cari tandanya di kemasan.
 t.app=Cari {x} di aplikasi peta atau pesan antar.
 t.law=Di sini kemasan wajib menulis semua bahan. E120, E441, dan E542 dari hewan, E471 bisa juga.
+t.import=Baca daftar pada kemasan impor. Gelatin ({x}), E471, dan rennet bisa berasal dari babi atau hewan lain.
 t.kosher=Makanan kosher tidak mengandung babi, tapi bisa mengandung wine.
 snack.title=Camilan Cina
 snack.text=Yang kami temukan di {n} kemasan asli dengan barcode Cina. Batangnya menunjukkan berapa yang halal, syubhat, dan haram.

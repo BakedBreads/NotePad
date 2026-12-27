@@ -2,6 +2,7 @@
 // halal food there, and what is in Chinese snacks.
 import { button, flag, h, onJelly } from '../dom.js';
 import { LANGUAGES, language, nameIn, number, pick, placeName, t } from '../i18n.js';
+import { tipText } from '../tips.js';
 import { normalize } from '../words.js';
 import { page, VERDICTS } from './parts.js';
 
@@ -34,14 +35,12 @@ export function tipsScreen({ place, places, words, onPlace, onSnacks, onCard, on
   const name = placeName(place);
   const card = (word, meaning, good) => onJelly(h('div', { class: `word-card${good ? ' good' : ''}`, lang: first, dir: 'auto' }, h('b', {}, word), meaning && h('span', { lang: language(), dir: 'auto' }, meaning)), 'plain', { r: 22 });
   const look = [...new Set([...say.halal.split(/[,、]/).map((word) => word.trim()), ...(first === 'en' ? [] : ['Halal'])])];
-  // A word in brackets helps with a foreign language. In one's own it only repeats itself.
-  const tip = ([key, word = '']) => { const text = t(`t.${key}`, { x: first === language() && !['sign', 'app'].includes(key) ? '' : word }); return text.replace(/\s*[(（]\s*[)）]/, ''); };
   const shop = onJelly(h('button', { type: 'button', class: 'shop', onclick: () => onCard(say.card, first), style: { color: 'var(--milk)' } }, h('b', { lang: first, dir: 'auto' }, say.card), first !== language() && h('span', {}, t('tips.card'))), 'tea', { r: 28 });
   const [map, wanted] = MAPS[place] ?? MAPS.default;
   return page(t('tips.title', { place: name }), onClose,
     h('div', { class: 'head' }, flag(place), h('div', { class: 'tongues' }, button(t('tips.other'), onPlace, { icon: 'swap' }))),
     h('h2', {}, t('tips.look')), h('div', { class: 'words' }, look.map((word) => card(word, '', true))),
-    h('h2', {}, t('tips.know')), h('ul', { class: 'know' }, [[m], ...tips].map((one) => h('li', {}, h('span', {}, tip(one))))),
+    h('h2', {}, t('tips.know')), h('ul', { class: 'know' }, [[m], ...tips].map((one) => h('li', {}, h('span', {}, tipText(one, first))))),
     h('h2', {}, t('tips.avoid')), h('div', { class: 'words' }, ['pork', 'lard', 'ham', 'gelatine', 'alcohol', 'wine'].map((key) => card(say[key], first === language() ? '' : t(`word.${key}`)))),
     h('h2', {}, t('tips.show')), h('p', { class: 'quietly' }, t('tips.show.text')), shop,
     k.length > 0 && [h('h2', {}, t('tips.marks')), h('p', { class: 'quietly' }, t('tips.marks.text')), h('ul', { class: 'marks' }, k.map((one) => h('li', {}, one)))],

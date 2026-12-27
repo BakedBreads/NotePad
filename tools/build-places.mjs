@@ -10,7 +10,7 @@ const rows = (path) => read(path).split('\n').filter((line) => line && !line.sta
 
 const GROUPS = { '@eu': 'kebab sausage gelatine rennet law', '@lat': 'lardFry bacon sausage gelatine sea', '@isle': 'bacon sausage gelatine sea', '@afr': 'sign animal sausage' };
 // Which word of the local language stands in a tip, when tools/places.txt does not give another one.
-const WORD = { sign: 'halal', app: 'halal', lardPastry: 'lard', lardFry: 'lard', bacon: 'ham', gelatine: 'gelatine', wine: 'wine' };
+const WORD = { sign: 'halal', app: 'halal', lardPastry: 'lard', lardFry: 'lard', bacon: 'ham', gelatine: 'gelatine', import: 'gelatine', wine: 'wine' };
 
 const words = Object.fromEntries(rows('tools/places-words.txt').map(([lang, halal, pork, lard, ham, gelatine, alcohol, wine, card]) => [lang, { halal, pork, lard, ham, gelatine, alcohol, wine, card }]));
 const first = (text) => text.split(/[,、،]/)[0].trim();

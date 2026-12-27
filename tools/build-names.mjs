@@ -5,6 +5,7 @@
 // the Open Food Facts dictionary (Open Database Licence).
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { normalize } from '../app/js/words.js';
+import { traditional } from './hant.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -27,13 +28,22 @@ const fixed = {
   id: { sugar: 'gula', water: 'air', salt: 'garam', pork: 'babi', lard: 'lemak babi', beef: 'daging sapi', chicken: 'daging ayam', gelatine: 'gelatin', 'soy sauce': 'kecap asin', wine: 'wine (anggur)', alcohol: 'alkohol', cheese: 'keju', 'whey powder': 'bubuk whey', shortening: 'shortening', milk: 'susu', butter: 'mentega', egg: 'telur', wheat: 'gandum', 'wheat flour': 'tepung terigu', yeast: 'ragi', meat: 'daging', ham: 'ham', bacon: 'bacon', beer: 'bir', blood: 'darah', glycerol: 'gliserol', flavouring: 'perisa', emulsifier: 'pengemulsi', carmine: 'karmin', cochineal: 'karmin (cochineal)', rice: 'beras', 'palm oil': 'minyak sawit', 'vegetable oil': 'minyak nabati', starch: 'pati', 'corn starch': 'tepung maizena', garlic: 'bawang putih', onion: 'bawang bombai', chilli: 'cabai', pepper: 'lada', 'citric acid': 'asam sitrat', honey: 'madu', fish: 'ikan', shrimp: 'udang', soy: 'kedelai', vinegar: 'cuka', cocoa: 'kakao', 'cocoa powder': 'kakao bubuk', chocolate: 'cokelat', potato: 'kentang', corn: 'jagung', tomato: 'tomat', peanut: 'kacang tanah', coconut: 'kelapa', 'coconut milk': 'santan', tea: 'teh', coffee: 'kopi', fruit: 'buah', spices: 'rempah', turmeric: 'kunyit', ginger: 'jahe', cinnamon: 'kayu manis', vanilla: 'vanila', enzymes: 'enzim', enzyme: 'enzim', rennet: 'rennet', 'monosodium glutamate': 'mononatrium glutamat (MSG)', 'sodium hydrogen carbonate': 'natrium bikarbonat', caramel: 'karamel', 'glucose syrup': 'sirup glukosa', 'skimmed milk powder': 'susu bubuk skim', 'whole milk powder': 'susu bubuk', cream: 'krim', yogurt: 'yogurt', 'powdered sugar': 'gula halus', 'brown sugar': 'gula merah', dextrose: 'dekstrosa', lecithin: 'lesitin', 'soya lecithin': 'lesitin kedelai', sorbitol: 'sorbitol', 'food colour': 'pewarna', colour: 'pewarna', preservative: 'pengawet', antioxidant: 'antioksidan', thickener: 'pengental', stabiliser: 'penstabil' },
 };
 
+/** The same from tools/common-names.txt: { lang: { "sugar": "gula" } }. */
+const common = {};
+const COLUMNS = ['ms', 'ar', 'tr', 'ur', 'fa', 'bn', 'hi', 'th', 'vi', 'ko', 'id'];
+for (const line of read('tools/common-names.txt').split('\n')) {
+  if (!line || line.startsWith('#')) continue;
+  if (line.startsWith('@')) for (const pair of line.slice(4).split(';')) { const [label, word] = pair.split('='); (common[line.slice(1, 3)] ??= {})[normalize(label)] = word.trim(); }
+  else { const [label, ...words] = line.split('|').map((part) => part.trim()); COLUMNS.forEach((lang, i) => { (common[lang] ??= {})[normalize(label)] = words[i]; }); }
+}
+
 // The dictionary mixes both kinds of Chinese characters.
 const { default: table } = await import(new URL('.cache/opencc/dict/TSCharacters.js', root));
 const short = new Map(table.split('|').map((line) => line.split(' ').slice(0, 2)));
 const simplified = (text) => text.replace(/\p{Script=Han}/gu, (char) => short.get(char) ?? char);
 
 const tidy = (text) => String(text ?? '').replace(/^E\s?\d{3,4}\w*\s*[-–]\s*/i, '').trim();
-const languages = readdirSync(new URL('app/lang/', root)).map((file) => file.slice(0, -4)).filter((code) => code !== 'en');
+const languages = readdirSync(new URL('app/lang/', root)).map((file) => file.slice(0, -4)).filter((code) => !['en', 'zh-Hant'].includes(code));
 const folder = new URL('app/data/names/', root);
 rmSync(folder, { recursive: true, force: true });
 mkdirSync(folder, { recursive: true });
@@ -44,9 +54,10 @@ for (const lang of languages) {
   for (const [index, [id, label]] of items.entries()) {
     const key = normalize(label);
     const entry = dictionary[id]?.name?.[lang];
-    const word = fixed[lang]?.[key] ?? own[lang]?.[key] ?? (entry && !/^e\s?\d{3}/i.test(tidy(entry)) ? tidy(entry) : listed.get(index));
+    const word = fixed[lang]?.[key] ?? common[lang]?.[key] ?? own[lang]?.[key] ?? (entry && !/^e\s?\d{3}/i.test(tidy(entry)) ? tidy(entry) : listed.get(index));
     if (word && word.length < 60 && normalize(word) !== key) made[key] ??= lang === 'zh' ? simplified(word) : word;
   }
   writeFileSync(new URL(`${lang}.json`, folder), JSON.stringify(made));
+  if (lang === 'zh') writeFileSync(new URL('zh-Hant.json', folder), JSON.stringify(Object.fromEntries(Object.entries(made).map(([key, word]) => [key, traditional(word)]))));
   console.log(lang, Object.keys(made).length, 'names', JSON.stringify(Object.entries(made).filter((_, i) => i % Math.ceil(Object.keys(made).length / 12) === 0)));
 }

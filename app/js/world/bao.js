@@ -39,12 +39,13 @@ function spread(d, count) {
 const POINTS = 22;
 const signs = Object.fromEntries(Object.entries(SIGNS).map(([name, lines]) => [name, lines.map((line) => spread(line, POINTS))]));
 
-export function createBao({ size = 120, mood = 'ask' } = {}) {
+/** `size` is his width. Without one, the place he is put in decides. */
+export function createBao({ size, mood = 'ask' } = {}) {
   const node = document.createElementNS(SVG, 'svg');
   node.setAttribute('viewBox', `0 0 ${VIEW.join(' ')}`);
   node.setAttribute('class', 'bao');
   node.setAttribute('aria-hidden', 'true');
-  node.style.width = `${size}px`;
+  if (size) node.style.width = `${size}px`;
   const add = (parent, tag, attributes, name) => { const child = document.createElementNS(SVG, tag); for (const [key, value] of Object.entries(attributes)) child.setAttribute(key, value); if (name) child.setAttribute('class', name); parent.append(child); return child; };
 
   const steam = [0, 1].map(() => add(node, 'path', {}, 'steam'));

@@ -192,6 +192,7 @@ t.campus=Big universities often have a halal canteen ({x}).
 t.market=Big supermarkets sell halal meat. Look for the mark on the pack.
 t.app=Search for {x} in your map or delivery app.
 t.law=Packs must list every ingredient here. E120, E441 and E542 come from animals, and E471 can.
+t.import=On imported packs, read the list. Gelatine ({x}), E471 and rennet can come from pigs or other animals.
 t.kosher=Kosher food has no pork, but it can hold wine.
 # Chinese snacks
 snack.title=Chinese snacks

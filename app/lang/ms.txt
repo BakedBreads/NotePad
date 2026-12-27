@@ -182,6 +182,7 @@ t.campus=Universiti besar sering ada kantin halal ({x}).
 t.market=Pasar raya besar menjual daging halal. Cari tandanya pada pek.
 t.app=Cari {x} dalam aplikasi peta atau penghantaran anda.
 t.law=Pek di sini wajib menyenaraikan semua ramuan. E120, E441 dan E542 berasal daripada haiwan, dan E471 mungkin.
+t.import=Baca senarai pada pek import. Gelatin ({x}), E471 dan rennet boleh berasal daripada babi atau haiwan lain.
 t.kosher=Makanan kosher tiada babi, tetapi boleh mengandungi wain.
 snack.title=Snek China
 snack.text=Apa yang kami temui dalam {n} pek sebenar dengan kod bar China. Bar menunjukkan berapa yang halal, syubhah dan haram.

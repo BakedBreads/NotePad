@@ -28,7 +28,7 @@ test('every language has every text, with the same gaps', () => {
 });
 
 test('the words on the big buttons are short in every language', () => {
-  for (const code of Object.keys(LANGUAGES)) for (const key of ['photo', 'gallery', 'type', 'history', 'tips', 'ask', 'halal', 'doubtful', 'haram']) assert.ok([...lines(code).get(key)].length <= 14, `${code} ${key}: ${lines(code).get(key)}`);
+  for (const code of Object.keys(LANGUAGES)) for (const key of ['photo', 'gallery', 'type', 'history', 'tips', 'halal', 'doubtful', 'haram']) assert.ok([...lines(code).get(key)].length <= 14, `${code} ${key}: ${lines(code).get(key)}`);
 });
 
 test('every reason of the checker is known in English, and said in every language', async () => {

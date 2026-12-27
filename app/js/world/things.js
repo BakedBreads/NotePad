@@ -43,7 +43,7 @@ export const key = {
 export const receipt = {
   view: [108, 136],
   draw: () => [
-    { d: 'M12 14H96V122L88 114L80 124L72 114L64 124L56 114L48 124L40 114L32 124L24 114L16 124L12 120Z', fill: MILK, part: 'paper' },
+    { d: 'M7 14H101V122L93 114L84 124L75 114L66 124L57 114L48 124L39 114L30 124L21 114L12 124L7 119Z', fill: MILK, part: 'paper' },
     { d: 'M26 66H82', line: FOAM, width: 7, part: 'paper' },
     { d: 'M26 82H66', line: FOAM, width: 7, part: 'paper' },
     { d: 'M26 98H74', line: FOAM, width: 7, part: 'paper' },

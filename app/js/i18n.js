@@ -7,7 +7,26 @@ import { normalize } from './words.js';
 export const LANGUAGES = {
   en: { name: 'English', place: 'gb' },
   zh: { name: '简体中文', place: 'cn', tag: 'zh-Hans' },
+  'zh-Hant': { name: '繁體中文', place: 'hk' },
   id: { name: 'Bahasa Indonesia', place: 'id' },
+  ms: { name: 'Bahasa Melayu', place: 'my' },
+  ar: { name: 'العربية', place: 'sa', rtl: true },
+  tr: { name: 'Türkçe', place: 'tr' },
+  ur: { name: 'اردو', place: 'pk', rtl: true },
+  fa: { name: 'فارسی', place: 'ir', rtl: true },
+  bn: { name: 'বাংলা', place: 'bd' },
+  hi: { name: 'हिन्दी', place: 'in' },
+  fr: { name: 'Français', place: 'fr' },
+  de: { name: 'Deutsch', place: 'de' },
+  es: { name: 'Español', place: 'es' },
+  pt: { name: 'Português', place: 'pt' },
+  it: { name: 'Italiano', place: 'it' },
+  nl: { name: 'Nederlands', place: 'nl' },
+  ru: { name: 'Русский', place: 'ru' },
+  ja: { name: '日本語', place: 'jp' },
+  ko: { name: '한국어', place: 'kr' },
+  th: { name: 'ไทย', place: 'th' },
+  vi: { name: 'Tiếng Việt', place: 'vn' },
 };
 
 let english = {};

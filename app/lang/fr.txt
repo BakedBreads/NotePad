@@ -182,6 +182,7 @@ t.campus=Les grandes universités ont souvent une cantine halal ({x}).
 t.market=Les grands supermarchés vendent de la viande halal. Cherche le logo sur l’emballage.
 t.app=Cherche {x} dans ton appli de cartes ou de livraison.
 t.law=Ici, l’emballage doit citer chaque ingrédient. E120, E441 et E542 viennent d’animaux, et E471 peut en venir.
+t.import=Lis la liste sur les produits importés. Gélatine ({x}), E471 et présure peuvent venir du porc ou d’autres animaux.
 t.kosher=La nourriture casher ne contient pas de porc, mais peut contenir du vin.
 snack.title=Snacks chinois
 snack.text=Ce que nous avons trouvé dans {n} vrais emballages avec un code-barres chinois. La barre montre combien étaient halal, douteux et haram.

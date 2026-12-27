@@ -397,8 +397,8 @@ test('unknown letters lead to a choice, and the choice is remembered', {}, async
 });
 
 test('a phone set to Russian reads Russian without asking', { locale: 'ru-RU', zone: 'Europe/Moscow' }, async ({ page }) => {
-  await givePhoto(page, await photoOf('Состав: сахар, мука пшеничная, свинина, соль, вода питьевая, масло подсолнечное.'));
-  await shown(answerOf(page).filter({ hasText: /^Haram$/ }), READING);
+  await givePhoto(page, await photoOf('Состав: сахар, мука пшеничная, свинина, соль, вода питьевая, масло подсолнечное.'), 'Фото состава');
+  await shown(answerOf(page).filter({ hasText: /^Харам$/ }), READING);
 });
 
 test('a photo without a list asks for another one', {}, async ({ page }) => {

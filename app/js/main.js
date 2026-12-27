@@ -2,7 +2,7 @@
 import { likelyAlphabets } from './alphabets.js';
 import { createChat } from './chat.js';
 import { checkBarcode, checkPhotos, checkText } from './check.js';
-import { button, h, setFlags } from './dom.js';
+import { button, fit, h, setFlags } from './dom.js';
 import { download } from './download.js';
 import { createEngine } from './engine.js';
 import { readLabel } from './gemini.js';
@@ -104,6 +104,7 @@ function show(screen, first) {
   tea.set({ level: screen.level, tone: screen.tone });
   tea.setSnacks(isCalm() && screen.level !== 'home' ? 0 : TASTE[screen.level] ?? 0);
   themeColour.content = COLOURS[screen.tone] ?? AIR;
+  for (const words of main.querySelectorAll('.huge, .word')) fit(words);
   screen.shown?.(first);
   screen.focus?.focus({ preventScroll: true });
 }
@@ -129,6 +130,12 @@ window.addEventListener('popstate', ({ state }) => {
   if (stack.length) show(stack.at(-1)());
   else scan();
 });
+
+// Big words are measured again when their font has arrived, or the phone is turned.
+const refit = () => { for (const words of document.querySelectorAll('.huge, .word')) fit(words); };
+document.fonts?.ready.then(refit);
+document.fonts?.addEventListener?.('loadingdone', refit);
+window.addEventListener('resize', refit);
 
 function toast(text, act) {
   document.querySelector('.toast')?.remove();

@@ -64,6 +64,12 @@ export function roundButton(label, name, onclick, kind = 'plain') {
 
 export const outside = (label, href) => h('a', { class: 'link', href, target: '_blank', rel: 'noopener noreferrer' }, h('span', {}, label), icon('external'));
 
+/** Makes big words smaller until none of them is wider than its place. No word is ever broken. */
+export function fit(node) {
+  node.style.fontSize = '';
+  for (let i = 0; i < 6 && node.scrollWidth > node.clientWidth + 1; i += 1) node.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(node).fontSize) * Math.max(0.5, Math.min(0.97, node.clientWidth / node.scrollWidth)))}px`;
+}
+
 // --- Flags -------------------------------------------------------------------------------
 
 let flags = {};

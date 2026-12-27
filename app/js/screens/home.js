@@ -50,7 +50,7 @@ export function homeScreen({ tea, place, known, showInstall, onPhoto, onGallery,
     floating.push(item);
     return node;
   };
-  const bao = createBao({ size: PLACES.ask.w });
+  const bao = createBao();
   const nodes = [
     thing('folder', t('gallery'), t('galleryLong'), onGallery), thing('camera', t('photo'), t('photoLong'), onPhoto), thing('key', t('type'), t('typeLong'), onType),
     thing('receipt', t('history'), t('history'), onHistory), thing('ask', '', t('ask'), onAsk, bao.node), thing('suitcase', t('tips'), t('tips'), onTips, h('div', { class: 'sticker' }, flag(place))),
@@ -75,13 +75,14 @@ export function homeScreen({ tea, place, known, showInstall, onPhoto, onGallery,
 
   // --- where everything is
   let [w, high, s, middle, surface] = [0, 0, 1, 0, 0];
-  const centre = ({ spot, x, y }) => (wide() ? [w * (0.57 + (spot.x / 134 + 1) * 0.165) + x.at, high * (spot.y < 100 ? 0.4 : 0.74) + y.at] : [middle + spot.x * s + x.at, surface + spot.y * s + y.at]);
+  const centre = ({ spot, x, y, h: tall }) => (wide() ? [w * (0.57 + (spot.x / 134 + 1) * 0.165) + x.at, high * (spot.y < 100 ? 0.44 : 0.74) + y.at] : [middle + spot.x * s + x.at, Math.min(surface + spot.y * s, high - 68 - (tall * s) / 2) + y.at]);
   const wide = () => w > high * 1.05;
   function layout() {
     [w, high] = [window.innerWidth, window.innerHeight];
     s = wide() ? Math.max(0.5, Math.min(1.2, w / 830, high / 440)) : Math.max(0.6, Math.min(1.35, w / 390, high / 844));
     [middle, surface] = [w / 2, high * (1 - LEVELS.home)];
     document.documentElement.style.setProperty('--s', s.toFixed(3));
+    document.documentElement.style.setProperty('--d', (wide() ? Math.min(1, (surface - 22) / 292) : s).toFixed(3)); // its display stays above the tea
     place_(0);
   }
   function place_(time) {

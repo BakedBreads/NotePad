@@ -182,6 +182,7 @@ t.campus=Große Universitäten haben oft eine Halal-Mensa ({x}).
 t.market=Große Supermärkte verkaufen Halal-Fleisch. Suche das Zeichen auf der Packung.
 t.app=Suche {x} in deiner Karten- oder Liefer-App.
 t.law=Hier muss jede Zutat auf der Packung stehen. E120, E441 und E542 sind tierisch, E471 kann es sein.
+t.import=Lies bei Importware die Zutatenliste. Gelatine ({x}), E471 und Lab können vom Schwein oder von anderen Tieren kommen.
 t.kosher=Koscheres Essen enthält kein Schwein, aber vielleicht Wein.
 snack.title=Chinesische Snacks
 snack.text=Das fanden wir in {n} echten Packungen mit chinesischem Barcode. Der Balken zeigt, wie viele halal, zweifelhaft und haram waren.

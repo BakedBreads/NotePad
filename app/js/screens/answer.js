@@ -54,7 +54,7 @@ export function answerScreen(entry, { settings, onLogo, onPhoto, onMore, onWhole
   const result = judge(entry, settings);
   const by = (...statuses) => result.findings.filter((found) => statuses.includes(found.status));
   const name = t(VERDICTS[result.verdict]);
-  const word = h('h1', { class: `word${[...name].length > 8 ? ' long' : ''}`, tabindex: '-1' }, name);
+  const word = h('h1', { class: 'word', tabindex: '-1' }, name);
   const bao = createBao({ size: 112, mood: result.verdict });
   const node = h('section', { class: `screen answer ${result.verdict}` },
     top([entry.image && h('img', { class: 'thumb', src: entry.image, alt: '', crossorigin: 'anonymous' }), h('span', { dir: 'auto' }, entry.name || t('yours'))], onClose),

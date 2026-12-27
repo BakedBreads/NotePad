@@ -9,7 +9,7 @@ import { normalize } from './words.js';
 const ASKING = /halal|helal|halaal|haraam|haram|h?allall|kosher|vegan\w*|vegetarian\w*|vegetaris|syubhat|shubhah?|mushbooh|mashbooh|清真|哈拉[尔爾姆]|素食|حلال|حرام|مشبوه|халал\w*|халяль\w*|харам\w*|ハラール|ハラル|ハラーム|할랄|하람|ฮาลาล|ฮารอม|हलाल|हराम|হালাল|হারাম|certified|certificate|logo|sertifika\w*|认证|認證/giu;
 const DOUBT = /mushbooh|mashbooh|shubhah?|syubhat|存疑|مشبوه|doubtful/iu;
 const HELLO = /^(?:hi+|hey+|hello|hallo|halo+|hai|salam|assalam\S*(?: \S+)?|salaam|hola|bonjour|merhaba|你好|您好|嗨|こんにちは|안녕\S*|привет|سلام|السلام عليكم)[\s!.。！،]*$/iu;
-const SNACKS = /snack|零食|小吃|camilan|jajanan|makanan ringan|چائنیز|çerez|abur cubur|お菓子|과자|снек|naschen|goûter|botana|merienda|petisco|ขนม|đồ ăn vặt|وجبات خفيفة|স্ন্যাক|स्नैक/iu;
+const SNACKS = /snack|snek|零食|小吃|camilan|jajanan|makanan ringan|اسنیک|çerez|abur cubur|atıştırmalık|تنقلات|merenda|spuntin|lanches?\b|salgadinho|お菓子|과자|снек|naschen|goûter|botana|merienda|petisco|ขนม|đồ ăn vặt|وجبات خفيفة|স্ন্যাক|स्नैक/iu;
 const KINDS = ['noodles', 'crisps', 'rice', 'gummies', 'jelly', 'latiao', 'tofu', 'seaweed', 'moon', 'jerky', 'sausage', 'hotpot'];
 const CHINESE_KINDS = /辣条|方便面|泡面|月饼|锅巴|雪饼|仙贝|豆干|肉松|火腿肠|螺蛳粉|火锅底料|沙琪玛|大白兔|旺旺/u;
 
@@ -61,8 +61,14 @@ export function createChat({ engine, places, home = '', keys = () => ({}), produ
 
   /** The answer without any AI. */
   function fromList(question) {
-    const facts = factsIn(question, engine, language());
+    const facts = factsIn(question, engine, language() === 'zh-Hant' ? 'zh' : language());
     const answer = { text: '', facts, by: 'list' };
+    const same = (text) => normalize(text) === normalize(question);
+    // The questions he offers himself, in any language.
+    if (same(t('chat.q2'))) return { ...answer, facts: [], text: t('snack.watch.long'), open: { screen: 'snacks' } };
+    if (same(t('chat.q3'))) return { ...answer, facts: [], text: t('chat.meaning') };
+    const asked = Object.keys(places).find((code) => same(t('chat.q4', { place: placeName(code) })));
+    if (asked) return { ...answer, facts: [], text: t(`t.${places[asked].m}`), open: { screen: 'tips', place: asked } };
     if (HELLO.test(question.trim())) return { ...answer, facts: [], text: t('chat.hi') };
     const low = question.toLowerCase();
     const mentions = (key) => low.includes(t(key).toLowerCase());

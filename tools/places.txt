@@ -2,9 +2,9 @@
 # Marks: bodies that JAKIM recognised on 30 January 2026, and marks that are common in shops there.
 # Tips are keys from app/lang/en.txt without "t.". After a colon comes the local word; "_" is a space.
 # @eu = kebab sausage gelatine rennet law, @lat = lardFry bacon sausage gelatine sea, @isle = bacon sausage gelatine sea, @afr = sign animal sausage
-af | fa | |
+af | fa | | import
 al | sq | | sold sausage
-dz | ar,fr | IANOR Halal |
+dz | ar,fr | IANOR Halal | import
 ad | es,fr | | @eu wine bacon
 ao | pt | | @afr sea
 ag | en | | @isle
@@ -14,8 +14,8 @@ au | en | ANIC, AHAA, HCAA, ICCV, SICHMA, AFIC | market kebab south gelatine bac
 at | de | IIDC | kebab sausage gelatine wine lardFry law
 az | az,ru | | sold sausage
 bs | en | | @isle
-bh | ar,en | | sold
-bd | bn,en | Islamic Foundation Bangladesh |
+bh | ar,en | | sold import
+bd | bn,en | Islamic Foundation Bangladesh | import
 bb | en | | @isle rum
 by | be,ru | | sausage lardFry gelatine blood:крывянка
 be | nl,fr,de | | @eu fryer market
@@ -26,7 +26,7 @@ bo | es | | @lat blood:morcilla
 ba | bs | AHQC, Halal BiH | sold sausage
 bw | en | MJC, SANHA | @afr market
 br | pt | FAMBRAS Halal, CDIAL Halal, SIIL Halal | sign lardFry bacon:bacon,_calabresa,_presunto sausage gelatine sea
-bn | ms,en | Halal Brunei | sold
+bn | ms,en | Halal Brunei | sold import
 bg | bg,tr | | sausage lardFry kebab gelatine wine law
 bf | fr | | sold animal
 bi | fr | | @afr
@@ -35,11 +35,11 @@ cm | fr,en | | @afr sold
 ca | en,fr | HMA, HMCA, ISNA Halal Canada, IFANCA | market south gelatine rennet bacon lardPastry kosher
 cv | pt | | sausage sea wine
 cf | fr | | @afr
-td | fr,ar | | sold
+td | fr,ar | | sold import
 cl | es | Centro Islámico de Chile | sign lardFry bacon sausage sea wine
 cn | zh | 清真, ARA, SHC Shandong, HCS Chongqing, Linxia, SGH Shanghai | lanzhou sign lardPastry cookWine:料酒 stock gelatine temple:素食 campus:清真食堂 app:清真
 co | es | | @lat blood:morcilla
-km | fr,ar | |
+km | fr,ar | | import
 cg | fr | | @afr sea
 cd | fr | | @afr
 cr | es | | @lat
@@ -49,14 +49,14 @@ cu | es | | @lat
 cy | el,tr | | kebab bacon sausage wine sea
 cz | cs | | kebab lardFry sausage gelatine beer blood:jelito law
 dk | da | | @eu lardPastry market blood:blodpølse
-dj | fr,ar | | sold
+dj | fr,ar | | sold import
 dm | en | | @isle
 do | es | | @lat rum
 ec | es | | @lat
-eg | ar | IS EG Halal, EOS | sold
+eg | ar | IS EG Halal, EOS | sold import
 sv | es | | @lat
 gq | es,fr | | @afr sea
-er | ar,en | | sign
+er | ar,en | | sign import
 ee | et,ru | | sausage lardFry gelatine blood:verivorst law
 sz | en | MJC, SANHA | @afr
 et | am,en | | sign animal
@@ -64,14 +64,14 @@ fj | en,hi | | south bacon sausage sea
 fi | fi,sv | | @eu blood:mustamakkara sea
 fr | fr | AVS, SFCVH (Grande Mosquée de Paris), ARGML (Grande Mosquée de Lyon), ACMIF (Évry) | sign market @eu wine bacon rum
 ga | fr | | @afr sea
-gm | en | | sold
+gm | en | | sold import
 ge | ka,ru | | sausage wine lardFry veg
 de | de | Halal Control, EHZ | sign kebab market sausage gelatine lardFry bacon:Speck,_Schinken beer rum law
 gh | en | | @afr market sea
 gr | el | | kebab bacon sausage wine sea law
 gd | en | | @isle
 gt | es | | @lat
-gn | fr | | sold
+gn | fr | | sold import
 gw | pt | | @afr
 gy | en | CIOG Halal | sign south bacon
 ht | fr | | @isle lardFry
@@ -80,36 +80,36 @@ hu | hu | | lardFry lardPastry sausage bacon gelatine wine blood:hurka law
 is | is | | kebab sausage gelatine sea
 in | hi,en | Halal India, JUHF, Jamiat Ulama-i-Hind Halal Trust | sign veg south market sold
 id | id | BPJPH Halal Indonesia, MUI | sold cookWine:arak_masak,_ang_ciu
-ir | fa | ICRIC |
-iq | ar | | sold
+ir | fa | ICRIC | import
+iq | ar | | sold import
 ie | en | Department of Halal Certification Ireland, IFI | sign market south gelatine sausage fryer blood:black_pudding law
 il | he,ar | | sign kosher
 it | it | Halal Italia, WHA | sign kebab wine bacon:prosciutto,_pancetta,_guanciale lardPastry sausage rennet gelatine rum law
 jm | en | | @isle rum
 jp | ja | JMA, JHA, NAHA, JIT, JHF, MPJA | sign mirin:みりん、酒 stock shortening:ショートニング gelatine cookWine:料理酒 sea temple:精進料理 app:ハラール
-jo | ar | JSMO | sold
+jo | ar | JSMO | sold import
 kz | kk,ru | AHIK, Halal Damu | sold sausage
 ke | en,sw | KBHC | sign south market animal
 ki | en | | @isle
-kw | ar | |
+kw | ar | | import
 kg | ky,ru | | sold sausage
 la | lo | | fishsauce lardFry stock blood:ເລືອດໝູ temple:ເຈ
 lv | lv,ru | | sausage lardFry gelatine blood:asinsdesa law
 lb | ar,fr | | sold wine
 ls | en | MJC, SANHA | @afr
 lr | en | | @afr
-ly | ar | |
+ly | ar | | import
 li | de | | kebab sausage gelatine wine rennet
 lt | lt | World Halal Trust | sausage lardFry gelatine blood:kraujiniai_vėdarai law
 lu | fr,de | | @eu wine bacon
 mg | fr,mg | | sign stock sausage sea
 mw | en | | @afr
 my | ms,en,zh | JAKIM Halal Malaysia | sold cookWine:arak_masak
-mv | en | Ministry of Islamic Affairs |
-ml | fr | | sold
+mv | en | Ministry of Islamic Affairs | import
+ml | fr | | sold import
 mt | en,it | | sausage bacon rennet wine lardPastry law
 mh | en | | @isle
-mr | ar,fr | |
+mr | ar,fr | | import
 mu | en,fr | | sign south gelatine rum
 mx | es | | lardFry sign bacon:tocino,_jamón,_chorizo sausage gelatine sea
 fm | en | | @isle
@@ -117,7 +117,7 @@ md | ro,ru | | sausage lardFry wine gelatine
 mc | fr | | wine bacon sausage gelatine rennet
 mn | mn | MMSF | sign animal sausage
 me | sr | | sign sausage bacon wine
-ma | ar,fr | IMANOR Halal | sold
+ma | ar,fr | IMANOR Halal | sold import
 mz | pt | | @afr sea
 mm | my | | sign south fishsauce lardFry
 na | en,af | MJC, SANHA | sausage animal market
@@ -126,15 +126,15 @@ np | ne,en | | sign animal veg
 nl | nl | HQC, TQHCC, HFFIA | sign market @eu fryer
 nz | en | FIANZ, NZIDT | market kebab south bacon gelatine fryer
 ni | es | | @lat
-ne | fr | | sold
+ne | fr | | sold import
 ng | en | | sign sold animal
 kp | ko | | stock animal
 mk | mk,sq | | sign sausage bacon
 no | nb | | @eu lardPastry:smult sea
-om | ar,en | | sold
-pk | ur,en | PSQCA, IHC, JMUIM Halal Pakistan, PHDA |
+om | ar,en | | sold import
+pk | ur,en | PSQCA, IHC, JMUIM Halal Pakistan, PHDA | import
 pw | en | | @isle
-ps | ar | | sold
+ps | ar | | sold import
 pa | es | | @lat
 pg | en | | @isle
 py | es | | sign lardPastry:grasa_de_cerdo bacon sausage
@@ -142,7 +142,7 @@ pe | es | | @lat blood:sangrecita wine
 ph | tl,en | IDCP, HICCIP, HDIP | sign lardFry:mantika sausage stock blood:dinuguan sea gelatine
 pl | pl | Polski Instytut Halal, MRU | kebab lardFry sausage bacon gelatine blood:kaszanka law
 pt | pt | Instituto Halal de Portugal | sign bacon:chouriço,_presunto,_toucinho lardPastry blood:morcela wine sea rennet law
-qa | ar,en | | sold
+qa | ar,en | | sold import
 ro | ro | | lardFry sausage bacon gelatine wine law
 ru | ru | ICHSC, HSCS Tatarstan, CenterHalalNadzor | sign market sausage gelatine lardFry bacon
 rw | en,fr | | @afr
@@ -152,26 +152,26 @@ vc | en | | @isle rum
 ws | en | | @isle
 sm | it | | wine bacon:prosciutto,_pancetta sausage rennet
 st | pt | | sausage sea wine
-sa | ar | SFDA Halal |
-sn | fr | | sold
+sa | ar | SFDA Halal | import
+sn | fr | | sold import
 rs | sr | | sign lardPastry sausage bacon gelatine wine
 sc | en,fr | | sausage sea rum
-sl | en | | sold
+sl | en | | sold import
 sg | en,zh,ms,ta | MUIS | sign market malay south lardFry:猪油 cookWine:料酒 stock app:Halal
 sk | sk | | kebab lardFry sausage bacon gelatine wine law
 si | sl | | sign sausage lardPastry gelatine wine law
 sb | en | | @isle
-so | so,ar | |
+so | so,ar | | import
 za | en,af | SANHA, MJC, NIHT | sign market south sausage gelatine bacon
 kr | ko | KMF, KHA | sign stock cookWine:맛술,_미림 blood:순대,_선지 shortening:쇼트닝 gelatine sea temple:사찰음식 app:할랄
 ss | en | | @afr
 es | es | Instituto Halal, HFQ | sign bacon:jamón,_chorizo,_panceta lardPastry:manteca wine blood:morcilla sea rennet law
 lk | si,ta,en | HAC | sign south market sausage
-sd | ar | |
+sd | ar | | import
 sr | nl | | sign malay south sausage
 se | sv | Scandinavian Halal Certification | @eu market blood:blodpudding lardFry
 ch | de,fr,it | Halal Certification Services | sign kebab sausage wine rennet gelatine rum
-sy | ar | | sold
+sy | ar | | sold import
 tj | tg,ru | | sold sausage
 tz | sw,en | | sign south market
 th | th | CICOT | sign malay lardFry stock fishsauce blood:เลือดหมู temple:เจ gelatine app:ฮาลาล
@@ -179,13 +179,13 @@ tl | pt,id | | sign malay sausage sea
 tg | fr | | @afr
 to | en | | @isle
 tt | en | | sign south rum
-tn | ar,fr | INNORPI Halal | sold
+tn | ar,fr | INNORPI Halal | sold import
 tr | tr | GİMDES, TSE Helal, HAK, KASCERT | sold sausage
 tm | ru | | sold sausage
 tv | en | | @isle
 ug | en,sw | | sign south animal
 ua | uk | Certification Centre “Halal” | sign sausage lardFry gelatine blood:кров’янка
-ae | ar,en | MoIAT Halal | sold
+ae | ar,en | MoIAT Halal | sold import
 gb | en | HMC, HFA, HCE | sign market south kebab gelatine fryer beer lardPastry blood:black_pudding law
 us | en,es | IFANCA, HFSAA, AHF, ISA | sign south market bacon lardFry gelatine rennet kosher rum
 uy | es | Uruguay Islamic Centre | sign lardPastry:grasa_de_cerdo bacon sausage wine
@@ -194,14 +194,14 @@ vu | en,fr | | @isle
 va | it | | wine bacon:prosciutto,_pancetta sausage rennet
 ve | es | | @lat rum
 vn | vi | HCA Vietnam, HVN, VINAHIC, VNH | sign stock lardFry fishsauce blood:tiết temple:chay malay animal sea
-ye | ar | |
+ye | ar | | import
 zm | en | | @afr
 zw | en | | @afr
 tw | zh-Hant | THIDA, THCD, 清真餐廳 | sign temple:素食 cookWine:米酒 lardFry stock blood:豬血糕、鴨血 gelatine app:清真
 hk | zh-Hant,en | 清真, BOT Hong Kong | sign lardPastry stock cookWine:料酒、花雕 blood:豬紅 south malay temple:齋 app:清真
 mo | zh-Hant,pt | | sign lardPastry stock cookWine:料酒 bacon wine
 xk | sq,sr | | sold sausage
-eh | ar,es | |
+eh | ar,es | | import
 gl | da | | sausage sea
 fo | da | | sausage lardPastry sea
 pr | es,en | | @lat rum
@@ -211,7 +211,7 @@ mq | fr | | sign @isle rum blood:boudin
 gf | fr | | sign @isle
 pf | fr | | @isle
 nc | fr | | sign @isle
-yt | fr | |
+yt | fr | | import
 aw | nl,es | | @isle
 cw | nl,es | | @isle
 bm | en | | @isle rum

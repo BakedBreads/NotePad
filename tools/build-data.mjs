@@ -205,6 +205,22 @@ for (const line of readFileSync(new URL('extra-names.txt', import.meta.url), 'ut
   }
 }
 
+// Everyday names in languages where the dictionary has gaps. Only what it does not know yet is added.
+// Left out: words that mean something else as well, such as the Hindi word for cheese, which is also "thing".
+// "kan" is blood in Turkish and "can" in Norwegian and Dutch. Thai has no spaces, so its short words turn up
+// inside longer ones: the word for rum is the end of the word for gram.
+const OTHER_MEANINGS = new Set(['चीज़', 'রাম', 'رام', 'روم', 'رم', 'men', 'kan']);
+for (const line of readFileSync(new URL('common-names.txt', import.meta.url), 'utf8').split('\n')) {
+  if (!line || /^[#@]/.test(line)) continue;
+  const [label, ...words] = line.split('|').map((part) => part.trim());
+  const index = names.en[normalize(label)];
+  if (index === undefined) throw new Error(`common-names.txt: "${label}" is not on the list`);
+  ['ms', 'ar', 'tr', 'ur', 'fa', 'bn', 'hi', 'th', 'vi'].forEach((lang, i) => {
+    const word = words[i].replace(/\(.*?\)/g, '').trim();
+    if ([...word].length > (lang === 'th' ? 5 : 2) && !OTHER_MEANINGS.has(word) && names[lang]?.[normalize(word)] === undefined) addName(lang, word, items[index][0]);
+  });
+}
+
 const e = {};
 for (const code of [...official.keys(), ...Object.keys(additives).map(codeOf).filter(Boolean)]) {
   if (indexOf.has(`en:e${code}`)) e[code] = indexOf.get(`en:e${code}`);

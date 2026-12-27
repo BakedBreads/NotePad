@@ -181,7 +181,7 @@ label { font-weight: 700; }
 .words { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
 .word-card { position: relative; isolation: isolate; padding: 15px 16px; display: flex; flex-direction: column; gap: 2px; }
 .word-card b { font-size: 21px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; } .word-card span { color: var(--soft); font-size: 15px; }
-.good b { font-size: 34px; }
+.good b { font-size: 29px; }
 .shop { width: 100%; text-align: start; padding: 22px; display: block; } .shop b { display: block; font-size: 20px; line-height: 1.35; font-weight: 700; } .shop span { display: block; margin-top: 10px; color: var(--foam); font-size: 15px; }
 .know { display: flex; flex-direction: column; gap: 12px; } .know li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; } .know li::before { content: ""; width: 20px; height: 24px; margin-top: 1px; background: var(--tea); border-radius: 52% 52% 50% 50% / 68% 68% 38% 38%; }
 .marks { display: flex; flex-wrap: wrap; gap: 8px; } .marks li { background: var(--milk); border-radius: 18px; padding: 8px 14px; font-weight: 700; font-size: 15px; }

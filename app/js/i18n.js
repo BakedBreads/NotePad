@@ -103,6 +103,20 @@ export function placeName(code) {
   try { return new Intl.DisplayNames([LANGUAGES[current].tag ?? current, 'en'], { type: 'region' }).of(code.toUpperCase()); } catch { return code.toUpperCase(); }
 }
 
+// What people also say. Official names change, and some places are better known than their country.
+const ALSO = {
+  ae: 'UAE, Emirates, Dubai, Abu Dhabi', ci: 'Ivory Coast', cd: 'Congo', cz: 'Czech Republic', cv: 'Cape Verde', cn: 'Shanghai, Beijing', de: 'Berlin', es: 'Barcelona, Madrid', fr: 'Paris',
+  gb: 'UK, England, Britain, Great Britain, Scotland, Wales, London', id: 'Bali, Jakarta', it: 'Rome, Milan', jp: 'Tokyo, Osaka', kr: 'Korea, Seoul', mk: 'Macedonia', mm: 'Burma', mo: 'Macao, Macau', my: 'Kuala Lumpur',
+  nl: 'Holland, Amsterdam', hk: 'Hong Kong', ps: 'Palestine', ru: 'Moscow', sa: 'Mecca, Makkah, Medina, Madinah, Riyadh', sz: 'Swaziland', th: 'Bangkok, Phuket', tl: 'East Timor', tr: 'Turkey, Istanbul', us: 'USA, America, New York', va: 'Vatican', vn: 'Hanoi, Saigon',
+};
+const inEnglish = new Intl.DisplayNames(['en'], { type: 'region' });
+/** Every name a person may type for a country: in the chosen language, in English, in `own` language, and what else it is called. */
+export function placeNames(code, own) {
+  let native = '';
+  try { native = own ? new Intl.DisplayNames([own], { type: 'region', fallback: 'none' }).of(code.toUpperCase()) ?? '' : ''; } catch { /* a phone without that language */ }
+  return [...new Set([placeName(code), inEnglish.of(code.toUpperCase()), native, ...(ALSO[code]?.split(', ') ?? [])])].filter(Boolean);
+}
+
 /** The app's language for a list of languages, such as the phone's or a country's, or "" when it speaks none of them. */
 export function pick(wanted) {
   for (const tag of wanted) {

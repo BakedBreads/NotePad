@@ -310,9 +310,9 @@ let chat;
 async function talk(question) {
   if (!engine) toast(t('step.first'));
   await Promise.all([ready, worldReady]);
-  chat ??= createChat({ engine, places: world.places, home: here(), keys: () => store.settings().keys, product: () => lastChecked });
+  chat ??= createChat({ engine, places: world.places, words: world.words, home: here, keys: () => store.settings().keys, product: () => lastChecked });
   let first = question;
-  open(() => { const screen = chatScreen({ chat, place: here(), question: first, onClose: close, onPlug: plugIn, onOpen: ({ screen: name, place }) => (name === 'tips' ? tips(place) : snackGuide()) }); first = undefined; return screen; });
+  open(() => { const screen = chatScreen({ chat, place: here(), question: first, onClose: close, onPlug: plugIn, onOpen: ({ screen: name, place }) => ({ tips: () => tips(place), snacks: snackGuide, scan: home })[name]() }); first = undefined; return screen; });
 }
 
 function plugIn() {
@@ -347,6 +347,7 @@ started.then(async () => {
   try {
     const key = await finishSignIn(search, { storage });
     if (key) await screen.save(key);
+    else toast(t('bad.other')); // came back in another browser, which does not know the secret
   } catch (error) { toast(error.kind === 'offline' ? t('err.aiOffline') : t('ai.wrong')); }
 });
 worldReady.then(() => started).then(() => { if (!stack.length && current?.level === 'home') current.flags?.(here()); }).catch(() => {});

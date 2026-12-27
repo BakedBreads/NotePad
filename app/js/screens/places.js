@@ -1,7 +1,7 @@
 // Where in the world: choosing a country and its language, tips for finding
 // halal food there, and what is in Chinese snacks.
 import { button, flag, h, onJelly } from '../dom.js';
-import { LANGUAGES, language, nameIn, number, pick, placeName, t } from '../i18n.js';
+import { LANGUAGES, language, nameIn, number, pick, placeName, placeNames, t } from '../i18n.js';
 import { tipText } from '../tips.js';
 import { normalize } from '../words.js';
 import { page, VERDICTS } from './parts.js';
@@ -9,9 +9,8 @@ import { page, VERDICTS } from './parts.js';
 /** Every country with its flag. Picking one also picks its language, if the app speaks it. */
 export function placesScreen({ places, here, onPick, onLanguage, onClose }) {
   const all = Object.keys(places).map((code) => ({ code, name: placeName(code) }));
-  const english = new Intl.DisplayNames(['en'], { type: 'region' });
   all.sort((a, b) => (b.code === here) - (a.code === here) || a.name.localeCompare(b.name, LANGUAGES[language()].tag ?? language()));
-  const list = h('ul', { class: 'places' }, all.map(({ code, name }) => h('li', { 'data-find': normalize(`${name} ${english.of(code.toUpperCase())} ${code}`) }, h('button', { type: 'button', class: `place${code === here ? ' here' : ''}`, onclick: (event) => { const box = event.currentTarget.getBoundingClientRect(); onPick(code, box.left + box.width / 2, box.top + 33); } }, flag(code), h('span', {}, name)))));
+  const list = h('ul', { class: 'places' }, all.map(({ code, name }) => h('li', { 'data-find': normalize(`${placeNames(code, places[code].l[0]).join(' ')} ${code}`) }, h('button', { type: 'button', class: `place${code === here ? ' here' : ''}`, onclick: (event) => { const box = event.currentTarget.getBoundingClientRect(); onPick(code, box.left + box.width / 2, box.top + 33); } }, flag(code), h('span', {}, name)))));
   const nothing = h('p', { hidden: true }, t('place.none'));
   const find = h('input', { type: 'search', class: 'field', id: 'find', placeholder: t('place.find'), 'aria-label': t('place.find'), autocomplete: 'off' });
   find.addEventListener('input', () => {

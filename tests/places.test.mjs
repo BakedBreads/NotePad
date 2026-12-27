@@ -47,7 +47,7 @@ for (const code of Object.keys(LANGUAGES)) {
       assert.doesNotMatch(text, /\{|\(\s*\)|（\s*）|\s{2,}|undefined/u, `${place}: ${text}`);
     }
     const engine = createEngine(JSON.parse(file('data/ingredients.json')));
-    const bao = createChat({ engine, places, home: 'cn', keys: () => ({}) });
+    const bao = createChat({ engine, places, words, home: () => 'cn', keys: () => ({}) });
     const gelatine = await bao.ask(t('chat.q1'));
     assert.deepEqual(gelatine.facts.map(({ name, status }) => `${name} ${status}`.toLowerCase()), ['gelatine doubtful'], t('chat.q1'));
     assert.equal((await bao.ask(t('chat.q2'))).open?.screen, 'snacks', t('chat.q2'));

@@ -47,7 +47,7 @@ baijiu | drink | en: baijiu | zh: 白酒
 liquor | drink | en: spirits, schnapps, hard cider, mead, ouzo, arrack, grappa, pisco, sambuca | de: branntwein, schnaps | nl: jenever | it: grappa | es: aguardiente | pt: aguardente, cachaça | hu: pálinka | ro: țuică, palincă | tr: rakı | ar: خمر, خمور | fa: عرق | hi: शराब | zh: 酒 | ja: 洋酒 | vi: rượu, rượu trắng | th: เหล้า, เหล้าจีน, สุรา | id: arak, tuak | ms: arak, tuak, samsu, todi | pl: spirytus
 brandy | drink | de: weinbrand | nl: brandewijn | es: brandy, coñac | pl: brandy | hu: konyak | ru: бренди, коньяк | uk: коньяк | ko: 브랜디, 꼬냑 | ja: ブランデー, コニャック | zh: 白兰地, 白蘭地
 whisky | drink | en: scotch, bourbon, bourbon whiskey | es: whisky, güisqui | pt: uísque | ru: виски | ko: 위스키 | ja: ウイスキー, ウィスキー | zh: 威士忌
-rum | drink | en: spiced rum, coconut rum | es: ron | fr: rhum | fi: rommi | ru: ром | el: ρούμι | hu: rum | tr: rom | ko: 럼주 | ja: ラム酒 | zh: 朗姆酒, 兰姆酒, 蘭姆酒
+rum | drink | en: spiced rum, coconut rum | id: rum, rhum, esens rum, esens rhum, rhum bakar | ms: rum | es: ron | fr: rhum | fi: rommi | ru: ром | el: ρούμι | hu: rum | tr: rom | ko: 럼주 | ja: ラム酒 | zh: 朗姆酒, 兰姆酒, 蘭姆酒
 vodka | drink | pl: wódka | cs: vodka | ru: водка | uk: горілка | bg: водка | ko: 보드카 | ja: ウォッカ | zh: 伏特加
 kirsch | drink | de: kirschwasser
 liqueur | drink | en: kahlua, baileys, tia maria, frangelico, grand marnier, jagermeister, aperol, chocolate liqueur, cherry liqueur, almond liqueur | de: likör, eierlikör | fr: liqueur | es: licor | pt: licor | it: liquore | nl: likeur | sv: likör | da: likør | nb: likør | pl: likier | ro: lichior | tr: likör | ru: ликёр, ликер | uk: лікер | ko: 리큐르 | ja: リキュール | zh: 利口酒
@@ -67,6 +67,8 @@ chicken | meat | en: chicken meat, chicken powder, chicken essence, chicken skin
 chicken extract | meat | en: chicken bouillon, chicken extract | ko: 계육엑기스 | ja: チキンエキス, 鶏がら, 鶏ガラ | zh: 鸡精, 雞精, 鸡骨 | id: kaldu ayam | vi: xương gà | th: กระดูกไก่
 duck | meat | ko: 오리고기 | ja: 鴨肉 | zh: 鸭肉, 鴨肉 | th: เป็ด
 turkey | meat | ru: индейка
+snail | rare-animal | en: escargot, escargots
+guinea fowl | meat | en: guineafowl, guinea hen | fr: pintade | de: perlhuhn | es: pintada | it: faraona | nl: parelhoen | pl: perliczka | ru: цесарка
 lamb | meat | en: mutton, goat meat, venison, buffalo meat, bison | ko: 양고기 | ja: 羊肉, ラム肉 | zh: 羊肉 | ar: لحم غنم | ru: баранина
 meat extract | meat | en: bone broth, bone extract, beef bouillon, pate, foie gras, duck liver, chicken liver | ko: 육수 | ja: 肉エキス, 畜肉エキス, 食肉 | zh: 肉类提取物, 肉粉 | id: ekstrak daging, kaldu sapi
 meat | mixed-meat | en: meat powder, meat product, meat pie, minced meat, ground meat, mince, spreadable meat, cold cuts, deli meat, meatloaf | ko: 고기, 분쇄육, 육류 | ja: ひき肉, 挽肉, 合挽肉, 肉 | zh: 肉末, 肉馅, 碎肉, 肉酱 | th: เนื้อสัตว์ | vi: thịt | id: daging | ms: daging | de: hackfleisch, fleisch | fr: viande, viande hachée, charcuterie | es: carne, carne picada | it: carne | pt: carne | pl: mięso | ru: мясо, фарш | tr: et | ar: لحم | hi: मांस

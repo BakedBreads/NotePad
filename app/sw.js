@@ -1,5 +1,5 @@
 // Written by tools/build-sw.mjs. Do not edit by hand.
-const VERSION = 'halal-0e244799e631';
+const VERSION = 'halal-2dffc8c62370';
 const FILES = [
   "./",
   "css/app.css",
@@ -15,6 +15,7 @@ const FILES = [
   "js/alphabets.js",
   "js/chat.js",
   "js/check.js",
+  "js/dishes.js",
   "js/dom.js",
   "js/download.js",
   "js/engine.js",

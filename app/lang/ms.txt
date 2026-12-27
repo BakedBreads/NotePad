@@ -248,7 +248,6 @@ ai.now=Disambungkan: {x}
 ai.remove=Cabut
 ai.free=percuma
 ai.cheap=kos sedikit
-ai.phone=perlu nombor telefon China
 ai.noChina=tidak di China
 ai.privacy=Kunci kekal pada telefon ini dan hanya dihantar kepada AI miliknya. Apa yang anda tanya dihantar kepada AI itu. Jangan kongsi kunci anda.
 ai.back=Selamat kembali! Sudah salin kunci?

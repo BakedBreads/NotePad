@@ -88,6 +88,14 @@ h1:focus, h1:focus-visible { outline: none; }
 textarea.field { resize: vertical; min-height: 150px; }
 label { font-weight: 700; }
 
+/* --- The very first picture, before any script has arrived. entrance.js goes on from here. */
+.first { position: fixed; inset: 0; overflow: hidden; text-align: center; }
+.first .bao { position: absolute; left: 50%; top: 50%; width: min(210px, 48vw); translate: -50% -58%; transform-origin: 50% 98%; animation: pop-in .62s cubic-bezier(.3, 1.9, .4, 1) both, breathe 1.5s .62s ease-in-out infinite alternate; }
+@keyframes pop-in { from { transform: scale(0) rotate(-30deg); } } @keyframes breathe { to { transform: scale(1.025, .95); } }
+.first p { position: absolute; inset: calc(50% + min(150px, 35vw)) 24px auto; } .first .late-note { margin-top: 3.4em; }
+.first-note { animation: appear .4s 2.5s both; } @keyframes appear { from { opacity: 0; } }
+.first-tea { position: absolute; left: 0; bottom: 0; width: 100%; height: 11vh; } .first-tea .light { fill: var(--light); } .first-tea .tea { fill: var(--tea); }
+
 /* --- Home ----------------------------------------------------------------------------------- */
 /* Not "fixed": the device hangs behind the tea and the things float in front of it. */
 .home { position: absolute; inset: 0; overflow: hidden; touch-action: none; }

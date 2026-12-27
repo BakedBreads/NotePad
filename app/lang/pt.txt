@@ -248,7 +248,6 @@ ai.now=Conectado: {x}
 ai.remove=Desconectar
 ai.free=grátis
 ai.cheap=custa um pouco
-ai.phone=pede número chinês
 ai.noChina=não na China
 ai.privacy=A chave fica neste celular e só é enviada à IA dela. O que você pergunta vai para essa IA. Nunca compartilhe sua chave.
 ai.back=Que bom ver você de novo! Copiou a chave?

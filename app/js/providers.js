@@ -1,5 +1,6 @@
 // The AIs people can plug in, all with an account of their own. They are called
-// straight from the phone, and the key goes only to the AI it belongs to.
+// straight from the phone, and the key goes only to the AI it belongs to. Only
+// AIs that allow this every time are here. Z.ai and BigModel do not.
 import { AppError } from './errors.js';
 
 /**
@@ -20,26 +21,18 @@ export const PROVIDERS = {
     name: 'Google Gemini', url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', keys: 'https://aistudio.google.com/api-keys', looks: /^(?:AIza[\w-]{30,}|AQ\.[\w-]{20,})$/, price: 'free', china: false,
     chat: ['gemini-helium', 'gemini-3.5-flash-lite'], judges: [['gemini-helium', 'gemini-3.5-flash-lite']], extra: { reasoning_effort: 'low' },
   },
-  zai: {
-    name: 'Z.ai', url: 'https://api.z.ai/api/paas/v4/chat/completions', keys: 'https://z.ai/manage-apikey/apikey-list', looks: /^[0-9a-f]{32}\.\w{16}$/i, price: 'free', china: true,
-    chat: ['glm-4.7-flash'], judges: [['glm-4.7-flash']], extra: { thinking: { type: 'disabled' } },
-  },
-  bigmodel: {
-    name: '智谱 BigModel', url: 'https://open.bigmodel.cn/api/paas/v4/chat/completions', keys: 'https://bigmodel.cn/usercenter/proj-mgmt/apikeys', looks: /^[0-9a-f]{32}\.\w{16}$/i, price: 'free', china: true, phone: true,
-    chat: ['glm-4.7-flash'], judges: [['glm-4.7-flash']], extra: { thinking: { type: 'disabled' } },
-  },
   deepseek: {
     name: 'DeepSeek', url: 'https://api.deepseek.com/chat/completions', keys: 'https://platform.deepseek.com/api_keys', looks: /^sk-[0-9a-f]{32}$/i, price: 'cheap', china: true,
     chat: ['deepseek-flash'], judges: [['deepseek-flash']], extra: { thinking: { type: 'disabled' } },
   },
 };
-export const ORDER = ['openrouter', 'zai', 'bigmodel', 'deepseek', 'google'];
+export const ORDER = ['openrouter', 'deepseek', 'google'];
 
 const NAMES = [[/glm-5\.3/, 'GLM-5.3'], [/glm-4\.7/, 'GLM-4.7'], [/glm/, 'GLM'], [/gemma/, 'Gemma 4'], [/gemini/, 'Gemini'], [/nemotron/, 'Nemotron'], [/intellect/, 'Intellect-4'], [/deepseek/, 'DeepSeek']];
 const nameOf = (model, fallback) => NAMES.find(([pattern]) => pattern.test(String(model).toLowerCase()))?.[1] ?? fallback;
 
-/** The AIs a key could belong to. Two of them use the same kind of key. */
-export const whoseKey = (key) => Object.keys(PROVIDERS).filter((id) => PROVIDERS[id].looks.test(key.trim()));
+/** Whose key this is, by what it looks like, or undefined. */
+export const whoseKey = (key) => Object.keys(PROVIDERS).find((id) => PROVIDERS[id].looks.test(key.trim()));
 
 // --- Asking -----------------------------------------------------------------------------
 
@@ -128,7 +121,7 @@ Answer only with JSON: {"results":[{"number":1,"english":"plain English name","o
 
 /** Up to two different AIs for the keys there are. With OpenRouter one key is enough for both. */
 export function judges(keys) {
-  const all = ['google', 'openrouter', 'zai', 'bigmodel', 'deepseek'].filter((id) => keys[id]).flatMap((id) => PROVIDERS[id].judges.map((models) => ({ provider: id, key: keys[id], models, name: nameOf(models[0], PROVIDERS[id].name) })));
+  const all = ['google', 'openrouter', 'deepseek'].filter((id) => keys[id]).flatMap((id) => PROVIDERS[id].judges.map((models) => ({ provider: id, key: keys[id], models, name: nameOf(models[0], PROVIDERS[id].name) })));
   const first = all[0];
   const second = all.find((judge) => judge.provider !== first.provider && judge.name.slice(0, 3) !== first.name.slice(0, 3)) ?? all.find((judge) => judge.name.slice(0, 3) !== first.name.slice(0, 3));
   return [first, second].filter(Boolean);
@@ -154,22 +147,17 @@ export async function judgeWith({ provider, key, models, name }, items, { langua
 /** Finds out whose key this is and whether it works. Gives { provider, key }. */
 export async function tryKey(pasted, { fetch = globalThis.fetch.bind(globalThis) } = {}) {
   const key = pasted.trim();
-  const owners = whoseKey(key);
-  if (!owners.length) throw new AppError('unknown-key', '');
-  let last;
-  for (const provider of owners) {
-    try {
-      if (provider === 'openrouter') {
-        const reply = await fetch('https://openrouter.ai/api/v1/key', { headers: { Authorization: `Bearer ${key}` } }).catch(() => { throw offline(); });
-        if (!reply.ok) throw problem(reply.status, complaint(parse(await reply.text())));
-      } else await talk({ provider, key, system: 'Answer with one word.', messages: [{ role: 'user', content: 'Say OK' }], fetch, silence: 20000 });
-      return { provider, key };
-    } catch (error) {
-      if (error.kind === 'busy' || error.kind === 'limit') return { provider, key }; // it was accepted
-      last = error;
-    }
+  const provider = whoseKey(key);
+  if (!provider) throw new AppError('unknown-key', '');
+  try {
+    if (provider === 'openrouter') {
+      const reply = await fetch('https://openrouter.ai/api/v1/key', { headers: { Authorization: `Bearer ${key}` } }).catch(() => { throw offline(); });
+      if (!reply.ok) throw problem(reply.status, complaint(parse(await reply.text())));
+    } else await talk({ provider, key, system: 'Answer with one word.', messages: [{ role: 'user', content: 'Say OK' }], fetch, silence: 20000 });
+  } catch (error) {
+    if (!['busy', 'limit'].includes(error.kind)) throw error; // those two only say so after accepting the key
   }
-  throw last;
+  return { provider, key };
 }
 
 const SECRET = 'halal.signin';

@@ -2,7 +2,8 @@
 // that one. The others, such as iPhones, get zxing, which works in the background.
 let reader;
 let ownWorks = true; // until the phone's own reader fails
-let troubled = () => {}; // hears that a download failed and is tried again
+let late = false; // a download failed and is tried again
+let troubled = () => {}; // hears about that
 
 /** The phone's own reader, when it knows the codes on food. */
 async function builtIn() {
@@ -21,7 +22,7 @@ function zxing() {
     const fail = (message) => { worker.terminate(); for (const { reject: no } of waiting.values()) no(new Error(message)); waiting.clear(); reject(new Error(message)); };
     worker.addEventListener('error', (event) => { event.preventDefault(); fail(event.message || 'the scanner stopped'); });
     worker.addEventListener('message', ({ data }) => {
-      if (data.trouble) troubled();
+      if (data.trouble) { late = true; troubled(); }
       else if (data.ready) resolve((picture) => new Promise((yes, no) => { count += 1; waiting.set(count, { resolve: yes, reject: no }); worker.postMessage({ id: count, picture }, [picture.data.buffer]); }));
       else if (data.broken) fail(data.broken);
       else { waiting.get(data.id)?.resolve(data.found); waiting.delete(data.id); }
@@ -33,6 +34,9 @@ function loadReader() {
   reader ??= builtIn().catch(() => undefined).then((own) => own ?? zxing());
   return reader;
 }
+
+/** Gets the reader before the camera needs it. Never fails: the camera tries again by itself. */
+export const warmUp = () => loadReader().then(() => {}, () => { reader = undefined; });
 
 /** Short American codes (UPC-E) are a squeezed form of a longer one. */
 function fullCode(text, format) {
@@ -90,10 +94,11 @@ export function createScanner(video, onCode, skip = '', onState = () => {}, onLi
   }
 
   async function watch(turn) {
-    onState('loading');
+    onState(late ? 'waiting' : 'loading');
     troubled = () => { if (running === turn) onState('waiting'); };
     const readBarcodes = await loadReader();
     if (running !== turn) return;
+    late = false;
     onState('looking');
     let since = Date.now();
     while (running === turn) {

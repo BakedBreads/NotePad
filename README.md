@@ -58,13 +58,13 @@ Phones set to Chinese or in a Chinese time zone fetch one reading model that kno
 
 ## Plugging in an AI
 
-Everything works without one. In Settings, "Bao's AI", one tap signs in to [OpenRouter](https://openrouter.ai) and comes back with a key. Its free models allow 50 questions a day. Keys from [Z.ai](https://z.ai), [BigModel](https://open.bigmodel.cn), [DeepSeek](https://platform.deepseek.com) and [Google](https://aistudio.google.com) can be pasted too. OpenRouter, Z.ai, BigModel and DeepSeek can be reached from China, Google cannot.
+Everything works without one. In Settings, "Bao's AI", one tap signs in to [OpenRouter](https://openrouter.ai) and comes back with a key. Its free models allow 50 questions a day. Keys from [DeepSeek](https://platform.deepseek.com) (costs a little) and [Google](https://aistudio.google.com) (free) can be pasted too. OpenRouter and DeepSeek can be reached from China, Google cannot. Z.ai and BigModel are not offered, because their servers let a web page in only now and then.
 
 A key is saved only on that phone and only sent to the AI it belongs to. **Never put a key in this repository. It is public.** The models are named in `app/js/providers.js`. If one is retired, change its name there.
 
 ## Working on it
 
-There is nothing to install for the app itself. You need Node 22, and Playwright for the app tests.
+The app itself has nothing to install and nothing to build on the server. To change it you need Node 22, `npm install` once (for esbuild, which packs the scripts), and Playwright for the app tests.
 
 | Command | What it does |
 |---|---|
@@ -72,7 +72,7 @@ There is nothing to install for the app itself. You need Node 22, and Playwright
 | `npm run test:app` | Runs the real app, with its photo reader, in a phone-sized browser with a fake camera |
 | `npm run evaluate` | Checks real products and reports anything that looks wrong |
 | `npm run data` | Rebuilds the ingredient list after a change in `tools/rules.mjs`, `tools/extra-names.txt` or `tools/common-names.txt` |
-| `npm run sw` | Rebuilds `app/sw.js` and the script list in `app/index.html`. Run it after any change in `app/`, or phones keep the old version |
+| `npm run sw` | Packs all scripts into `app/js/app.js` and rebuilds `app/sw.js`. Run it after any change in `app/`, or phones keep the old version. The tests notice when it was forgotten |
 | `node tools/check-lang.mjs` | Lists what is missing in the texts in `app/lang/` |
 | `node tools/build-names.mjs` | Rebuilds the names of ingredients in every language of the app |
 | `node tools/build-hant.mjs` | Makes the traditional Chinese texts from the simplified ones |
@@ -98,3 +98,4 @@ A new language needs `app/lang/<code>.txt` with every line of `en.txt`, one line
 - **JAKIM**: its list of recognised halal certifiers of 30 January 2026, for the halal marks per country.
 - **Wikipedia**: the share of Muslims per country, from [Islam by country](https://en.wikipedia.org/wiki/Islam_by_country), CC BY-SA 4.0.
 - **Lucide**: the icons, ISC licence.
+- **esbuild**: packs the scripts, MIT licence. It is not part of the app.

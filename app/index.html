@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://images.openfoodfacts.org; media-src 'self' blob:; connect-src 'self' https://world.openfoodfacts.org https://images.openfoodfacts.org https://openrouter.ai https://generativelanguage.googleapis.com https://api.z.ai https://open.bigmodel.cn https://api.deepseek.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://images.openfoodfacts.org; media-src 'self' blob:; connect-src 'self' https://world.openfoodfacts.org https://images.openfoodfacts.org https://openrouter.ai https://generativelanguage.googleapis.com https://api.deepseek.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,57 +21,17 @@
   <link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/crisis-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
-  <link rel="modulepreload" href="js/alphabets.js">
-  <link rel="modulepreload" href="js/chat.js">
-  <link rel="modulepreload" href="js/dishes.js">
-  <link rel="modulepreload" href="js/i18n.js">
-  <link rel="modulepreload" href="js/words.js">
-  <link rel="modulepreload" href="js/providers.js">
-  <link rel="modulepreload" href="js/errors.js">
-  <link rel="modulepreload" href="js/tips.js">
-  <link rel="modulepreload" href="js/check.js">
-  <link rel="modulepreload" href="js/identity.js">
-  <link rel="modulepreload" href="js/sources.js">
-  <link rel="modulepreload" href="js/label.js">
-  <link rel="modulepreload" href="js/label-words.js">
-  <link rel="modulepreload" href="js/dom.js">
-  <link rel="modulepreload" href="js/icons.js">
-  <link rel="modulepreload" href="js/world/jelly.js">
-  <link rel="modulepreload" href="js/world/loop.js">
-  <link rel="modulepreload" href="js/world/things.js">
-  <link rel="modulepreload" href="js/download.js">
-  <link rel="modulepreload" href="js/engine.js">
-  <link rel="modulepreload" href="js/misread.js">
-  <link rel="modulepreload" href="js/gemini.js">
-  <link rel="modulepreload" href="js/photo.js">
-  <link rel="modulepreload" href="js/products.js">
-  <link rel="modulepreload" href="js/reader.js">
-  <link rel="modulepreload" href="js/scanner.js">
-  <link rel="modulepreload" href="js/screens/answer.js">
-  <link rel="modulepreload" href="js/world/bao.js">
-  <link rel="modulepreload" href="js/screens/parts.js">
-  <link rel="modulepreload" href="js/screens/chat.js">
-  <link rel="modulepreload" href="js/screens/home.js">
-  <link rel="modulepreload" href="js/world/tea.js">
-  <link rel="modulepreload" href="js/screens/places.js">
-  <link rel="modulepreload" href="js/screens/settings.js">
-  <link rel="modulepreload" href="js/screens/small.js">
-  <link rel="modulepreload" href="js/snacks.js">
-  <link rel="modulepreload" href="js/store.js">
-  <link rel="modulepreload" href="js/support.js">
-  <link rel="modulepreload" href="js/world/city.js">
-  <link rel="modulepreload" href="js/world/entrance.js">
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
   <canvas id="tea" aria-hidden="true"></canvas>
   <main>
-    <section class="page">
-      <div class="content">
-        <h1 class="huge">Is this halal?</h1>
-        <p>Getting the app ready. The first time can take a moment.</p>
-        <p class="late-note">Still waiting? Close this page and open it again.</p>
-      </div>
+    <section class="first">
+      <h1 class="hidden">Is this halal?</h1>
+      <svg class="bao" viewBox="0 0 160 236" aria-hidden="true"><path class="steam" d="M52 40C48 6 112 2 112 38C112 62 82 58 81 86"/><g class="milk"><ellipse cx="14" cy="186" rx="13" ry="17"/><ellipse cx="146" cy="186" rx="13" ry="17"/></g><path class="milk" d="M85 104C90 116 101 124 118 136C140 151 151 170 149 192C147 220 121 232 80 232C39 232 13 220 11 192C9 170 21 152 43 137C61 125 73 118 76 105C77 99 83 98 85 104Z"/><path class="foam" d="M12 198C16 222 42 232 80 232C118 232 145 221 148 196C139 212 112 219 80 219C46 219 21 212 12 198Z"/><path class="fold" d="M80 118C70 130 56 137 45 151"/><path class="fold" d="M81 121C79 134 76 142 74 156"/><path class="fold" d="M84 118C95 130 107 138 117 153"/><g class="cheek"><ellipse cx="38" cy="184" rx="11" ry="8"/><ellipse cx="122" cy="184" rx="11" ry="8"/></g><g class="eye"><ellipse cx="58" cy="173" rx="8.5" ry="11" class="ink"/><ellipse cx="61" cy="169" rx="3" ry="3" class="milk"/></g><g class="eye"><ellipse cx="102" cy="173" rx="8.5" ry="11" class="ink"/><ellipse cx="105" cy="169" rx="3" ry="3" class="milk"/></g><path class="ink" d="M68 192C73 198 87 198 92 192C87 195 73 195 68 192Z"/></svg>
+      <p class="first-note">Getting the app ready. The first time can take a moment.</p>
+      <p class="late-note">Still waiting? Close this page and open it again.</p>
+      <svg class="first-tea" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path class="light" d="M0 6C60 0 110 0 170 5S290 14 400 4V100H0Z"/><path class="tea" d="M0 16C70 8 120 10 180 15S300 24 400 13V100H0Z"/></svg>
     </section>
   </main>
   <noscript>This app needs JavaScript to read barcodes.</noscript>

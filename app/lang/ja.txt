@@ -248,7 +248,6 @@ ai.now=接続中：{x}
 ai.remove=外す
 ai.free=無料
 ai.cheap=少し有料
-ai.phone=中国の電話番号が必要
 ai.noChina=中国では不可
 ai.privacy=キーはこのスマホに残り、そのAIにだけ送られます。質問もそのAIに送られます。キーは誰にも教えないでください。
 ai.back=おかえり！キーはコピーした？

@@ -249,8 +249,8 @@ function memory() {
 test('settings are kept, and a damaged save does not break the app', () => {
   const storage = memory();
   const none = { keys: {}, strict: false, letters: '', language: '', place: '', calm: false };
-  createStore(storage).saveSettings({ keys: { zai: 'abc' }, strict: true });
-  assert.deepEqual(createStore(storage).settings(), { ...none, keys: { zai: 'abc' }, strict: true });
+  createStore(storage).saveSettings({ keys: { deepseek: 'abc' }, strict: true });
+  assert.deepEqual(createStore(storage).settings(), { ...none, keys: { deepseek: 'abc' }, strict: true });
   storage.setItem('halal.settings', '{broken');
   assert.deepEqual(createStore(storage).settings(), none);
   storage.setItem('halal.settings', JSON.stringify({ googleCode: 'g', routerCode: 'r', strict: true, letters: 'korean' }));

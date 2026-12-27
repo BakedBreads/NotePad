@@ -248,7 +248,6 @@ ai.now=Bağlı: {x}
 ai.remove=Bağlantıyı kes
 ai.free=ücretsiz
 ai.cheap=biraz ücretli
-ai.phone=Çin telefon numarası ister
 ai.noChina=Çin’de çalışmaz
 ai.privacy=Anahtar bu telefonda kalır ve yalnızca ait olduğu yapay zekâya gönderilir. Sorduğun şeyler o yapay zekâya gider. Anahtarını kimseyle paylaşma.
 ai.back=Tekrar hoş geldin! Anahtarı kopyaladın mı?

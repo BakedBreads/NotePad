@@ -248,7 +248,6 @@ ai.now=Angeschlossen: {x}
 ai.remove=Trennen
 ai.free=kostenlos
 ai.cheap=kostet etwas
-ai.phone=braucht eine chinesische Nummer
 ai.noChina=nicht in China
 ai.privacy=Der Schlüssel bleibt auf diesem Handy und geht nur an seine KI. Was du fragst, geht an diese KI. Gib deinen Schlüssel nie weiter.
 ai.back=Willkommen zurück! Hast du den Schlüssel kopiert?

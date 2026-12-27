@@ -248,7 +248,6 @@ ai.now=Đã kết nối: {x}
 ai.remove=Ngắt kết nối
 ai.free=miễn phí
 ai.cheap=tốn chút tiền
-ai.phone=cần số điện thoại Trung Quốc
 ai.noChina=không dùng ở Trung Quốc
 ai.privacy=Khóa nằm trên điện thoại này và chỉ gửi đến AI của nó. Điều bạn hỏi sẽ gửi đến AI đó. Đừng bao giờ chia sẻ khóa.
 ai.back=Mừng bạn trở lại! Bạn đã sao chép khóa chưa?

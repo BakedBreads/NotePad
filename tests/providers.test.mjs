@@ -22,11 +22,19 @@ const ask = { provider: 'openrouter', key: 'sk-or-v1-x', system: 'You are Bao.',
 const errors = Object.fromEntries(readFileSync(new URL('../app/lang/en.txt', import.meta.url), 'utf8').split('\n').filter((line) => line.startsWith('err.')).map((line) => [line.slice(4, line.indexOf('=')), line.slice(line.indexOf('=') + 1)]));
 
 test('a key tells whose it is', () => {
-  assert.deepEqual(whoseKey(` sk-or-v1-${'a1'.repeat(32)}\n`), ['openrouter']);
-  assert.deepEqual(whoseKey(`AIza${'x'.repeat(35)}`), ['google']);
-  assert.deepEqual(whoseKey(`${'0a'.repeat(16)}.AbCdEfGhIjKlMnOp`), ['zai', 'bigmodel'], 'both use the same kind of key');
-  assert.deepEqual(whoseKey(`sk-${'0a'.repeat(16)}`), ['deepseek']);
-  for (const wrong of ['', 'hello', 'sk-', 'https://openrouter.ai/keys', 'AIza']) assert.deepEqual(whoseKey(wrong), [], wrong);
+  assert.equal(whoseKey(` sk-or-v1-${'a1'.repeat(32)}\n`), 'openrouter');
+  assert.equal(whoseKey(`AIza${'x'.repeat(35)}`), 'google');
+  assert.equal(whoseKey(`sk-${'0a'.repeat(16)}`), 'deepseek');
+  assert.equal(whoseKey(`${'0a'.repeat(16)}.AbCdEfGhIjKlMnOp`), undefined, 'a Z.ai key: their server lets a page in only now and then');
+  for (const wrong of ['', 'hello', 'sk-', 'https://openrouter.ai/keys', 'AIza']) assert.equal(whoseKey(wrong), undefined, wrong);
+});
+
+test('the page may call every AI on the list, and no others', () => {
+  const rule = (text) => /connect-src ([^;]+)/.exec(text)[1].split(' ');
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const allowed = rule(read('app/index.html'));
+  assert.deepEqual(rule(read('vercel.json')), allowed, 'the page and the server say the same');
+  assert.deepEqual(allowed.filter((host) => !/^'self'$|openfoodfacts/.test(host)).sort(), Object.values(PROVIDERS).map(({ url }) => new URL(url).origin).sort());
 });
 
 test('an answer arrives word by word, also when it is cut in odd places', async () => {
@@ -45,8 +53,8 @@ test('an answer arrives word by word, also when it is cut in odd places', async 
 });
 
 test('an answer that comes in one piece works too', async () => {
-  const { fetch } = server({ body: { model: 'glm-4.7-flash', choices: [{ message: { content: 'Haram.' } }] } });
-  assert.deepEqual(await talk({ ...ask, provider: 'zai', fetch }), { text: 'Haram.', model: 'GLM-4.7' });
+  const { fetch } = server({ body: { model: 'deepseek-flash', choices: [{ message: { content: 'Haram.' } }] } });
+  assert.deepEqual(await talk({ ...ask, provider: 'deepseek', fetch }), { text: 'Haram.', model: 'DeepSeek' });
 });
 
 test('every problem becomes a sentence the app can translate', async () => {
@@ -71,12 +79,12 @@ test('an AI that goes silent is not waited for forever, but what it said is kept
   assert.equal((await talk({ ...ask, silence: 40, fetch: server({ body: [piece('Lard is haram.'), 'silent'] }).fetch })).text, 'Lard is haram.');
 });
 
-test('a new key is tried where it belongs, and both Chinese houses are tried', async () => {
+test('a new key is tried where it belongs', async () => {
   const good = { body: { model: 'x', choices: [{ message: { content: 'OK' } }] } };
   const bad = { status: 401, body: { error: { message: 'token expired or incorrect' } } };
-  const both = server(bad, good);
-  assert.deepEqual(await tryKey(`${'0a'.repeat(16)}.AbCdEfGhIjKlMnOp`, { fetch: both.fetch }), { provider: 'bigmodel', key: `${'0a'.repeat(16)}.AbCdEfGhIjKlMnOp` });
-  assert.deepEqual(both.asked.map(({ url }) => new URL(url).host), ['api.z.ai', 'open.bigmodel.cn']);
+  const deep = server(good);
+  assert.deepEqual(await tryKey(` sk-${'0a'.repeat(16)}\n`, { fetch: deep.fetch }), { provider: 'deepseek', key: `sk-${'0a'.repeat(16)}` });
+  assert.deepEqual(deep.asked.map(({ url }) => new URL(url).host), ['api.deepseek.com']);
   const router = server({ body: { data: { label: 'x' } } });
   assert.equal((await tryKey(`sk-or-v1-${'a1'.repeat(32)}`, { fetch: router.fetch })).provider, 'openrouter');
   assert.deepEqual(router.asked.map(({ url }) => url), ['https://openrouter.ai/api/v1/key'], 'this costs none of the free questions');
@@ -92,7 +100,7 @@ test('two different AIs judge a rare ingredient, with one key if need be', async
   assert.equal(pair.length, 2);
   assert.notEqual(pair[0].name, pair[1].name);
   assert.equal(judges({ google: 'g', openrouter: 'o' }).map(({ provider }) => provider).join(), 'google,openrouter');
-  assert.equal(judges({ zai: 'z' }).length, 1);
+  assert.equal(judges({ deepseek: 'z' }).length, 1);
   const opinions = { results: [{ number: 1, english: 'inulin', opinion: 'halal', why: 'Plant fibre' }] };
   const { fetch, asked } = server({ body: { model: pair[0].models[0], choices: [{ message: { content: `Here: ${JSON.stringify(opinions)}` } }] } });
   const answer = await judgeWith(pair[0], [{ original: 'inuline' }], { fetch, language: 'Indonesian' });

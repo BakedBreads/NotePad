@@ -1,10 +1,13 @@
-// Writes app/sw.js, which keeps the whole app on the phone so it opens
-// instantly and works without a connection. Run `npm run sw` after any change
-// in app/. The version comes from the file contents, so a change of any file
-// makes phones fetch the new set.
+// Run `npm run sw` after any change in app/. It writes
+// - app/js/app.js: all scripts in one small file, so a slow line has to wait only once
+// - app/index.html: the first picture, there before any script is
+// - app/sw.js, which keeps the whole app on the phone so it opens instantly and
+//   works without a connection. The version comes from the file contents, so a
+//   change of any file makes phones fetch the new set.
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { firstBao } from './logo.mjs';
 
 const app = new URL('../app/', import.meta.url);
 // The photo reader is big and rarely changes, so js/reader-worker.js keeps it by itself.
@@ -17,7 +20,8 @@ const LATER = /^(lang\/(?!en\.txt)|data\/names\/|data\/cn\/|data\/snack-guide\.j
 export function allFiles() {
   const files = readdirSync(app, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile())
     .map((entry) => `${entry.parentPath}/${entry.name}`.slice(app.pathname.length).replace(/^\/+/, ''));
-  return ['./', ...files.filter((file) => !NOT_NEEDED.test(file)).sort()];
+  const packed = startScripts().filter((file) => !workerScripts().includes(file)); // they are inside js/app.js
+  return ['./', ...files.filter((file) => !NOT_NEEDED.test(file) && !packed.includes(file)).sort()];
 }
 /** The files every phone needs, and those that are kept when they are used for the first time. */
 export const appFiles = () => allFiles().filter((file) => !LATER.test(file));
@@ -89,26 +93,42 @@ self.addEventListener('fetch', (event) => {
 `;
 }
 
-/** Every script the page needs to start, in the order they are found. */
-export function startScripts() {
+/** These files and all they import, in the order they are found. */
+function graph(...starts) {
   const found = [];
   const visit = (file) => {
     if (found.includes(file)) return;
     found.push(file);
     for (const [, next] of readFileSync(new URL(file, app), 'utf8').matchAll(/^import [^'"]*['"](\.[^'"]+)['"]/gm)) visit(new URL(next, new URL(file, 'http://app/')).pathname.slice(1));
   };
-  visit('js/main.js');
+  starts.forEach(visit);
   return found;
 }
+/** Every script the page needs to start. */
+export const startScripts = () => graph('js/main.js');
+/** What runs in the background comes as files of its own. */
+const workerScripts = () => graph('js/reader-worker.js', 'js/scan-worker.js');
 
-/** index.html with a line for each of those, so a slow line has to wait only once. */
-export function buildPage(page = readFileSync(new URL('index.html', app), 'utf8')) {
-  const lines = startScripts().slice(1).map((file) => `  <link rel="modulepreload" href="${file}">\n`).join('');
-  return page.replace(/(?: *<link rel="modulepreload"[^>]*>\n)*(?= *<script type="module")/, lines);
+/** The first line of js/app.js. It tells which sources are in it, so a test can see if it is out of date. */
+export function packedFrom() {
+  const hash = createHash('sha256');
+  for (const file of startScripts()) hash.update(file).update(readFileSync(new URL(file, app)));
+  return `// js/main.js and everything it imports, made by "npm run sw". Do not edit by hand. ${hash.digest('hex').slice(0, 16)}\n`;
 }
 
+async function pack() {
+  const { build } = await import('esbuild').catch(() => { throw new Error('Run "npm install" once. esbuild makes one file of all scripts.'); });
+  const { outputFiles: [{ text }] } = await build({ entryPoints: [fileURLToPath(new URL('js/main.js', app))], bundle: true, minify: true, format: 'esm', target: ['chrome94', 'safari15.4', 'firefox100'], charset: 'utf8', legalComments: 'none', write: false });
+  return packedFrom() + text;
+}
+
+/** index.html with Bao as he is drawn now. */
+export const buildPage = (page = readFileSync(new URL('index.html', app), 'utf8')) => page.replace(/<svg class="bao".*?<\/svg>/s, firstBao());
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const all = await pack();
+  writeFileSync(new URL('js/app.js', app), all);
   writeFileSync(new URL('index.html', app), buildPage());
   writeFileSync(new URL('sw.js', app), buildWorker());
-  console.log(`sw.js keeps ${appFiles().length} files`);
+  console.log(`js/app.js has ${Math.round(all.length / 1000)} KB, sw.js keeps ${appFiles().length} files`);
 }

@@ -248,7 +248,6 @@ ai.now=Collegato: {x}
 ai.remove=Scollega
 ai.free=gratis
 ai.cheap=costa un po’
-ai.phone=serve un numero cinese
 ai.noChina=non in Cina
 ai.privacy=La chiave resta su questo telefono e viene inviata solo alla sua IA. Quello che chiedi va a quell’IA. Non dare mai la chiave a nessuno.
 ai.back=Che bello rivederti! Hai copiato la chiave?

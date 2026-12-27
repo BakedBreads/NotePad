@@ -248,7 +248,6 @@ ai.now=Aangesloten: {x}
 ai.remove=Loskoppelen
 ai.free=gratis
 ai.cheap=kost een beetje
-ai.phone=vraagt een Chinees nummer
 ai.noChina=niet in China
 ai.privacy=De sleutel blijft op deze telefoon en gaat alleen naar zijn eigen AI. Wat je vraagt gaat naar die AI. Deel je sleutel nooit.
 ai.back=Welkom terug! Heb je de sleutel gekopieerd?

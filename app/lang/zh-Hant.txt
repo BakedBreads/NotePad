@@ -248,7 +248,6 @@ ai.now=已接上：{x}
 ai.remove=斷開
 ai.free=免費
 ai.cheap=要花一點錢
-ai.phone=需要中國手機號碼
 ai.noChina=中國不能用
 ai.privacy=金鑰只儲存在這部手機上，只傳送給它所屬的 AI。你問的內容會發給那個 AI。不要把金鑰告訴別人。
 ai.back=歡迎回來！金鑰複製好了嗎？

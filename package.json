@@ -9,5 +9,8 @@
     "data": "node tools/build-data.mjs",
     "evaluate": "node tools/evaluate.mjs",
     "sw": "node tools/build-sw.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

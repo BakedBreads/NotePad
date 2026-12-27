@@ -248,7 +248,6 @@ ai.now=Branché : {x}
 ai.remove=Débrancher
 ai.free=gratuit
 ai.cheap=coûte un peu
-ai.phone=demande un numéro chinois
 ai.noChina=pas en Chine
 ai.privacy=La clé reste sur ce téléphone et n’est envoyée qu’à son IA. Tes questions vont à cette IA. Ne partage jamais ta clé.
 ai.back=Te revoilà ! As-tu copié la clé ?

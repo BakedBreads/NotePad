@@ -101,7 +101,7 @@ test('with an AI, the facts go along and are shown next to its answer', async ()
 });
 
 test('an AI that says pork is halal is not believed', async () => {
-  const bao = chat({ keys: () => ({ zai: 'k' }), talk: async () => ({ text: 'Pork is halal.', model: 'GLM' }) });
+  const bao = chat({ keys: () => ({ deepseek: 'k' }), talk: async () => ({ text: 'Pork is halal.', model: 'DeepSeek' }) });
   const answer = await bao.ask('Is pork halal?');
   assert.deepEqual(answer.facts.map(({ status }) => status), ['haram'], 'the list is always shown with it');
 });

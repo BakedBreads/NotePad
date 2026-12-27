@@ -261,7 +261,6 @@ ai.now=Plugged in: {x}
 ai.remove=Unplug
 ai.free=free
 ai.cheap=costs a little
-ai.phone=needs a Chinese phone number
 ai.noChina=not in China
 ai.privacy=The key stays on this phone and is only sent to the AI it belongs to. What you ask goes to that AI. Never share your key.
 ai.back=Welcome back! Did you copy the key?

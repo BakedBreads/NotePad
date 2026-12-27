@@ -11,7 +11,7 @@ import { fetchPhoto, preparePhoto } from './photo.js';
 import { lookup } from './products.js';
 import { finishSignIn, judges, judgeWith, startSignIn, tryKey } from './providers.js';
 import { createReader } from './reader.js';
-import { createScanner } from './scanner.js';
+import { createScanner, warmUp } from './scanner.js';
 import { answerScreen, workingScreen } from './screens/answer.js';
 import { chatScreen } from './screens/chat.js';
 import { homeScreen } from './screens/home.js';
@@ -57,7 +57,8 @@ const once = (work) => { let coming; return () => { coming ??= work(); coming.ca
 
 let engine;
 let known = 0;
-const ready = asData('data/ingredients.json').then((data) => {
+// The scanner is needed first, so on a slow line it gets the line to itself for a moment.
+const ready = Promise.race([warmUp(), new Promise((resolve) => { setTimeout(resolve, 3500); })]).then(() => asData('data/ingredients.json')).then((data) => {
   engine = createEngine(data);
   known = data.items.length;
 });

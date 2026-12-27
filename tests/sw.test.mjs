@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { allFiles, appFiles, buildPage, buildWorker, laterFiles, startScripts } from '../tools/build-sw.mjs';
+import { allFiles, appFiles, buildPage, buildWorker, laterFiles, packedFrom, startScripts } from '../tools/build-sw.mjs';
 
 const app = new URL('../app/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, app), 'utf8');
@@ -10,8 +10,11 @@ test('the saved offline worker matches the files in app/ (run `npm run sw` if th
   assert.equal(read('sw.js'), buildWorker());
 });
 
-test('the page asks for all its scripts at once (run `npm run sw` if this fails)', () => {
+test('all scripts come in one file, made from the sources as they are now (run `npm run sw` if this fails)', () => {
   assert.equal(read('index.html'), buildPage());
+  assert.deepEqual([...read('index.html').matchAll(/<script[^>]*src="([^"]+)"/g)].map(([, src]) => src), ['js/app.js']);
+  assert.equal(`${read('js/app.js').split('\n')[0]}\n`, packedFrom());
+  assert.doesNotMatch(read('js/app.js'), /^import|\bimport\s*["'{]/m, 'nothing is fetched later');
   for (const file of ['js/engine.js', 'js/label-words.js', 'js/words.js', 'js/reader.js']) assert.ok(startScripts().includes(file), file);
   assert.ok(!startScripts().includes('js/lines.js'), 'only the background worker needs that one');
 });
@@ -25,7 +28,9 @@ test('it works from any folder, not only from the top of a site', () => {
 test('everything the app needs is kept for offline use', () => {
   const kept = appFiles();
   for (const file of ['./', 'css/app.css', 'data/ingredients.json', 'manifest.webmanifest', 'vendor/zxing/zxing_reader.wasm', 'vendor/zxing/reader/index.js', 'fonts/rubik-latin.woff2', 'fonts/crisis-latin.woff2', 'lang/en.txt', 'data/places.json', 'data/flags.json']) assert.ok(kept.includes(file), file);
-  for (const file of readdirSync(new URL('js/', app), { recursive: true }).filter((name) => name.endsWith('.js'))) assert.ok(kept.includes(`js/${file}`), file);
+  for (const file of readdirSync(new URL('js/', app), { recursive: true }).filter((name) => name.endsWith('.js'))) assert.ok(kept.includes(`js/${file}`) || startScripts().includes(`js/${file}`), file);
+  for (const file of ['js/app.js', 'js/reader-worker.js', 'js/lines.js', 'js/scan-worker.js']) assert.ok(kept.includes(file), file);
+  assert.ok(!kept.includes('js/main.js') && !kept.includes('js/world/tea.js'), 'those are inside js/app.js');
   assert.ok(!kept.includes('sw.js'));
 });
 

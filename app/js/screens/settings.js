@@ -51,7 +51,7 @@ export function aiScreen({ keys, inChina, back = false, onConnect, onTry, onRemo
   const paste = async () => {
     try { await save(await navigator.clipboard.readText()); } catch { field.focus(); }
   };
-  const tags = ({ price, china, phone }) => [t(`ai.${price}`), phone && t('ai.phone'), !china && t('ai.noChina')].filter(Boolean).map((text) => h('span', { class: 'tag' }, text));
+  const tags = ({ price, china }) => [t(`ai.${price}`), !china && t('ai.noChina')].filter(Boolean).map((text) => h('span', { class: 'tag' }, text));
   const others = ORDER.filter((id) => !(inChina && !PROVIDERS[id].china));
   const made = page(t('ai.title'), onClose, bao.node, h('p', {}, t('ai.text')), now,
     box(h('h3', {}, t('ai.one')), h('p', {}, t('ai.oneText')), button(t('ai.connect'), onConnect, { icon: 'plug', kind: 'tea', wide: true })),

@@ -68,15 +68,54 @@ export const readProduct = (product, engine) => withIdentity(product, readList(p
 
 const result = (kind, extra) => ({ kind, status: 'done', name: '', findings: [], complete: false, seen: { halal: '', vegan: false }, notices: [], ...extra });
 
+/**
+ * Where an answer for a barcode comes from, in this order:
+ *   mine      a pack this phone has photographed before
+ *   list      the Chinese products that come with the app, typed in by people
+ *   database  Open Food Facts, over the internet
+ *   machine   a photo of the pack in that database, read by a computer. It has
+ *             to be compared with the pack, so it is never complete.
+ */
 export async function checkBarcode(code, ctx) {
+  const { engine, snacks, products } = ctx;
+  const answer = async (product, from, findings, complete) => {
+    const about = { code, from, name: product.name, brand: product.brand ?? '', image: product.image ?? '', edited: product.edited ?? null, printed: product.text, seen: { halal: product.labels?.halal ? 'database' : '', vegan: product.labels?.vegan ?? false } };
+    if (!findings.length) return result('barcode', { ...about, status: product.found ? 'no_ingredients' : 'not_found' });
+    ctx.onStep?.('list');
+    return result('barcode', { ...about, ...await settle(findings, ctx), complete });
+  };
+  const readByMachine = (product) => withIdentity(product, engine.judgeText(product.text, product.lang, { photo: true }), engine);
+
   ctx.onStep?.('lookup');
-  const product = await ctx.products.lookup(code);
-  const about = { code, name: product.name, brand: product.brand, image: product.image, edited: product.edited, printed: product.text, seen: { halal: product.labels.halal ? 'database' : '', vegan: product.labels.vegan } };
-  if (!product.found) return result('barcode', { ...about, status: 'not_found' });
-  ctx.onStep?.('list');
-  const findings = readProduct(product, ctx.engine);
-  if (!findings.length) return result('barcode', { ...about, status: 'no_ingredients' });
-  return result('barcode', { ...about, ...await settle(findings, ctx), complete: true });
+  const mine = snacks?.mine(code);
+  if (mine) return answer({ found: true, ...mine }, 'mine', mine.typed ? engine.judgeText(mine.text, mine.lang) : readByMachine(mine), mine.complete);
+
+  const listed = await snacks?.find(code);
+  if (listed && !listed.machine) return answer(listed, 'list', readProduct(listed, engine), true);
+
+  let product;
+  try {
+    product = await products.lookup(code);
+  } catch (error) {
+    if (!listed) throw error;
+  }
+  const findings = product?.found ? readProduct(product, engine) : [];
+  if (findings.length) return answer(product, 'database', findings, true);
+  if (listed) return answer({ ...listed, name: listed.name || product?.name || '', image: product?.image }, 'machine', readByMachine(listed), false);
+  if (product.photo) {
+    const label = await readPicture(product.photo, ctx).catch(() => undefined);
+    if (label?.findings.length) return answer({ ...product, text: label.printed }, 'machine', withIdentity({ ...product, lang: label.language }, label.findings, engine), false);
+  }
+  return answer(product, 'database', [], false);
+}
+
+/** Reads the photo of an ingredient list that somebody put into the database. */
+async function readPicture(url, ctx) {
+  const photo = await ctx.products.picture(url);
+  ctx.onStep?.('read');
+  const page = await ctx.reader.read(photo, { onStep: ({ step, part, done, total }) => ctx.onStep?.(step, part ?? done, total) });
+  const label = readLabel([page], ctx.engine);
+  return label.found === 'ingredients' ? label : undefined;
 }
 
 /** Photos are read by the phone itself. With a Google code Gemini goes first, and the phone is there when that fails. */
@@ -112,7 +151,10 @@ async function readOnPhone(photos, ctx) {
   const product = { lang: label.language, kinds: label.strength > 1.2 ? ['drink'] : [], strength: label.strength };
   const findings = withIdentity(product, label.findings, ctx.engine);
   if (!findings.length) return result('photo', { ...about, status: label.found, askLetters: !ctx.alphabet && pages.some((page) => page.lines.length > 0 && page.fits < 0.93) });
-  return result('photo', { ...about, ...await settle(findings, ctx), complete: label.complete || label.found !== 'ingredients' });
+  const complete = label.complete || label.found !== 'ingredients';
+  // The barcode scanned just before belongs to this pack. Next time it is known.
+  if (ctx.code && label.printed) ctx.snacks?.learn(ctx.code, { name: ctx.name || about.name, lang: label.language, text: label.printed, complete, labels: { halal: false, vegan: false } });
+  return result('photo', { ...about, code: ctx.code, name: ctx.name || about.name, ...await settle(findings, ctx), complete });
 }
 
 async function readByGemini(photos, ctx) {
@@ -145,8 +187,10 @@ async function readByGemini(photos, ctx) {
 
 export async function checkText(text, ctx) {
   ctx.onStep?.('list');
-  const findings = ctx.engine.judgeText(text, ctx.engine.guessLanguage(text));
-  const name = shorten(text);
+  const lang = ctx.engine.guessLanguage(text);
+  const findings = ctx.engine.judgeText(text, lang);
+  const name = ctx.name || shorten(text);
   if (!findings.length) return result('text', { name, status: 'no_ingredients' });
-  return result('text', { name, ...await settle(findings, ctx), complete: true });
+  if (ctx.code) ctx.snacks?.learn(ctx.code, { name, lang, text, complete: true, typed: true, labels: { halal: false, vegan: false } });
+  return result('text', { name, code: ctx.code, ...await settle(findings, ctx), complete: true });
 }

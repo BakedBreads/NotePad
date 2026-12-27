@@ -33,7 +33,7 @@ test('every shelf of the list is there, and each code stands on its own shelf', 
       assert.equal(shelfOf(code), i, code);
       assert.ok(typeof name === 'string' && lang && typeof text === 'string' && typeof more === 'object', code);
       assert.ok(text || more.k?.includes('drink'), `${code} says nothing`);
-      assert.doesNotMatch(text, /<\w/, code);
+      assert.doesNotMatch(text, /<\/?(?:span|div|br|p|b|i|strong|em)\b/i, code);
     }
   }
   assert.ok(count > 8000, `${count}`);
@@ -125,7 +125,7 @@ test('the machine-read words of a pack photo become its ingredient list', () => 
   const line = (text, y, w = 600) => [text, [[100, y], [100 + w, y], [100 + w, y + 24], [100, y + 24]]];
   const raw = { w: 900, h: 900, l: [line('旺旺仙贝', 100), line('配料：大米、棕榈油、白砂糖、', 200), line('食用盐、味精。', 236, 300), line('生产日期：见包装', 300)] };
   const upright = bestList([raw], engine);
-  assert.match(upright.text, /^大米、棕榈油、白砂糖、食用盐、味精/);
+  assert.match(upright.text, /^大米、棕榈油、白砂糖、\s?食用盐、味精/);
   const turned = { w: 900, h: 900, l: raw.l.map(([text, corners]) => [text, corners.map(([x, y]) => [900 - y, x])]) };
   assert.equal(bestList([turned], engine).text, upright.text, 'a photo taken sideways');
   assert.equal(bestList([{ w: 900, h: 900, l: [line('旺旺仙贝', 100)] }], engine), undefined);

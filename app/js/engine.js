@@ -2,7 +2,7 @@
 // fixed list, and gives each ingredient one of five answers:
 //   haram, doubtful, note (a small doubt), ok, or unknown (ask the two AIs).
 // Anything it does not fully understand is "unknown". It is never "ok".
-import { normalize, fold, hasNoSpaces } from './words.js';
+import { normalize, fold, hasNoSpaces, packed, runs } from './words.js';
 import { closeShape, createSpeller, readCodes, sameShape, strokesApart } from './misread.js';
 import { CROPS_JOINED, sourcesIn } from './sources.js';
 import { BASICS, FILLERS, HEADING, JOINED_FILLERS, JOINED_NOISE, JOINING, LESS_THAN, NOISE, NOT_INGREDIENTS, ONLY_ALONE, ONLY_NEARBY, PROSE, PURPOSE, RUNS_ON, SAYS_CONTAINS, WITHOUT } from './label-words.js';
@@ -387,9 +387,8 @@ export function createEngine({ groups, items, e: codes, names, hanzi = ['', ''] 
         taken.fill(true, start, start + size);
       }
     }
-    let rest = [...text].length === text.length ? text.split('').map((char, i) => (taken[i] ? ' ' : char)).join('') : text;
-    rest = rest.replace(JOINED_FILLERS, ' ').replace(/\d+/g, ' ').trim();
-    return { found, left: rest.split(/\s+/).filter(Boolean) };
+    const rest = [...text].length === text.length ? text.split('').map((char, i) => (taken[i] ? '\n' : char)).join('') : text;
+    return { found, left: rest.replace(JOINED_FILLERS, '\n').replace(/\d+/g, '\n').split('\n').flatMap(runs) };
   }
 
   function languages(phrase, lang) {
@@ -464,12 +463,12 @@ export function createEngine({ groups, items, e: codes, names, hanzi = ['', ''] 
       const whole = lookUp(phrase, langs) ?? (hasNoSpaces(phrase) ? undefined : lookUpAnywhere(phrase, true));
       if (whole) found.push({ ...whole, phrase });
       else {
-        const scan = hasNoSpaces(phrase) ? scanJoined(phrase.replace(/ /g, ''), langs) : scanWords(phrase.split(' '), langs);
+        const scan = hasNoSpaces(phrase) ? scanJoined(packed(phrase), langs) : scanWords(phrase.split(' '), langs);
         found.push(...scan.found);
         const sources = sourcesIn(phrase);
         for (const word of scan.left) {
           const source = [...sourcesIn(word)];
-          if (sources.size && source.length && !source.some((name) => name === 'animal' || name === 'othermeat')) continue; // "palm", "vegetable": said where it comes from
+          if (sources.size && source.length && (!word.includes(' ') || isOnlySource(word)) && !source.some((name) => name === 'animal' || name === 'othermeat')) continue; // "palm", "vegetable": said where it comes from
           // Latin words inside Korean or Japanese text
           const more = hasNoSpaces(phrase) && !hasNoSpaces(word) ? scanWords(word.split(' '), [...new Set([lang, 'en', 'xx'].filter(Boolean))]) : { found: [], left: [word] };
           found.push(...more.found);

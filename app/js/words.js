@@ -25,5 +25,13 @@ export function fold(phrase) {
 
 const NO_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 
+const RUNS = new RegExp(`(?:${NO_SPACES.source})+|(?:(?!${NO_SPACES.source}).)+`, 'gu');
+
+/** "Pork猪肉" becomes ["Pork", "猪肉"]: words with and without spaces, apart. */
+export const runs = (text) => (text.match(RUNS) ?? []).map((run) => run.trim()).filter(Boolean);
+
+/** Takes out the spaces that mean nothing, but keeps those between words of other scripts. */
+export const packed = (text) => text.replace(/ /g, (space, at) => (NO_SPACES.test(text[at - 1] ?? '') || NO_SPACES.test(text[at + 1] ?? '') ? '' : ' '));
+
 /** True for Chinese, Japanese, Korean, Thai and similar text. */
 export const hasNoSpaces = (text) => NO_SPACES.test(text);

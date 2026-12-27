@@ -367,3 +367,7 @@ test('traditional Chinese is read like simplified Chinese', () => {
   for (const text of fine) assert.equal(verdict(engine.judgeText(text, 'zh'), { complete: true }).verdict, 'halal', JSON.stringify(engine.judgeText(text, 'zh').filter((found) => !['ok', 'note'].includes(found.status)).map((found) => found.original)));
   for (const [text, status] of [['豬油', 'haram'], ['豬肉鬆', 'haram'], ['料理米酒', 'haram'], ['米酒', 'haram'], ['雞肉', 'doubtful'], ['明膠', 'doubtful'], ['牛油', 'doubtful'], ['雞油', 'doubtful'], ['胭脂蟲紅', 'doubtful'], ['火腿腸', 'haram']]) assert.equal(engine.judge({ original: text, lang: 'zh' }).status, status, text);
 });
+
+test('English words between Chinese ones are not glued together', () => {
+  for (const [text, status] of [['Pork sugar 陼瞗 clothing', 'haram'], ['Pork belly 五花', 'haram'], ['陼瞗 lard oil', 'haram'], ['大米 rice wine', 'haram'], ['陼瞗 palm oil', 'unknown'], ['白砂糖 white sugar', 'ok'], ['ポーク pork 陼瞗', 'haram'], ['삼겹살 smoked bacon 陼瞗', 'haram']]) assert.equal(engine.judge({ original: text, lang: 'zh' }).status, status, text);
+});

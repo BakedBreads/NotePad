@@ -1,8 +1,11 @@
-// What the app remembers, on this phone only: settings (with the AI codes and
-// the letters chosen last) and the last 100 checks.
+// What the app remembers, on this phone only: settings (with the AI keys and
+// the letters chosen last), the last 100 checks, and the packs it has
+// photographed, by barcode.
 const SETTINGS = 'halal.settings';
 const HISTORY = 'halal.history';
+const PACKS = 'halal.packs';
 const LIMIT = 100;
+const MOST_PACKS = 400;
 const DEFAULTS = { googleCode: '', routerCode: '', strict: false, letters: '' };
 
 export function createStore(storage) {
@@ -43,5 +46,12 @@ export function createStore(storage) {
     },
     forget: (id) => write(HISTORY, history().filter((item) => item.id !== id)),
     clearHistory: () => write(HISTORY, []),
+    /** What a photo of this pack said: { name, lang, text, complete, halal, typed }. */
+    learned: (code) => read(PACKS, {})[code],
+    learn(code, pack) {
+      const { [code]: before, ...others } = read(PACKS, {});
+      const kept = Object.entries(others).slice(-(MOST_PACKS - 1));
+      return write(PACKS, { ...Object.fromEntries(kept.map(([key, value]) => [key, value])), [code]: { ...before, ...pack } });
+    },
   };
 }

@@ -2,7 +2,7 @@
 // edit. Its data can be wrong or old, so the app always says where it came from.
 import { AppError, request } from './errors.js';
 
-const FIELDS = ['code', 'product_name', 'product_name_en', 'brands', 'lang', 'ingredients_text', 'ingredients_text_en', 'labels_tags', 'categories_tags', 'nutriments', 'image_front_small_url', 'last_modified_t'];
+const FIELDS = ['code', 'product_name', 'product_name_en', 'brands', 'lang', 'ingredients_text', 'ingredients_text_en', 'labels_tags', 'categories_tags', 'nutriments', 'image_front_small_url', 'image_ingredients_url', 'last_modified_t'];
 const HALAL = /(^|:)(.*-)?halal(-.*)?$/;
 const NOT_HALAL = /non-halal|not-halal/;
 const VEGAN = /(^|:)(vegan|certified-vegan|the-vegan-society|vegan-society|european-vegetarian-union-vegan)$/;
@@ -25,17 +25,19 @@ export function kindsOf(categories = []) {
 // Some records hold a broken word instead of a list.
 const listOf = (text) => (/^\s*(?:undefined|null|none|n\/?a|[-.]*)\s*$/i.test(text ?? '') ? '' : text.trim());
 
-const empty = (code) => ({ found: false, code, name: '', brand: '', image: '', lang: '', text: '', english: '', labels: { halal: false, vegan: false }, kinds: [], strength: null, edited: null });
+const empty = (code) => ({ found: false, code, name: '', brand: '', image: '', lang: '', text: '', english: '', labels: { halal: false, vegan: false }, kinds: [], strength: null, edited: null, photo: '' });
+
+const ownPicture = (url) => (String(url ?? '').startsWith('https://images.openfoodfacts.org/') ? String(url) : '');
 
 function toProduct(code, raw) {
   const labels = raw.labels_tags ?? [];
-  const image = String(raw.image_front_small_url ?? '');
   return {
     found: true,
     code,
     name: (raw.product_name_en || raw.product_name || '').trim(),
     brand: (raw.brands ?? '').split(',')[0].trim(),
-    image: image.startsWith('https://images.openfoodfacts.org/') ? image : '',
+    image: ownPicture(raw.image_front_small_url),
+    photo: ownPicture(raw.image_ingredients_url).replace(/\.\d+\.jpg$/, '.full.jpg'), // of the ingredient list, large enough to read
     lang: raw.lang ?? '',
     text: listOf(raw.ingredients_text),
     english: listOf(raw.ingredients_text_en),

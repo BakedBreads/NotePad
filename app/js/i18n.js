@@ -1,0 +1,92 @@
+// The app's languages. Every text stands in app/lang/<code>.txt, one line each.
+// The checker speaks English only, so its sentences are looked up by their
+// English text and said in the chosen language.
+import { normalize } from './words.js';
+
+/** Languages the app speaks: their own name, and the country whose flag stands for them when none was picked. */
+export const LANGUAGES = {
+  en: { name: 'English', place: 'gb' },
+  zh: { name: '简体中文', place: 'cn', tag: 'zh-Hans' },
+  id: { name: 'Bahasa Indonesia', place: 'id' },
+};
+
+let english = {};
+let texts = {};
+let names = {};
+let current = 'en';
+let exact = new Map(); // the checker's sentences without gaps
+let patterns = []; // and those with gaps, as patterns
+
+const parse = (file) => Object.fromEntries(file.split('\n').filter((line) => line && !line.startsWith('#')).map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1).trim()]));
+const fill = (text, values) => text.replace(/\{(\w+)\}/g, (gap, key) => values[key] ?? gap);
+const SAYS = /^(?:say|why|err)\./;
+
+/** Learns the English texts and those of `code`. `load(path)` gives a file of the app as text. */
+export async function useLanguage(code, load) {
+  const next = LANGUAGES[code] ? code : 'en';
+  const nothing = () => undefined;
+  const [first, own, words] = await Promise.all([Object.keys(english).length ? english : load('lang/en.txt').then(parse), next === 'en' ? {} : load(`lang/${next}.txt`).then(parse), next === 'en' ? {} : load(`data/names/${next}.json`).then(JSON.parse).catch(nothing)]);
+  [english, texts, names, current] = [first, own, words ?? {}, next];
+  exact = new Map();
+  patterns = [];
+  for (const [key, text] of Object.entries(english)) {
+    if (!SAYS.test(key)) continue;
+    if (!text.includes('{')) { exact.set(text, key); continue; }
+    const gaps = [];
+    const source = text.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\w+)\}/g, (gap, name) => { gaps.push(name); return name === 'y' && text.includes('”{y}') ? '(.*?)' : '(.+?)'; });
+    patterns.push({ key, gaps, pattern: new RegExp(`^${source}$`, 'su') });
+  }
+  if (globalThis.document) {
+    document.documentElement.lang = LANGUAGES[next].tag ?? next;
+    document.documentElement.dir = LANGUAGES[next].rtl ? 'rtl' : 'ltr';
+  }
+  return next;
+}
+
+export const language = () => current;
+
+/** A text of the app, with its gaps filled. */
+export const t = (key, values = {}) => fill(texts[key] ?? english[key] ?? key, values);
+
+/** What an ingredient is called in the chosen language, or its English name. "rice, lard" are two names. */
+export function nameIn(name) {
+  if (!name || current === 'en') return name;
+  const whole = names[normalize(name)] ?? sentence(name);
+  if (whole) return whole;
+  const parts = name.split(', ');
+  if (parts.length < 2) return name;
+  const all = parts.map((part) => names[normalize(part)]);
+  return all.every(Boolean) ? all.join(current === 'zh' || current === 'zh-Hant' || current === 'ja' ? '、' : current === 'ar' || current === 'ur' || current === 'fa' ? '، ' : ', ') : name;
+}
+
+const VERDICTS = { halal: 'halal', haram: 'haram', doubtful: 'doubtful' };
+function sentence(text) {
+  const key = exact.get(text);
+  if (key) return t(key);
+  for (const { key: found, gaps, pattern } of patterns) {
+    const match = pattern.exec(text);
+    if (match) return t(found, Object.fromEntries(gaps.map((gap, i) => [gap, VERDICTS[match[i + 1]] ? t(VERDICTS[match[i + 1]]).toLowerCase() : match[i + 1]])));
+  }
+  return undefined;
+}
+
+/** A sentence of the checker in the chosen language. What it does not know, such as an AI's own words, stays as it is. */
+export const say = (text) => (text && current !== 'en' ? sentence(text) ?? text : text ?? '');
+
+export const number = (value) => new Intl.NumberFormat(LANGUAGES[current].tag ?? current).format(value);
+export const day = (value) => new Date(value).toLocaleDateString(current === 'en' ? 'en-GB' : LANGUAGES[current].tag ?? current, { day: 'numeric', month: 'long', year: 'numeric' });
+/** The name of a country in the chosen language. */
+export function placeName(code) {
+  try { return new Intl.DisplayNames([LANGUAGES[current].tag ?? current, 'en'], { type: 'region' }).of(code.toUpperCase()); } catch { return code.toUpperCase(); }
+}
+
+/** The app's language for a list of languages, such as the phone's or a country's, or "" when it speaks none of them. */
+export function pick(wanted) {
+  for (const tag of wanted) {
+    const low = tag.toLowerCase();
+    const code = /^zh-(?:hant|tw|hk|mo)/.test(low) ? 'zh-Hant' : /^in\b/.test(low) ? 'id' : low.split('-')[0];
+    if (LANGUAGES[code]) return code;
+    if (code === 'zh-Hant' && LANGUAGES.zh) return 'zh';
+  }
+  return '';
+}

@@ -1,5 +1,5 @@
 // Written by tools/build-sw.mjs. Do not edit by hand.
-const VERSION = 'halal-3de66ee897c2';
+const VERSION = 'halal-c219b83483f5';
 const FILES = [
   "./",
   "css/app.css",
@@ -19,7 +19,11 @@ const FILES = [
   "data/cn/7.json",
   "data/cn/8.json",
   "data/cn/9.json",
+  "data/flags.json",
   "data/ingredients.json",
+  "data/names/id.json",
+  "data/names/zh.json",
+  "data/places.json",
   "fonts/archivo-latin-ext.woff2",
   "fonts/archivo-latin.woff2",
   "icons/apple-180.png",
@@ -34,6 +38,7 @@ const FILES = [
   "js/download.js",
   "js/engine.js",
   "js/errors.js",
+  "js/i18n.js",
   "js/icons.js",
   "js/identity.js",
   "js/label-words.js",
@@ -51,6 +56,9 @@ const FILES = [
   "js/store.js",
   "js/ui.js",
   "js/words.js",
+  "lang/en.txt",
+  "lang/id.txt",
+  "lang/zh.txt",
   "manifest.webmanifest",
   "vendor/onnx/ort-wasm-simd-threaded.mjs",
   "vendor/onnx/ort.wasm.min.mjs",

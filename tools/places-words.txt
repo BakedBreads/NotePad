@@ -1,0 +1,68 @@
+# Words on packs and shop signs, by language. Checked against Wikidata.
+# language | halal | pork | lard | ham, bacon | gelatine | alcohol | wine | card to show in a shop
+en | Halal | Pork | Lard | Ham, bacon | Gelatine, gelatin | Alcohol | Wine | I do not eat pork or drink alcohol. Is there any pork, lard, meat stock, gelatine or wine in this?
+fr | Halal | Porc | Saindoux | Jambon, lardons | Gélatine | Alcool | Vin | Je ne mange pas de porc et je ne bois pas d’alcool. Y a-t-il du porc, du saindoux, du bouillon de viande, de la gélatine ou du vin dedans ?
+es | Halal | Cerdo | Manteca de cerdo | Jamón, tocino, panceta | Gelatina | Alcohol | Vino | No como cerdo ni bebo alcohol. ¿Esto lleva cerdo, manteca de cerdo, caldo de carne, gelatina o vino?
+pt | Halal | Porco, suíno | Banha | Presunto, bacon, toucinho | Gelatina | Álcool | Vinho | Não como carne de porco nem bebo álcool. Isto tem porco, banha, caldo de carne, gelatina ou vinho?
+de | Halal | Schwein | Schmalz | Schinken, Speck | Gelatine | Alkohol | Wein | Ich esse kein Schweinefleisch und trinke keinen Alkohol. Ist hier Schweinefleisch, Schmalz, Fleischbrühe, Gelatine oder Wein drin?
+it | Halal | Maiale, suino | Strutto | Prosciutto, pancetta | Gelatina | Alcol | Vino | Non mangio maiale e non bevo alcol. Qui dentro c’è maiale, strutto, brodo di carne, gelatina o vino?
+nl | Halal | Varken | Reuzel | Ham, spek | Gelatine | Alcohol | Wijn | Ik eet geen varkensvlees en drink geen alcohol. Zit hier varkensvlees, reuzel, vleesbouillon, gelatine of wijn in?
+da | Halal | Svin, svinekød | Svinefedt | Skinke, bacon | Gelatine | Alkohol | Vin | Jeg spiser ikke svinekød og drikker ikke alkohol. Er der svinekød, svinefedt, kødbouillon, gelatine eller vin i?
+sv | Halal | Fläsk, gris | Ister | Skinka, bacon | Gelatin | Alkohol | Vin | Jag äter inte fläsk och dricker inte alkohol. Finns det fläsk, ister, köttbuljong, gelatin eller vin i det här?
+nb | Halal | Svin, svinekjøtt | Smult | Skinke, bacon | Gelatin | Alkohol | Vin | Jeg spiser ikke svinekjøtt og drikker ikke alkohol. Er det svinekjøtt, smult, kjøttkraft, gelatin eller vin i dette?
+fi | Halal | Sianliha | Silava, laardi | Kinkku, pekoni | Liivate | Alkoholi | Viini | En syö sianlihaa enkä juo alkoholia. Onko tässä sianlihaa, silavaa, lihalientä, liivatetta tai viiniä?
+is | Halal | Svínakjöt | Svínafeiti | Skinka, beikon | Matarlím, gelatín | Alkóhól | Vín | Ég borða ekki svínakjöt og drekk ekki áfengi. Er svínakjöt, svínafeiti, kjötsoð, matarlím eða vín í þessu?
+et | Halal | Sealiha | Searasv | Sink, peekon | Želatiin | Alkohol | Vein | Ma ei söö sealiha ega joo alkoholi. Kas selles on sealiha, searasva, lihapuljongit, želatiini või veini?
+lv | Halāls | Cūkgaļa | Cūku tauki | Šķiņķis, bekons | Želatīns | Alkohols | Vīns | Es neēdu cūkgaļu un nedzeru alkoholu. Vai šeit ir cūkgaļa, cūku tauki, gaļas buljons, želatīns vai vīns?
+lt | Halal | Kiauliena | Kiaulių taukai | Kumpis, šoninė | Želatina | Alkoholis | Vynas | Aš nevalgau kiaulienos ir negeriu alkoholio. Ar čia yra kiaulienos, kiaulių taukų, mėsos sultinio, želatinos arba vyno?
+pl | Halal | Wieprzowina | Smalec | Szynka, boczek | Żelatyna | Alkohol | Wino | Nie jem wieprzowiny i nie piję alkoholu. Czy jest w tym wieprzowina, smalec, bulion mięsny, żelatyna lub wino?
+cs | Halal | Vepřové | Sádlo | Šunka, slanina | Želatina | Alkohol | Víno | Nejím vepřové a nepiju alkohol. Je v tom vepřové, sádlo, masový vývar, želatina nebo víno?
+sk | Halal | Bravčové | Bravčová masť | Šunka, slanina | Želatína | Alkohol | Víno | Nejem bravčové a nepijem alkohol. Je v tom bravčové, masť, mäsový vývar, želatína alebo víno?
+hu | Halal | Sertés | Sertészsír | Sonka, szalonna | Zselatin | Alkohol | Bor | Nem eszem disznóhúst és nem iszom alkoholt. Van ebben disznóhús, zsír, húsalaplé, zselatin vagy bor?
+sl | Halal | Svinjina | Svinjska mast | Šunka, slanina | Želatina | Alkohol | Vino | Ne jem svinjine in ne pijem alkohola. Ali je v tem svinjina, svinjska mast, mesna juha, želatina ali vino?
+hr | Halal | Svinjetina | Svinjska mast | Šunka, slanina | Želatina | Alkohol | Vino | Ne jedem svinjetinu i ne pijem alkohol. Ima li u ovome svinjetine, svinjske masti, mesnog temeljca, želatine ili vina?
+bs | Halal | Svinjetina | Svinjska mast | Šunka, slanina | Želatin | Alkohol | Vino | Ne jedem svinjetinu i ne pijem alkohol. Ima li u ovome svinjetine, svinjske masti, mesne supe, želatina ili vina?
+sr | Халал, Halal | Свињетина | Свињска маст | Шунка, сланина | Желатин | Алкохол | Вино | Не једем свињетину и не пијем алкохол. Има ли у овоме свињетине, свињске масти, месне супе, желатина или вина?
+mk | Халал | Свинско | Свинска маст | Шунка, сланина | Желатин | Алкохол | Вино | Не јадам свинско и не пијам алкохол. Дали во ова има свинско, свинска маст, месна супа, желатин или вино?
+sq | Hallall | Mish derri | Yndyrë derri | Proshutë | Xhelatinë | Alkool | Verë | Nuk ha mish derri dhe nuk pi alkool. A ka këtu mish derri, yndyrë derri, lëng mishi, xhelatinë ose verë?
+ro | Halal | Porc | Untură | Șuncă, slănină | Gelatină | Alcool | Vin | Nu mănânc porc și nu beau alcool. Conține porc, untură, supă de carne, gelatină sau vin?
+bg | Халал | Свинско | Свинска мас | Шунка, бекон | Желатин | Алкохол | Вино | Не ям свинско и не пия алкохол. Има ли в това свинско, свинска мас, месен бульон, желатин или вино?
+el | Χαλάλ | Χοιρινό | Λαρδί | Ζαμπόν, μπέικον | Ζελατίνη | Αλκοόλ | Κρασί | Δεν τρώω χοιρινό και δεν πίνω αλκοόλ. Έχει μέσα χοιρινό, λαρδί, ζωμό κρέατος, ζελατίνη ή κρασί;
+tr | Helal | Domuz | Domuz yağı | Jambon | Jelatin | Alkol | Şarap | Domuz eti yemiyorum ve alkol içmiyorum. Bunun içinde domuz eti, domuz yağı, et suyu, jelatin veya şarap var mı?
+ru | Халяль | Свинина | Смалец, свиной жир | Ветчина, бекон | Желатин | Алкоголь, спирт | Вино | Я не ем свинину и не пью алкоголь. Есть ли здесь свинина, свиной жир, мясной бульон, желатин или вино?
+uk | Халяль | Свинина | Смалець | Шинка, бекон | Желатин | Алкоголь, спирт | Вино | Я не їм свинину і не п’ю алкоголь. Чи є тут свинина, смалець, м’ясний бульйон, желатин або вино?
+be | Халяль | Свініна | Смалец | Вяндліна, бекон | Жэлацін | Алкаголь | Віно | Я не ем свініну і не п’ю алкаголь. Ці ёсць тут свініна, смалец, мясны булён, жэлацін або віно?
+ka | ჰალალი | ღორის ხორცი | ღორის ქონი | ლორი, ბეკონი | ჟელატინი | ალკოჰოლი | ღვინო | მე არ ვჭამ ღორის ხორცს და არ ვსვამ ალკოჰოლს. არის ამაში ღორის ხორცი, ღორის ქონი, ხორცის ბულიონი, ჟელატინი ან ღვინო?
+hy | Հալալ | Խոզի միս | Խոզի ճարպ | Խոզապուխտ, բեկոն | Ժելատին | Ալկոհոլ | Գինի | Ես խոզի միս չեմ ուտում և ալկոհոլ չեմ խմում։ Սրա մեջ կա՞ խոզի միս, խոզի ճարպ, մսի արգանակ, ժելատին կամ գինի։
+az | Halal | Donuz əti | Donuz piyi | Vetçina, bekon | Jelatin | Alkoqol, spirt | Şərab | Mən donuz əti yemirəm və spirtli içki içmirəm. Bunun içində donuz əti, donuz piyi, ət suyu, jelatin və ya şərab var?
+kk | Халал | Шошқа еті | Шошқа майы | Ветчина, бекон | Желатин | Алкоголь, спирт | Шарап | Мен шошқа етін жемеймін және алкоголь ішпеймін. Мұнда шошқа еті, шошқа майы, ет сорпасы, желатин немесе шарап бар ма?
+ky | Халал | Чочко эти | Чочко майы | Ветчина, бекон | Желатин | Алкоголь, спирт | Шарап | Мен чочко этин жебейм жана алкоголь ичпейм. Мында чочко эти, чочко майы, эт сорпосу, желатин же шарап барбы?
+uz | Halol | Cho‘chqa go‘shti | Cho‘chqa yog‘i | Vetchina, bekon | Jelatin | Alkogol, spirt | Sharob, vino | Men cho‘chqa go‘shti yemayman va alkogol ichmayman. Bunda cho‘chqa go‘shti, cho‘chqa yog‘i, go‘sht sho‘rvasi, jelatin yoki sharob bormi?
+tg | Ҳалол | Гӯшти хук | Равғани хук | Ветчина, бекон | Желатин | Алкогол, спирт | Шароб | Ман гӯшти хук намехӯрам ва машрубот наменӯшам. Дар ин гӯшти хук, равғани хук, шӯрбои гӯшт, желатин ё шароб ҳаст?
+mn | Халал | Гахайн мах | Гахайн өөх | Хиам, бекон | Желатин | Архи, спирт | Дарс | Би гахайн мах иддэггүй, архи уудаггүй. Үүнд гахайн мах, гахайн өөх, махны шөл, желатин эсвэл дарс орсон уу?
+ar | حلال | لحم خنزير | دهن خنزير | هام، بيكون | جيلاتين | كحول | نبيذ | لا آكل لحم الخنزير ولا أشرب الكحول. هل يوجد في هذا لحم خنزير أو دهن خنزير أو مرق لحم أو جيلاتين أو نبيذ؟
+he | חלאל | חזיר | שומן חזיר | בייקון | ג’לטין | אלכוהול | יין | בלי חזיר ובלי אלכוהול, בבקשה. האם יש בזה חזיר, שומן חזיר, ציר בשר, ג’לטין או יין?
+fa | حلال | گوشت خوک | چربی خوک | ژامبون، بیکن | ژلاتین | الکل | شراب | من گوشت خوک نمی‌خورم و الکل نمی‌نوشم. آیا در این گوشت خوک، چربی خوک، آب گوشت، ژلاتین یا شراب هست؟
+ur | حلال | سور کا گوشت | سور کی چربی | ہیم، بیکن | جیلاٹن | الکحل | شراب | ہم سور کا گوشت نہیں کھاتے اور شراب نہیں پیتے۔ کیا اس میں سور کا گوشت، سور کی چربی، گوشت کی یخنی، جیلاٹن یا شراب ہے؟
+hi | हलाल | सूअर का मांस, पोर्क | सूअर की चर्बी, लार्ड | हैम, बेकन | जिलेटिन | अल्कोहल, शराब | वाइन | मुझे सूअर का मांस और शराब मना है। क्या इसमें सूअर का मांस, सूअर की चर्बी, मांस का शोरबा, जिलेटिन या वाइन है?
+bn | হালাল | শূকরের মাংস | শূকরের চর্বি | হ্যাম, বেকন | জেলাটিন | অ্যালকোহল | মদ, ওয়াইন | আমি শূকরের মাংস খাই না, মদও পান করি না। এতে কি শূকরের মাংস, শূকরের চর্বি, মাংসের স্টক, জেলাটিন বা মদ আছে?
+ne | हलाल | सुँगुरको मासु | सुँगुरको बोसो | ह्याम, बेकन | जिलेटिन | रक्सी, अल्कोहल | वाइन | म सुँगुरको मासु खान्नँ र रक्सी पिउँदिनँ। यसमा सुँगुरको मासु, बोसो, मासुको झोल, जिलेटिन वा वाइन छ?
+si | හලාල් | ඌරු මස් | ඌරු තෙල් | හැම්, බේකන් | ජෙලටින් | මධ්‍යසාර | වයින් | මම ඌරු මස් කන්නේ නැහැ, මත්පැන් බොන්නෙත් නැහැ. මේකේ ඌරු මස්, ඌරු තෙල්, මස් සුප්, ජෙලටින් හෝ වයින් තියෙනවද?
+ta | ஹலால் | பன்றி இறைச்சி | பன்றிக் கொழுப்பு | ஹாம், பேக்கன் | ஜெலட்டின் | மது, ஆல்கஹால் | ஒயின் | நான் பன்றி இறைச்சி சாப்பிட மாட்டேன், மது அருந்த மாட்டேன். இதில் பன்றி இறைச்சி, பன்றிக் கொழுப்பு, இறைச்சி சாறு, ஜெலட்டின் அல்லது ஒயின் உள்ளதா?
+my | ဟာလာလ် | ဝက်သား | ဝက်ဆီ | ဝက်ပေါင်ခြောက် | ဂျယ်လတင် | အရက် | ဝိုင် | ဝက်သားနှင့် အရက် မစားသောက်ပါ။ ဒီထဲမှာ ဝက်သား၊ ဝက်ဆီ၊ အသားပြုတ်ရည်၊ ဂျယ်လတင် သို့မဟုတ် ဝိုင် ပါသလား။
+th | ฮาลาล | หมู, เนื้อหมู | มันหมู, น้ำมันหมู | แฮม, เบคอน | เจลาติน | แอลกอฮอล์, เหล้า | ไวน์ | ไม่กินหมูและไม่ดื่มเหล้า ในนี้มีหมู มันหมู น้ำซุปกระดูก เจลาติน หรือเหล้าไหม
+lo | ຮາລານ | ຊີ້ນໝູ | ນ້ຳມັນໝູ | ແຮມ | ເຈລາຕິນ | ເຫຼົ້າ | ວາຍ | ຂ້ອຍບໍ່ກິນຊີ້ນໝູ ແລະ ບໍ່ດື່ມເຫຼົ້າ. ໃນນີ້ມີຊີ້ນໝູ, ນ້ຳມັນໝູ, ນ້ຳຊຸບຊີ້ນ, ເຈລາຕິນ ຫຼື ເຫຼົ້າບໍ?
+km | ហាឡាល់ | សាច់ជ្រូក | ខ្លាញ់ជ្រូក | ហាំ | ជែលឡាទីន | ស្រា | ស្រាទំពាំងបាយជូរ | ខ្ញុំមិនញ៉ាំសាច់ជ្រូក និងមិនផឹកស្រាទេ។ តើនេះមានសាច់ជ្រូក ខ្លាញ់ជ្រូក ទឹកស៊ុបសាច់ ជែលឡាទីន ឬស្រាទេ?
+vi | Halal | Thịt heo, thịt lợn | Mỡ heo, mỡ lợn | Giăm bông, thịt xông khói | Gelatin | Cồn, rượu | Rượu vang | Tôi không ăn thịt heo và không uống rượu. Món này có thịt heo, mỡ heo, nước hầm xương, gelatin hoặc rượu không?
+id | Halal | Babi | Lemak babi, minyak babi | Ham, bacon | Gelatin | Alkohol | Wine, anggur | Saya tidak makan babi dan tidak minum alkohol. Apakah ini mengandung babi, lemak babi, kaldu daging, gelatin, atau wine?
+ms | Halal | Babi, khinzir | Lemak babi | Ham, bakon | Gelatin | Alkohol, arak | Wain | Saya tidak makan babi dan tidak minum arak. Adakah ini mengandungi babi, lemak babi, stok daging, gelatin atau wain?
+tl | Halal | Baboy | Mantika ng baboy | Hamon, bacon | Gelatin | Alak, alkohol | Wine | Hindi ako kumakain ng baboy at hindi umiinom ng alak. May baboy, mantika ng baboy, sabaw ng karne, gelatin o alak ba ito?
+zh | 清真 | 猪肉 | 猪油 | 火腿、培根 | 明胶 | 酒精、料酒 | 葡萄酒 | 我不吃猪肉，不喝酒。这里面有猪肉、猪油、肉汤、明胶或酒吗？
+zh-Hant | 清真 | 豬肉 | 豬油 | 火腿、培根 | 明膠、吉利丁 | 酒精、米酒 | 葡萄酒 | 我不吃豬肉，不喝酒。這裡面有豬肉、豬油、肉湯、明膠或酒嗎？
+ja | ハラール、ハラル | 豚肉、ポーク | ラード、豚脂 | ハム、ベーコン | ゼラチン | アルコール、酒精 | ワイン、酒 | 豚肉とお酒は食べられません。この中に豚肉、ラード、肉のだし、ゼラチン、お酒は入っていますか？
+ko | 할랄 | 돼지고기, 돈육 | 돈지, 라드 | 햄, 베이컨 | 젤라틴 | 알코올, 주정 | 와인, 맛술 | 저는 돼지고기와 술을 먹지 않습니다. 여기에 돼지고기, 돼지기름, 고기 육수, 젤라틴, 술이 들어 있나요?
+sw | Halali | Nguruwe | Mafuta ya nguruwe | Hemu, bekoni | Jelatini | Pombe | Divai, mvinyo | Sili nyama ya nguruwe na sinywi pombe. Je, hii ina nyama ya nguruwe, mafuta ya nguruwe, supu ya nyama, jelatini au mvinyo?
+am | ሐላል | የአሳማ ሥጋ | የአሳማ ስብ | ሃም, ቤከን | ጄላቲን | አልኮል | ወይን ጠጅ | የአሳማ ሥጋ አልበላም፣ አልኮልም አልጠጣም። በዚህ ውስጥ የአሳማ ሥጋ፣ የአሳማ ስብ፣ የሥጋ ሾርባ፣ ጄላቲን ወይም ወይን አለ?
+so | Xalaal | Hilib doofaar | Baruur doofaar | Ham, bacon | Jelatin | Aalkolo, khamri | Khamri | Ma cuno hilibka doofaarka, mana cabbo khamri. Miyuu ku jiraa hilib doofaar, baruur doofaar, maraq hilib, jelatin ama khamri?
+mg | Halal | Henan-kisoa | Menaka kisoa | Jambon | Zelatinina | Alikaola | Divay | Tsy mihinana henan-kisoa aho ary tsy misotro toaka. Misy henan-kisoa, menaka kisoa, ron-kena, zelatinina na divay ve ato?
+af | Halaal | Varkvleis | Varkvet | Ham, spek | Gelatien | Alkohol | Wyn | Ek eet nie varkvleis nie en drink nie alkohol nie. Is daar varkvleis, varkvet, vleisaftreksel, gelatien of wyn in?

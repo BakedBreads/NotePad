@@ -779,18 +779,19 @@ export function verdict(findings, { strict = false, halalLogo = false, veganLogo
   });
   const sorted = [...weighed].sort((a, b) => RANK[b.status] - RANK[a.status]);
   const [first] = sorted;
-  const answer = (name, headline) => ({ verdict: name, headline, findings: sorted, inOrder: weighed });
+  // `reason` is the headline in pieces, for i18n.js to say in another language.
+  const answer = (name, headline, key, more = {}) => ({ verdict: name, headline, reason: { key, ...more }, findings: sorted, inOrder: weighed });
 
   if (first?.status === 'haram') {
-    if (first.itself) return answer('haram', first.why);
+    if (first.itself) return answer('haram', first.why, '', { found: first });
     const logo = halalLogo ? 'The pack has a halal logo, but the list names ' : 'Contains ';
-    return answer('haram', `${logo}${nameOf(first)}. ${first.why}`);
+    return answer('haram', `${logo}${nameOf(first)}. ${first.why}`, halalLogo ? 'head.logoBut' : 'head.contains', { found: first });
   }
-  if (!findings.length) return answer('doubtful', 'There were no ingredients to check.');
-  if (first.status === 'doubtful') return answer('doubtful', `${capital(nameOf(first))}. ${first.why}`);
-  if (first.status === 'unknown') return answer('doubtful', `${capital(nameOf(first))} is not on the list and could not be checked.`);
-  if (!complete) return answer('doubtful', 'The photo may not show the whole ingredient list.');
-  if (halalLogo) return answer('halal', 'The pack has a halal logo and nothing haram is listed.');
+  if (!findings.length) return answer('doubtful', 'There were no ingredients to check.', 'head.nothing');
+  if (first.status === 'doubtful') return answer('doubtful', `${capital(nameOf(first))}. ${first.why}`, 'head.first', { found: first });
+  if (first.status === 'unknown') return answer('doubtful', `${capital(nameOf(first))} is not on the list and could not be checked.`, 'head.unknown', { found: first });
+  if (!complete) return answer('doubtful', 'The photo may not show the whole ingredient list.', 'head.part');
+  if (halalLogo) return answer('halal', 'The pack has a halal logo and nothing haram is listed.', 'head.logo');
   const notes = sorted.filter((found) => found.status === 'note').length;
-  return answer('halal', notes ? `Nothing haram found. ${notes === 1 ? 'One ingredient has' : `${notes} ingredients have`} a small note.` : 'Every ingredient is fine.');
+  return notes ? answer('halal', `Nothing haram found. ${notes === 1 ? 'One ingredient has' : `${notes} ingredients have`} a small note.`, 'head.notes', { notes }) : answer('halal', 'Every ingredient is fine.', 'head.fine');
 }

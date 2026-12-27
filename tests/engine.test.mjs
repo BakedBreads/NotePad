@@ -361,3 +361,9 @@ test('a halal logo settles ham and pepperoni, but never pork itself', () => {
   assert.equal(run('Wheat flour, bacon, salt', { veganLogo: true }), 'halal');
   for (const text of ['Wheat flour, pork, salt', 'Wheat flour, pepperoni (pork), salt', 'Pancetta di suino, sale', 'jambon de porc, sel', 'Wheat flour, lard', 'Wheat flour, wine']) assert.equal(run(text, { halalLogo: true, veganLogo: true }), 'haram', text);
 });
+
+test('traditional Chinese is read like simplified Chinese', () => {
+  const fine = ['小麥粉、棕櫚油、砂糖、雞蛋、脫脂奶粉、食鹽、小蘇打、檸檬酸鈉、麥芽糖、大豆卵磷脂、洋蔥粉、樹薯澱粉、二氧化矽', '馬鈴薯、植物油、葡萄糖、碳酸氫鈉、維生素E、酵母抽出物、蒜頭、黃豆、糯米粉、花生'];
+  for (const text of fine) assert.equal(verdict(engine.judgeText(text, 'zh'), { complete: true }).verdict, 'halal', JSON.stringify(engine.judgeText(text, 'zh').filter((found) => !['ok', 'note'].includes(found.status)).map((found) => found.original)));
+  for (const [text, status] of [['豬油', 'haram'], ['豬肉鬆', 'haram'], ['料理米酒', 'haram'], ['米酒', 'haram'], ['雞肉', 'doubtful'], ['明膠', 'doubtful'], ['牛油', 'doubtful'], ['雞油', 'doubtful'], ['胭脂蟲紅', 'doubtful'], ['火腿腸', 'haram']]) assert.equal(engine.judge({ original: text, lang: 'zh' }).status, status, text);
+});

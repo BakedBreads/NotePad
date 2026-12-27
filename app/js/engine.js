@@ -225,10 +225,14 @@ function sections(text, isList) {
 
 // --- The checker -------------------------------------------------------------------
 
-export function createEngine({ groups, items, e: codes, names }) {
+export function createEngine({ groups, items, e: codes, names, hanzi = ['', ''] }) {
   const statusOf = (index) => groups[items[index][2]].status;
   const pork = items.findIndex(([id]) => id === 'en:pork');
   const worseIndex = (a, b) => (a === undefined || RANK[statusOf(b)] > RANK[statusOf(a)] ? b : a);
+
+  // Taiwan and Hong Kong write 雞 where China writes 鸡. Both count as the same word.
+  const short = new Map([...hanzi[0]].map((char, i) => [char, [...hanzi[1]][i]]));
+  const simplified = (text) => text.replace(/\p{Script=Han}/gu, (char) => short.get(char) ?? char);
 
   const books = new Map(); // per language: exact phrases, without accents, without spaces
   function book(lang) {
@@ -238,7 +242,9 @@ export function createEngine({ groups, items, e: codes, names }) {
       const joined = new Map();
       for (const [phrase, index] of exact) {
         if (lang !== 'vi' && fold(phrase) !== phrase) plain.set(fold(phrase), worseIndex(plain.get(fold(phrase)), index));
-        if (hasNoSpaces(phrase)) joined.set(phrase.replace(/ /g, ''), worseIndex(joined.get(phrase.replace(/ /g, '')), index));
+        if (!hasNoSpaces(phrase)) continue;
+        const word = phrase.replace(/ /g, '');
+        for (const form of lang === 'zh' ? new Set([word, simplified(word)]) : [word]) joined.set(form, worseIndex(joined.get(form), index));
       }
       books.set(lang, { exact, plain, joined, shapes: undefined });
     }
@@ -277,6 +283,8 @@ export function createEngine({ groups, items, e: codes, names }) {
       const { exact, plain } = book(lang);
       const whole = exact.get(phrase);
       if (whole !== undefined) return { index: whole, inEnglish: lang === 'en' };
+      const same = lang === 'zh' ? book(lang).joined.get(simplified(phrase.replace(/ /g, ''))) : undefined;
+      if (same !== undefined) return { index: same };
       for (const form of ADDS_S.has(lang) ? [phrase, ...singulars(phrase)] : lang === 'ar' ? [phrase, withoutArticle(phrase)] : [phrase]) {
         const index = exact.get(form) ?? (lang === 'vi' ? undefined : plain.get(fold(form)));
         if (index !== undefined) return { index, inEnglish: lang === 'en' };
@@ -350,8 +358,11 @@ export function createEngine({ groups, items, e: codes, names }) {
   function scanJoined(text, langs) {
     const taken = new Array(text.length).fill(false);
     const found = [];
-    const look = (lang, phrase) => {
-      if (book(lang).joined.has(phrase)) return { index: book(lang).joined.get(phrase) };
+    const look = (lang, printed) => {
+      const { joined } = book(lang);
+      if (joined.has(printed)) return { index: joined.get(printed) };
+      const phrase = lang === 'zh' ? simplified(printed) : printed;
+      if (joined.has(phrase)) return { index: joined.get(phrase) };
       if (!fromPhoto || phrase.length < 2) return undefined;
       const { same, close, korean } = shapes(lang);
       const index = same.get(sameShape(phrase));

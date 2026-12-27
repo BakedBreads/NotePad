@@ -218,13 +218,21 @@ for (const [code, entry] of official) {
   for (const name of entry.name.replace(/\(.*?\)/g, '').split('/')) addName('en', name, `en:e${code}`);
 }
 
+/** Traditional characters and the simplified ones they stand for, as far as the names use them. */
+async function hanzi() {
+  const used = new Set(Object.keys(names.zh).join(''));
+  const { default: table } = await import(new URL('.cache/opencc/dict/TSCharacters.js', root));
+  const pairs = table.split('|').map((line) => line.split(' ')).filter(([char, simple]) => char !== simple && char.length === 1 && used.has(simple));
+  return [pairs.map(([char]) => char).join(''), pairs.map(([, simple]) => simple).join('')];
+}
+
 const data = {
   built: new Date().toISOString().slice(0, 10),
   sources: {
     official: 'https://www.muis.gov.sg/halal/Religious-Guidelines/Food-Additives-Listing',
     dictionary: 'https://world.openfoodfacts.org (Open Database License)',
   },
-  groups: GROUPS, items, e, names,
+  groups: GROUPS, items, e, names, hanzi: await hanzi(), // characters: OpenCC, Apache License 2.0
 };
 mkdirSync(new URL('app/data/', root), { recursive: true });
 writeFileSync(new URL('app/data/ingredients.json', root), JSON.stringify(data));

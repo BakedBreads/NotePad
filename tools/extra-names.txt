@@ -643,3 +643,52 @@ perilla seeds | plant | zh: 苏子, 紫苏籽, 胡麻, 胡麻籽, 胡麻油, 亚
 sucralose | additive | zh: 三蔗糖
 maltol | flavouring | zh: 乙基麦芽酬, 麦芽酚
 whole milk powder | milk | ja: 全粉乳, 全脂粉乳
+
+# --- More words from real Chinese, Hong Kong and Taiwanese packs --------------------------------------
+wheat | plant | zh: 黑麦粉, 黑麦, 低筋面粉, 高筋面粉, 中筋面粉, 小麦蛋白质, 面粉制品
+tapioca starch | plant | zh: 树薯淀粉, 树薯粉, 树薯, 马铃薯粉末, 太白粉, 地瓜粉, 番薯粉, 玉米粟粉, 粟米淀粉, 粟粉, 粟米
+flavour enhancer | helper | zh: 调味剂, 调味料及调味剂
+thickener | helper | zh: 粘稠剂, 黏稠剂, 糊料
+raising agent | helper | zh: 膨胀剂, 膨大剂
+antioxidant | helper | zh: 抗氧化剂 混合浓缩生育醇
+stabiliser | helper | zh: 品质改良剂, 结着剂, 安定剂, 品质改良用, 保水剂
+seasoning mix | mix | en: compound seasoning, seasoning powder; zh: 复合调味料, 酵母复合调味料, 复合调味粉, 调味粉, 调味料, 调味酱, 调味包, 粉包, 酱包, 油包, 菜包
+lactic ferments | microbe | zh: 唾液链球菌嗜热亚种, 乳脂乳球菌, 动物双歧杆菌乳亚种, 乳酸乳球菌乳亚种, 乳酸乳球菌, 乳酸乳球菌双乙酰亚种, 瑞士乳杆菌, 发酵乳杆菌, 食品加工用酵母, 食品加工用菌种, 凝结芽孢杆菌, 凝结魏茨曼氏菌
+glucono-delta-lactone | listed | zh: 葡萄糖酸 8 内酯, 葡萄糖酸 6 内酯, 葡萄糖酸 o 内酯, 葡萄糖酸δ内酯, 葡萄糖酸 delta 内酯
+milk | milk | zh: 乳矿物盐, 奶类, 奶固体, 奶类及其制品, 鲜奶, 鲜牛奶粉, 牛奶粉末, 奶水, 乳粉类
+casein | casein | zh: 酪蛋白酸钙, 干酪蛋白
+coconut jelly | plant | zh: 椰纤果, 椰果粒, 椰子脆片, 椰浆粉, 椰子片, 冷压初榨椰子油, 初榨椰子油
+glucose syrup | plant | zh: 固体玉米糖浆, 全蔗糖糖浆, 高果糖糖浆, 异麦芽寡糖, 果寡糖, 菊苣纤维, 异麦芽低聚糖, 麦芽寡糖, 寡糖, 液态糖, 转化糖浆, 转化糖, 二砂糖, 二号砂糖, 细砂糖, 特砂, 特级砂糖, 赤砂, 多晶体冰糖, 单晶体冰糖, 多晶冰糖, 海藻糖浆
+shallots | plant | zh: 红葱, 红葱酥, 油葱, 青葱粉, 葱酥, 蒜头, 蒜头酥, 蒜酥, 蒜头粉
+cocoa mass | plant | zh: 可可膏, 可可浆料
+phenylalanine | made | zh: 苯丙氨酸, 含苯丙氨酸, 赖氨酸, l 赖氨酸, l 赖氨酸盐酸盐, 甘胺酸, 胺基乙酸, dl 胺基丙酸, 丙胺酸, l 白胺酸, l 异白胺酸, l 缬胺酸, 牛胆酸
+monosodium glutamate | listed | zh: l 麸酸钠, 麸酸钠, l 谷氨酸一钠
+raisins | plant | zh: 提子干, 提子, 葡萄干粒, 芒果干片
+yeast extract | yeast-left | zh: 风味型酵母抽提物, 酵母精, 酵母精华, 酵母抽出物, 酵母萃取物, 酵母粉末调味料
+vegetable juice | plant | zh: 紫胡萝卜浓缩汁, 胡萝卜浓缩汁, 柠檬浓缩汁, 紫薯浓缩汁, 红甜菜浓缩汁, 黑胡萝卜浓缩汁, 栀子
+dried chillies | plant | zh: 脱水辣椒, 辣椒段, 辣椒丝, 糊辣椒, 糍粑辣椒
+corn gum | additive | zh: 玉米糖胶, 三仙胶, 关华豆胶, 鹿角菜胶, 刺槐豆胶粉, 塔拉胶, 他拉胶
+pumpkin seeds | plant | zh: 南瓜籽仁, 木本坚果, 木本坚果及其制品, 坚果类, 芝麻制品
+tomato paste | plant | zh: 番茄调味酱, 番茄浓缩物
+kelp extract | plant | zh: 利尻昆布精华, 昆布萃取物, 昆布粉, 昆布精
+bonito extract | fish | zh: 鲣鱼提取物, 鲣鱼精, 鲣鱼萃取物, 柴鱼片, 柴鱼, 柴鱼粉, 鱼浆, 鱼类制品, 鱼片
+egg | egg | zh: 蛋, 蛋类, 蛋制品, 蛋白液, 蛋类及其制品, 鸡蛋液粉, 液蛋, 冷冻蛋液, 鸡蛋制品
+soy | plant | zh: 大豆制品, 大豆及其制品, 颗粒状大豆蛋白, 分离大豆蛋白, 非基因改造黄豆, 黄豆制品, 豆制品类, 大豆胜肽
+polyphosphate | made | zh: 多磷酸钠, 焦磷酸二氢钠, 偏磷酸钠, 磷酸二氢钠盐, 酸性焦磷酸钠, 焦磷酸二氯二钠, 磷酸盐
+disodium 5'-ribonucleotides | nucleotide | zh: 5 次黄嘌呤核苷磷酸二钠, 5 鸟嘌呤核苷磷酸二钠, 次黄嘌呤核苷磷酸二钠, 鸟嘌呤核苷磷酸二钠, 5 核糖核苷酸二钠, 5 次黄嘌呤核苷磷酸二钠及5 鸟嘌呤核苷磷酸二钠
+hydrolysed protein | protein | zh: 水解蛋白, 水解蛋白粉, 蛋白质水解物, 水解动物蛋白
+butter | milk | zh: 奶油 无水, 无盐奶油, 天然奶油, 发酵奶油
+hydrogenated oil | oil | zh: 含氢化油, 软质棕榈油, 棕榈油脂, 精制棕榈油, 精制棕榈仁油, 氢化椰子油脂
+salt | mineral | zh: 食用盐 未加碘, 未加碘食用盐, 精盐, 氯化钠, 玫瑰盐, 岩盐粉
+soy sauce | soy-sauce | zh: 酱油调味粉, 粉末酱油, 酱油膏, 荫油, 壶底油, 黑豆酱油
+edta | made | zh: edta 二钠, edta二钠, 乙烯二胺四醋酸二钠, 乙烯二胺四醋酸二钠钙
+modified starch | plant | zh: 乙酰化己二酸二淀粉, 羟丙基磷酸二淀粉, 醋酸淀粉, 磷酸二淀粉, 改性淀粉, 乙醯化己二酸二淀粉, 食用化制淀粉
+rice cooking wine | drink | zh: 料理米酒, 红标米酒, 米酒头
+pork floss | pork | zh: 猪肉松, 猪肉干, 猪肉条, 猪油渣, 猪油酥, 猪肉水饺, 猪后腿, 猪绞肉, 猪碎肉, 猪前腿, 猪胛心肉, 猪腿肉, 猪骨高汤, 猪大骨汤, 猪肉精, 猪肉粉末
+paraben | made | zh: 羟苯甲酯, 对羟基苯甲酸甲酯, 乙基麦芽醇, 食品添加剂 谷氨酸钠, 维他命c, 维他命e, 食用黄色四号, 食用黄色五号, 食用红色四十号, 食用蓝色一号, 菸碱醯胺, 菸碱酰胺, 醋磺内酯钾, l 苯丙胺酸, l 色胺酸, l 羟丁胺酸, 聚丙烯酸钠
+silicon dioxide | made | zh: 二氧化矽
+fresh lemon | plant | zh: 鲜柠檬, 香葱叶, 葱干, 南姜粉, 南姜, 花椒萃取物, 茶萃取物, 西芹, 椰菜, 海带汤, 贡菜, 泡姜, 生蒜, 钝顶螺旋藻, 重瓣红玫瑰, 小麦麸, 小麦胚, 高丽菜, 昆布浓缩液, 浓缩苹果清汁, 橙浓缩汁, 乌龙茶叶, 鲜椰肉汁, 腐皮, 豆皮卷
+red yeast colour | plant | zh: 红曲色素, 红麹色素, 红曲黄色素
+dried fish | fish | zh: 鱼干, 小鱼干, 赤尾青, 丁香鱼, 鱿鱼籽, 鱼卵
+seafood extract | shellfish | zh: 海鲜精华, 海鲜萃取物, 虾萃取物, 虾米粉
+brewed vinegar | vinegar | zh: 酿造醋, 糯米醋, 发酵醋

@@ -1,8 +1,24 @@
 // Written by tools/build-sw.mjs. Do not edit by hand.
-const VERSION = 'halal-8498d96d5d81';
+const VERSION = 'halal-45559bd119cc';
 const FILES = [
   "./",
   "css/app.css",
+  "data/cn/0.json",
+  "data/cn/1.json",
+  "data/cn/10.json",
+  "data/cn/11.json",
+  "data/cn/12.json",
+  "data/cn/13.json",
+  "data/cn/14.json",
+  "data/cn/15.json",
+  "data/cn/2.json",
+  "data/cn/3.json",
+  "data/cn/4.json",
+  "data/cn/5.json",
+  "data/cn/6.json",
+  "data/cn/7.json",
+  "data/cn/8.json",
+  "data/cn/9.json",
   "data/ingredients.json",
   "fonts/archivo-latin-ext.woff2",
   "fonts/archivo-latin.woff2",

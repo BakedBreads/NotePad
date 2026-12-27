@@ -51,6 +51,7 @@ export const GROUPS = {
   whey: g('doubtful', 'Whey is left over from cheese, which can be made with animal rennet.', { fix: ['microbe', 'halal', 'vegan', 'vegetarian'], animal: true }),
   rennet: g('doubtful', 'Rennet comes from a calf stomach unless the label says microbial or vegetarian.', { fix: ['microbe', 'plant', 'halal', 'vegan', 'vegetarian'], animal: true }),
   enzyme: g('doubtful', 'Enzymes can come from animals, including pigs, or from microbes.', { fix: ['microbe', 'plant', 'halal', 'vegan', 'vegetarian'], animal: true }),
+  mix: g('doubtful', 'A ready-made mix. The label does not say what is in it.', { fix: ['halal', 'vegan'], animal: true, opened: 2 }),
   stock: g('doubtful', 'Stock is often made from meat. The label does not say which.', { fix: ['plant', 'fish', 'halal', 'vegan', 'vegetarian'], animal: true, opened: 2 }),
   protein: g('doubtful', 'This protein can come from animals or plants. The label does not say which.', { fix: ['plant', 'microbe', 'fish', 'halal', 'vegan', 'vegetarian'], animal: true }),
   'meat-flavour': g('doubtful', 'Named after a meat. It can be made from meat or be artificial.', { fix: ['halal', 'vegan', 'vegetarian'], animal: true }),

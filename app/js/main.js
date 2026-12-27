@@ -19,7 +19,7 @@ import { headline, judge } from './screens/parts.js';
 import { bigCard, languageOf, placesScreen, snacksScreen, tipsScreen } from './screens/places.js';
 import { aboutScreen, aiScreen, installScreen, settingsScreen } from './screens/settings.js';
 import { historyScreen, missingScreen, problemScreen, typeScreen } from './screens/small.js';
-import { createSnacks, KNOWN } from './snacks.js';
+import { createSnacks } from './snacks.js';
 import { createStore } from './store.js';
 import { mailLink, VERSION } from './support.js';
 import { showCity } from './world/city.js';
@@ -31,7 +31,6 @@ const main = document.querySelector('main');
 const themeColour = document.querySelector('meta[name="theme-color"]');
 const COLOURS = { halal: '#1fcb7d', doubtful: '#ffc629', haram: '#ff4b3a' };
 const AIR = '#ffc9da';
-const TASTE = { home: 9, work: 5, page: 3, answer: 0 }; // how many snacks float around
 
 const storage = (() => {
   try {
@@ -100,16 +99,19 @@ let installPrompt;
 let justChecked = ''; // the last barcode, so it is not read again while still in view
 let lastChecked = ''; // for the chat
 const stack = []; // builds each screen on top of the first one, so "back" can show it again
+let leaving = 0; // when a step back was asked for that has not come yet
+let moment; // the note that something is still on its way
 
 function show(screen, first) {
   scanner?.stop();
   scanner = undefined;
   current?.leave?.();
   current = screen;
+  moment?.remove();
   main.replaceChildren(screen.node);
   window.scrollTo(0, 0);
-  tea.set({ level: screen.level, tone: screen.tone });
-  tea.setSnacks(isCalm() && screen.level !== 'home' ? 0 : TASTE[screen.level] ?? 0);
+  tea.set({ level: first && !isCalm() ? 'page' : screen.level, tone: screen.tone });
+  tea.float([]);
   themeColour.content = COLOURS[screen.tone] ?? AIR;
   for (const words of main.querySelectorAll('.huge, .word')) fit(words);
   screen.shown?.(first);
@@ -128,10 +130,17 @@ function replace(build) {
   stack[stack.length - 1] = build;
   show(build());
 }
-const close = () => (stack.length ? history.back() : scan());
-const home = () => (stack.length ? history.go(-stack.length) : scan());
+/** Goes back once, however often it is tapped. A second step would lead out of the app. */
+function goBack(steps) {
+  if (Date.now() - leaving < 1000) return;
+  leaving = Date.now();
+  history.go(-steps);
+}
+const close = () => (stack.length ? goBack(1) : scan());
+const home = () => (stack.length ? goBack(stack.length) : scan());
 
 window.addEventListener('popstate', ({ state }) => {
+  leaving = 0;
   turn += 1;
   stack.length = Math.min(stack.length, state?.depth ?? 0);
   if (stack.length) show(stack.at(-1)());
@@ -144,11 +153,25 @@ document.fonts?.ready.then(refit);
 document.fonts?.addEventListener?.('loadingdone', refit);
 window.addEventListener('resize', refit);
 
-function toast(text, act) {
+/** A note at the bottom. It goes by itself, unless it can be tapped to do something or is to `stay`. */
+function toast(text, act, { stay = false } = {}) {
   document.querySelector('.toast')?.remove();
   const node = h('div', { class: 'toast rise', role: 'status' }, button(text, () => { node.remove(); act?.(); }, { kind: 'main' }));
   document.body.append(node);
-  if (!act) setTimeout(() => node.remove(), 3500);
+  if (!act && !stay) setTimeout(() => node.remove(), 3500);
+  return node;
+}
+
+/** Opens a page once what it needs is here. Meanwhile it says so. Whoever has gone elsewhere is left alone. */
+async function openWith(need, build) {
+  const from = current;
+  const late = setTimeout(() => { if (current === from) moment = toast(t('wait'), undefined, { stay: true }); }, 250);
+  const came = await need.then((value) => ({ value }), () => undefined);
+  clearTimeout(late);
+  if (current !== from) return;
+  moment?.remove();
+  if (came) open(() => build(came.value));
+  else toast(t('err.offline'));
 }
 
 // --- Home --------------------------------------------------------------------------------------
@@ -157,9 +180,9 @@ function scan(first) {
   photos = [];
   pack = {};
   const screen = homeScreen({
-    tea, place: here(), known: KNOWN, showInstall: !installed && storage.getItem('halal.install') !== 'hidden',
-    onPhoto: () => takePhoto(), onGallery: () => takePhoto({ gallery: true }), onType: () => type(), onHistory: past, onTips: () => tips(here()), onAsk: () => talk(), onSettings: settings, onPlace: chooseplace, onCamera: () => scan(),
-    onInstall: install, onHideInstall: () => { storage.setItem('halal.install', 'hidden'); scan(); },
+    tea, place: here(), showInstall: !installed && storage.getItem('halal.install') !== 'hidden',
+    onPhoto: () => takePhoto(), onGallery: () => takePhoto({ gallery: true }), onType: () => type(), onHistory: past, onTips: () => tips(here()), onAsk: () => talk(), onSettings: settings, onPlace: choosePlace, onCamera: () => scan(),
+    onInstall: install, onHideInstall: () => storage.setItem('halal.install', 'hidden'),
   });
   show(screen, first);
   scanner = createScanner(screen.video, (code) => {
@@ -169,14 +192,19 @@ function scan(first) {
     setTimeout(() => { if (current === screen) run((ctx) => checkBarcode(code, ctx), { code }); }, isCalm() ? 0 : 420);
   }, justChecked, (state) => { if (scanner === mine) screen.scanning(state); }, (onSwitch) => { if (scanner === mine) screen.light(onSwitch); });
   const mine = scanner;
-  mine.start().catch(() => { if (scanner === mine) screen.cameraOff(); });
+  look();
+  return screen;
 }
 
-document.addEventListener('visibilitychange', () => {
-  if (!scanner) return;
-  if (document.hidden) scanner.stop();
-  else if (!scanner.on) scan();
-});
+/** Looks through the camera, also after the app was away or the phone's own camera app had it. */
+function look() {
+  if (!scanner || scanner.on || document.hidden) return;
+  if (main.querySelector('.no-camera')) { scan(); return; } // it may be allowed by now
+  const [mine, screen] = [scanner, current];
+  mine.start().catch(() => { if (scanner === mine) screen.cameraOff(); });
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) scanner?.stop(); else look(); });
+window.addEventListener('focus', look);
 
 // --- Photos -------------------------------------------------------------------------------------------
 
@@ -207,7 +235,7 @@ for (const input of [fromCamera, fromGallery]) {
       trouble(error, () => takePhoto({ of: pack }));
     }
   });
-  input.addEventListener('cancel', () => { if (scanner && !scanner.on) scan(); });
+  input.addEventListener('cancel', look);
 }
 
 // --- Checking ---------------------------------------------------------------------------------------------
@@ -285,7 +313,7 @@ const past = () => open(() => historyScreen(store.history(), { settings: store.s
 
 function settings() {
   open(() => settingsScreen(store.settings(), {
-    place: here(), installed, mail: mailLink({ language: language(), place: here() }), onPlace: chooseplace, onAi: plugIn, onInstall: install, onShare: () => share(), onClose: close,
+    place: here(), installed, mail: mailLink({ language: language(), place: here() }), onPlace: choosePlace, onAi: plugIn, onInstall: install, onShare: () => share(), onClose: close,
     onStrict: (strict) => store.saveSettings({ strict }), onCalm: (calm) => { store.saveSettings({ calm }); beCalm(calm); tea.start(); }, onAbout: () => open(() => aboutScreen({ count: known || 6700, version: VERSION, mail: mailLink({ language: language(), place: here() }), onClose: close })),
   }));
 }
@@ -293,9 +321,8 @@ function settings() {
 const install = () => open(() => installScreen({ apple, canPrompt: Boolean(installPrompt), onClose: close, onInstall: async () => { await installPrompt.prompt(); installPrompt = undefined; close(); } }));
 window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); installPrompt = event; });
 
-async function chooseplace() {
-  await worldReady.catch(() => {});
-  open(() => placesScreen({ places: world.places, here: here(), onClose: close, onPick: (place, x, y) => goTo(place, x, y), onLanguage: (code) => goTo(here(), window.innerWidth / 2, window.innerHeight / 2, code) }));
+function choosePlace() {
+  openWith(worldReady, () => placesScreen({ places: world.places, here: here(), onClose: close, onPick: (place, x, y) => goTo(place, x, y), onLanguage: (code) => goTo(here(), window.innerWidth / 2, window.innerHeight / 2, code) }));
 }
 
 /** Travels to a country: its city grows out of the tea, and the app speaks its language. */
@@ -310,19 +337,20 @@ async function goTo(place, x, y, code) {
   await showCity({ place: city, x, y, changed, unknown: !code && !languageOf(place, world.places), under: home });
 }
 
-const tips = async (place) => {
-  await worldReady.catch(() => {});
-  open(() => tipsScreen({ place, places: world.places, words: world.words, onClose: close, onPlace: chooseplace, onSnacks: snackGuide, onAsk: () => talk(t('chat.q4', { place: new Intl.DisplayNames([LANGUAGES[language()].tag ?? language()], { type: 'region' }).of(place.toUpperCase()) })), onCard: (text, lang) => { const card = bigCard(text, lang, () => card.node.remove()); document.body.append(card.node); card.focus.focus(); } }));
+const tips = (place) => {
+  openWith(worldReady, () => tipsScreen({ place, places: world.places, words: world.words, onClose: close, onPlace: choosePlace, onSnacks: snackGuide, onAsk: () => talk(t('chat.q4', { place: new Intl.DisplayNames([LANGUAGES[language()].tag ?? language()], { type: 'region' }).of(place.toUpperCase()) })), onCard: (text, lang) => { const card = bigCard(text, lang, () => card.node.remove()); document.body.append(card.node); card.focus.focus(); } }));
 };
-const snackGuide = async () => { const found = await guide().catch(() => toast(t('err.offline'))); if (found) open(() => snacksScreen({ guide: found, onClose: close, onAsk: () => talk(t('chat.q2')) })); };
+const snackGuide = () => openWith(guide(), (found) => snacksScreen({ guide: found, onClose: close, onAsk: () => talk(t('chat.q2')) }));
 
 let chat;
-async function talk(question) {
-  if (!engine) toast(t('step.first'));
-  await Promise.all([ready, worldReady]);
-  chat ??= createChat({ engine, places: world.places, words: world.words, home: here, keys: () => store.settings().keys, product: () => lastChecked });
+function talk(question) {
   let first = question;
-  open(() => { const screen = chatScreen({ chat, place: here(), question: first, onClose: close, onPlug: plugIn, onOpen: ({ screen: name, place }) => ({ tips: () => tips(place), snacks: snackGuide, scan: home })[name]() }); first = undefined; return screen; });
+  openWith(Promise.all([ready, worldReady]), () => {
+    chat ??= createChat({ engine, places: world.places, words: world.words, home: here, keys: () => store.settings().keys, product: () => lastChecked });
+    const screen = chatScreen({ chat, place: here(), question: first, onClose: close, onPlug: plugIn, onOpen: ({ screen: name, place }) => ({ tips: () => tips(place), snacks: snackGuide, scan: home })[name]() });
+    first = undefined;
+    return screen;
+  });
 }
 
 function plugIn() {
@@ -351,7 +379,7 @@ const start = async () => {
     useLanguage(wanted, asText).then(() => { if (!stack.length && current) scan(); }).catch(() => {});
   }
   history.replaceState({ depth: 0 }, '', `${location.pathname}`);
-  await enter({ tea, show: () => scan(true) });
+  await enter({ show: () => scan(true) });
 };
 const search = location.search;
 const started = start();

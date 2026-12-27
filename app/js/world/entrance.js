@@ -1,35 +1,41 @@
-// How the app opens: Bao pops up with his question, jumps, and falls into the
-// tea. The splash brings up everything else. A tap skips it.
+// How the app opens: Bao pops up, hops to his place at home, and around him the
+// tea rises and everything else takes its place. A tap skips it.
 import { h } from '../dom.js';
-import { t } from '../i18n.js';
 import { createBao } from './bao.js';
 import { isCalm, wait } from './loop.js';
 
-export async function enter({ tea, show }) {
-  const stage = h('div', { id: 'stage', 'aria-hidden': 'true' });
-  if (isCalm()) { document.querySelector('main').replaceChildren(); tea.jump('home'); show(); return; }
-  const bao = createBao({ size: Math.min(210, window.innerWidth * 0.48), mood: 'ask' });
-  const title = h('p', { class: 'huge', style: { 'text-align': 'center', position: 'absolute', inset: '12vh 20px auto' } }, t('name'));
-  const jumper = h('div', { style: { position: 'absolute', left: '50%', top: '50%', translate: '-50% -58%' } }, bao.node);
-  stage.append(title, jumper);
-  // Bao is already there, as a still picture in index.html. Once he has popped up, the living one takes his place.
-  const born = document.querySelector('.first .bao')?.getAnimations?.()[0];
-  await (born ? Promise.race([born.finished, wait(700)]) : undefined);
+/** `show` puts the home screen on the page and gives it back. */
+export async function enter({ show }) {
+  const still = document.querySelector('.first .bao'); // he is already there, as a picture in index.html
+  if (isCalm() || !still) { show(); return; }
+  const [born] = still.getAnimations?.() ?? [];
+  await Promise.race([born?.finished, wait(700)]);
+  still.style.animation = 'none';
+  const from = still.getBoundingClientRect();
+  const bao = createBao({ size: from.width });
+  const jumper = h('div', { style: { position: 'absolute', left: `${from.left}px`, top: `${from.top}px`, 'transform-origin': '50% 100%' } }, bao.node);
+  const stage = h('div', { id: 'stage', 'aria-hidden': 'true' }, jumper);
   document.body.append(stage);
-  tea.jump('first');
-  requestAnimationFrame(() => document.querySelector('.first')?.remove());
-  let skipped;
-  const skip = new Promise((resolve) => { stage.addEventListener('pointerdown', () => { skipped = true; resolve(); }, { once: true }); });
-  const rest = (ms) => (skipped ? undefined : Promise.race([wait(ms), skip]));
-  tea.set({ level: 'first' });
-  bao.land(0.8);
-  await rest(760);
-  const far = window.innerHeight * 0.62;
-  const jump = jumper.animate([{ transform: 'none', easing: 'cubic-bezier(.2, .7, .4, 1)' }, { transform: 'scale(1.14, .8) translateY(26px)', offset: 0.18, easing: 'cubic-bezier(.1, .7, .4, 1)' }, { transform: 'scale(.92, 1.12) translateY(-130px)', offset: 0.52, easing: 'cubic-bezier(.6, 0, .9, .5)' }, { transform: `scale(.86, 1.2) translateY(${far}px)` }], { duration: skipped ? 1 : 760, fill: 'forwards' });
-  title.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-40px)' }], { duration: 420, delay: 180, fill: 'forwards' });
-  await Promise.race([jump.finished, skip]);
-  tea.set({ level: 'home' });
-  tea.splash(window.innerWidth / 2, 2.6);
+  const home = show();
+
+  let hop;
+  let skipped = false;
+  const skip = new Promise((resolve) => { stage.addEventListener('pointerdown', () => { skipped = true; hop?.finish(); resolve(); }, { once: true }); });
+  bao.land(0.6);
+  await Promise.race([wait(380), skip]);
+  const to = home.bao.node.getBoundingClientRect();
+  const size = to.width / from.width;
+  const [dx, dy] = [to.left + to.width / 2 - from.left - from.width / 2, to.bottom - from.bottom];
+  bao.setMood('talk');
+  hop = jumper.animate([
+    { transform: 'none', easing: 'ease-out' },
+    { transform: 'scale(1.1, .84)', offset: 0.22, easing: 'cubic-bezier(.2, .7, .4, 1)' },
+    { transform: `translate(${dx * 0.5}px, -64px) scale(${(1 + size) / 2.1}, ${(1 + size) / 1.9})`, offset: 0.58, easing: 'cubic-bezier(.5, 0, .9, .6)' },
+    { transform: `translate(${dx}px, ${dy}px) scale(${size})` },
+  ], { duration: skipped ? 1 : 620, fill: 'forwards' });
+  await Promise.race([wait(330), skip]);
+  home.come();
+  await hop.finished;
+  home.arrive();
   stage.remove();
-  show();
 }

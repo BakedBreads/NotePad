@@ -143,6 +143,7 @@ export function createScanner(video, onCode, skip = '', onState = () => {}, onLi
     stream = opened;
     video.srcObject = stream;
     await video.play().catch(() => {});
+    if (running !== turn) return; // closed again while the picture was starting
     // Phones cannot focus on something very close. Zoomed in, people hold them further away.
     const [track] = stream.getVideoTracks();
     const { zoom, torch } = track?.getCapabilities?.() ?? {};

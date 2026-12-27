@@ -70,7 +70,7 @@ test('an unknown language becomes English, and a missing text falls back to Engl
   assert.equal(await useLanguage('xx', load), 'en');
   assert.equal(language(), 'en');
   assert.equal(t('halal'), 'Halal');
-  assert.equal(t('hi.4', { n: 8316 }), 'I know 8316 Chinese snacks and foods.');
+  assert.equal(t('version', { x: '2.1' }), 'Version 2.1');
   assert.equal(t('no.such.text'), 'no.such.text');
 });
 

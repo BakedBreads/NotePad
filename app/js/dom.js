@@ -49,7 +49,8 @@ export function onJelly(node, fill = 'plain', { r, soft } = {}) {
 
 /** A button of jelly with a label, and an icon if it helps. `kind` is main, plain, hot, tea or quiet. */
 export function button(label, onclick, { icon: name, kind = 'plain', wide, href, ...props } = {}) {
-  const inside = h('span', { class: 'on' }, name && icon(name), h('span', {}, label));
+  const words = h('span', {}, label);
+  const inside = h('span', { class: 'on' }, !name ? words : ['next', 'external'].includes(name) ? [words, icon(name)] : [icon(name), words]); // what leads on stands behind the words
   const node = href ? h('a', { class: `button ${kind}${wide ? ' wide' : ''}`, href, target: '_blank', rel: 'noopener noreferrer', onclick, ...props }, inside)
     : h('button', { type: 'button', class: `button ${kind}${wide ? ' wide' : ''}`, onclick, ...props }, inside);
   return kind === 'quiet' ? node : onJelly(node, kind);
@@ -74,16 +75,11 @@ export function fit(node) {
 
 let flags = {};
 export const setFlags = (all) => { flags = all; };
-const BLOBS = [
-  'M256 8C370 -6 498 70 505 200C512 330 440 500 280 505C120 510 14 420 8 270C2 120 130 22 256 8Z',
-  'M200 14C330 -10 470 30 500 170C530 310 460 470 320 500C180 530 40 470 12 320C-16 170 70 38 200 14Z',
-  'M290 10C420 24 516 150 502 290C488 430 370 520 230 502C90 484 -2 370 10 230C22 90 160 -4 290 10Z',
-];
 let made = 0;
-/** The flag of a country in a soft shape. */
+/** The flag of a country, round, with a thin edge so that a white one can be seen on white. */
 export function flag(code) {
   made += 1;
   const id = `flag-${made}`;
-  const parsed = new DOMParser().parseFromString(`<svg xmlns="${SVG}" class="flag" viewBox="0 0 512 512" aria-hidden="true"><clipPath id="${id}"><path d="${BLOBS[(code.charCodeAt(0) + code.charCodeAt(1)) % BLOBS.length]}"/></clipPath><g clip-path="url(#${id})">${flags[code] ?? '<path fill="#dde2ff" d="M0 0h512v512H0z"/>'}</g></svg>`, 'image/svg+xml');
+  const parsed = new DOMParser().parseFromString(`<svg xmlns="${SVG}" class="flag" viewBox="0 0 512 512" aria-hidden="true"><clipPath id="${id}"><circle cx="256" cy="256" r="256"/></clipPath><g clip-path="url(#${id})">${flags[code] ?? '<path fill="#dde2ff" d="M0 0h512v512H0z"/>'}</g><circle cx="256" cy="256" r="250" fill="none" stroke="#17123a" stroke-opacity=".14" stroke-width="12"/></svg>`, 'image/svg+xml');
   return document.importNode(parsed.documentElement, true);
 }

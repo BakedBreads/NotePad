@@ -4,9 +4,9 @@ import { button, flag, h, onJelly } from '../dom.js';
 import { LANGUAGES, language, nameIn, number, pick, placeName, placeNames, t } from '../i18n.js';
 import { tipText } from '../tips.js';
 import { normalize } from '../words.js';
-import { page, VERDICTS } from './parts.js';
+import { line, page, VERDICTS } from './parts.js';
 
-/** Every country with its flag. Picking one also picks its language, if the app speaks it. */
+/** The languages in one line, the chosen one first. Under them every country with its flag. Picking one also picks its language, if the app speaks it. */
 export function placesScreen({ places, here, onPick, onLanguage, onClose }) {
   const all = Object.keys(places).map((code) => ({ code, name: placeName(code) }));
   all.sort((a, b) => (b.code === here) - (a.code === here) || a.name.localeCompare(b.name, LANGUAGES[language()].tag ?? language()));
@@ -19,8 +19,8 @@ export function placesScreen({ places, here, onPick, onLanguage, onClose }) {
     for (const item of list.children) { item.hidden = !item.dataset.find.includes(wanted); found += item.hidden ? 0 : 1; }
     nothing.hidden = found > 0;
   });
-  const tongues = h('div', { class: 'tongues' }, Object.entries(LANGUAGES).map(([code, { name, tag }]) => button(name, () => onLanguage(code), { kind: code === language() ? 'main' : 'plain', lang: tag ?? code, 'aria-pressed': String(code === language()) })));
-  return page(t('place.title'), onClose, h('p', {}, t('place.text')), find, list, nothing, h('h2', {}, t('place.lang')), tongues);
+  const tongues = Object.entries(LANGUAGES).sort(([a], [b]) => (b === language()) - (a === language())).map(([code, { name, tag }]) => button(name, () => onLanguage(code), { kind: code === language() ? 'main' : 'plain', lang: tag ?? code, 'aria-pressed': String(code === language()) }));
+  return page(t('language'), onClose, h('div', {}, h('div', { class: 'tongues' }, tongues)), h('h2', {}, t('place.title')), h('p', {}, t('place.text')), find, list, nothing);
 }
 
 /** The language of a country's packs that the app speaks, or "". */
@@ -37,7 +37,7 @@ export function tipsScreen({ place, places, words, onPlace, onSnacks, onCard, on
   const shop = onJelly(h('button', { type: 'button', class: 'shop', onclick: () => onCard(say.card, first), style: { color: 'var(--milk)' } }, h('b', { lang: first, dir: 'auto' }, say.card), first !== language() && h('span', {}, t('tips.card'))), 'tea', { r: 28 });
   const [map, wanted] = MAPS[place] ?? MAPS.default;
   return page(t('tips.title', { place: name }), onClose,
-    h('div', { class: 'head' }, flag(place), h('div', { class: 'tongues' }, button(t('tips.other'), onPlace, { icon: 'swap' }))),
+    line(flag(place), name, t('tips.other'), onPlace),
     h('h2', {}, t('tips.look')), h('div', { class: 'words' }, look.map((word) => card(word, '', true))),
     h('h2', {}, t('tips.know')), h('ul', { class: 'know' }, [[m], ...tips].map((one) => h('li', {}, h('span', {}, tipText(one, first))))),
     h('h2', {}, t('tips.avoid')), h('div', { class: 'words' }, ['pork', 'lard', 'ham', 'gelatine', 'alcohol', 'wine'].map((key) => card(say[key], first === language() ? '' : t(`word.${key}`)))),
@@ -54,7 +54,7 @@ export function bigCard(text, lang, onClose) {
   const speaks = 'speechSynthesis' in window;
   const say = () => { const voice = new SpeechSynthesisUtterance(text); voice.lang = lang === 'zh-Hant' ? 'zh-TW' : lang === 'zh' ? 'zh-CN' : lang; voice.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(voice); };
   const node = h('div', { class: 'big-card', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('tips.show') }, h('b', { lang, dir: 'auto' }, text), h('p', {}, t('tips.card')),
-    h('div', { class: 'pair' }, speaks ? button(t('tips.say'), say, { icon: 'sound' }) : null, button(t('close'), () => { if (speaks) speechSynthesis.cancel(); onClose(); }, { icon: 'close' })));
+    h('div', { class: 'stack' }, speaks ? button(t('tips.say'), say, { icon: 'sound' }) : null, button(t('close'), () => { if (speaks) speechSynthesis.cancel(); onClose(); }, { icon: 'close' })));
   return { node, focus: node.querySelector('button') };
 }
 

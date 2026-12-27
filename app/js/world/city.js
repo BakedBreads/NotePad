@@ -85,14 +85,13 @@ function skyline(place) {
 const draw = (layers) => () => layers.map(([d, fill, width]) => { const [path, line] = d.split('|'); return line ? { d: path, line: fill, width: Number(line) } : width ? { d: path, line: fill, width } : { d: path, fill }; });
 const CLOUD = [['M20 44C4 44 0 26 16 22C16 6 42 2 50 14C62 4 86 10 84 26C98 28 98 44 82 44Z', MILK]];
 const BOAT = [['M6 26H94L80 46H20Z', INK], [round(30, 10, 40, 18, 5), MILK], ['M58 10V-4', HOT, 7]];
-const BIRD = [['M2 14C8 2 16 4 20 12C24 4 32 2 38 14', INK, 5]];
 
 /** Shows the city of a place and resolves when the person has gone on. `under` runs while the city covers the screen. */
 export async function showCity({ place, x = 0, y = 0, unknown, changed, under }) {
   if (isCalm()) { await changed; under(); return; }
   const stage = h('div', { id: 'stage', style: { background: 'var(--air)' } });
   const scale = Math.min(1.7, window.innerWidth / 390, (window.innerHeight * 0.64) / 350);
-  const ground = window.innerHeight * 0.17;
+  const ground = window.innerHeight * 0.13;
   const town = h('div', { style: { position: 'absolute', left: '50%', bottom: `${ground}px`, width: '390px', height: '0', transform: `translateX(-50%) scale(${scale})`, 'transform-origin': '50% 100%' } });
   const put = (cx, { w, h: high, layers }, depth, bottom = 0) => {
     const node = h('div', { style: { position: 'absolute', left: `${cx - w / 2}px`, bottom: `${bottom}px`, width: `${w}px`, height: `${high}px`, 'z-index': depth, 'touch-action': 'none', cursor: 'grab' } });
@@ -102,13 +101,11 @@ export async function showCity({ place, x = 0, y = 0, unknown, changed, under })
   const buildings = list.map(([cx, one, depth = 0]) => ({ ...put(cx, one, depth), high: one.h }));
   town.append(...buildings.map(({ node }) => node));
   const sun = put(320, { w: 84, h: 84, layers: [[oval(42, 42, 40), HOT]] }, -3, 250);
-  const clouds = [[40, 300], [190, 350], [340, 325]].map(([cx, high], i) => ({ ...put(cx, { w: 100, h: 48, layers: CLOUD }, i ? -2 : 4, high), way: i % 2 ? -1 : 1, i }));
-  const boats = [[60, 5], [300, 5]].map(([cx, depth], i) => ({ ...put(cx, { w: 100, h: 50, layers: BOAT }, depth, -30 - i * 24), way: i ? -1 : 1, at: cx }));
-  const birds = [0, 1, 2].map((i) => ({ ...put(0, { w: 40, h: 18, layers: BIRD }, 3, 250 + i * 26), i }));
+  const clouds = [[60, 330], [300, 372]].map(([cx, high], i) => ({ ...put(cx, { w: 100, h: 48, layers: CLOUD }, -2, high), way: i ? -1 : 1 }));
+  const boat = { ...put(60, { w: 100, h: 50, layers: BOAT }, 5, -40), at: 40 };
   town.prepend(sun.node, ...clouds.map(({ node }) => node));
-  town.append(...birds.map(({ node }) => node));
   const harbour = town.cloneNode(false); // in front of the water
-  harbour.append(...boats.map(({ node }) => node));
+  harbour.append(boat.node);
   const waves = [0, 1].map((i) => shape('path', { fill: i ? 'var(--tea)' : 'var(--light)' }));
   const water = shape('svg', {}, waves);
   water.style.cssText = `position:absolute;left:0;bottom:0;width:100%;height:${ground + 24}px;pointer-events:none;overflow:visible`;
@@ -127,11 +124,10 @@ export async function showCity({ place, x = 0, y = 0, unknown, changed, under })
   const stop = move((passed, time) => {
     if (!stage.isConnected) return false;
     const [w, high] = [window.innerWidth, ground + 24];
-    waves.forEach((path, i) => { let d = `M-5 ${high + 5}`; for (let at = -5; at <= w + 10; at += 12) d += `L${at} ${(12 + i * 11 + Math.sin(at * 0.016 + time * (1.5 - i * 0.4) + i) * 6 + Math.sin(at * 0.03 - time) * 3).toFixed(1)}`; path.setAttribute('d', `${d}L${w + 10} ${high + 5}Z`); });
-    for (const { node, way, i } of clouds) node.style.translate = `${Math.sin(time * 0.16 * way + i * 2) * 60}px 0`;
-    for (const boat of boats) { boat.at += boat.way * 14 * passed; if (boat.at > 440) boat.at = -40; if (boat.at < -40) boat.at = 440; boat.node.style.translate = `${(boat.at - 60).toFixed(1)}px ${(Math.sin(time * 1.4 + boat.way) * 4).toFixed(1)}px`; boat.node.style.rotate = `${(Math.sin(time * 1.2 + boat.way) * 4).toFixed(1)}deg`; }
-    for (const { node, i } of birds) node.style.translate = `${((time * 34 + i * 46) % 500) - 60}px ${Math.sin(time * 3 + i) * 8}px`;
-    if (Math.random() < passed * 1.3) buildings[Math.floor(Math.random() * buildings.length)].jelly.nudge(0.5);
+    waves.forEach((path, i) => { let d = `M-5 ${high + 5}`; for (let at = -5; at <= w + 10; at += 12) d += `L${at} ${(14 + i * 9 + Math.sin(at * 0.014 + time * (1 - i * 0.3) + i) * 4 + Math.sin(at * 0.03 - time * 0.7) * 1.5).toFixed(1)}`; path.setAttribute('d', `${d}L${w + 10} ${high + 5}Z`); });
+    for (const { node, way } of clouds) node.style.transform = `translateX(${(Math.sin(time * 0.2) * 16 * way).toFixed(1)}px)`;
+    boat.at += 16 * passed;
+    boat.node.style.transform = `translate(${(boat.at - 60).toFixed(1)}px, ${(Math.sin(time * 1.3) * 2).toFixed(1)}px) rotate(${(Math.sin(time) * 2).toFixed(1)}deg)`;
     return true;
   });
 

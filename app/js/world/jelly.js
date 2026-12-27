@@ -179,8 +179,9 @@ export function wobbly(node, draw, { view, soft = 1, gap } = {}) {
   function build() {
     const box = [node.offsetWidth, node.offsetHeight];
     const [w, h] = view ?? box;
-    if (!w || !h || (jelly && jelly.w === w && jelly.h === h && layers.length)) return;
+    if (!w || !h) return;
     scale = view ? box[0] / w : 1;
+    if (jelly && jelly.w === w && jelly.h === h && layers.length) return;
     jelly = createJelly(w, h, { soft });
     skin.setAttribute('viewBox', `0 0 ${w} ${h}`);
     layers = draw(w, h).map(({ d, fill = 'none', line, width, part }) => {

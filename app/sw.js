@@ -1,5 +1,5 @@
 // Written by tools/build-sw.mjs. Do not edit by hand.
-const VERSION = 'halal-fbb58f9f6fa8';
+const VERSION = 'halal-2d6271e6529d';
 const FILES = [
   "./",
   "css/app.css",

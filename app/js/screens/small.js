@@ -4,13 +4,13 @@ import { button, h, icon, mark, onJelly } from '../dom.js';
 import { day, say, t } from '../i18n.js';
 import { isChinese } from '../snacks.js';
 import { createBao } from '../world/bao.js';
-import { judge, page, top } from './parts.js';
+import { judge, page, wayBack } from './parts.js';
 
 function message({ title, text, code, mood = 'ask', onClose, inside, actions }) {
   const heading = h('h1', { class: 'huge', tabindex: '-1' }, title);
   return {
     focus: heading, level: 'page',
-    node: h('section', { class: 'screen page' }, top('', onClose), h('div', { class: 'content back' }, createBao({ size: 132, mood }).node, code && h('p', { class: 'digits' }, code), heading, h('p', {}, text), inside), h('div', { class: 'content' }, actions)),
+    node: h('section', { class: 'screen page' }, wayBack(onClose), h('div', { class: 'content back' }, createBao({ size: 132, mood }).node, code && h('p', { class: 'digits' }, code), heading, h('p', {}, text), inside), h('div', { class: 'content' }, actions)),
   };
 }
 
@@ -51,7 +51,7 @@ export function historyScreen(list, { settings, onOpen, onClear, onClose }) {
   return page(t('history'), onClose,
     list.length ? h('ul', { class: 'past' }, list.map((entry) => {
       const { verdict } = judge(entry, settings);
-      return h('li', {}, onJelly(h('button', { type: 'button', class: 'past-item', onclick: () => onOpen(entry) }, mark({ halal: 'ok' }[verdict] ?? verdict), h('span', { class: 'past-name', dir: 'auto' }, entry.name || t('yours')), h('span', { class: 'past-about' }, `${t(verdict)}, ${day(entry.at)}`), icon('next')), 'plain', { r: 24 }));
-    })) : [h('p', {}, t('history.none')), createBao({ size: 120, mood: 'talk' }).node],
+      return h('li', {}, onJelly(h('button', { type: 'button', class: 'past-item', onclick: () => onOpen(entry) }, mark({ halal: 'ok' }[verdict] ?? verdict), h('span', { class: 'past-name', dir: 'auto' }, entry.name || t('yours')), h('span', { class: 'past-about' }, `${t(verdict)} · ${day(entry.at)}`), icon('next')), 'plain', { r: 24 }));
+    })) : h('div', { class: 'tell' }, createBao({ steam: false, mood: 'talk' }).node, h('div', {}, t('history.none'))),
     list.length > 0 && button(t('history.clear'), onClear, { icon: 'trash' }));
 }

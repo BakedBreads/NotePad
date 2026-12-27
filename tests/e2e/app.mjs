@@ -697,6 +697,161 @@ test('a mail to support is one tap away, and says which version it is about', {}
   await shot('support');
 });
 
+// --- Calm and straight: rows, columns, edges, little tea, and nothing that moves without a reason ---
+
+/** How much of the screen the tea covers in the middle, from 0 to 1. */
+const teaPart = (page) => page.evaluate(() => { const canvas = document.querySelector('#tea'); const { data } = canvas.getContext('2d').getImageData(Math.round(canvas.width / 2), 0, 1, canvas.height); let rows = 0; for (let i = 3; i < data.length; i += 4) rows += data[i] > 200 ? 1 : 0; return rows / canvas.height; });
+const THINGS = ['folder', 'camera', 'key', 'receipt', 'ask', 'suitcase'];
+/** Where everything at home is: { name: { left, right, top, bottom, x, y } }, x and y being the middle. */
+const atHome = (page) => page.evaluate((names) => Object.fromEntries([['top', '.home .top'], ['device', '.device'], ['offer', '.offer'], ...names.map((name) => [name, `.thing.${name}`]), ...names.map((name) => [`${name} word`, `.thing.${name} .on`])].flatMap(([name, where]) => { const node = document.querySelector(where); if (!node) return []; const { left, right, top, bottom } = node.getBoundingClientRect(); return [[name, { left, right, top, bottom, x: (left + right) / 2, y: (top + bottom) / 2 }]]; })), THINGS);
+const same = (what, ...values) => assert.ok(Math.max(...values) - Math.min(...values) <= 1.5, `${what}: ${values.map((value) => value.toFixed(1)).join(', ')}`);
+
+for (const [w, tall] of [[320, 480], [320, 568], [360, 560], [360, 640], [375, 553], [390, 664], [390, 844], [412, 915], [820, 1180], [844, 390], [667, 375]]) {
+  test(`home stands in straight rows and nothing overlaps on ${w} by ${tall}`, { size: { width: w, height: tall }, locale: { 320: 'ru-RU', 360: 'de-DE', 375: 'vi-VN' }[w] ?? 'en-GB' }, async ({ page, shot }) => {
+    await shown(page.locator('.thing.key'));
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(200);
+    for (const offer of [true, false]) {
+      if (!offer) await page.locator('.offer button').last().click();
+      const all = await atHome(page);
+      assert.equal(Boolean(all.offer), offer);
+      const { folder, camera, key, receipt, ask, suitcase, device } = all;
+      for (const row of [[folder, camera, key], [receipt, ask, suitcase]]) { same('tops in a row', ...row.map((it) => it.top)); same('bottoms in a row', ...row.map((it) => it.bottom)); same('widths', ...row.map((it) => it.right - it.left)); same('gaps', row[1].left - row[0].right, row[2].left - row[1].right); }
+      for (const [above, below] of [[folder, receipt], [camera, ask], [key, suitcase]]) { same('left edges in a column', above.left, below.left); same('right edges in a column', above.right, below.right); }
+      if (w < tall) { same('the left edge', device.left, folder.left); same('the right edge', device.right, key.right); }
+      same('the words of the upper row', ...['folder', 'camera', 'key'].map((name) => all[`${name} word`].y));
+      same('the words of the lower row', ...['receipt', 'ask', 'suitcase'].map((name) => all[`${name} word`].y));
+      for (const name of THINGS) { const [it, word] = [all[name], all[`${name} word`]]; assert.ok(word.left >= it.left && word.right <= it.right && word.top >= it.top && word.bottom <= it.bottom + 1, `the word is on the ${name}`); }
+      const solid = Object.entries(all).filter(([name]) => !name.endsWith(' word'));
+      for (const [name, it] of solid) assert.ok(it.left >= 0 && it.right <= w && it.top >= 0 && it.bottom <= tall, `${name} is on the screen`);
+      for (const [i, [name, a]] of solid.entries()) for (const [other, b] of solid.slice(i + 1)) assert.ok(Math.min(a.right, b.right) - Math.max(a.left, b.left) < 1 || Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) < 1, `${name} and ${other} overlap`);
+      assert.ok(await teaPart(page) < 0.2, `the tea covers ${Math.round(await teaPart(page) * 100)}% of the screen`);
+      await shot(`home-${w}-${tall}${offer ? '-offer' : ''}`);
+    }
+  });
+}
+
+test('the tea stays at home: no other page is under water', {}, async ({ page }) => {
+  for (const name of [TYPE, 'History', 'Tips', 'Ask Bao', 'Settings', 'Language and country']) {
+    await button(page, name).click();
+    await page.locator('.home').waitFor({ state: 'detached' });
+    await page.waitForTimeout(100);
+    assert.equal(await teaPart(page), 0, name);
+    await page.goBack();
+    await shown(page.locator('.home'));
+  }
+});
+
+test('at home nothing turns, and only Bao moves by himself, a little', { reduced: false }, async ({ page }) => {
+  await shown(page.locator('.thing.key'));
+  await page.locator('#stage').waitFor({ state: 'detached' });
+  await page.waitForTimeout(2500);
+  const paths = await page.evaluate(async () => {
+    const nodes = [...document.querySelectorAll('.thing, .device, .home .top')];
+    const seen = nodes.map((node) => ({ name: node.className, far: 0, turn: 0, from: node.getBoundingClientRect() }));
+    for (let i = 0; i < 30; i += 1) {
+      await new Promise((resolve) => { setTimeout(resolve, 90); });
+      nodes.forEach((node, k) => { const { x, y } = node.getBoundingClientRect(); const { b } = new DOMMatrix(getComputedStyle(node).transform); seen[k].far = Math.max(seen[k].far, Math.hypot(x - seen[k].from.x, y - seen[k].from.y)); seen[k].turn = Math.max(seen[k].turn, Math.abs(b)); });
+    }
+    return seen;
+  });
+  for (const { name, far, turn } of paths) { assert.ok(turn < 0.001, `${name} turns`); assert.ok(far <= (name.includes('ask') ? 8 : 0.5), `${name} moves ${far.toFixed(1)}px by itself`); }
+});
+
+test('every page starts with its title next to the way back, on the same edges', {}, async ({ page }) => {
+  for (const name of [TYPE, 'History', 'Tips', 'Settings', 'Language and country']) {
+    await button(page, name).click();
+    await page.locator('.home').waitFor({ state: 'detached' });
+    const { title, close, line, content } = await page.evaluate(() => { const box = (node) => { const { left, right, top, bottom, height } = node.getBoundingClientRect(); return { left, right, top, bottom, height }; }; const h1 = document.querySelector('h1'); const range = document.createRange(); range.selectNodeContents(h1); const [first] = range.getClientRects(); return { title: { ...box(h1), top: first.top, right: Math.max(...[...range.getClientRects()].map(({ right }) => right)) }, line: first.height, close: box(document.querySelector('[aria-label=Close]')), content: [...document.querySelectorAll('.content > *')].map(box).filter((one) => one.height > 0) }; });
+    assert.ok(Math.abs(title.top + line / 2 - (close.top + close.bottom) / 2) <= 4, `${name}: the title is at ${Math.round(title.top + line / 2)}, the button at ${Math.round((close.top + close.bottom) / 2)}`);
+    assert.ok(title.right <= close.left, `${name}: the title runs into the button`);
+    same(`${name}: left edges`, title.left, ...content.map((one) => one.left));
+    same(`${name}: right edges`, close.right, Math.max(...content.map((one) => one.right)));
+    await page.goBack();
+    await shown(page.locator('.home'));
+  }
+});
+
+test('the flags stand in even columns, each over its name', { locale: 'de-DE', size: { width: 360, height: 640 } }, async ({ page, shot }) => {
+  await button(page, 'Sprache und Land').click();
+  await shown(page.locator('.place').first());
+  const { columns, off, shapes } = await page.evaluate(() => { const all = [...document.querySelectorAll('.place')]; const middle = (node) => { const { left, right } = node.getBoundingClientRect(); return (left + right) / 2; }; return { columns: [...new Set(all.map((node) => Math.round(middle(node))))].sort((a, b) => a - b), off: Math.max(...all.map((node) => Math.abs(middle(node.querySelector('.flag')) - middle(node)))), shapes: new Set(all.map((node) => node.querySelector('clipPath').innerHTML)).size }; });
+  assert.ok(columns.length >= 3 && columns.length <= 4, `columns at ${columns.join(', ')}`);
+  const gaps = columns.slice(1).map((at, i) => at - columns[i]);
+  assert.ok(Math.max(...gaps) - Math.min(...gaps) <= 1, `gaps of ${gaps.join(', ')}`);
+  assert.ok(off <= 1, `a flag is ${off}px off its name`);
+  assert.equal(shapes, 1, 'all flags have the same shape');
+  await shot('places');
+});
+
+test('the languages can be found without scrolling past every country', {}, async ({ page }) => {
+  await button(page, 'Language and country').click();
+  const box = await button(page, 'English').boundingBox();
+  assert.ok(box.y + box.height < 844, `it is at ${Math.round(box.y)}`);
+});
+
+test('under the answer no words look out beside the button', { size: { width: 360, height: 640 } }, async ({ page }) => {
+  await button(page, TYPE).click();
+  await page.getByRole('textbox').fill('sugar, lard, gelatine, salt, citric acid, wheat flour, palm oil, E471, vanillin');
+  await button(page, 'Check').click();
+  await shown(answerOf(page).filter({ hasText: /^Haram$/ }));
+  const [bar, sheet, last] = await page.evaluate(() => { window.scrollTo(0, 1e6); const bar = document.querySelector('.actions'); const { top, left, right, bottom } = bar.getBoundingClientRect(); return [{ top, left, right, bottom, alone: [6, innerWidth - 6].every((x) => document.elementFromPoint(x, (top + bottom) / 2) === bar), solid: getComputedStyle(bar).backgroundColor }, document.querySelector('.sheet').getBoundingClientRect().left, document.querySelector('.small-print').getBoundingClientRect().bottom]; });
+  assert.ok(bar.left === 0 && bar.right === 360 && bar.bottom >= 639 && bar.alone && !/, 0\)/.test(bar.solid) && bar.solid !== 'transparent', JSON.stringify([bar, sheet]));
+  assert.ok(last <= bar.top, 'the last words can be read');
+});
+
+// --- Tapping twice, tapping early, and pictures that do not arrive ---
+
+test('two quick taps on the way back do not leave the app', {}, async ({ page }) => {
+  await button(page, 'Settings').click();
+  await page.evaluate(() => { const close = document.querySelector('[aria-label=Close]'); close.click(); close.click(); });
+  await page.waitForTimeout(500);
+  await shown(page.getByText('Point me at a barcode'));
+  await button(page, TYPE).click();
+  await page.getByRole('textbox').fill('sugar');
+  await button(page, 'Check').click();
+  await shown(answerOf(page).filter({ hasText: /^Halal$/ }));
+  await page.evaluate(() => { const again = [...document.querySelectorAll('button')].find((node) => node.textContent === 'Scan another'); again.click(); again.click(); });
+  await page.waitForTimeout(500);
+  await shown(page.getByText('Point me at a barcode'));
+});
+
+let tipsHeld = true;
+test('tips that arrive late say so, and do not jump over another page', { before: (page) => page.route('**/data/places.json', async (route) => { while (tipsHeld) await pause(50); await route.continue(); }) }, async ({ page }) => {
+  await button(page, 'Tips').click();
+  await shown(page.getByText('One moment'));
+  await button(page, 'Settings').click();
+  await shown(answerOf(page).filter({ hasText: 'Settings' }));
+  tipsHeld = false;
+  await page.waitForTimeout(1200);
+  await shown(answerOf(page).filter({ hasText: 'Settings' }));
+  await page.goBack();
+  await button(page, 'Tips').click();
+  await shown(answerOf(page).filter({ hasText: /Halal in/ }));
+});
+
+test('a product picture that does not arrive leaves no hole', { video: 'barcode.mjpeg', before: (page) => page.route('https://images.openfoodfacts.org/**', (route) => route.abort('connectionreset')), food: { status: 200, body: saved('off-4001686301265.json') } }, async ({ page }) => {
+  await page.unroute('https://images.openfoodfacts.org/**');
+  await page.route('https://images.openfoodfacts.org/**', (route) => route.abort('connectionreset'));
+  await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));
+  await page.locator('.thumb').waitFor({ state: 'detached', timeout: 3000 });
+});
+
+test('coming back to the app goes on scanning on the same screen', {}, async ({ page }) => {
+  await shown(page.getByText('Point me at a barcode'));
+  const same = await page.evaluate(async () => {
+    const node = document.querySelector('.home');
+    const turn = (hidden) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden }); document.dispatchEvent(new Event('visibilitychange')); };
+    turn(true);
+    await new Promise((resolve) => { setTimeout(resolve, 200); });
+    const off = document.querySelector('video').srcObject === null;
+    turn(false);
+    await new Promise((resolve) => { setTimeout(resolve, 900); });
+    return [off, document.querySelector('.home') === node, Boolean(document.querySelector('video').srcObject)];
+  });
+  assert.deepEqual(same, [true, true, true], 'the camera is off while away, and on again on the same screen');
+});
+
 // --- A blocked address: requests hang and never answer ---
 
 const kept = (page) => page.evaluate(async () => { await navigator.serviceWorker.ready; while (!(await caches.keys()).length || !navigator.serviceWorker.controller) await new Promise((resolve) => { setTimeout(resolve, 100); }); });

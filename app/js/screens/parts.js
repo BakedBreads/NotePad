@@ -1,5 +1,5 @@
 // What several screens share.
-import { button, h, mark, roundButton } from '../dom.js';
+import { button, h, icon, mark, onJelly, roundButton } from '../dom.js';
 import { language, nameIn, say, t } from '../i18n.js';
 import { verdict } from '../engine.js';
 
@@ -8,11 +8,17 @@ export const VERDICTS = { halal: 'halal', doubtful: 'doubtful', haram: 'haram' }
 /** The top of a screen: something on the left, and the way back. */
 export const top = (left, onClose, ...more) => h('header', { class: 'top' }, h('div', { class: 'name' }, left), h('div', { class: 'set' }, more, onClose && roundButton(t('close'), 'close', onClose)));
 
+/** The way back of a page. It stays in reach while the page scrolls. */
+export const wayBack = (onClose) => h('div', { class: 'way-back' }, roundButton(t('close'), 'close', onClose));
+
 /** A screen to read, with a big melting title. */
 export function page(title, onClose, ...content) {
   const heading = h('h1', { class: 'huge', tabindex: '-1' }, title);
-  return { node: h('section', { class: 'screen page' }, top('', onClose), h('div', { class: 'content' }, heading, content)), focus: heading, level: 'page' };
+  return { node: h('section', { class: 'screen page' }, wayBack(onClose), h('div', { class: 'content' }, heading, content)), focus: heading, level: 'page' };
 }
+
+/** One line of a list to choose from: a picture or the name of an icon, a title, some words, and where it leads. */
+export const line = (picture, title, text, act, href) => onJelly(h(href ? 'a' : 'button', href ? { class: 'menu', href } : { type: 'button', class: 'menu', onclick: act }, typeof picture === 'string' ? icon(picture) : picture, h('span', {}, title, text && h('small', {}, text)), icon('next')), 'plain', { r: 24 });
 
 const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 

@@ -5,7 +5,7 @@ import { createBao } from '../world/bao.js';
 import { namesOf, top } from './parts.js';
 
 export function chatScreen({ chat, place, question = '', onOpen, onPlug, onClose }) {
-  const bao = createBao({ size: 54, mood: 'talk' });
+  const bao = createBao({ steam: false, mood: 'talk' });
   const lines = h('div', { class: 'lines', role: 'log', 'aria-live': 'polite' });
   const box = h('textarea', { class: 'field', rows: '1', placeholder: t('chat.hint'), 'aria-label': t('chat.hint'), dir: 'auto', enterkeyhint: 'send' });
   const down = () => { lines.scrollTop = lines.scrollHeight; };
@@ -50,7 +50,7 @@ export function chatScreen({ chat, place, question = '', onOpen, onPlug, onClose
   box.addEventListener('keydown', (event) => { if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); send(box.value); } });
   box.addEventListener('input', () => { box.style.height = 'auto'; box.style.height = `${Math.min(130, box.scrollHeight + 6)}px`; });
   bao.node.addEventListener('pointerdown', (event) => { bao.poke(event.clientX, event.clientY); bao.land(0.6); });
-  const node = h('section', { class: 'screen chat' }, top([bao.node, h('h1', { tabindex: '-1', style: { 'font-size': '24px', 'font-weight': '800' } }, 'Bao')], onClose, roundButton(t('chat.new'), 'again', () => { chat.forget(); busy?.abort(); offered = false; lines.replaceChildren(); start(); })),
+  const node = h('section', { class: 'screen chat' }, top([bao.node, h('h1', { class: 'huge', tabindex: '-1' }, 'Bao')], onClose, roundButton(t('chat.new'), 'again', () => { chat.forget(); busy?.abort(); offered = false; lines.replaceChildren(); start(); })),
     lines, h('form', { class: 'write', onsubmit: (event) => { event.preventDefault(); send(box.value); } }, box, onJelly(h('button', { type: 'submit', class: 'round', 'aria-label': t('chat.send') }, h('span', { class: 'on' }, icon('send'))), 'main')));
   function start() { add('bao-says', h('p', {}, t('chat.hi')), quick()); }
   start();

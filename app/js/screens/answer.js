@@ -11,8 +11,8 @@ export function workingScreen({ photo, code, onCancel }) {
   const title = h('h1', { class: 'title', role: 'status', tabindex: '-1' }, t(photo ? 'step.read' : code ? 'step.lookup' : 'step.list'));
   const line = h('progress', { max: 1, 'aria-label': t('step.download'), hidden: true });
   const more = h('p', { class: 'more' });
-  const bao = createBao({ size: 128, mood: photo ? 'think' : 'eat' });
-  const node = h('section', { class: 'screen work' }, bao.node, photo && h('div', { class: 'drop' }, h('img', { src: photo, alt: '' })), code && h('p', { class: 'digits' }, code), title, line, more, button(t('cancel'), onCancel));
+  const bao = createBao({ mood: photo ? 'think' : 'eat', steam: !photo }); // he looks over the edge of the photo
+  const node = h('section', { class: 'screen work' }, bao.node, photo && h('div', { class: 'shot' }, h('img', { src: photo, alt: '' })), code && h('p', { class: 'digits' }, code), title, line, more, button(t('cancel'), onCancel));
   return {
     node, bao, focus: title, level: 'work',
     /** `done` is a number of things, or for a download the part that has arrived. */
@@ -56,10 +56,10 @@ export function answerScreen(entry, { settings, onLogo, onPhoto, onMore, onWhole
   const by = (...statuses) => result.findings.filter((found) => statuses.includes(found.status));
   const name = t(VERDICTS[result.verdict]);
   const word = h('h1', { class: 'word', tabindex: '-1' }, name);
-  const bao = createBao({ size: 112, mood: result.verdict });
+  const bao = createBao({ mood: result.verdict });
   const open = !entry.complete && !isFinal(result); // the rest of the list could still change the answer
   const node = h('section', { class: `screen answer ${result.verdict}` },
-    top([entry.image && h('img', { class: 'thumb', src: entry.image, alt: '', crossorigin: 'anonymous' }), h('span', { dir: 'auto' }, entry.name || t('yours'))], onClose),
+    top([entry.image && h('img', { class: 'thumb', src: entry.image, alt: '', crossorigin: 'anonymous', onerror: (event) => event.currentTarget.remove() }), h('span', { dir: 'auto' }, entry.name || t('yours'))], onClose),
     h('div', { class: 'verdict' }, bao.node, word, h('p', { class: 'reason rise', style: { '--i': 3 } }, headline(result, entry)),
       logoQuestion(entry, result, onLogo),
       open && button(t(entry.from === 'machine' ? 'same' : 'whole'), onWhole, { icon: 'check', kind: 'main', wide: true }),
@@ -69,7 +69,7 @@ export function answerScreen(entry, { settings, onLogo, onPhoto, onMore, onWhole
       entry.printed && h('section', { class: 'group' }, h('h2', {}, t(entry.kind === 'photo' || entry.from === 'machine' ? 'read' : 'printed')), h('p', { class: 'printed', dir: 'auto' }, entry.printed),
         entry.kind === 'photo' && button(t('fix'), () => onFix(entry.printed), { icon: 'edit', kind: 'quiet' })),
       notices(entry.notices ?? [], onAction),
-      h('div', { class: 'pair' }, button(t('askThis'), onAsk, { icon: 'chat', kind: 'foam' }), button(t('share'), onShare, { icon: 'share', kind: 'foam' })),
+      h('div', { class: 'stack' }, button(t('askThis'), onAsk, { icon: 'chat', kind: 'foam' }), button(t('share'), onShare, { icon: 'share', kind: 'foam' })),
       h('div', { class: 'small-print' }, h('p', {}, source(entry)), h('p', {}, `${t('smallprint')}${settings.strict ? ` ${t('strict.on')}` : ''}`))),
     h('footer', { class: 'actions' },
       entry.kind === 'barcode' && entry.complete && button(t('usePhoto'), onPhoto, { icon: 'camera' }),

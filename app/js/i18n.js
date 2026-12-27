@@ -41,10 +41,14 @@ const parse = (file) => Object.fromEntries(file.split('\n').filter((line) => lin
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (gap, key) => values[key] ?? gap);
 const SAYS = /^(?:say|why|err)\./;
 
-/** Learns the English texts and those of `code`. `load(path)` gives a file of the app as text. */
-export async function useLanguage(code, load) {
+/**
+ * Learns the English texts and those of `code`. `load(path)` gives a file of the app as text.
+ * `still()` says whether this language is wanted when its texts arrive, which can be late.
+ */
+export async function useLanguage(code, load, still = () => true) {
   const next = LANGUAGES[code] ? code : 'en';
   const [first, own] = await Promise.all([Object.keys(english).length ? english : load('lang/en.txt').then(parse), next === 'en' ? {} : load(`lang/${next}.txt`).then(parse)]);
+  if (!still()) return current;
   [english, texts, names, current] = [first, own, {}, next];
   if (next !== 'en') naming = load(`data/names/${next}.json`).then((file) => { if (current === next) names = JSON.parse(file); }).catch(() => {});
   exact = new Map();

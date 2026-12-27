@@ -1,5 +1,5 @@
 // Written by tools/build-sw.mjs. Do not edit by hand.
-const VERSION = 'halal-68759f48e90f';
+const VERSION = 'halal-99d95ea7d4ad';
 const FILES = [
   "./",
   "css/app.css",
@@ -108,12 +108,23 @@ async function store(cache, file, reply) {
 
 const nameOf = (url) => new URL(url).pathname.slice(new URL('./', self.location).pathname.length);
 
+// The texts of the phone's language, so that a new version can start in it without a connection.
+function speech() {
+  for (const tag of self.navigator.languages ?? []) {
+    const low = tag.toLowerCase();
+    const code = /^zh-(?:hant|tw|hk|mo)/.test(low) ? 'zh-Hant' : low.split('-')[0];
+    if (code === 'en') return [];
+    if (LATER.has('lang/' + code + '.txt')) return ['lang/' + code + '.txt', 'data/names/' + code + '.json'];
+  }
+  return [];
+}
+
 async function keep() {
   const cache = await caches.open(VERSION);
   // What this phone used in the version before, it needs in this one too.
   const used = [];
   for (const name of await caches.keys()) if (/^halal-[0-9a-f]{12}$/.test(name) && name !== VERSION) for (const { url } of await (await caches.open(name)).keys()) if (LATER.has(nameOf(url))) used.push(nameOf(url));
-  const waiting = [...new Set([...FILES, ...used])];
+  const waiting = [...new Set([...FILES, ...used, ...speech()])];
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (waiting.length) {
       const file = waiting.shift();

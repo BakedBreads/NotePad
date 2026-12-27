@@ -51,14 +51,20 @@ const installed = window.matchMedia('(display-mode: standalone)').matches || nav
 
 // --- The app's own files -------------------------------------------------------------------
 
-const asText = async (path) => new TextDecoder().decode(await download(path));
-const asData = async (path) => JSON.parse(await asText(path));
+const asText = async (path, options) => new TextDecoder().decode(await download(path, options));
+const asData = async (path, options) => JSON.parse(await asText(path, options));
+const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+/** The same for something a person is waiting for. A blocked address never answers, so this gives up after a while. */
+const soon = (path, ms = 7000) => {
+  let late = false;
+  return Promise.race([asData(path, { wanted: () => !late }), pause(ms).then(() => { late = true; throw new Error('Failed to fetch'); })]);
+};
 const once = (work) => { let coming; return () => { coming ??= work(); coming.catch(() => { coming = undefined; }); return coming; }; };
 
 let engine;
 let known = 0;
 // The scanner is needed first, so on a slow line it gets the line to itself for a moment.
-const ready = Promise.race([warmUp(), new Promise((resolve) => { setTimeout(resolve, 3500); })]).then(() => asData('data/ingredients.json')).then((data) => {
+const ready = Promise.race([warmUp(), pause(3500)]).then(() => asData('data/ingredients.json')).then((data) => {
   engine = createEngine(data);
   known = data.items.length;
 });
@@ -67,14 +73,14 @@ ready.catch(() => {});
 let world = { places: {}, words: {}, zones: {} };
 const worldReady = Promise.all([asData('data/places.json'), asData('data/flags.json')]).then(([places, flags]) => { world = places; setFlags(flags); });
 worldReady.catch(() => {});
-const guide = once(() => asData('data/snack-guide.json'));
+const guide = once(() => soon('data/snack-guide.json'));
 
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 /** The person's country: the one they picked, or where the phone's clock is set to. */
 const here = () => store.settings().place || world.zones[zone] || 'cn';
 const inChina = () => (world.zones[zone] ?? '') === 'cn' || here() === 'cn';
 
-const snacks = createSnacks({ load: asData, store });
+const snacks = createSnacks({ load: soon, store });
 const likely = () => likelyAlphabets({ languages: navigator.languages, zone, last: store.settings().letters });
 const reader = createReader({
   start: () => new Worker(new URL('./reader-worker.js', import.meta.url), { type: 'module' }),
@@ -295,9 +301,12 @@ async function chooseplace() {
 /** Travels to a country: its city grows out of the tea, and the app speaks its language. */
 async function goTo(place, x, y, code) {
   const next = code ?? (languageOf(place, world.places) || language());
-  store.saveSettings({ place, language: next });
+  store.saveSettings({ place });
   const city = code && code !== languageOf(place, world.places) ? LANGUAGES[code].place : place;
-  const changed = useLanguage(next, asText);
+  let late = false;
+  const came = useLanguage(next, asText, () => !late).then(() => store.saveSettings({ language: next }));
+  const changed = Promise.race([came, pause(8000).then(() => { late = true; })]);
+  changed.then(() => { if (late) toast(t('err.offline')); }); // the old language stays
   await showCity({ place: city, x, y, changed, unknown: !code && !languageOf(place, world.places), under: home });
 }
 
@@ -305,7 +314,7 @@ const tips = async (place) => {
   await worldReady.catch(() => {});
   open(() => tipsScreen({ place, places: world.places, words: world.words, onClose: close, onPlace: chooseplace, onSnacks: snackGuide, onAsk: () => talk(t('chat.q4', { place: new Intl.DisplayNames([LANGUAGES[language()].tag ?? language()], { type: 'region' }).of(place.toUpperCase()) })), onCard: (text, lang) => { const card = bigCard(text, lang, () => card.node.remove()); document.body.append(card.node); card.focus.focus(); } }));
 };
-const snackGuide = async () => { const found = await guide(); open(() => snacksScreen({ guide: found, onClose: close, onAsk: () => talk(t('chat.q2')) })); };
+const snackGuide = async () => { const found = await guide().catch(() => toast(t('err.offline'))); if (found) open(() => snacksScreen({ guide: found, onClose: close, onAsk: () => talk(t('chat.q2')) })); };
 
 let chat;
 async function talk(question) {
@@ -334,7 +343,13 @@ function plugIn() {
 
 const start = async () => {
   const wanted = store.settings().language || pick(navigator.languages) || 'en';
-  await useLanguage(wanted, asText);
+  // Texts that are not on the phone and do not arrive must not keep the app closed. English is always there.
+  let late = false;
+  await Promise.race([useLanguage(wanted, asText, () => !late), pause(navigator.onLine === false ? 1500 : 6000).then(() => { late = true; })]);
+  if (late) {
+    await useLanguage('en', asText);
+    useLanguage(wanted, asText).then(() => { if (!stack.length && current) scan(); }).catch(() => {});
+  }
   history.replaceState({ depth: 0 }, '', `${location.pathname}`);
   await enter({ tea, show: () => scan(true) });
 };
@@ -355,15 +370,26 @@ worldReady.then(() => started).then(() => { if (!stack.length && current?.level 
 namesReady().catch(() => {});
 navigator.storage?.persist?.().catch(() => {});
 
-// Keeping the app on the phone can wait until it runs, so both do not fight over a slow line.
-if ('serviceWorker' in navigator) {
-  const had = navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) toast(t('update'), () => location.reload()); });
-  ready.catch(() => {}).then(() => started).then(() => navigator.serviceWorker.register('sw.js')).catch(() => {});
-}
-// What the first photo and the Chinese barcodes need is fetched while nobody is waiting for it.
-ready.then(async () => {
-  if ('serviceWorker' in navigator) await Promise.race([navigator.serviceWorker.ready, new Promise((resolve) => { setTimeout(resolve, 20000); })]);
+// --- Keeping the app on the phone. That can wait until it runs, so both do not fight over a slow line. ---
+
+/** Comes true when sw.js looks after this page. It keeps only what is asked for from then on. */
+const lookedAfter = new Promise((resolve) => {
+  const { serviceWorker } = navigator;
+  if (!serviceWorker) return;
+  const had = Boolean(serviceWorker.controller);
+  if (had) resolve(false);
+  serviceWorker.addEventListener('controllerchange', () => { if (had) toast(t('update'), () => location.reload()); else resolve(true); });
+  ready.catch(() => {}).then(() => started).then(() => serviceWorker.register('sw.js')).catch(() => {});
+});
+// What this first visit has used already, such as the texts of the language, is asked for once more. Without
+// it the app could not open again when its address is blocked.
+lookedAfter.then(async (first) => {
+  if (!first) return;
+  await namesReady().catch(() => {});
+  const used = new Set(performance.getEntriesByType('resource').map(({ name }) => name).filter((name) => name.startsWith(new URL('./', location.href).href)));
+  for (const file of used) await fetch(file).then((reply) => reply.arrayBuffer()).catch(() => {});
+}).then(async () => {
+  // What the first photo and the Chinese barcodes need is fetched while nobody is waiting for it.
   if (navigator.connection?.saveData) return;
   for (const file of ['data/snack-guide.json', ...snacks.files]) await fetch(file).then((reply) => reply.arrayBuffer()).catch(() => {});
   reader.fetch(likely());

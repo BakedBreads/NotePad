@@ -673,6 +673,46 @@ test('after one visit the app opens and judges with no connection at all', { off
   await shown(page.getByText('Pork', { exact: true }).first());
 });
 
+// --- A blocked address: requests hang and never answer ---
+
+const kept = (page) => page.evaluate(async () => { await navigator.serviceWorker.ready; while (!(await caches.keys()).length || !navigator.serviceWorker.controller) await new Promise((resolve) => { setTimeout(resolve, 100); }); });
+const hangs = (path) => (page) => page.route(path, () => {});
+
+test('after one visit a Chinese phone opens in Chinese, and knows Chinese snacks, with no connection at all', { offline: true, locale: 'zh-CN', zone: 'Asia/Shanghai' }, async ({ page }) => {
+  await kept(page);
+  await page.waitForTimeout(2500);
+  await page.context().setOffline(true);
+  await page.reload();
+  await shown(page.getByText('把我对准条形码'));
+  await button(page, '输入配料或条形码数字').click();
+  await page.getByRole('textbox').fill('6901668005755');
+  await button(page, '检查').click();
+  await shown(page.getByText(/奥利奥/).first());
+  await shown(page.getByText('柠檬酸').first());
+});
+
+test('a language that does not arrive keeps nobody waiting', { locale: 'zh-CN', before: async (page) => { let free = false; await page.route('**/lang/zh.txt', async (route) => { while (!free) await new Promise((resolve) => { setTimeout(resolve, 100); }); await route.continue(); }); await page.exposeFunction('letItCome', () => { free = true; }); } }, async ({ page }) => {
+  await shown(page.getByText('Point me at a barcode'), 9000);
+  await page.evaluate(() => window.letItCome());
+  await shown(page.getByText('把我对准条形码'), 20000);
+});
+
+test('picking a language without a connection says so and keeps the old one', { before: hangs('**/lang/ja.txt') }, async ({ page }) => {
+  await button(page, 'Language and country').click();
+  await button(page, '日本語').click();
+  await shown(page.getByText(/No connection/), 12000);
+  await shown(page.getByText('Point me at a barcode'));
+  assert.notEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('halal.settings')).language), 'ja');
+});
+
+test('a Chinese barcode is looked up online when the list does not arrive', { before: hangs('**/data/cn/*.json'), food: { status: 200, body: saved('off-4001686301265.json') } }, async ({ page, asked }) => {
+  await button(page, TYPE).click();
+  await page.getByRole('textbox').fill('6901668005755');
+  await button(page, 'Check').click();
+  await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }), 14000);
+  assert.equal(asked.food.length, 1);
+});
+
 for (const [name, size] of [['a small phone', { width: 320, height: 568 }], ['a phone on its side', { width: 844, height: 390 }], ['a tablet', { width: 820, height: 1180 }]]) {
   test(`nothing is cut off on ${name}`, { video: 'barcode.mjpeg', size, reduced: true, food: { status: 200, body: saved('off-4001686301265.json') } }, async ({ page, shot }) => {
     await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));

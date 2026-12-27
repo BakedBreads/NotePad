@@ -1,13 +1,10 @@
-// The two AIs. Gemini reads and translates labels. Gemini and GLM each give an
-// opinion on ingredients the fixed list does not know, without seeing each
-// other's answer. Both are called straight from the phone with the owner's codes.
+// Reads label photos with Gemini, for people who plugged in a Google key. Without
+// one the phone reads them itself (reader.js).
 import { AppError, request } from './errors.js';
 
 // Best first. Each has its own free daily limit, so when one is used up the
 // next one takes over.
 const GEMINI_MODELS = ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
-const GLM_MODELS = ['z-ai/glm-5.3:free', 'prime-intellect/intellect-4:free'];
-const NAMES = [[/glm-5\.3/, 'GLM-5.3'], [/intellect-4/, 'Intellect-4']];
 
 const OPINIONS = ['halal', 'doubtful', 'haram', 'not_an_ingredient'];
 
@@ -33,8 +30,6 @@ alcoholic_drink: true if the product itself is an alcoholic drink, such as beer,
 alcohol_percent: the alcohol strength printed on the pack, such as 4.5, or 0 if the pack shows none.
 Never add an ingredient you cannot see.`;
 
-const JUDGE = 'Judge these ingredients from a food pack. Answer for every number. Also give the plain English name of each one.';
-
 const text = (description) => ({ type: 'string', ...(description ? { description } : {}) });
 const object = (properties) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
 const opinion = { type: 'string', enum: OPINIONS };
@@ -51,20 +46,16 @@ const LABEL_SCHEMA = object({
   alcoholic_drink: { type: 'boolean' },
   alcohol_percent: { type: 'number' },
 });
-const JUDGE_SCHEMA = object({
-  results: { type: 'array', items: object({ number: { type: 'integer' }, english: text(), opinion, why: text() }) },
-});
-
 // --- Shared ----------------------------------------------------------------------
 
-const unclear = (who) => new AppError('unclear', `${who} gave an answer the app could not read. Try again.`);
+const unclear = () => new AppError('unclear', 'This AI is busy right now. Try again in a minute.');
 
 /** Finds the JSON in an answer, even when it is wrapped in a code block. */
-function readJson(answer, who) {
+function readJson(answer) {
   try {
     return JSON.parse(answer.slice(answer.indexOf('{'), answer.lastIndexOf('}') + 1));
   } catch {
-    throw unclear(who);
+    throw unclear();
   }
 }
 
@@ -75,17 +66,6 @@ const cleanOpinion = ({ original, english, opinion: given, why }) => ({
   why: String(why ?? ''),
 });
 
-const listForAi = (items) => JSON.stringify(items.map((item, i) => ({
-  number: i + 1, ingredient: item.original || item.english, ...(item.original && item.english ? { english: item.english } : {}),
-})));
-
-function readOpinions(answer, count, who) {
-  const byNumber = new Map((answer.results ?? []).map((result) => [result.number, cleanOpinion(result)]));
-  const opinions = Array.from({ length: count }, (_, i) => byNumber.get(i + 1));
-  if (opinions.some((given) => !given)) throw unclear(who);
-  return opinions;
-}
-
 const parse = (body) => {
   try {
     return JSON.parse(body);
@@ -94,9 +74,7 @@ const parse = (body) => {
   }
 };
 
-// --- Gemini ------------------------------------------------------------------------
-
-const GET_GOOGLE_CODE = { label: 'Open Google AI Studio', href: 'https://aistudio.google.com/api-keys' };
+// --- Asking ------------------------------------------------------------------------
 
 function googleProblem(status, body) {
   const { message = '', details = [] } = parse(body).error ?? {};
@@ -105,15 +83,15 @@ function googleProblem(status, body) {
     const href = /https:\/\/aistudio\.google\.com\/verify\S*?(?=[,.]?\s|$)/.exec(message)?.[0].replace(/[,.]$/, '');
     return new AppError('verify', 'Google wants to check that you are a real person first. Open the page and scan the code with your phone.', { label: 'Verify with Google', href: href ?? 'https://aistudio.google.com/projects' });
   }
-  if (/location is not supported/i.test(message)) return new AppError('region', 'Google does not offer free Gemini in your country, so the app cannot read photos there.');
+  if (/location is not supported/i.test(message)) return new AppError('region', 'This AI is not offered in your country. Pick another one.');
   if (/API_KEY_INVALID/.test(reasons) || /api key/i.test(message) || status === 401 || status === 403) {
-    return new AppError('bad-code', 'Google does not accept your Google code. Make a new one and paste it in Settings.', GET_GOOGLE_CODE);
+    return new AppError('bad-key', 'The AI does not accept your key any more. Make a new one.');
   }
-  if (status === 429) return new AppError('limit', "Today's free Gemini checks are used up. They come back at midnight in California. Barcodes and typing still work.");
-  return new AppError('busy', 'Gemini is busy right now. Try again in a minute.');
+  if (status === 429) return new AppError('limit', 'The free questions for today are used up. They come back tomorrow.');
+  return new AppError('busy', 'This AI is busy right now. Try again in a minute.');
 }
 
-const STOPS = new Set(['verify', 'region', 'bad-code']); // another model would fail the same way
+const STOPS = new Set(['verify', 'region', 'bad-key']); // another model would fail the same way
 
 async function gemini(parts, schema, { key, fetch = globalThis.fetch.bind(globalThis), timeoutMs = 60000 }) {
   let problem;
@@ -126,11 +104,11 @@ async function gemini(parts, schema, { key, fetch = globalThis.fetch.bind(global
         contents: [{ role: 'user', parts }],
         generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, thinkingConfig: { thinkingLevel: 'LOW' } },
       }),
-    }, timeoutMs, 'Could not reach Gemini. Check your signal and try again.');
+    }, timeoutMs, 'Could not reach the AI. Check your signal and try again.');
     if (reply.ok) {
       const answer = parse(body).candidates?.[0]?.content?.parts?.filter((part) => !part.thought).map((part) => part.text ?? '').join('');
-      if (!answer) throw unclear('Gemini');
-      return readJson(answer, 'Gemini');
+      if (!answer) throw unclear();
+      return readJson(answer);
     }
     const next = googleProblem(reply.status, body);
     if (STOPS.has(next.kind)) throw next;
@@ -144,7 +122,7 @@ async function gemini(parts, schema, { key, fetch = globalThis.fetch.bind(global
 export async function readLabel(photos, options) {
   const images = photos.map(({ mime, base64 }) => ({ inlineData: { mimeType: mime, data: base64 } }));
   const answer = await gemini([{ text: READ }, ...images], LABEL_SCHEMA, options);
-  if (!LABEL_SCHEMA.properties.found.enum.includes(answer.found) || (answer.found === 'ingredients' && !Array.isArray(answer.ingredients))) throw unclear('Gemini');
+  if (!LABEL_SCHEMA.properties.found.enum.includes(answer.found) || (answer.found === 'ingredients' && !Array.isArray(answer.ingredients))) throw unclear();
   return {
     found: answer.found,
     complete: answer.complete === true,
@@ -158,68 +136,4 @@ export async function readLabel(photos, options) {
     strength: answer.alcohol_percent > 0 ? answer.alcohol_percent : null,
     model: 'Gemini',
   };
-}
-
-export async function askGemini(items, options) {
-  const answer = await gemini([{ text: `${JUDGE}\n${listForAi(items)}` }], JUDGE_SCHEMA, options);
-  return { opinions: readOpinions(answer, items.length, 'Gemini'), model: 'Gemini' };
-}
-
-// --- GLM, through OpenRouter ----------------------------------------------------------
-
-const GET_ROUTER_CODE = { label: 'Open OpenRouter', href: 'https://openrouter.ai/settings/keys' };
-
-function routerProblem(status, message = '') {
-  if (/data policy|privacy|guardrail/i.test(message)) {
-    return new AppError('privacy', 'OpenRouter has free AIs switched off for you. Open its privacy page and allow free models that may train on what you send.', { label: 'Open privacy settings', href: 'https://openrouter.ai/settings/privacy' });
-  }
-  if (status === 401 || status === 402 || status === 403) return new AppError('bad-code', 'OpenRouter does not accept your OpenRouter code. Make a new one and paste it in Settings.', GET_ROUTER_CODE);
-  if (/per-day|daily/i.test(message)) return new AppError('limit', "Today's 50 free checks by the second AI are used up. They come back at midnight UTC.");
-  return new AppError('busy', 'The second AI is busy right now. Try again in a minute.');
-}
-
-export async function askGlm(items, { key, fetch = globalThis.fetch.bind(globalThis), timeoutMs = 60000 }) {
-  const { reply, text: body } = await request(fetch, 'https://openrouter.ai/api/v1/chat/completions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-    body: JSON.stringify({
-      models: GLM_MODELS,
-      messages: [{ role: 'system', content: RULES }, { role: 'user', content: `${JUDGE}\n${listForAi(items)}` }],
-      response_format: { type: 'json_schema', json_schema: { name: 'ingredient_opinions', strict: true, schema: JUDGE_SCHEMA } },
-      reasoning: { effort: 'low' },
-      max_tokens: 8000,
-    }),
-  }, timeoutMs, 'Could not reach the second AI. Check your signal and try again.');
-  const data = parse(body);
-  const error = data.error ?? data.choices?.[0]?.error;
-  if (!reply.ok || error) throw routerProblem(reply.ok ? Number(error?.code) : reply.status, error?.message);
-  const answer = data.choices?.[0]?.message?.content;
-  if (!answer) throw unclear('The second AI');
-  return {
-    opinions: readOpinions(readJson(answer, 'The second AI'), items.length, 'The second AI'),
-    model: NAMES.find(([pattern]) => pattern.test(data.model ?? ''))?.[1] ?? 'the second AI',
-  };
-}
-
-// --- Trying out the codes ------------------------------------------------------------------
-
-const SAMPLE = [{ original: 'Zucker' }];
-
-export async function testGemini(key, options = {}) {
-  await askGemini(SAMPLE, { ...options, key });
-  return { ok: true };
-}
-
-export async function testOpenRouter(key, { fetch = globalThis.fetch.bind(globalThis), ...options } = {}) {
-  await askGlm(SAMPLE, { ...options, fetch, key });
-  const { text: body } = await request(fetch, 'https://openrouter.ai/api/v1/key', { headers: { Authorization: `Bearer ${key}` } }, 10000);
-  const { remaining, limit } = parse(body).data?.free_model_daily_requests ?? {};
-  return { ok: true, left: remaining, limit };
-}
-
-/** Which service a pasted code belongs to, or "" if it is not clear. */
-export function whoseCode(key) {
-  if (/^sk-or-/.test(key)) return 'openrouter';
-  if (/^(AIza[\w-]{30,}|AQ\.[\w-]{20,})$/.test(key)) return 'google';
-  return '';
 }

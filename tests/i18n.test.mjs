@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createEngine, verdict } from '../app/js/engine.js';
 import { readProduct } from '../app/js/check.js';
-import { LANGUAGES, language, nameIn, pick, say, t, useLanguage } from '../app/js/i18n.js';
+import { LANGUAGES, language, nameIn, namesReady, pick, say, t, useLanguage } from '../app/js/i18n.js';
 
 const file = (path) => readFileSync(new URL(`../app/${path}`, import.meta.url), 'utf8');
 const load = async (path) => file(path);
@@ -57,8 +57,10 @@ test('sentences with a gap keep what stands in it', async () => {
 
 test('ingredients have names in the chosen language', async () => {
   await useLanguage('zh', load);
+  await namesReady();
   assert.deepEqual(['lard', 'Sugar', 'rice, lard', 'Alcohol, 5%', 'zyxamine', ''].map(nameIn), ['猪油', '白砂糖', '大米、猪油', '酒精 5%', 'zyxamine', '']);
   await useLanguage('id', load);
+  await namesReady();
   assert.equal(nameIn('lard'), 'lemak babi');
   await useLanguage('en', load);
   assert.equal(nameIn('lard'), 'lard');

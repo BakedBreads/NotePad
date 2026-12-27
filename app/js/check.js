@@ -1,6 +1,6 @@
 // The three ways to check something: a barcode, photos of a label, or typed
 // text. Each one runs the fixed list first and asks the AIs only about what
-// is left over. Photos are read on the phone, or by Gemini if there is a code.
+// is left over. Photos are read on the phone, or by Gemini if there is a key.
 import { withIdentity } from './identity.js';
 import { readLabel } from './label.js';
 
@@ -8,6 +8,7 @@ const HARMLESS = new Set(['halal', 'not_an_ingredient']);
 const NAMED = { halal: 'halal', haram: 'haram', doubtful: 'doubtful', not_an_ingredient: 'not an ingredient' };
 
 const notice = (error) => ({ kind: error.kind ?? 'error', message: error.message, action: error.action });
+const WITHOUT_AI = { kind: 'no-ai', message: 'Something here is not on the list, so it stays yellow. Plug in a free AI and two of them will judge it.', action: { screen: 'ai' } };
 
 /** Two opinions become one answer. Fine only when both say so. */
 function combine(found, first, second) {
@@ -22,27 +23,20 @@ function combine(found, first, second) {
   return answer('doubtful', `The two AIs disagree. ${first.model} says ${NAMED[first.opinion]}, ${second.model} says ${NAMED[second.opinion]}.`);
 }
 
-/** Asks both AIs about everything the list left unknown. `read` holds opinions Gemini already gave with a photo. */
-async function settle(findings, { ai, settings, onStep }, read) {
+/** Asks two AIs about everything the list left unknown. `read` holds opinions Gemini already gave with a photo. */
+async function settle(findings, { ai, settings, onStep, language }, read) {
   const unknown = findings.filter((found) => found.status === 'unknown');
   if (!unknown.length) return { findings, notices: [] };
-  if (!settings.googleCode && !settings.routerCode) {
-    return { findings, notices: [{ kind: 'no-code', message: 'An ingredient here is not on the app\u2019s list, so it stays yellow. Look it up, or let two extra AIs judge it.', action: { label: 'About the extra AIs', screen: 'settings' } }] };
-  }
+  const all = ai?.judges?.(settings.keys ?? {}) ?? [];
+  if (!all.length) return { findings, notices: [WITHOUT_AI] };
   onStep?.('second', unknown.length);
   const items = unknown.map(({ original, english }) => ({ original, english }));
-  const none = Promise.resolve(null);
-  const [first, second] = await Promise.allSettled([
-    read ? Promise.resolve({ model: 'Gemini', opinions: unknown.map((found) => read.get(found)) }) : settings.googleCode ? ai.askGemini(items, { key: settings.googleCode }) : none,
-    settings.routerCode ? ai.askGlm(items, { key: settings.routerCode }) : none,
-  ]);
-  const given = (answer, i) => (answer.status === 'fulfilled' && answer.value ? { ...answer.value.opinions[i], model: answer.value.model } : undefined);
+  const asked = read ? [Promise.resolve({ model: 'Gemini', opinions: unknown.map((found) => read.get(found)) }), ...all.filter(({ name }) => name !== 'Gemini').slice(0, 1).map((judge) => ai.judgeWith(judge, items, { language }))]
+    : all.map((judge) => ai.judgeWith(judge, items, { language }));
+  const [first, second] = await Promise.allSettled(asked);
+  const given = (answer, i) => (answer?.status === 'fulfilled' && answer.value.opinions[i] ? { ...answer.value.opinions[i], model: answer.value.model } : undefined);
   const settled = new Map(unknown.map((found, i) => [found, combine(found, given(first, i), given(second, i))]));
-
-  const notices = [first, second].filter((answer) => answer.status === 'rejected').map((answer) => notice(answer.reason));
-  if (!settings.routerCode || !settings.googleCode) {
-    notices.push({ kind: 'no-code', message: 'Only one AI is set up. An ingredient that is not on the list needs both to agree before it can be halal.', action: { label: 'Add the other code', screen: 'settings' } });
-  }
+  const notices = [first, second].filter((answer) => answer?.status === 'rejected').map((answer) => notice(answer.reason));
   return {
     findings: findings.map((found) => (settled.has(found) ? settled.get(found) : found)).filter(Boolean),
     notices: notices.filter((item, i) => notices.findIndex((other) => other.message === item.message) === i),
@@ -120,7 +114,7 @@ async function readPicture(url, ctx) {
 
 /** Photos are read by the phone itself. With a Google code Gemini goes first, and the phone is there when that fails. */
 export async function checkPhotos(photos, ctx) {
-  if (!ctx.settings.googleCode || ctx.alphabet) return readOnPhone(photos, ctx);
+  if (!ctx.settings.keys?.google || ctx.alphabet) return readOnPhone(photos, ctx);
   let problem;
   try {
     return await readByGemini(photos, ctx);
@@ -160,7 +154,7 @@ async function readOnPhone(photos, ctx) {
 async function readByGemini(photos, ctx) {
   const { engine, ai, settings } = ctx;
   ctx.onStep?.('read');
-  const label = await ai.readLabel(photos, { key: settings.googleCode });
+  const label = await ai.readLabel(photos, { key: settings.keys.google });
   const about = { reader: 'gemini', name: label.product, seen: { halal: label.halalLogo, vegan: label.veganLogo } };
   const product = { name: label.product, lang: label.language, kinds: label.drink ? ['drink'] : [], strength: label.strength };
   if (label.found !== 'ingredients' || !label.items.length) {

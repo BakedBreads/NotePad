@@ -65,7 +65,16 @@ for (const [code, { t = [] }] of Object.entries(places)) for (const [key, word] 
   const wants = new RegExp(`^t\\.${key}=.*\\{x\\}`, 'm').test(read('app/lang/en.txt'));
   if (wants && !word) console.log(`${code}: the tip "${key}" has no word`);
 }
-writeFileSync(new URL('app/data/places.json', root), JSON.stringify({ words, places }));
+// Which country a phone is in, by its time zone (from the public tz database).
+const zones = {};
+for (const line of readFileSync('/usr/share/zoneinfo/zone.tab', 'utf8').split('\n')) {
+  if (!line || line.startsWith('#')) continue;
+  const [code, , zone] = line.split('\t');
+  if (places[code.toLowerCase()]) zones[zone] = code.toLowerCase();
+}
+Object.assign(zones, { 'Asia/Chongqing': 'cn', 'Asia/Harbin': 'cn', 'Asia/Kashgar': 'cn', PRC: 'cn', 'Asia/Calcutta': 'in', 'Asia/Saigon': 'vn', 'Asia/Katmandu': 'np', 'Asia/Rangoon': 'mm', 'Europe/Kiev': 'ua', 'Asia/Dacca': 'bd', 'America/Buenos_Aires': 'ar' });
+
+writeFileSync(new URL('app/data/places.json', root), JSON.stringify({ words, places, zones }));
 writeFileSync(new URL('app/data/flags.json', root), JSON.stringify(flags));
 const by = Object.groupBy(Object.entries(places), ([, { m }]) => m);
 for (const [key, list] of Object.entries(by)) console.log(`${key} (${list.length}): ${list.map(([code]) => `${code} ${share[code] ?? '?'}`).join(', ')}`);

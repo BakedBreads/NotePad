@@ -10,7 +10,9 @@ import { createReadStream, mkdirSync, readFileSync, readdirSync, rmSync, writeFi
 import { createInterface } from 'node:readline';
 import { cpus } from 'node:os';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { createEngine } from '../app/js/engine.js';
+import { createEngine, verdict } from '../app/js/engine.js';
+import { readProduct } from '../app/js/check.js';
+import { withIdentity } from '../app/js/identity.js';
 import { readLabel } from '../app/js/label.js';
 import { kindsOf } from '../app/js/products.js';
 
@@ -90,6 +92,33 @@ function toEntry(row, pages, engine) {
   return [name, found.lang || 'zh', found.text, more];
 }
 
+// The kinds of snack in the app's guide, by the words in a product's name.
+const KINDS = {
+  noodles: /方便面|拉面|泡面|拌面|湯麵|即食麵|公仔麵|米线|螺蛳粉|酸辣粉|instant noodle|ramen|noodle/i, crisps: /薯片|薯條|薯条|\bchips\b|crisps/i, biscuits: /饼干|餅乾|曲奇|biscuit|cookie|cracker|苏打|蘇打/i,
+  rice: /雪饼|雪餅|仙贝|仙貝|米饼|米餅|锅巴|鍋巴|米果|rice cracker/i, gummies: /软糖|軟糖|qq|gummy|gummi|橡皮糖/i, candy: /奶糖|硬糖|太妃|candy|bonbon|糖果|牛轧|牛軋|toffee/i, jelly: /果冻|果凍|\bjelly\b|蒟蒻|椰果/i,
+  latiao: /辣条|辣條|面筋|亲嘴烧|親嘴燒|latiao|la tiao|spicy strip/i, tofu: /豆干|豆乾|豆腐干|素肉|dried tofu|bean curd/i, seaweed: /海苔|紫菜|seaweed|\bnori\b/i, nuts: /瓜子|花生|核桃|腰果|坚果|堅果|杏仁|peanut|\bnuts\b|seeds/i,
+  cakes: /蛋糕|面包|麵包|蛋黄派|\bcake|\bbread|mochi|麻糬|麻薯/i, moon: /月饼|月餅|mooncake|moon cake/i, choc: /巧克力|朱古力|chocolat/i, ice: /冰淇淋|雪糕|冰棍|冰棒|ice cream/i, jerky: /牛肉干|牛肉乾|肉干|肉脯|肉松|肉鬆|jerky|floss/i,
+  sausage: /火腿肠|火腿腸|香肠|香腸|sausage/i, hotpot: /火锅|火鍋|底料|酱|醬|\bsauce|hot ?pot/i, dumpling: /饺|餃|烧卖|燒賣|馄饨|餛飩|dumpling|gyoza|wonton/i, drinks: /奶茶|饮料|飲料|\btea\b|\bdrink|milk tea|juice/i,
+};
+// What to watch for, by the group of the ingredient. English names, so i18n.js can say them.
+const WATCH = { pork: 'pork', porkish: 'ham', drink: 'rice wine', blood: 'blood', gelatine: 'gelatine', 'gelatine-food': 'gelatine', nucleotide: 'disodium 5\'-ribonucleotides', 'fat-based': 'mono- and diglycerides of fatty acids', emulsifier: 'emulsifier', glycerine: 'glycerol', 'any-fat': 'shortening', 'animal-fat': 'beef tallow', whey: 'whey powder', 'insect-red': 'carmine', shellac: 'shellac', meat: 'chicken', 'meat-flavour': 'meat flavouring', 'mixed-meat': 'sausage', casing: 'casing', cheese: 'cheese', alcohol: 'alcohol', stock: 'chicken bouillon', protein: 'hydrolysed protein', 'gum-base': 'gum base', enzyme: 'enzyme' };
+
+export function guideOf(made, engine) {
+  const kinds = Object.keys(KINDS).map((key) => ({ key, halal: 0, doubtful: 0, haram: 0, seen: new Map() }));
+  let total = 0;
+  for (const [, [name, lang, text, { e: english = '', k = [], a = null, r }]] of made) {
+    const kind = kinds.find(({ key }) => KINDS[key].test(name));
+    if (!kind) continue;
+    const product = { name, lang, text, english, kinds: k, strength: a };
+    const findings = r ? withIdentity(product, engine.judgeText(text, lang, { photo: true }), engine) : readProduct(product, engine);
+    if (!findings.length) continue;
+    total += 1;
+    kind[verdict(findings, { complete: true }).verdict] += 1;
+    for (const group of new Set(findings.filter(({ status }) => status === 'haram' || status === 'doubtful').map((found) => WATCH[found.group]))) if (group) kind.seen.set(group, (kind.seen.get(group) ?? 0) + 1);
+  }
+  return { total, kinds: kinds.map(({ seen, ...kind }) => ({ ...kind, watch: [...seen].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([name]) => name) })) };
+}
+
 const linesOf = (file) => createInterface({ input: createReadStream(new URL(file, cache)), crlfDelay: Infinity });
 
 if (!isMainThread) {
@@ -121,6 +150,9 @@ if (!isMainThread) {
   const shelves = Array.from({ length: SHELVES }, () => ({}));
   for (const [code, entry] of made) shelves[shelfOf(code)][code] = entry;
   shelves.forEach((shelf, i) => writeFileSync(new URL(`${i}.json`, target), JSON.stringify(shelf)));
+  const guide = guideOf(made, createEngine(JSON.parse(readFileSync(new URL('../app/data/ingredients.json', import.meta.url)))));
+  writeFileSync(new URL('../snack-guide.json', target), JSON.stringify(guide));
+  console.log(guide.total, 'in the guide', JSON.stringify(guide.kinds.map(({ key, halal, doubtful, haram }) => `${key} ${halal}/${doubtful}/${haram}`)));
   const read = made.filter(([, [, , , more]]) => more.r);
   console.log(`${made.length} products: ${made.length - read.length} typed by people, ${read.length} read from photos (${read.filter(([, [, , , more]]) => more.r === 2).length} complete)`);
 }

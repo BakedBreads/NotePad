@@ -1,8 +1,69 @@
 // Written by tools/build-sw.mjs. Do not edit by hand.
-const VERSION = 'halal-c219b83483f5';
+const VERSION = 'halal-2a38a9ca55b8';
 const FILES = [
   "./",
   "css/app.css",
+  "data/flags.json",
+  "data/ingredients.json",
+  "data/places.json",
+  "fonts/crisis-latin.woff2",
+  "fonts/rubik-latin.woff2",
+  "icons/apple-180.png",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon.svg",
+  "js/alphabets.js",
+  "js/chat.js",
+  "js/check.js",
+  "js/dom.js",
+  "js/download.js",
+  "js/engine.js",
+  "js/errors.js",
+  "js/gemini.js",
+  "js/i18n.js",
+  "js/icons.js",
+  "js/identity.js",
+  "js/label-words.js",
+  "js/label.js",
+  "js/lines.js",
+  "js/main.js",
+  "js/misread.js",
+  "js/photo.js",
+  "js/products.js",
+  "js/providers.js",
+  "js/reader-worker.js",
+  "js/reader.js",
+  "js/scan-worker.js",
+  "js/scanner.js",
+  "js/screens/answer.js",
+  "js/screens/chat.js",
+  "js/screens/home.js",
+  "js/screens/parts.js",
+  "js/screens/places.js",
+  "js/screens/settings.js",
+  "js/screens/small.js",
+  "js/snacks.js",
+  "js/sources.js",
+  "js/store.js",
+  "js/support.js",
+  "js/words.js",
+  "js/world/bao.js",
+  "js/world/city.js",
+  "js/world/entrance.js",
+  "js/world/jelly.js",
+  "js/world/loop.js",
+  "js/world/tea.js",
+  "js/world/things.js",
+  "lang/en.txt",
+  "manifest.webmanifest",
+  "vendor/onnx/ort-wasm-simd-threaded.mjs",
+  "vendor/onnx/ort.wasm.min.mjs",
+  "vendor/zxing/reader/index.js",
+  "vendor/zxing/share.js",
+  "vendor/zxing/zxing_reader.wasm"
+];
+// Languages, Chinese barcodes and the like: kept once they have been used.
+const LATER = new Set([
   "data/cn/0.json",
   "data/cn/1.json",
   "data/cn/10.json",
@@ -19,71 +80,44 @@ const FILES = [
   "data/cn/7.json",
   "data/cn/8.json",
   "data/cn/9.json",
-  "data/flags.json",
-  "data/ingredients.json",
   "data/names/id.json",
   "data/names/zh.json",
-  "data/places.json",
-  "fonts/archivo-latin-ext.woff2",
-  "fonts/archivo-latin.woff2",
-  "icons/apple-180.png",
-  "icons/icon-192.png",
-  "icons/icon-512.png",
-  "icons/icon.svg",
-  "js/ai.js",
-  "js/alphabets.js",
-  "js/bars.js",
-  "js/check.js",
-  "js/dom.js",
-  "js/download.js",
-  "js/engine.js",
-  "js/errors.js",
-  "js/i18n.js",
-  "js/icons.js",
-  "js/identity.js",
-  "js/label-words.js",
-  "js/label.js",
-  "js/lines.js",
-  "js/main.js",
-  "js/misread.js",
-  "js/photo.js",
-  "js/products.js",
-  "js/reader-worker.js",
-  "js/reader.js",
-  "js/scanner.js",
-  "js/snacks.js",
-  "js/sources.js",
-  "js/store.js",
-  "js/ui.js",
-  "js/words.js",
-  "lang/en.txt",
+  "data/snack-guide.json",
+  "fonts/crisis-cyrillic.woff2",
+  "fonts/crisis-latin-ext.woff2",
+  "fonts/rubik-arabic.woff2",
+  "fonts/rubik-cyrillic.woff2",
+  "fonts/rubik-latin-ext.woff2",
   "lang/id.txt",
-  "lang/zh.txt",
-  "manifest.webmanifest",
-  "vendor/onnx/ort-wasm-simd-threaded.mjs",
-  "vendor/onnx/ort.wasm.min.mjs",
-  "vendor/zxing/reader/index.js",
-  "vendor/zxing/share.js",
-  "vendor/zxing/zxing_reader.wasm"
-];
+  "lang/zh.txt"
+]);
 // With these the photo reader may use more of the phone's processor. Not every
 // web host can send them, so files from the phone's store always get them.
 const HEADERS = { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' };
 
 // "no-cache" asks whether a file changed. The page has just fetched most of
 // them, so on a slow line nothing is downloaded twice.
+async function store(cache, file, reply) {
+  const headers = new Headers(reply.headers);
+  for (const [name, value] of Object.entries(HEADERS)) headers.set(name, value);
+  headers.delete('Content-Encoding');
+  await cache.put(file, new Response(await reply.blob(), { headers }));
+}
+
+const nameOf = (url) => new URL(url).pathname.slice(new URL('./', self.location).pathname.length);
+
 async function keep() {
   const cache = await caches.open(VERSION);
-  const waiting = [...FILES];
+  // What this phone used in the version before, it needs in this one too.
+  const used = [];
+  for (const name of await caches.keys()) if (/^halal-[0-9a-f]{12}$/.test(name) && name !== VERSION) for (const { url } of await (await caches.open(name)).keys()) if (LATER.has(nameOf(url))) used.push(nameOf(url));
+  const waiting = [...new Set([...FILES, ...used])];
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (waiting.length) {
       const file = waiting.shift();
       const reply = await fetch(new Request(file, { cache: 'no-cache' }));
       if (!reply.ok) throw new Error(file + ': ' + reply.status);
-      const headers = new Headers(reply.headers);
-      for (const [name, value] of Object.entries(HEADERS)) headers.set(name, value);
-      headers.delete('Content-Encoding');
-      await cache.put(file, new Response(await reply.blob(), { headers }));
+      await store(cache, file, reply);
     }
   }));
 }
@@ -104,6 +138,9 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
     const kept = await cache.match(request.mode === 'navigate' ? './' : request, { ignoreSearch: true });
-    return kept ?? fetch(request);
+    if (kept) return kept;
+    const reply = await fetch(request);
+    if (reply.ok && LATER.has(nameOf(request.url))) event.waitUntil(store(cache, nameOf(request.url), reply.clone()).catch(() => {})); // a full phone only means that it is fetched again
+    return reply;
   })());
 });

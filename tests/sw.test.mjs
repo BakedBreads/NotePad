@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { appFiles, buildPage, buildWorker, startScripts } from '../tools/build-sw.mjs';
+import { allFiles, appFiles, buildPage, buildWorker, laterFiles, startScripts } from '../tools/build-sw.mjs';
 
 const app = new URL('../app/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, app), 'utf8');
@@ -24,9 +24,22 @@ test('it works from any folder, not only from the top of a site', () => {
 
 test('everything the app needs is kept for offline use', () => {
   const kept = appFiles();
-  for (const file of ['./', 'css/app.css', 'data/ingredients.json', 'manifest.webmanifest', 'vendor/zxing/zxing_reader.wasm', 'vendor/zxing/reader/index.js', 'fonts/archivo-latin.woff2']) assert.ok(kept.includes(file), file);
-  for (const file of readdirSync(new URL('js/', app))) assert.ok(kept.includes(`js/${file}`), file);
+  for (const file of ['./', 'css/app.css', 'data/ingredients.json', 'manifest.webmanifest', 'vendor/zxing/zxing_reader.wasm', 'vendor/zxing/reader/index.js', 'fonts/rubik-latin.woff2', 'fonts/crisis-latin.woff2', 'lang/en.txt', 'data/places.json', 'data/flags.json']) assert.ok(kept.includes(file), file);
+  for (const file of readdirSync(new URL('js/', app), { recursive: true }).filter((name) => name.endsWith('.js'))) assert.ok(kept.includes(`js/${file}`), file);
   assert.ok(!kept.includes('sw.js'));
+});
+
+test('languages and Chinese barcodes are kept when they are used, not before', () => {
+  const later = laterFiles();
+  for (const file of ['lang/zh.txt', 'data/names/zh.json', 'data/cn/0.json', 'data/cn/15.json', 'data/snack-guide.json', 'fonts/rubik-arabic.woff2']) assert.ok(later.includes(file), file);
+  assert.deepEqual([...appFiles(), ...later].sort(), allFiles().sort());
+  assert.ok(buildWorker().includes('"lang/zh.txt"'));
+});
+
+test('no gradients, and green, yellow and red are only for answers', () => {
+  const css = read('css/app.css');
+  assert.doesNotMatch(css, /gradient\(/);
+  for (const file of readdirSync(new URL('js/', app), { recursive: true }).filter((name) => name.endsWith('.js'))) assert.doesNotMatch(read(`js/${file}`), /createLinearGradient|createRadialGradient|linearGradient|gradient\(/, file);
 });
 
 test('the photo reader is kept apart, so an update of the app does not fetch it again', () => {

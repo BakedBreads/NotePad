@@ -16,6 +16,7 @@ let names = {};
 let current = 'en';
 let exact = new Map(); // the checker's sentences without gaps
 let patterns = []; // and those with gaps, as patterns
+let naming = Promise.resolve(); // the names of ingredients may come a little later
 
 const parse = (file) => Object.fromEntries(file.split('\n').filter((line) => line && !line.startsWith('#')).map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1).trim()]));
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (gap, key) => values[key] ?? gap);
@@ -24,9 +25,9 @@ const SAYS = /^(?:say|why|err)\./;
 /** Learns the English texts and those of `code`. `load(path)` gives a file of the app as text. */
 export async function useLanguage(code, load) {
   const next = LANGUAGES[code] ? code : 'en';
-  const nothing = () => undefined;
-  const [first, own, words] = await Promise.all([Object.keys(english).length ? english : load('lang/en.txt').then(parse), next === 'en' ? {} : load(`lang/${next}.txt`).then(parse), next === 'en' ? {} : load(`data/names/${next}.json`).then(JSON.parse).catch(nothing)]);
-  [english, texts, names, current] = [first, own, words ?? {}, next];
+  const [first, own] = await Promise.all([Object.keys(english).length ? english : load('lang/en.txt').then(parse), next === 'en' ? {} : load(`lang/${next}.txt`).then(parse)]);
+  [english, texts, names, current] = [first, own, {}, next];
+  if (next !== 'en') naming = load(`data/names/${next}.json`).then((file) => { if (current === next) names = JSON.parse(file); }).catch(() => {});
   exact = new Map();
   patterns = [];
   for (const [key, text] of Object.entries(english)) {
@@ -42,6 +43,9 @@ export async function useLanguage(code, load) {
   }
   return next;
 }
+
+/** Resolves when ingredients have their names in the chosen language too. */
+export const namesReady = () => naming;
 
 export const language = () => current;
 

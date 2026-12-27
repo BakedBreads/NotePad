@@ -2,53 +2,74 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://images.openfoodfacts.org; media-src 'self' blob:; connect-src 'self' https://world.openfoodfacts.org https://generativelanguage.googleapis.com https://openrouter.ai; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://images.openfoodfacts.org; media-src 'self' blob:; connect-src 'self' https://world.openfoodfacts.org https://images.openfoodfacts.org https://openrouter.ai https://generativelanguage.googleapis.com https://api.z.ai https://open.bigmodel.cn https://api.deepseek.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Is this halal?</title>
-  <meta name="description" content="Scan a barcode or an ingredient label and see if it is halal, doubtful or haram, and why.">
-  <meta name="theme-color" content="#0b0f0d">
-  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Scan a barcode or a photo of the ingredients and see if food is halal, doubtful or haram, and why. With Bao, a steamed bun that knows what is inside.">
+  <meta name="theme-color" content="#ffc9da">
+  <meta name="color-scheme" content="light">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Halal?">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="format-detection" content="telephone=no">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-180.png">
-  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/crisis-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
   <link rel="modulepreload" href="js/alphabets.js">
-  <link rel="modulepreload" href="js/ai.js">
+  <link rel="modulepreload" href="js/chat.js">
+  <link rel="modulepreload" href="js/i18n.js">
+  <link rel="modulepreload" href="js/words.js">
+  <link rel="modulepreload" href="js/providers.js">
   <link rel="modulepreload" href="js/errors.js">
-  <link rel="modulepreload" href="js/bars.js">
-  <link rel="modulepreload" href="js/dom.js">
-  <link rel="modulepreload" href="js/icons.js">
   <link rel="modulepreload" href="js/check.js">
   <link rel="modulepreload" href="js/identity.js">
   <link rel="modulepreload" href="js/sources.js">
-  <link rel="modulepreload" href="js/words.js">
   <link rel="modulepreload" href="js/label.js">
   <link rel="modulepreload" href="js/label-words.js">
+  <link rel="modulepreload" href="js/dom.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/world/jelly.js">
+  <link rel="modulepreload" href="js/world/loop.js">
+  <link rel="modulepreload" href="js/world/things.js">
   <link rel="modulepreload" href="js/download.js">
   <link rel="modulepreload" href="js/engine.js">
   <link rel="modulepreload" href="js/misread.js">
+  <link rel="modulepreload" href="js/gemini.js">
   <link rel="modulepreload" href="js/photo.js">
   <link rel="modulepreload" href="js/products.js">
   <link rel="modulepreload" href="js/reader.js">
   <link rel="modulepreload" href="js/scanner.js">
+  <link rel="modulepreload" href="js/screens/answer.js">
+  <link rel="modulepreload" href="js/world/bao.js">
+  <link rel="modulepreload" href="js/screens/parts.js">
+  <link rel="modulepreload" href="js/screens/chat.js">
+  <link rel="modulepreload" href="js/screens/home.js">
+  <link rel="modulepreload" href="js/world/tea.js">
+  <link rel="modulepreload" href="js/screens/places.js">
+  <link rel="modulepreload" href="js/screens/settings.js">
+  <link rel="modulepreload" href="js/screens/small.js">
+  <link rel="modulepreload" href="js/snacks.js">
   <link rel="modulepreload" href="js/store.js">
-  <link rel="modulepreload" href="js/ui.js">
+  <link rel="modulepreload" href="js/support.js">
+  <link rel="modulepreload" href="js/world/city.js">
+  <link rel="modulepreload" href="js/world/entrance.js">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
+  <canvas id="tea" aria-hidden="true"></canvas>
   <main>
-    <section class="screen working">
-      <h1 class="title">Is this halal?</h1>
-      <p class="more">Getting the app ready. The first time can take a moment.</p>
-      <p class="more late">Still waiting? Close this page and open it again.</p>
+    <section class="page">
+      <div class="content">
+        <h1 class="huge">Is this halal?</h1>
+        <p>Getting the app ready. The first time can take a moment.</p>
+        <p class="late-note">Still waiting? Close this page and open it again.</p>
+      </div>
     </section>
   </main>
   <noscript>This app needs JavaScript to read barcodes.</noscript>

@@ -6,7 +6,7 @@ const HISTORY = 'halal.history';
 const PACKS = 'halal.packs';
 const LIMIT = 100;
 const MOST_PACKS = 400;
-const DEFAULTS = { googleCode: '', routerCode: '', strict: false, letters: '' };
+const DEFAULTS = { keys: {}, strict: false, letters: '', language: '', place: '', calm: false };
 
 export function createStore(storage) {
   const read = (key, fallback) => {
@@ -25,14 +25,21 @@ export function createStore(storage) {
     }
   };
 
+  const settings = () => {
+    // Older versions of the app kept two keys under other names.
+    const { googleCode, routerCode, ...kept } = read(SETTINGS, {});
+    const old = { ...(googleCode ? { google: googleCode } : {}), ...(routerCode ? { openrouter: routerCode } : {}) };
+    return { ...DEFAULTS, ...kept, keys: { ...old, ...kept.keys } };
+  };
+
   const history = () => {
     const list = read(HISTORY, []);
     return Array.isArray(list) ? list : [];
   };
 
   return {
-    settings: () => ({ ...DEFAULTS, ...read(SETTINGS, {}) }),
-    saveSettings: (patch) => write(SETTINGS, { ...DEFAULTS, ...read(SETTINGS, {}), ...patch }),
+    settings,
+    saveSettings: (patch) => write(SETTINGS, { ...settings(), ...patch }),
     history,
     /** Adds a check, or updates it if it is already there. Returns it with its id. */
     remember(result) {

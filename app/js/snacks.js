@@ -2,6 +2,8 @@
 // itself, and the list of products with Chinese, Hong Kong, Macau and Taiwanese
 // barcodes that comes with the app (made by tools/build-snacks.mjs).
 const SHELVES = 16;
+/** How many products the list holds. A test keeps this right. */
+export const KNOWN = 8458;
 
 /** 690 to 699 is mainland China, 489 Hong Kong, 471 Taiwan, 958 Macau. */
 export const isChinese = (code) => /^(?:69\d|489|471|958)\d{10}$/.test(code);

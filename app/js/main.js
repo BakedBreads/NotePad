@@ -1,22 +1,37 @@
-// Starts the app and connects the screens to the checker.
+// Starts the app and connects the screens to the checker, the tea and Bao.
 import { likelyAlphabets } from './alphabets.js';
-import { askGemini, askGlm, readLabel, testGemini, testOpenRouter, whoseCode } from './ai.js';
-import { reveal } from './bars.js';
+import { createChat } from './chat.js';
 import { checkBarcode, checkPhotos, checkText } from './check.js';
-import { h } from './dom.js';
+import { button, h, setFlags } from './dom.js';
 import { download } from './download.js';
 import { createEngine } from './engine.js';
-import { preparePhoto } from './photo.js';
+import { readLabel } from './gemini.js';
+import { LANGUAGES, language, namesReady, pick, t, useLanguage } from './i18n.js';
+import { fetchPhoto, preparePhoto } from './photo.js';
 import { lookup } from './products.js';
+import { finishSignIn, judges, judgeWith, startSignIn, tryKey } from './providers.js';
 import { createReader } from './reader.js';
 import { createScanner } from './scanner.js';
+import { answerScreen, workingScreen } from './screens/answer.js';
+import { chatScreen } from './screens/chat.js';
+import { homeScreen } from './screens/home.js';
+import { headline, judge } from './screens/parts.js';
+import { bigCard, languageOf, placesScreen, snacksScreen, tipsScreen } from './screens/places.js';
+import { aboutScreen, aiScreen, installScreen, settingsScreen } from './screens/settings.js';
+import { historyScreen, missingScreen, problemScreen, typeScreen } from './screens/small.js';
+import { createSnacks, KNOWN } from './snacks.js';
 import { createStore } from './store.js';
-import * as ui from './ui.js';
+import { mailLink, VERSION } from './support.js';
+import { showCity } from './world/city.js';
+import { enter } from './world/entrance.js';
+import { beCalm, isCalm } from './world/loop.js';
+import { createTea } from './world/tea.js';
 
 const main = document.querySelector('main');
 const themeColour = document.querySelector('meta[name="theme-color"]');
-const COLOURS = { halal: '#37c871', doubtful: '#ffbf2b', haram: '#f2483c' };
-const GROUND = '#0b0f0d';
+const COLOURS = { halal: '#1fcb7d', doubtful: '#ffc629', haram: '#ff4b3a' };
+const AIR = '#ffc9da';
+const TASTE = { home: 9, work: 5, page: 3, answer: 0 }; // how many snacks float around
 
 const storage = (() => {
   try {
@@ -24,76 +39,121 @@ const storage = (() => {
     localStorage.removeItem('halal.test');
     return localStorage;
   } catch {
-    return { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+    const kept = new Map();
+    return { getItem: (key) => kept.get(key) ?? null, setItem: (key, value) => kept.set(key, value), removeItem: (key) => kept.delete(key) };
   }
 })();
 const store = createStore(storage);
+beCalm(store.settings().calm);
 
 const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
-let engine;
-const ready = download('data/ingredients.json').then((bytes) => {
-  const data = JSON.parse(new TextDecoder().decode(bytes));
-  engine = createEngine(data);
-  return data.items.length;
-});
-let known = 0;
-ready.then((count) => { known = count; }).catch(() => {});
+// --- The app's own files -------------------------------------------------------------------
 
-const likely = () => likelyAlphabets({ languages: navigator.languages, zone: Intl.DateTimeFormat().resolvedOptions().timeZone, last: store.settings().letters });
+const asText = async (path) => new TextDecoder().decode(await download(path));
+const asData = async (path) => JSON.parse(await asText(path));
+const once = (work) => { let coming; return () => { coming ??= work(); coming.catch(() => { coming = undefined; }); return coming; }; };
+
+let engine;
+let known = 0;
+const ready = asData('data/ingredients.json').then((data) => {
+  engine = createEngine(data);
+  known = data.items.length;
+});
+ready.catch(() => {});
+
+let world = { places: {}, words: {}, zones: {} };
+const worldReady = Promise.all([asData('data/places.json'), asData('data/flags.json')]).then(([places, flags]) => { world = places; setFlags(flags); });
+worldReady.catch(() => {});
+const guide = once(() => asData('data/snack-guide.json'));
+
+const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+/** The person's country: the one they picked, or where the phone's clock is set to. */
+const here = () => store.settings().place || world.zones[zone] || 'cn';
+const inChina = () => (world.zones[zone] ?? '') === 'cn' || here() === 'cn';
+
+const snacks = createSnacks({ load: asData, store });
+const likely = () => likelyAlphabets({ languages: navigator.languages, zone, last: store.settings().letters });
 const reader = createReader({
   start: () => new Worker(new URL('./reader-worker.js', import.meta.url), { type: 'module' }),
   threads: window.crossOriginIsolated ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency ?? 2) - 1)) : 1,
 });
 
-let turn = 0; // goes up whenever a check is started or cancelled, so late answers are ignored
-let photos = []; // photos of the pack being checked
-let again = () => {};
-let scanner;
-let installPrompt;
-let justChecked = ''; // the last barcode, so it is not read again while still in view
-
 // --- Moving between screens ----------------------------------------------------------------
 
-function show({ node, focus, verdict }) {
+const tea = createTea(document.querySelector('#tea'));
+let turn = 0; // goes up whenever a check is started or cancelled, so late answers are ignored
+let photos = []; // photos of the pack being checked
+let pack = {}; // the barcode and name these photos belong to
+let again = () => {};
+let scanner;
+let current;
+let installPrompt;
+let justChecked = ''; // the last barcode, so it is not read again while still in view
+let lastChecked = ''; // for the chat
+const stack = []; // builds each screen on top of the first one, so "back" can show it again
+
+function show(screen, first) {
   scanner?.stop();
   scanner = undefined;
-  main.replaceChildren(node);
+  current?.leave?.();
+  current = screen;
+  main.replaceChildren(screen.node);
   window.scrollTo(0, 0);
-  themeColour.content = COLOURS[verdict] ?? GROUND;
-  focus?.focus({ preventScroll: true });
+  tea.set({ level: screen.level, tone: screen.tone });
+  tea.setSnacks(isCalm() && screen.level !== 'home' ? 0 : TASTE[screen.level] ?? 0);
+  themeColour.content = COLOURS[screen.tone] ?? AIR;
+  screen.shown?.(first);
+  screen.focus?.focus({ preventScroll: true });
 }
 
-/** Opens a screen on top of the camera, so the phone's back button returns to it. */
-function open(screen) {
-  if (history.state?.over) history.replaceState({ over: true }, '');
-  else history.pushState({ over: true }, '');
-  show(screen);
+/** Opens a screen on top of the others. The phone's back button leads back. */
+function open(build) {
+  stack.push(build);
+  history.pushState({ depth: stack.length }, '');
+  show(build());
 }
+/** Shows another screen in the place of this one, such as an answer after the check. */
+function replace(build) {
+  if (!stack.length) { open(build); return; }
+  stack[stack.length - 1] = build;
+  show(build());
+}
+const close = () => (stack.length ? history.back() : scan());
+const home = () => (stack.length ? history.go(-stack.length) : scan());
 
-const close = () => (history.state?.over ? history.back() : scan());
-
-window.addEventListener('popstate', () => {
+window.addEventListener('popstate', ({ state }) => {
   turn += 1;
-  scan();
+  stack.length = Math.min(stack.length, state?.depth ?? 0);
+  if (stack.length) show(stack.at(-1)());
+  else scan();
 });
 
-// --- Scan --------------------------------------------------------------------------------------
+function toast(text, act) {
+  document.querySelector('.toast')?.remove();
+  const node = h('div', { class: 'toast rise', role: 'status' }, button(text, () => { node.remove(); act?.(); }, { kind: 'main' }));
+  document.body.append(node);
+  if (!act) setTimeout(() => node.remove(), 3500);
+}
 
-function scan() {
+// --- Home --------------------------------------------------------------------------------------
+
+function scan(first) {
   photos = [];
-  const screen = ui.scanScreen({
-    onPhoto: () => takePhoto(), onGallery: () => takePhoto({ gallery: true }), onType: () => type(), onHistory: past, onSettings: settings, onCamera: scan,
-    onInstall: install, showInstall: !installed && storage.getItem('halal.install') !== 'hidden',
-    onHideInstall: () => { storage.setItem('halal.install', 'hidden'); scan(); },
+  pack = {};
+  const screen = homeScreen({
+    tea, place: here(), known: KNOWN, showInstall: !installed && storage.getItem('halal.install') !== 'hidden',
+    onPhoto: () => takePhoto(), onGallery: () => takePhoto({ gallery: true }), onType: () => type(), onHistory: past, onTips: () => tips(here()), onAsk: () => talk(), onSettings: settings, onPlace: chooseplace, onCamera: () => scan(),
+    onInstall: install, onHideInstall: () => { storage.setItem('halal.install', 'hidden'); scan(); },
   });
-  show(screen);
+  show(screen, first);
   scanner = createScanner(screen.video, (code) => {
     navigator.vibrate?.(40);
     justChecked = code;
-    run((ctx) => checkBarcode(code, ctx), { code });
-  }, justChecked, (state) => { if (scanner === mine) screen.scanning(state); });
+    screen.found(code);
+    setTimeout(() => { if (current === screen) run((ctx) => checkBarcode(code, ctx), { code }); }, isCalm() ? 0 : 420);
+  }, justChecked, (state) => { if (scanner === mine) screen.scanning(state); }, (onSwitch) => { if (scanner === mine) screen.light(onSwitch); });
   const mine = scanner;
   mine.start().catch(() => { if (scanner === mine) screen.cameraOff(); });
 }
@@ -111,8 +171,11 @@ const fromCamera = h('input', { type: 'file', accept: 'image/*', capture: 'envir
 const fromGallery = h('input', { type: 'file', accept: 'image/*', hidden: true, 'aria-hidden': 'true', tabindex: '-1' });
 document.body.append(fromCamera, fromGallery);
 
-function takePhoto({ gallery = false, more = false } = {}) {
+/** `of` is the barcode and name of the pack, when it was scanned before. */
+function takePhoto({ gallery = false, more = false, of } = {}) {
   adding = more;
+  if (of) pack = of;
+  else if (!more) pack = {};
   scanner?.stop(); // the phone's own camera app needs the camera
   (gallery ? fromGallery : fromCamera).click();
 }
@@ -125,9 +188,9 @@ for (const input of [fromCamera, fromGallery]) {
     try {
       const photo = await preparePhoto(file);
       photos = adding ? [...photos, photo] : [photo];
-      run((ctx) => checkPhotos(photos, ctx), { photo: photo.preview });
+      run((ctx) => checkPhotos(photos, ctx), { photo: photo.preview }, pack);
     } catch (error) {
-      open(ui.problemScreen(error, { onAgain: () => takePhoto(), onType: () => type(), onClose: close, onAction: act }));
+      trouble(error, () => takePhoto({ of: pack }));
     }
   });
   input.addEventListener('cancel', () => { if (scanner && !scanner.on) scan(); });
@@ -135,102 +198,164 @@ for (const input of [fromCamera, fromGallery]) {
 
 // --- Checking ---------------------------------------------------------------------------------------------
 
+const checking = new Set(); // the screens of one check stand in for each other
+const step = (build) => { checking.add(build); if (checking.has(stack.at(-1))) replace(build); else open(build); };
+const trouble = (error, retry) => step(() => problemScreen(error.kind ? error : { message: 'The app ran into a problem. Try again.' }, { onAgain: retry, onType: () => type(), onClose: close, onAction: act }));
+
 /** `extra` is what a retry adds, such as the letters somebody chose. */
 async function run(check, about, extra = {}) {
   turn += 1;
   const mine = turn;
   again = () => run(check, about, extra);
-  const screen = ui.workingScreen({ ...about, onCancel: close });
-  open(screen);
+  let screen;
+  step(() => { screen = workingScreen({ ...about, onCancel: close }); return screen; });
   try {
     if (!engine) screen.step('first');
     await ready;
     const result = await check({
-      engine, settings: store.settings(), ai: { readLabel, askGemini, askGlm }, products: { lookup },
+      engine, snacks, settings: store.settings(), language: LANGUAGES[language()].name, ai: { readLabel, judges, judgeWith }, products: { lookup, picture: fetchPhoto },
       reader: { read: (photo, options) => reader.read(photo, { likely: likely(), ...options }) },
-      onStep: (step, done, total) => { if (mine === turn) screen.step(step, done, total); }, ...extra,
+      onStep: (name, done, total) => { if (mine === turn) screen.step(name, done, total); }, ...extra,
     });
     if (mine !== turn) return;
-    if (result.status !== 'done') open(ui.missingScreen(result, { onPhoto: () => takePhoto(), onType: () => type(), onClose: close, onLetters: (alphabet) => { store.saveSettings({ letters: alphabet }); run(check, about, { alphabet }); } }));
-    else await answer(store.remember(result));
+    if (result.status !== 'done') {
+      const of = { code: result.code ?? extra.code, name: result.name ?? extra.name };
+      step(() => missingScreen(result, { onPhoto: () => takePhoto({ of: result.kind === 'barcode' ? of : extra }), onType: () => type('', of), onClose: close, onLetters: (alphabet) => { store.saveSettings({ letters: alphabet }); run(check, about, { ...extra, alphabet }); } }));
+    } else answer(store.remember(result));
   } catch (error) {
-    if (mine === turn) open(ui.problemScreen(error.kind ? error : { message: 'The app ran into a problem. Try again.' }, { onAgain: () => again(), onType: () => type(), onClose: close, onAction: act }));
+    if (mine === turn) trouble(error, () => again());
   }
 }
 
-/** Shows an answer. The bars carry its colour in unless it is only being reopened. */
-async function answer(entry, { quietly = false, focusOn } = {}) {
-  const mine = turn;
-  const screen = ui.resultScreen(entry, {
-    settings: store.settings(), onClose: close, onAgain: close, onPhoto: () => takePhoto(), onMore: () => takePhoto({ more: true }), onAction: act,
-    onFix: (text) => type(text), onWhole: () => answer(store.remember({ ...entry, complete: true })),
-    onLogo: (key) => answer(store.remember({ ...entry, [key]: !entry[key] }), { focusOn: key }),
+/** Shows an answer. The tea takes its colour. */
+function answer(entry, { quietly = false, focusOn } = {}) {
+  const of = { code: entry.code, name: entry.name };
+  const change = (patch, on) => { const next = store.remember({ ...entry, ...patch }); if (patch.complete && entry.code) store.learn(entry.code, { complete: true }); answer(next, { quietly: true, focusOn: on }); };
+  const build = () => answerScreen(entry, {
+    settings: store.settings(), onClose: close, onAgain: home, onPhoto: () => takePhoto({ of: entry.kind === 'barcode' ? of : undefined }), onMore: () => takePhoto({ more: true }), onAction: act,
+    onFix: (text) => type(text, of), onWhole: () => change({ complete: true }), onLogo: (key) => change({ [key]: !entry[key] }, key), onAsk: () => talk(), onShare: () => share(entry),
   });
-  const uncover = quietly ? () => {} : await reveal(screen.verdict);
-  if (mine === turn) {
-    open(screen);
-    if (focusOn) main.querySelectorAll('.toggle')[focusOn === 'halalLogo' ? 0 : 1]?.focus({ preventScroll: true });
-    if (!quietly) navigator.vibrate?.({ halal: [30], doubtful: [30, 70, 30], haram: [160] }[screen.verdict]);
-  }
-  uncover();
+  const result = judge(entry, store.settings());
+  lastChecked = `${entry.name || 'unnamed product'}: ${result.verdict}. ${result.headline}`;
+  step(build);
+  if (focusOn) main.querySelectorAll('[aria-pressed]')[focusOn === 'halalLogo' ? 0 : 1]?.focus({ preventScroll: true });
+  if (quietly) return;
+  tea.splash(window.innerWidth / 2, 1.5);
+  current.bao.land(1.4);
+  navigator.vibrate?.({ halal: [30], doubtful: [30, 70, 30], haram: [160] }[result.verdict]);
+}
+
+async function share(entry) {
+  const result = entry && judge(entry, store.settings());
+  const text = result ? `${entry.name ? `${entry.name}: ` : ''}${t(result.verdict)}. ${headline(result, entry)}` : t('about.how', { n: known || 6700 });
+  const what = { title: t('name'), text, url: `${location.origin}${location.pathname}` };
+  try {
+    if (navigator.share) await navigator.share(what);
+    else { await navigator.clipboard.writeText(`${what.text} ${what.url}`); toast(t('copied')); }
+  } catch { /* closed again */ }
 }
 
 // --- Other screens --------------------------------------------------------------------------------------------
 
-const act = (action) => { if (action.screen === 'settings') settings(); };
+const act = ({ screen }) => ({ ai: plugIn }[screen] ?? settings)();
 
 /** "6 901668 929716" is a barcode, not an ingredient. */
 const barcodeIn = (text) => (/^[\d\s-]+$/.test(text) && /^(?:\d{8}|\d{12,14})$/.test(text.replace(/\D/g, '')) ? text.replace(/\D/g, '') : '');
 
-function type(text = '') {
-  open(ui.typeScreen({ text, onClose: close, onCheck: (typed) => { const code = barcodeIn(typed); run((ctx) => (code ? checkBarcode(code, ctx) : checkText(typed, ctx)), code ? { code } : {}); } }));
+function type(text = '', of = {}) {
+  const extra = of.code ? of : {};
+  step(() => typeScreen({ text, onClose: close, onCheck: (typed) => { const code = barcodeIn(typed); run((ctx) => (code ? checkBarcode(code, ctx) : checkText(typed, ctx)), code ? { code } : {}, code ? {} : extra); } }));
 }
 
-function past() {
-  open(ui.historyScreen(store.history(), {
-    settings: store.settings(), onClose: close, onOpen: (entry) => answer(entry, { quietly: true }),
-    onClear: () => { if (window.confirm('Clear all your past checks?')) { store.clearHistory(); past(); } },
-  }));
-}
-
-/** Tries a pasted code for real before saying it works. */
-async function tryCode(kind, code) {
-  const owner = whoseCode(code);
-  if (owner && owner !== kind) return { ok: false, message: `This looks like ${owner === 'google' ? 'a Google' : 'an OpenRouter'} code. Paste it in the other box.` };
-  store.saveSettings(kind === 'google' ? { googleCode: code } : { routerCode: code });
-  try {
-    const { left, limit } = await (kind === 'google' ? testGemini(code) : testOpenRouter(code));
-    return { ok: true, message: `It works.${left === undefined ? '' : ` ${left} of ${limit} free checks left today.`}` };
-  } catch (error) {
-    return { ok: false, message: error.message, action: error.action };
-  }
-}
+const past = () => open(() => historyScreen(store.history(), { settings: store.settings(), onClose: close, onOpen: (entry) => answer(entry, { quietly: true }), onClear: () => { store.clearHistory(); replace(stack.at(-1)); } }));
 
 function settings() {
-  open(ui.settingsScreen(store.settings(), {
-    count: known, installed, appleBrowser: apple && !installed, onClose: close, onInstall: install,
-    onTestGoogle: (code) => tryCode('google', code), onTestRouter: (code) => tryCode('openrouter', code), onStrict: (strict) => store.saveSettings({ strict }),
+  open(() => settingsScreen(store.settings(), {
+    place: here(), installed, mail: mailLink({ language: language(), place: here() }), onPlace: chooseplace, onAi: plugIn, onInstall: install, onShare: () => share(), onClose: close,
+    onStrict: (strict) => store.saveSettings({ strict }), onCalm: (calm) => { store.saveSettings({ calm }); beCalm(calm); tea.start(); }, onAbout: () => open(() => aboutScreen({ count: known || 6700, version: VERSION, mail: mailLink({ language: language(), place: here() }), onClose: close })),
   }));
 }
 
-function install() {
-  open(ui.installScreen({ apple, canPrompt: Boolean(installPrompt), onClose: close, onInstall: async () => { await installPrompt.prompt(); installPrompt = undefined; close(); } }));
+const install = () => open(() => installScreen({ apple, canPrompt: Boolean(installPrompt), onClose: close, onInstall: async () => { await installPrompt.prompt(); installPrompt = undefined; close(); } }));
+window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); installPrompt = event; });
+
+async function chooseplace() {
+  await worldReady.catch(() => {});
+  open(() => placesScreen({ places: world.places, here: here(), onClose: close, onPick: (place, x, y) => goTo(place, x, y), onLanguage: (code) => goTo(here(), window.innerWidth / 2, window.innerHeight / 2, code) }));
 }
 
-window.addEventListener('beforeinstallprompt', (event) => {
-  event.preventDefault();
-  installPrompt = event;
-});
+/** Travels to a country: its city grows out of the tea, and the app speaks its language. */
+async function goTo(place, x, y, code) {
+  const next = code ?? (languageOf(place, world.places) || language());
+  store.saveSettings({ place, language: next });
+  const city = code && code !== languageOf(place, world.places) ? LANGUAGES[code].place : place;
+  const changed = useLanguage(next, asText);
+  await showCity({ place: city, x, y, changed, unknown: !code && !languageOf(place, world.places), under: home });
+}
+
+const tips = async (place) => {
+  await worldReady.catch(() => {});
+  open(() => tipsScreen({ place, places: world.places, words: world.words, onClose: close, onPlace: chooseplace, onSnacks: snackGuide, onAsk: () => talk(t('chat.q4', { place: new Intl.DisplayNames([LANGUAGES[language()].tag ?? language()], { type: 'region' }).of(place.toUpperCase()) })), onCard: (text, lang) => { const card = bigCard(text, lang, () => card.node.remove()); document.body.append(card.node); card.focus.focus(); } }));
+};
+const snackGuide = async () => { const found = await guide(); open(() => snacksScreen({ guide: found, onClose: close, onAsk: () => talk(t('chat.q2')) })); };
+
+let chat;
+async function talk(question) {
+  if (!engine) toast(t('step.first'));
+  await Promise.all([ready, worldReady]);
+  chat ??= createChat({ engine, places: world.places, home: here(), keys: () => store.settings().keys, product: () => lastChecked });
+  let first = question;
+  open(() => { const screen = chatScreen({ chat, place: here(), question: first, onClose: close, onPlug: plugIn, onOpen: ({ screen: name, place }) => (name === 'tips' ? tips(place) : snackGuide()) }); first = undefined; return screen; });
+}
+
+function plugIn() {
+  let screen;
+  open(() => {
+    screen = aiScreen({
+      keys: store.settings().keys, inChina: inChina(), onClose: close,
+      onConnect: async () => { location.href = await startSignIn({ storage, here: location.href }); },
+      onTry: async (pasted) => { const { provider, key } = await tryKey(pasted); store.saveSettings({ keys: { ...store.settings().keys, [provider]: key } }); return store.settings().keys; },
+      onRemove: (id) => { const { [id]: gone, ...rest } = store.settings().keys; store.saveSettings({ keys: rest }); return rest; },
+    });
+    return screen;
+  });
+  return screen;
+}
 
 // --- Start --------------------------------------------------------------------------------------------------------
 
-history.replaceState({}, '');
-scan();
+const start = async () => {
+  const wanted = store.settings().language || pick(navigator.languages) || 'en';
+  await useLanguage(wanted, asText);
+  history.replaceState({ depth: 0 }, '', `${location.pathname}`);
+  await enter({ tea, show: () => scan(true) });
+};
+const search = location.search;
+const started = start();
+
+started.then(async () => {
+  // Back from signing in: the address holds a code that is traded for a key.
+  if (!/[?&]code=/.test(search)) return;
+  const screen = plugIn();
+  try {
+    const key = await finishSignIn(search, { storage });
+    if (key) await screen.save(key);
+  } catch (error) { toast(error.kind === 'offline' ? t('err.aiOffline') : t('ai.wrong')); }
+});
+worldReady.then(() => started).then(() => { if (!stack.length && current?.level === 'home') current.flags?.(here()); }).catch(() => {});
+namesReady().catch(() => {});
 navigator.storage?.persist?.().catch(() => {});
-// The first photo needs the reader, so it is fetched while nobody is waiting for it.
+
+// Keeping the app on the phone can wait until it runs, so both do not fight over a slow line.
+if ('serviceWorker' in navigator) {
+  const had = navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) toast(t('update'), () => location.reload()); });
+  ready.catch(() => {}).then(() => started).then(() => navigator.serviceWorker.register('sw.js')).catch(() => {});
+}
+// What the first photo and the Chinese barcodes need is fetched while nobody is waiting for it.
 ready.then(async () => {
   if ('serviceWorker' in navigator) await Promise.race([navigator.serviceWorker.ready, new Promise((resolve) => { setTimeout(resolve, 20000); })]);
-  if (!navigator.connection?.saveData) reader.fetch(likely());
+  if (navigator.connection?.saveData) return;
+  for (const file of ['data/snack-guide.json', ...snacks.files]) await fetch(file).then((reply) => reply.arrayBuffer()).catch(() => {});
+  reader.fetch(likely());
 }).catch(() => {});
-// Keeping the app on the phone can wait until it runs, so both do not fight over a slow line.
-if ('serviceWorker' in navigator) ready.catch(() => {}).then(() => navigator.serviceWorker.register('sw.js')).catch(() => {});

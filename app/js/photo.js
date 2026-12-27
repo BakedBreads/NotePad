@@ -19,6 +19,13 @@ const toBase64 = (blob) => new Promise((resolve, reject) => {
   file.readAsDataURL(blob);
 });
 
+/** A picture from the food database, ready for the reader. */
+export async function fetchPhoto(url) {
+  const reply = await fetch(url);
+  if (!reply.ok) throw new AppError('photo', 'This picture could not be opened. Take a new photo with the camera instead.');
+  return preparePhoto(await reply.blob());
+}
+
 export async function preparePhoto(file) {
   const url = URL.createObjectURL(file);
   try {

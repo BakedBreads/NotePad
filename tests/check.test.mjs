@@ -13,13 +13,17 @@ const says = (model, ...list) => async (items) => ({ model, opinions: items.map(
 const label = (items, extra = {}) => async () => ({ found: 'ingredients', complete: true, language: 'en', product: 'Test pack', items, warnings: [], halalLogo: '', veganLogo: false, model: 'Gemini', ...extra });
 const seen = (original, opinion = 'doubtful', english = original) => ({ original, english, opinion, why: 'Gemini reason' });
 
-function context({ ai = {}, product, codes = { googleCode: 'g', routerCode: 'o' } } = {}) {
+function context({ ai = {}, product, keys = { google: 'g', openrouter: 'o' } } = {}) {
   const steps = [];
   const calls = { readLabel: 0, askGemini: 0, askGlm: 0 };
   const counted = (name, fallback) => async (...args) => { calls[name] += 1; return (ai[name] ?? fallback)(...args); };
   return {
-    engine, steps, calls, settings: { strict: false, ...codes }, onStep: (step) => steps.push(step),
-    ai: { readLabel: counted('readLabel', label([])), askGemini: counted('askGemini', says('Gemini', 'halal')), askGlm: counted('askGlm', says('GLM-5.3', 'halal')) },
+    engine, steps, calls, settings: { strict: false, keys }, onStep: (step) => steps.push(step),
+    ai: {
+      readLabel: counted('readLabel', label([])),
+      judges: (have) => [have.google && { name: 'Gemini', ask: counted('askGemini', says('Gemini', 'halal')) }, have.openrouter && { name: 'GLM-5.3', ask: counted('askGlm', says('GLM-5.3', 'halal')) }].filter(Boolean),
+      judgeWith: (judge, items) => judge.ask(items),
+    },
     products: { lookup: async (code) => ({ found: true, code, name: 'Thing', brand: '', image: '', lang: 'en', text: '', english: '', labels: { halal: false, vegan: false }, edited: null, ...product }) },
   };
 }
@@ -64,11 +68,11 @@ test('with both AIs down nothing turns green', async () => {
 });
 
 test('without AI codes the list still works and unknown things stay doubtful', async () => {
-  const ctx = context({ codes: {} });
+  const ctx = context({ keys: {} });
   assert.equal(outcome(await checkText('sugar, salt', ctx)), 'halal');
   const result = await checkText('sugar, Zyxamine', ctx);
   assert.equal(outcome(result), 'doubtful');
-  assert.equal(result.notices[0].kind, 'no-code');
+  assert.deepEqual([result.notices[0].kind, result.notices[0].action.screen], ['no-ai', 'ai']);
   assert.deepEqual(ctx.calls, { readLabel: 0, askGemini: 0, askGlm: 0 });
 });
 
@@ -143,7 +147,7 @@ test('a warning about pork in the factory becomes a note', async () => {
 
 const print = (...texts) => ({ width: 1000, height: 800, alphabet: 'latin', fits: 0.98, lines: texts.map((text, i) => ({ text, score: 0.99, cx: 100 + text.length * 5, cy: 100 + i * 26, w: text.length * 10, h: 20, ux: 1, uy: 0 })) });
 const reader = (...pages) => { const asked = []; return { asked, read: async (photo, options = {}) => { asked.push(options.alphabet); const page = pages[Math.min(asked.length, pages.length) - 1]; if (page instanceof Error) throw page; return page; } }; };
-const noCodes = (pages, extra = {}) => ({ ...context({ codes: {} }), reader: reader(...pages), ...extra });
+const noCodes = (pages, extra = {}) => ({ ...context({ keys: {} }), reader: reader(...pages), ...extra });
 
 test('a photo works without any code', async () => {
   const ctx = noCodes([print('Ingredients: sugar, wheat flour, lard, salt.')]);
@@ -192,7 +196,7 @@ test('with a Google code Gemini reads the photo, and the phone steps in when Gem
   const good = { ...context({ ai: { readLabel: label([seen('sugar')]) } }), reader: reader(print('Ingredients: lard.')) };
   assert.equal((await checkPhotos([photo], good)).reader, 'gemini');
   assert.equal(good.reader.asked.length, 0);
-  for (const kind of ['limit', 'busy', 'offline', 'region', 'verify', 'bad-code', 'unclear']) {
+  for (const kind of ['limit', 'busy', 'offline', 'region', 'verify', 'bad-key', 'unclear']) {
     const ctx = { ...context({ ai: { readLabel: async () => { throw new AppError(kind, 'Gemini cannot.'); } } }), reader: reader(print('Ingredients: sugar, lard.')) };
     const result = await checkPhotos([photo], ctx);
     assert.equal(outcome(result), 'haram', kind);
@@ -244,10 +248,13 @@ function memory() {
 
 test('settings are kept, and a damaged save does not break the app', () => {
   const storage = memory();
-  createStore(storage).saveSettings({ googleCode: 'abc', strict: true });
-  assert.deepEqual(createStore(storage).settings(), { googleCode: 'abc', routerCode: '', strict: true, letters: '' });
+  const none = { keys: {}, strict: false, letters: '', language: '', place: '', calm: false };
+  createStore(storage).saveSettings({ keys: { zai: 'abc' }, strict: true });
+  assert.deepEqual(createStore(storage).settings(), { ...none, keys: { zai: 'abc' }, strict: true });
   storage.setItem('halal.settings', '{broken');
-  assert.deepEqual(createStore(storage).settings(), { googleCode: '', routerCode: '', strict: false, letters: '' });
+  assert.deepEqual(createStore(storage).settings(), none);
+  storage.setItem('halal.settings', JSON.stringify({ googleCode: 'g', routerCode: 'r', strict: true, letters: 'korean' }));
+  assert.deepEqual(createStore(storage).settings(), { ...none, keys: { google: 'g', openrouter: 'r' }, strict: true, letters: 'korean' }, 'keys from the old app');
 });
 
 test('history keeps the newest first, updates in place and stops at 100', () => {
@@ -269,7 +276,7 @@ test('history keeps the newest first, updates in place and stops at 100', () => 
 test('history never holds the AI codes', () => {
   const storage = memory();
   const store = createStore(storage);
-  store.saveSettings({ googleCode: 'top-secret' });
+  store.saveSettings({ keys: { google: 'top-secret' } });
   store.remember({ name: 'x', findings: [] });
   assert.ok(!storage.getItem('halal.history').includes('top-secret'));
 });

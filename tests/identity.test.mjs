@@ -13,7 +13,7 @@ const scan = (product) => checkBarcode('123', {
   products: { lookup: async (code) => ({ found: true, code, name: '', brand: '', image: '', lang: 'en', text: '', english: '', labels: { halal: false, vegan: false }, edited: null, kinds: [], strength: null, ...product }) },
 });
 const photograph = (label) => checkPhotos([{ mime: 'image/jpeg', base64: 'QUJD' }], {
-  engine, settings: { googleCode: 'g' },
+  engine, settings: { keys: { google: 'g' } },
   ai: { readLabel: async () => ({ found: 'ingredients', complete: true, language: 'en', product: '', items: [], warnings: [], halalLogo: '', veganLogo: false, drink: false, strength: null, model: 'Gemini', ...label }) },
 });
 const answer = (result) => (result.status === 'done' ? verdict(result.findings, { complete: result.complete }) : { verdict: result.status });

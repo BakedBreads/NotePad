@@ -1,7 +1,8 @@
 // What people ask about that is no ingredient: dishes, brands, restaurants and
 // small talk. Nearly all answers are sentences the app already has, so they
-// exist in every language. Latin words need their borders, others do not.
-const latin = (words) => `(?<![\\p{L}\\d])(?:${words})(?![\\p{L}\\d])`;
+// exist in every language. Latin words need their borders, others do not. The
+// border before a word is part of the match, because older iPhones cannot look back.
+const latin = (words) => `(?:^|[^\\p{L}\\d])(?:${words})(?![\\p{L}\\d])`;
 const rule = (words, others = '') => new RegExp(others ? `${latin(words)}|${others}` : latin(words), 'iu');
 
 /** Snacks, sweets and drinks by name. Their recipe depends on the country, so only the pack can tell. */

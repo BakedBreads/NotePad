@@ -56,13 +56,13 @@ const EXPRESSIONS = [
   [/\b(?:blood|blut) (?=orangen?)/g, ''],
   [/\b(?:chicken|hens?|ducks?|quails?|goose|turkey) (?:s )?(?=eggs?\b)/g, ''],
   // "milk (cow)" names the milk, not beef
-  [/(?<=\b(?:milk|cheese|lait|fromage|milch|käse|latte|formaggio|leche|queso|leite|queijo|melk|kaas)\b.*) (?:cows?|goats?|sheep|ewes?|buffalo|vache|chèvre|brebis|kuh|ziege|schaf|mucca|vacca|capra|pecora|bufala|vaca|cabra|oveja|búfala|koe|geit|schaap)(?= |$)/g, ''],
+  [/\b(?:milk|cheese|lait|fromage|milch|käse|latte|formaggio|leche|queso|leite|queijo|melk|kaas)\b.*/, (rest) => rest.replace(/ (?:cows?|goats?|sheep|ewes?|buffalo|vache|chèvre|brebis|kuh|ziege|schaf|mucca|vacca|capra|pecora|bufala|vaca|cabra|oveja|búfala|koe|geit|schaap)(?= |$)/g, '')],
   [/\b(?:avoid|drink|drinking|consume|consuming|with) (?:any )?alcoholic (?:beverages?|drinks?)\b/g, ' '],
   // health claims and warnings: "helps to produce red blood cells", "high blood pressure"
-  [/^(?!.*\b(?:dried|spray|animal|powder\S*)\b)(?=.*\b(?:cells?|vessels?|pressure|sugar|glucose|chol?est\S*|cotest\S*|colest\S*|lipids?|flow|clot\S*|circulation|brain|levels?|globules|glóbulos|globuli|formation|formación|formazione|bildung|vorming|normal\S*)(?= |$)).*$/u, (text) => text.replace(/(?<=^| )(?:blood|bloed|blut|sang|sangre|sangue|h[ae]?[ée]?moglobin\S*|emoglobina|hämoglobin\S*)(?= |$)/gu, ' ')],
+  [/^(?!.*\b(?:dried|spray|animal|powder\S*)\b)(?=.*\b(?:cells?|vessels?|pressure|sugar|glucose|chol?est\S*|cotest\S*|colest\S*|lipids?|flow|clot\S*|circulation|brain|levels?|globules|glóbulos|globuli|formation|formación|formazione|bildung|vorming|normal\S*)(?= |$)).*$/u, (text) => text.replace(/(^| )(?:blood|bloed|blut|sang|sangre|sangue|h[ae]?[ée]?moglobin\S*|emoglobina|hämoglobin\S*)(?= |$)/gu, '$1 ')],
   [new RegExp(`\\b(?:(?:organic|red|white|rice|grande) )*(?:(?:${WINES}) )+vinegars?(?: powder)?\\b`, 'g'), 'wine vinegar'],
-  [new RegExp(`(?<=^| )(?:vinaigres?|aceto|vinagre)(?: balsami(?:que|co))?(?:(?: (?:et|e|y))? (?:de|d|di|del|du)(?: (?:${VINS}))+)+(?= |$)`, 'gu'), 'wine vinegar'],
-  [/(?<=^| )(?:\S*wein \S*essig|\S*essig aus \S*wein)(?= |$)/gu, 'wine vinegar'],
+  [new RegExp(`(^| )(?:vinaigres?|aceto|vinagre)(?: balsami(?:que|co))?(?:(?: (?:et|e|y))? (?:de|d|di|del|du)(?: (?:${VINS}))+)+(?= |$)`, 'gu'), '$1wine vinegar'],
+  [/(^| )(?:\S*wein \S*essig|\S*essig aus \S*wein)(?= |$)/gu, '$1wine vinegar'],
 ];
 /** "Bourbon vanilla" comes from an island, not from a bottle. */
 const simplify = (phrase) => EXPRESSIONS.reduce((text, [pattern, to]) => text.replace(pattern, to), /[vw]anil|vanigl|vainill|baunilh|ванил/u.test(phrase) && !/whisk/.test(phrase) ? phrase.replace(/\bbourbon\b/g, ' ') : phrase).replace(/ +/g, ' ').trim();
@@ -199,7 +199,7 @@ function sections(text, isList) {
     .replace(/<\/?(?:span|b|i|u|strong|em|p|br|div|sup|sub)\b[^<>]*>/gi, '') // <span class="allergen">
     .replace(/&(quot|lt|gt|amp|nbsp|#39|apos);?/g, (all, name) => ENTITIES[name])
     .replace(/_/g, ' ') // the database marks allergens with underscores
-    .replace(/(?<!\p{L})[aá]c\.\s*(?=\p{Ll})/giu, 'ácido ') // Spanish "ac. fólico"
+    .replace(/(^|[^\p{L}])[aá]c\.\s*(?=\p{Ll})/giu, '$1ácido ') // Spanish "ac. fólico"
     .replace(/([单單])\s*[，,、]\s*(?=[双雙]甘油)/g, '$1') // "单，双甘油脂肪酸酯" is one additive
     .replace(LESS_THAN, ' ; ');
   const heading = HEADING.exec(plain);
@@ -211,6 +211,8 @@ function sections(text, isList) {
   let from = 0;
   NOT_INGREDIENTS.lastIndex = 0;
   for (let hit = NOT_INGREDIENTS.exec(all); hit; hit = NOT_INGREDIENTS.exec(all)) {
+    // "Without pork" has to start a sentence or stand after a comma. In "sauce without pork" it belongs to the sauce.
+    if (hit.groups.free && !/(?:^|[.;,\n•(])\s*$/.test(all.slice(0, hit.index + hit[0].length - hit.groups.free.length))) { NOT_INGREDIENTS.lastIndex = hit.index + 1; continue; }
     const start = hit.index + (/^[(]/.test(hit[0]) ? 1 : 0);
     const isRemark = hit.groups.remark !== undefined;
     const end = sentenceEnd(all, hit.index + hit[0].length, isRemark);

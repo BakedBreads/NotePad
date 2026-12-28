@@ -128,7 +128,7 @@ const REMARK = [
 const NOT_IN = '(?:free (?:from|of)|without|contains? no|no|sans|ohne|sin|senza|zonder|sem) (?:any |de |d.|added )?(?:pork|pigs?|lard|alcohol|porc|saindoux|alcool|schweine?\\w*|alkohol|cerdo|manteca|maiale|strutto|alcol|varken\\w*|gelatine?|g[ée]latine)\\b';
 /** "Does not contain: pork, alcohol, gelatine". Nothing after it is in the product. */
 export const WITHOUT = /^\W*(?:(?:our|these|this|the|all)\s+)?(?:products?\s+)?(?:do(?:es)? not contain|contains? no|free (?:from|of)|without|no|none of|ne contien(?:t|nent) (?:pas|aucun\w*)|sans|(?:enthält|enthalten|beinhalte[nt]) kein\w*|ohne|no contienen?|sin|non conten?g?[io]\w*|senza|bevat(?:ten)? geen|zonder|não contém|sem|nie zawiera)(?![\p{L}])/iu;
-export const NOT_INGREDIENTS = new RegExp(`(?:^|[.;,\\n•\\s(*¹²³°†‡=)])\\s*(?:(?:${MAYBE}|${ASIDE}|${COLOUR_WARNING}|(?<=(?:^|[.;,\\n•(])\\s*)${NOT_IN})|(?<remark>${REMARK}))`, 'giu');
+export const NOT_INGREDIENTS = new RegExp(`(?:^|[.;,\\n•\\s(*¹²³°†‡=)])\\s*(?:(?:${MAYBE}|${ASIDE}|${COLOUR_WARNING}|(?<free>${NOT_IN}))|(?<remark>${REMARK}))`, 'giu');
 
 /** Words that turn a piece of text into a sentence. Ingredient names do not use them. */
 export const PROSE = new Set(words(`is are was be been to your you we our us please keep store stored before after see visit contact call serving servings daily value values calories calorie day away cool place into when

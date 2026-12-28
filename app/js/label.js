@@ -140,10 +140,13 @@ export function findHeadings(text) {
 const RISKY = new Set(['haram', 'doubtful']);
 const isKnown = (found) => found.status !== 'unknown';
 
+// "Vit. E" and "min. 5%" go on after their full stop.
+const SHORTENED = /(?:^|[^\p{L}])(?:[Nn][or]|NO|NR|[Vv]it|VIT|z\.B|[Bb]zw|[Cc]a|[Ii]nkl|[Mm]in|[Mm]ax|[Dd]ist|DIST|[AaÁá]c)$/u;
+
 /** Splits text at full stops and where advice or an address starts (`aside`). */
 function sentences(text) {
   const asides = [...text.matchAll(AFTER_LIST)].map((match) => ({ at: match.index + /^[^\p{L}\p{N}]*/u.exec(match[0])[0].length, to: match.index + match[0].length }));
-  const stops = [...text.matchAll(/(?<!(?<!\p{L})(?:[Nn][or]|NO|NR|[Vv]it|VIT|z\.B|[Bb]zw|[Cc]a|[Ii]nkl|[Mm]in|[Mm]ax|[Dd]ist|DIST|[AaÁá]c))[.。](?=\s*["“„«(*]?[\p{Lu}\p{Lo}])/gu)].map((match) => match.index + match[0].length).filter((at) => !asides.some((aside) => at > aside.at && at <= aside.to));
+  const stops = [...text.matchAll(/[.。](?=\s*["“„«(*]?[\p{Lu}\p{Lo}])/gu)].filter(({ index }) => !SHORTENED.test(text.slice(Math.max(0, index - 9), index))).map((match) => match.index + match[0].length).filter((at) => !asides.some((aside) => at > aside.at && at <= aside.to));
   const edges = [...new Set([0, ...stops, ...asides.map((aside) => aside.at), text.length])].sort((a, b) => a - b);
   return edges.slice(1).map((to, i) => ({ from: edges[i], to, text: text.slice(edges[i], to), aside: asides.some((aside) => aside.at === edges[i]) })).filter((part) => part.text.trim());
 }
@@ -209,7 +212,8 @@ function strengthIn(text) {
 /** A halal mark that is written in letters, such as 清真 on Chinese packs, or "". */
 function halalMark(text) {
   if (/非\s*清真|(?:non|not|tidak|bukan|ไม่)[\s-]*halal/i.test(text)) return '';
-  return /清真|حلال|할랄|ハラール|ハラル|ฮาลาล|(?<!\p{L})halal(?!\p{L})/iu.exec(text)?.[0] ?? '';
+  const mark = /清真|حلال|할랄|ハラール|ハラル|ฮาลาล|(?:^|[^\p{L}])(halal)(?!\p{L})/iu.exec(text);
+  return mark?.[1] ?? mark?.[0] ?? '';
 }
 
 const UNCLEAR = { original: '', english: 'Part of the list', status: 'doubtful', group: 'unclear', why: 'It is hard to read in this photo.', by: null };

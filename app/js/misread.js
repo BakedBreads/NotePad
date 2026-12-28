@@ -8,7 +8,7 @@ const PAIRS = [['rn', 'm'], ['m', 'rn'], ['m', 'in'], ['m', 'ni'], ['cl', 'd'], 
 const DIGITS = { 0: 'o', 1: 'l', 2: 'z', 5: 's', 6: 'b', 8: 'b', 9: 'g' };
 
 /** "E47l" and "EI20" are E471 and E120. At least one real digit has to be there. */
-export const readCodes = (text) => text.replace(/(?<![\p{L}\p{N}])[E€]\s?(?=\S{0,3}\d)[\dOoQIl|iZzSsB]{3,4}(?![\p{L}\p{N}])/gu, (code) => `E${code.slice(1).trim().replace(/[OoQ]/g, '0').replace(/[Il|i]/g, '1').replace(/[Zz]/g, '2').replace(/[Ss]/g, '5').replace(/B/g, '8')}`);
+export const readCodes = (text) => text.replace(/(^|[^\p{L}\p{N}])([E€]\s?(?=\S{0,3}\d)[\dOoQIl|iZzSsB]{3,4})(?![\p{L}\p{N}])/gu, (all, before, code) => `${before}E${code.slice(1).trim().replace(/[OoQ]/g, '0').replace(/[Il|i]/g, '1').replace(/[Zz]/g, '2').replace(/[Ss]/g, '5').replace(/B/g, '8')}`);
 
 // Characters that look alike in Japanese and Chinese print. Each group becomes its first one.
 const group = (list) => list.flatMap(([first, ...rest]) => rest.map((char) => [char, first]));

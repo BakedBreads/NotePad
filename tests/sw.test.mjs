@@ -75,3 +75,9 @@ test('the manifest makes it installable', () => {
 test('no AI code is anywhere in the app', () => {
   for (const file of appFiles().filter((name) => /\.(js|html|css|webmanifest)$/.test(name))) assert.doesNotMatch(read(file), /AIza[\w-]{30,}|sk-or-v1-\w{8,}/, file);
 });
+
+test('older iPhones can read every script (before iOS 16.4 a look back in a pattern stops the whole app)', () => {
+  const looksBack = [];
+  for (const file of allFiles().filter((name) => /\.m?js$/.test(name))) if (/\(\?<[=!]/.test(readFileSync(new URL(`../app/${file}`, import.meta.url), 'utf8'))) looksBack.push(file);
+  assert.deepEqual(looksBack, []);
+});

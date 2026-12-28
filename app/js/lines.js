@@ -225,7 +225,7 @@ async function readLine(sizes, line, { read, letters }) {
   }
   const score = chances.length ? chances.reduce((sum, chance) => sum + chance, 0) / chances.length : 0;
   // "E120" and "E129" are one stroke apart, so a digit that is hard to read is not guessed.
-  const safe = text.replace(/(?<![\p{L}\p{N}])(?:E|INS|SIN)[\s.-]?\d{3,4}/gu, (code, at) => code.replace(/\d/g, (digit, i) => (chances[at + i] < SURE ? '?' : digit)));
+  const safe = text.replace(/(^|[^\p{L}\p{N}])((?:E|INS|SIN)[\s.-]?\d{3,4})/gu, (all, before, code, at) => before + code.replace(/\d/g, (digit, i) => (chances[at + before.length + i] < SURE ? '?' : digit)));
   return { ...line, text: inReadingOrder(safe).trim(), score };
 }
 

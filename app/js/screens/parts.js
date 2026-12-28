@@ -22,18 +22,25 @@ export const line = (picture, title, text, act, href) => onJelly(h(href ? 'a' : 
 
 const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
-/** What to call an ingredient, and the words on the pack when they say something else. */
-export function namesOf({ english = '', original = '' }) {
+// The letters of the languages that do not use A to Z.
+const LETTERS = { zh: /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u, th: /\p{Script=Thai}/u, ru: /\p{Script=Cyrillic}/u, ar: /\p{Script=Arabic}/u, ur: /\p{Script=Arabic}/u, fa: /\p{Script=Arabic}/u, hi: /\p{Script=Devanagari}/u, bn: /\p{Script=Bengali}/u };
+const short = (lang = '') => lang.toLowerCase().split('-')[0];
+/** True for the words of a pack in the language the app speaks now. Only a number such as 621 still needs explaining. */
+const isOwn = (original, lang) => short(lang) === short(language()) && Boolean(LETTERS[short(lang)]?.test(original)) && !/\d{3}/.test(original);
+
+/** What to call an ingredient, and the words on the pack when they say something else. `lang` is the language of the pack. */
+export function namesOf({ english = '', original = '' }, lang) {
   const name = english ? nameIn(english) : nameIn(original);
   if (!original) return [capital(name), ''];
+  if (isOwn(original, lang)) return [capital(original), ''];
   // "Potatoes" next to "potato", or "食用明胶" next to "明胶", would only repeat itself.
-  const short = name.toLowerCase().replace(/(oes|es|s|o|y)$/, '');
-  return !english || original.toLowerCase().includes(short) ? [capital(original), ''] : [capital(name), original];
+  const stem = name.toLowerCase().replace(/(oes|es|s|o|y)$/, '');
+  return !english || original.toLowerCase().includes(stem) ? [capital(original), ''] : [capital(name), original];
 }
 
-/** One ingredient with its mark and the reason for it. */
-export function row(found) {
-  const [name, printed] = namesOf(found);
+/** One ingredient with its mark and the reason for it. `lang` is the language of the pack, if its words were not read from a photo. */
+export function row(found, lang) {
+  const [name, printed] = namesOf(found, lang);
   // Fine ingredients only give a reason when it is not obvious.
   const why = found.status === 'ok' ? (found.settled || found.opinions ? say(found.why) : '') : say(found.why) || t('notListed');
   const by = (found.opinions?.length ?? 0) > 1 ? ` ${t('checkedBy', { x: found.opinions.map(({ model }) => model).join(language().startsWith('zh') ? '、' : ', ') })}` : '';

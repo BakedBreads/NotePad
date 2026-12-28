@@ -289,7 +289,7 @@ function answer(entry, { quietly = false, focusOn } = {}) {
 
 async function share(entry) {
   const result = entry && judge(entry, store.settings());
-  const text = result ? `${entry.name ? `${entry.name}: ` : ''}${t(result.verdict)}. ${headline(result, entry)}` : t('about.how', { n: known || 6700 });
+  const text = result ? `${entry.name ? `${entry.name}: ` : ''}${t(result.verdict)}. ${headline(result, entry)}` : t('about.how', { n: known || 7500 });
   const what = { title: t('name'), text, url: `${location.origin}${location.pathname}` };
   try {
     if (navigator.share) await navigator.share(what);
@@ -314,7 +314,7 @@ const past = () => open(() => historyScreen(store.history(), { settings: store.s
 function settings() {
   open(() => settingsScreen(store.settings(), {
     place: here(), installed, mail: mailLink({ language: language(), place: here() }), onPlace: choosePlace, onAi: plugIn, onInstall: install, onShare: () => share(), onClose: close,
-    onStrict: (strict) => store.saveSettings({ strict }), onCalm: (calm) => { store.saveSettings({ calm }); beCalm(calm); tea.start(); }, onAbout: () => open(() => aboutScreen({ count: known || 6700, version: VERSION, mail: mailLink({ language: language(), place: here() }), onClose: close })),
+    onStrict: (strict) => store.saveSettings({ strict }), onCalm: (calm) => { store.saveSettings({ calm }); beCalm(calm); tea.start(); }, onAbout: () => open(() => aboutScreen({ count: known || 7500, version: VERSION, mail: mailLink({ language: language(), place: here() }), onClose: close })),
   }));
 }
 

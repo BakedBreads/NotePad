@@ -111,7 +111,10 @@ test('harmless words that look dangerous are not haram', () => {
 test('nothing marked fine has pork, alcohol or meat in its name', () => {
   const risky = /\b(pork|porcine|pigs?|swine|lard|bacon|ham|wines?|beers?|rum|whisk(e)?y|brandy|vodka|liqueur|sherry|champagne|cognac|sake|mirin|alcohol|gelatine?|beef|chicken|lamb|mutton|veal|turkey|duck|goose|meat|bovine|animal|rennet|tallow|suet|blood|liver)\b/;
   const allowed = /\b(vinegar|vinagre|alcohol free|(polyvinyl|benzyl) alcohol|fish|cod liver|eggs?|blood orange|(microbial|vegetarian) rennet|root beer|vegetable suet|halal)\b/;
-  const wrong = data.items.filter(([, name, group]) => data.groups[group].status === 'ok'
+  // Fruit, salad, mushrooms and soft drinks that are only called so. Looked at one by one.
+  const onlyCalledSo = new Set(['champagne mango', 'champagne mangoes', 'champagne grapes', 'champagne currants', 'wine grape', 'wine grapes', 'ginger beer', 'goose berries', 'turkey berry', "lamb's lettuce", 'beef tomato', 'chicken of the woods',
+    'kola champagne', 'cola champagne', 'champagne cola', 'champagne soda', 'kola champagne soda', 'plant-based meat']);
+  const wrong = data.items.filter(([, name, group]) => data.groups[group].status === 'ok' && !onlyCalledSo.has(name)
     && risky.test(name.toLowerCase().replace(/-/g, ' ')) && !allowed.test(name.toLowerCase().replace(/-/g, ' ')));
   assert.deepEqual(wrong.map(([id, name]) => `${id} ${name}`), []);
 });
@@ -124,7 +127,7 @@ test('no name in any language hides pork outside the haram group', () => {
     el: /χοιρ|χοίρ/, tr: /domuz/, ja: /豚/, ko: /돼지|돈육/, zh: /猪|豬/, ar: /خنزير/, id: /\bbabi\b/, ms: /babi|khinzir/, vi: /\b(heo|lợn)\b/, th: /หมู(?!่)/,
   };
   // Pork-free claims, flavours named after pork, and plants or fish whose name contains the word.
-  const fine = new Set(['fr:gelatine-non-porcine', 'en:natural-pork-flavouring', 'en:bacon-flavouring', 'x:pufferfish', 'x:pitcher-plant', 'x:ice-cream-bar', 'x:pork-or-a-fork', 'x:nuts-beans-fruit-and-leaves', 'x:gummy-bears']);
+  const fine = new Set(['fr:gelatine-non-porcine', 'en:natural-pork-flavouring', 'en:bacon-flavouring', 'x:pufferfish', 'x:pitcher-plant', 'x:ice-cream-bar', 'x:pork-or-a-fork', 'x:nuts-beans-fruit-and-leaves', 'x:hog-plum', 'x:hog-plums', 'x:umbrella-mushroom', 'x:rattlebox', 'x:gummy-bears']);
   const wrong = [];
   for (const [lang, pattern] of Object.entries(pork)) {
     for (const [phrase, index] of Object.entries(data.names[lang])) {

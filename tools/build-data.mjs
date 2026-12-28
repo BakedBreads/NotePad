@@ -3,7 +3,8 @@
 //   Singapore's official additive list (tools/muis-2016.json)
 // + the Open Food Facts dictionary: names in many languages, family trees and
 //   vegan/vegetarian flags (downloaded once into .cache/)
-// + our rules (tools/rules.mjs) and extra label words (tools/extra-names.txt)
+// + our rules (tools/rules.mjs) and extra label words (tools/extra-names.txt),
+//   each under its right name (tools/right-names.txt)
 //
 // Run: npm run data        Add --review to print what needs a human look.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -186,7 +187,10 @@ for (const [source, isAdditive] of [[foods, false], [additives, true], [classes,
   }
 }
 
-// Our own words. Each line of the table is one meaning with one English name.
+// What the dictionary itself calls things in English, before our own words join them.
+const inDictionary = new Map(Object.entries(names.en));
+
+// Our own words. Each line of the table is judged one way.
 for (const line of readFileSync(new URL('extra-names.txt', import.meta.url), 'utf8').split('\n')) {
   if (!line.trim() || line.startsWith('#')) continue;
   const [label, group, ...byLang] = line.split('|').map((part) => part.trim());
@@ -202,6 +206,44 @@ for (const line of readFileSync(new URL('extra-names.txt', import.meta.url), 'ut
   for (const part of byLang) {
     const [lang, list] = part.split(/:(.*)/s);
     for (const word of list.split(',')) addName(lang.trim(), word, id, true);
+  }
+}
+
+/** The item with exactly this English name that is judged this way. Made if there is none. */
+function called(label, group) {
+  const key = normalize(label);
+  const known = inDictionary.get(key);
+  if (known !== undefined && items[known][2] === group && normalize(items[known][1]) === key) { items[known][1] = label; return known; } // else build-names.mjs still finds its names in other languages
+  const id = [`x:${key.replace(/ /g, '-')}`, `x:${key.replace(/ /g, '-')}:${group}`].find((one) => !indexOf.has(one) || (items[indexOf.get(one)][2] === group && normalize(items[indexOf.get(one)][1]) === key));
+  if (!indexOf.has(id)) addItem(id, label, group);
+  return indexOf.get(id);
+}
+
+// On these lines every English word is a thing of its own.
+const EACH_ITS_OWN = new Set(['canola', 'beans and berries', 'nuts, beans, fruit and leaves', 'vegetables, grains and nuts', 'grains, seeds and vegetables', 'plant food', 'mushrooms', 'spices', 'sweeteners from plants', 'sugar syrup', 'glucose syrup',
+  'harmless additives', 'more harmless additives', 'more fat based additives', 'stearates', 'us food colours', 'mineral', 'vitamins', 'bacterial cultures', 'moulds and algae', 'papaya and pineapple enzymes', 'enzyme treated plants and eggs', 'milk', 'milk in other languages', 'fish',
+  'shellfish', 'squid', 'shrimp', 'chicken', 'lamb', 'meat extract', 'offal', 'insect flour', 'monkey, lion, tiger or bear meat', 'soft drink', 'maraschino cherries', 'madeira wine', 'root beer', 'pepsin', 'microbial enzymes']);
+for (const line of readFileSync(new URL('extra-names.txt', import.meta.url), 'utf8').split('\n')) {
+  const [label, group, ...byLang] = line.split('|').map((part) => part.trim());
+  if (line.startsWith('#') || !EACH_ITS_OWN.has(label)) continue;
+  for (const word of byLang.find((part) => part.startsWith('en:'))?.slice(3).split(',') ?? []) if (normalize(word) !== normalize(label)) names.en[normalize(word)] = called(word.trim(), group);
+}
+
+// Things that are judged alike share a line above. Here each gets its right name, and keeps its judgement.
+for (const line of readFileSync(new URL('right-names.txt', import.meta.url), 'utf8').split('\n')) {
+  if (!line.trim() || line.startsWith('#')) continue;
+  const [name, ...byLang] = line.split('|').map((part) => part.trim());
+  const [label, given] = name.split('+').map((part) => part.trim());
+  if (given && !GROUPS[given]) throw new Error(`right-names.txt: unknown group in "${name}"`);
+  for (const part of byLang) {
+    const [lang, list] = part.split(/:(.*)/s).map((piece) => piece.trim());
+    for (const word of list.split(',')) {
+      const phrase = normalize(word);
+      const before = names[lang]?.[phrase];
+      if (before === undefined && !given) throw new Error(`right-names.txt: "${word.trim()}" is not on the list yet, so it needs a group`);
+      names[lang][phrase] = called(label, given ?? items[before][2]);
+      curated.add(`${lang}\n${phrase}`);
+    }
   }
 }
 

@@ -168,7 +168,7 @@ label { font-weight: 700; }
 .edge { position: absolute; left: 0; bottom: calc(100% - 2px); width: 100%; height: 22px; fill: var(--milk); }
 .group h2 { font: 800 19px/1.2 var(--text); margin-bottom: 12px; }
 .group ul { display: flex; flex-direction: column; gap: 14px; }
-.row { display: grid; grid-template-columns: 34px 1fr; gap: 13px; align-items: start; }
+.row { display: grid; grid-template-columns: 34px 1fr; gap: 13px; align-items: start; } .row > div { padding-top: 4px; } /* the first line stands level with the mark */
 .row-name { font-weight: 700; overflow-wrap: anywhere; } .row-original { color: var(--soft); overflow-wrap: anywhere; } .row-why { margin-top: 2px; }
 /* Right to left: a word in Latin or Chinese letters still stands on the right, and arrows point the other way. */
 [dir=rtl] .row-original, [dir=rtl] .printed, [dir=rtl] .name { text-align: right; } [dir=rtl] .past-item > .icon, [dir=rtl] .menu > .icon:last-child, [dir=rtl] .go .icon { transform: scaleX(-1); }

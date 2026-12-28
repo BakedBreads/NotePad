@@ -11,6 +11,9 @@ const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const { items, names } = JSON.parse(read('app/data/ingredients.json'));
 const dictionary = { ...JSON.parse(read('.cache/ingredients.full.json')), ...JSON.parse(read('.cache/additives.full.json')) };
+// Items of our own are looked up by their English name.
+const byEnglish = new Map();
+for (const entry of Object.values(dictionary)) for (const name of [entry.name?.en, ...(entry.synonyms?.en ?? [])]) if (name && !/^e\s?\d{3}/i.test(name) && !byEnglish.has(normalize(name))) byEnglish.set(normalize(name), entry);
 
 /** Our own names: { lang: { "sugar": "白砂糖" } }. */
 const own = {};
@@ -53,7 +56,7 @@ for (const lang of languages) {
   for (const [name, index] of Object.entries(names[lang] ?? {})) if (!listed.has(index)) listed.set(index, name);
   for (const [index, [id, label]] of items.entries()) {
     const key = normalize(label);
-    const entry = dictionary[id]?.name?.[lang];
+    const entry = (dictionary[id] ?? byEnglish.get(key))?.name?.[lang];
     const word = fixed[lang]?.[key] ?? common[lang]?.[key] ?? own[lang]?.[key] ?? (entry && !/^e\s?\d{3}/i.test(tidy(entry)) ? tidy(entry) : listed.get(index));
     if (word && word.length < 60 && normalize(word) !== key) made[key] ??= lang === 'zh' ? simplified(word) : word;
   }

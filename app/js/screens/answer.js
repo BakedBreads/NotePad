@@ -49,7 +49,7 @@ function source(entry) {
   return `${t('from.list')}${entry.edited ? ` (${day(entry.edited)})` : ''}`;
 }
 
-const group = (title, list) => list.length > 0 && h('section', { class: 'group' }, h('h2', {}, `${title} (${list.length})`), h('ul', {}, list.map(row)));
+const group = (title, list, lang) => list.length > 0 && h('section', { class: 'group' }, h('h2', {}, `${title} (${list.length})`), h('ul', {}, list.map((found) => row(found, lang))));
 
 export function answerScreen(entry, { settings, onLogo, onPhoto, onMore, onWhole, onFix, onAsk, onShare, onClose, onAgain, onAction }) {
   const result = judge(entry, settings);
@@ -58,6 +58,7 @@ export function answerScreen(entry, { settings, onLogo, onPhoto, onMore, onWhole
   const word = h('h1', { class: 'word', tabindex: '-1' }, name);
   const bao = createBao({ mood: result.verdict });
   const open = !entry.complete && !isFinal(result); // the rest of the list could still change the answer
+  const lang = entry.kind === 'photo' || ['machine', 'mine'].includes(entry.from) ? '' : entry.lang; // what was read from a photo may be misread, so it always stands next to what the app made of it
   const node = h('section', { class: `screen answer ${result.verdict}` },
     top([entry.image && h('img', { class: 'thumb', src: entry.image, alt: '', crossorigin: 'anonymous', onerror: (event) => event.currentTarget.remove() }), h('span', { dir: 'auto' }, entry.name || t('yours'))], onClose),
     h('div', { class: 'verdict' }, bao.node, word, h('p', { class: 'reason rise', style: { '--i': 3 } }, headline(result, entry)),
@@ -65,7 +66,7 @@ export function answerScreen(entry, { settings, onLogo, onPhoto, onMore, onWhole
       open && button(t(entry.from === 'machine' ? 'same' : 'whole'), onWhole, { icon: 'check', kind: 'main', wide: true }),
       open && button(t(entry.from === 'machine' ? 'usePhoto' : 'more'), entry.from === 'machine' ? onPhoto : onMore, { icon: 'camera', wide: true })),
     h('div', { class: 'sheet' }, shape('svg', { class: 'edge', viewBox: '0 0 400 22', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [shape('path', { d: 'M0 22V12C30 -4 62 -2 100 9C140 21 168 18 204 7C244 -5 280 0 312 10C346 20 374 16 400 6V22Z' })]),
-      group(t('haram'), by('haram')), group(t('doubtful'), by('doubtful', 'unknown')), group(t('note'), by('note')), group(t('fine'), by('ok')),
+      group(t('haram'), by('haram'), lang), group(t('doubtful'), by('doubtful', 'unknown'), lang), group(t('note'), by('note'), lang), group(t('fine'), by('ok'), lang),
       entry.printed && h('section', { class: 'group' }, h('h2', {}, t(entry.kind === 'photo' || entry.from === 'machine' ? 'read' : 'printed')), h('p', { class: 'printed', dir: 'auto' }, entry.printed),
         entry.kind === 'photo' && button(t('fix'), () => onFix(entry.printed), { icon: 'edit', kind: 'quiet' })),
       notices(entry.notices ?? [], onAction),

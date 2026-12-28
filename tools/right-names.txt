@@ -1,0 +1,980 @@
+# What a word on a pack is really called in English.
+#
+# tools/extra-names.txt puts things that are judged alike on one line. That is
+# right for the verdict, but the app then called flaxseed oil "camellia oil".
+# Here each of them gets its own name. The judgement never changes: a word keeps
+# the group it has in extra-names.txt.
+#
+#   right English name | language: word, word | language: ...
+#   right English name + group | ...        for words that are not on the list yet
+
+# --- grains, flour, starch ----------------------------------------------------
+brown rice | zh: 糙米
+millet | zh: 小米, 黍米
+black rice | zh: 黑米, 紫米, 血糯米
+red rice | zh: 红米
+popcorn | zh: 爆米花 | en: popcorn
+glutinous rice flour | zh: 糯米粉, 水磨糯米粉, 汤圆粉
+whole wheat flour | zh: 全麦粉, 小麦全粉
+cereal flakes | zh: 麦片
+wheat germ | zh: 小麦胚芽, 小麦胚 | en: wheat germ
+wheat bran | zh: 麦麸, 小麦麸皮, 小麦麸
+wheat protein | zh: 小麦蛋白, 小麦蛋白粉, 小麦蛋白质
+oat flakes | zh: 燕麦片 | es: avena arrollada
+oat flour | zh: 燕麦粉
+oat bran | zh: 燕麦麸皮
+highland barley | zh: 青稞
+Job's tears | zh: 薏仁, 薏米, 薏苡仁
+barley malt | zh: 大麦芽
+malt | zh: 麦芽, 麦芽粉
+buckwheat flour | zh: 荞麦粉
+tartary buckwheat | zh: 苦荞, 苦荞麦
+corn | zh: 玉米, 玉米粒, 粟米 | en: corn
+sweet corn | zh: 甜玉米
+corn flour | zh: 玉米粉 | nl: maïsbloem
+corn grits | zh: 玉米糁, 玉米碎
+corn flakes | zh: 玉米片
+puffed corn | zh: 膨化玉米
+corn starch | zh: 玉米粟粉, 粟米淀粉, 粟粉 | es: fécula de maíz
+modified corn starch | es: almidón de maíz modificado
+wheat starch | zh: 小麦淀粉
+sweet potato starch | zh: 红薯淀粉, 甘薯淀粉, 地瓜粉, 番薯粉
+mung bean starch | zh: 绿豆淀粉
+pea starch | zh: 豌豆淀粉
+potato starch | zh: 马铃薯淀粉, 土豆淀粉, 马铃薯粉末, 太白粉
+cassava | zh: 木薯, 树薯
+tapioca pearls | zh: 珍珠粉圆
+sago | zh: 西米
+modified starch | zh: 醋酸酯淀粉, 羟丙基淀粉, 羟丙基二淀粉磷酸酯, 乙酰化二淀粉磷酸酯, 乙酰化双淀粉己二酸酯, 磷酸酯双淀粉, 氧化淀粉, 酸处理淀粉, 变性淀粉, 辛烯基琥珀酸淀粉钠, 预糊化淀粉, 磷酸化二淀粉磷酸酯, 氧化羟丙基淀粉, 乙酰化己二酸二淀粉, 羟丙基磷酸二淀粉, 醋酸淀粉, 磷酸二淀粉, 改性淀粉, 乙醯化己二酸二淀粉, 食用化制淀粉
+rye | zh: 黑麦
+rye flour | zh: 黑麦粉
+wheat flour | zh: 低筋面粉, 高筋面粉, 中筋面粉, 面粉制品 | es: harina de trigo enriquecida
+durum wheat semolina | nl: durumtarwegriesmeel
+glass noodles | zh: 宽粉, 粉丝, 粉条, 红薯粉条, 红薯粉丝, 绿豆粉丝, 土豆粉, 酸辣粉饼
+starch sheets | zh: 粉皮
+crispy rice | zh: 锅巴
+sorghum | zh: 高粱, 高粱米
+quinoa | zh: 藜麦
+
+# --- roots and vegetables -------------------------------------------------------
+potato flakes | zh: 马铃薯雪花全粉
+potato powder | zh: 马铃薯全粉, 马铃薯粉
+dried potato | zh: 脱水马铃薯
+potato | es: papa, papas
+purple sweet potato | zh: 紫薯, 紫薯粉
+yam | zh: 山药, 淮山, 铁棍山药
+taro | zh: 芋头, 香芋, 荔浦芋头
+konjac | zh: 魔芋
+konjac flour | zh: 魔芋粉, 魔芋精粉
+konjac gum | zh: 魔芋胶
+kudzu root | zh: 葛根粉, 葛根
+lotus root | zh: 莲藕, 藕片, 莲藕片
+lotus root starch | zh: 藕粉
+water chestnut | zh: 马蹄, 荸荠
+radish | zh: 白萝卜, 萝卜
+dried radish | zh: 萝卜干
+beetroot | zh: 甜菜, 甜菜根
+burdock root | zh: 牛蒡
+Chinese cabbage | zh: 白菜, 大白菜, 娃娃菜, 脱水白菜
+cabbage | zh: 卷心菜, 圆白菜, 包菜, 甘蓝, 脱水甘蓝, 椰菜, 高丽菜
+pickled mustard greens | zh: 酸菜, 榨菜, 梅干菜, 雪菜, 雪里蕻
+mustard greens | zh: 芥菜
+spinach | zh: 菠菜, 脱水菠菜
+bok choy | zh: 油菜, 小白菜, 青菜, 脱水青菜, 青梗菜
+celery | zh: 芹菜, 西芹
+coriander | zh: 香菜, 芫荽, 脱水香菜
+lettuce | zh: 生菜
+broccoli | zh: 西兰花
+cauliflower | zh: 花菜, 菜花
+dried vegetables | zh: 脱水蔬菜
+vegetables | zh: 蔬菜
+shepherd's purse | zh: 荠菜
+garland chrysanthemum | zh: 茼蒿
+kale | zh: 羽衣甘蓝
+Chinese kale | zh: 芥蓝
+pickled vegetables | zh: 泡菜
+okra | zh: 秋葵
+asparagus | zh: 芦笋
+winter melon | zh: 冬瓜, 冬瓜蓉, 冬瓜条
+pumpkin | zh: 南瓜, 南瓜粉
+cucumber | zh: 黄瓜, 青瓜
+loofah | zh: 丝瓜
+bitter melon | zh: 苦瓜
+aubergine | zh: 茄子
+bamboo shoots | zh: 竹笋, 笋, 笋干, 春笋
+celtuce | zh: 莴笋, 贡菜
+bean sprouts | zh: 豆芽
+tomato sauce | zh: 番茄酱, 番茄沙司
+tomato paste | zh: 番茄膏
+tomato powder | zh: 番茄粉
+cherry tomato + plant | zh: 小番茄, 圣女果, 樱桃番茄
+spring onion | zh: 香葱, 大葱, 葱, 小葱, 脱水香葱, 脱水葱, 葱粉, 青葱, 细香葱, 香葱叶, 葱干, 青葱粉
+shallot | zh: 红葱头, 红葱
+fried shallots | zh: 油葱酥, 红葱酥, 油葱, 葱酥
+garlic chives | zh: 韭菜, 韭黄
+garlic sprouts | zh: 蒜苗
+onion powder | zh: 洋葱粉
+garlic | zh: 蒜头, 生蒜
+garlic powder | zh: 大蒜粉, 蒜粉, 蒜头粉 | de: knoblauchgranulat
+fried garlic | zh: 蒜头酥, 蒜酥
+black garlic | zh: 黑蒜
+ginger powder | zh: 姜粉
+ginger juice | zh: 姜汁
+pickled ginger | zh: 泡姜
+sun-dried tomatoes | nl: zongedroogde tomaat
+
+# --- mushrooms and seaweed --------------------------------------------------------
+shiitake | zh: 香菇, 干香菇, 香菇粒, 香菇粉
+oyster mushroom | zh: 平菇
+enoki mushroom | zh: 金针菇
+king oyster mushroom | zh: 杏鲍菇
+wood ear mushroom | zh: 木耳, 黑木耳
+snow fungus | zh: 银耳
+tea tree mushroom | zh: 茶树菇
+porcini | zh: 牛肝菌
+morel | zh: 羊肚菌
+chanterelle | zh: 鸡油菌
+shaggy mane mushroom | zh: 鸡腿菇
+lion's mane mushroom | zh: 猴头菇
+matsutake | zh: 松茸
+beech mushroom | zh: 海鲜菇
+reishi | zh: 灵芝
+poria mushroom | zh: 茯苓
+bamboo mushroom | zh: 竹荪
+cordyceps | zh: 虫草花
+kelp | zh: 海带, 昆布, 海带丝, 海带结, 海带汤
+kelp extract | zh: 昆布浓缩液
+nori | zh: 紫菜, 干紫菜, 条斑紫菜, 坛紫菜, 海苔
+wakame | zh: 裙带菜
+spirulina | zh: 螺旋藻, 钝顶螺旋藻
+
+# --- beans --------------------------------------------------------------------------
+black soybeans | zh: 黑豆
+edamame | zh: 青豆, 毛豆
+soy flour | zh: 大豆粉, 豆粉
+soy milk powder + plant | zh: 豆浆粉, 豆奶粉, 速溶豆奶粉
+soy milk + plant | zh: 豆浆, 豆奶
+tofu | zh: 豆腐
+tofu skin | zh: 豆皮, 腐竹, 腐皮, 豆皮卷
+dried tofu | zh: 豆干, 豆腐干
+soy protein | zh: 大豆蛋白, 大豆分离蛋白, 大豆浓缩蛋白, 颗粒状大豆蛋白, 分离大豆蛋白 | es: proteína aislada de soya, proteína aislada de soja, proteína de soya
+textured soy protein | zh: 大豆组织蛋白, 大豆拉丝蛋白, 组织蛋白
+vegetable protein | zh: 植物蛋白
+plant-based meat | zh: 素肉, 植物肉, 人造肉, 植物基肉, 素牛肉
+soybean meal | zh: 豆粕 | de: sojaschrot
+soya bean | nl: gepelde sojabonen
+soy peptides | zh: 大豆胜肽
+pea flour | zh: 豌豆粉
+pea protein | zh: 豌豆蛋白
+pea flakes | es: copos de guisante
+mung beans | zh: 绿豆
+adzuki beans | zh: 红豆, 赤小豆, 红小豆
+kidney beans | zh: 芸豆
+white kidney beans | zh: 白芸豆
+broad beans | zh: 蚕豆
+broad bean flour | de: ackerbohnenmehl
+chickpeas | zh: 鹰嘴豆
+flat beans | zh: 扁豆
+red bean paste | zh: 红豆沙, 豆沙
+mung bean paste | zh: 绿豆沙
+black-eyed peas | zh: 眉豆
+pinto beans | zh: 花豆
+cowpeas | zh: 豇豆
+fermented black beans | zh: 豆豉
+sweet bean sauce | zh: 甜面酱, 面酱
+natto | zh: 纳豆
+miso | zh: 味噌
+chilli bean paste | zh: 豆瓣酱, 郫县豆瓣, 郫县豆瓣酱, 豆瓣
+soybean paste | zh: 黄豆酱, 大豆酱, 黄酱
+broad bean paste | zh: 蚕豆酱
+
+# --- nuts and seeds ---------------------------------------------------------------------
+walnut | zh: 核桃, 核桃仁, 核桃碎, 核桃粉
+cashew nut | zh: 腰果, 腰果仁, 腰果碎
+almond | zh: 杏仁, 甜杏仁, 巴旦木, 巴旦木仁, 扁桃仁, 杏仁碎, 杏仁片, 巴旦木碎, 杏仁粉 | es: almendra tostada | de: gehackte mandeln
+pistachio | zh: 开心果, 开心果仁 | nl: pistachenoot
+hazelnut | zh: 榛子, 榛仁, 榛子仁
+hazelnut paste | zh: 榛子酱
+pine nut | zh: 松子, 松仁
+macadamia nut | zh: 夏威夷果
+pecan | zh: 碧根果
+nuts | zh: 坚果, 木本坚果, 木本坚果及其制品, 坚果类
+hickory nut | zh: 山核桃
+chestnut | zh: 板栗, 栗子
+sunflower seeds | zh: 葵花籽, 葵花籽仁, 瓜子仁, 瓜子
+pumpkin seeds | zh: 南瓜子, 南瓜籽, 南瓜子仁
+watermelon seeds | zh: 西瓜子
+chia seeds | zh: 奇亚籽
+flaxseed | zh: 亚麻籽, 胡麻籽, 亚麻籽粉
+sesame or flax seeds | zh: 胡麻
+lotus seeds | zh: 莲子
+fox nut | zh: 芡实, 鸡头米
+lily bulb | zh: 百合
+ginkgo nut | zh: 白果
+peanut butter | zh: 花生酱
+black sesame seeds | zh: 黑芝麻, 熟黑芝麻, 黑芝麻粉
+sesame paste | zh: 芝麻酱, 黑芝麻酱, 白芝麻酱
+sesame seeds | zh: 芝麻制品
+
+# --- fruit ----------------------------------------------------------------------------------
+goji berries | zh: 枸杞, 枸杞子, 黑枸杞
+longan | zh: 桂圆, 桂圆肉, 龙眼, 龙眼肉
+dates | zh: 椰枣
+jujube paste | zh: 枣泥
+jujube | zh: 枣肉
+apple | zh: 苹果, 蛇果
+apple powder | zh: 苹果粉
+apple juice | zh: 苹果汁
+apple juice concentrate | zh: 浓缩苹果汁, 苹果浓缩汁, 浓缩苹果清汁
+pear | zh: 梨, 雪梨, 鸭梨
+pear juice | zh: 梨汁
+pear juice concentrate | zh: 浓缩梨汁
+banana | zh: 香蕉
+banana powder | zh: 香蕉粉
+strawberry | zh: 草莓, 冻干草莓
+strawberry powder | zh: 草莓粉
+strawberry jam | zh: 草莓酱
+strawberry juice concentrate | zh: 浓缩草莓汁
+blueberry | zh: 蓝莓, 蓝莓干
+blueberry jam | zh: 蓝莓酱
+grape | zh: 葡萄, 提子
+raisin | zh: 葡萄干
+grape juice | zh: 葡萄汁
+grape juice concentrate | zh: 浓缩葡萄汁
+orange | zh: 橙, 橙子
+orange juice | zh: 橙汁
+orange juice concentrate | zh: 浓缩橙汁, 橙浓缩汁
+orange peel | zh: 橙皮
+lemon | zh: 柠檬, 柠檬片, 鲜柠檬, 柠檬果肉
+lemon powder | zh: 柠檬粉
+lemon juice | zh: 柠檬汁
+lemon juice concentrate | zh: 浓缩柠檬汁, 柠檬浓缩汁
+lime | zh: 青柠
+lime juice | zh: 青柠汁
+mango | zh: 芒果, 芒果肉
+dried mango | zh: 芒果干, 芒果干片
+mango puree | zh: 芒果浆
+mango juice concentrate | zh: 浓缩芒果汁
+pineapple | zh: 菠萝, 凤梨
+pineapple jam | zh: 凤梨酱
+pineapple juice | zh: 菠萝汁
+pineapple juice concentrate | zh: 浓缩菠萝汁
+peach | zh: 水蜜桃, 桃, 黄桃, 桃肉, 黄桃果粒
+peach juice | zh: 桃汁
+peach juice concentrate | zh: 浓缩水蜜桃汁
+cherry | zh: 樱桃
+lychee | zh: 荔枝
+dragon fruit | zh: 火龙果
+kiwi | zh: 猕猴桃
+hawthorn | zh: 山楂, 山楂粉, 山楂浆
+smoked plum | zh: 乌梅
+salted plum | zh: 话梅
+bayberry | zh: 杨梅
+cranberry | zh: 蔓越莓
+dried cranberries | zh: 蔓越莓干
+raspberry | zh: 树莓
+mulberry | zh: 桑葚, 桑椹
+watermelon | zh: 西瓜
+melon | zh: 哈密瓜
+passion fruit | zh: 百香果
+pomegranate | zh: 石榴
+kumquat | zh: 金桔, 金橘
+mandarin orange | zh: 橘子
+pomelo | zh: 柚子
+grapefruit | zh: 西柚
+coconut | zh: 椰子, 椰肉
+nata de coco | zh: 椰果, 椰纤果, 椰果粒
+desiccated coconut | zh: 椰蓉, 椰丝 | es: coco rallado | de: kokosraspel, kokosraspeln
+coconut milk | zh: 椰浆, 椰奶, 椰汁, 鲜椰肉汁
+coconut extract | de: kokosnussextrakt
+coconut milk powder | zh: 椰子粉, 椰浆粉
+coconut chips | zh: 椰子脆片, 椰子片
+sea buckthorn | zh: 沙棘
+fig | zh: 无花果
+apricot | zh: 杏
+plum | zh: 李子, 梅子, 青梅
+papaya | zh: 木瓜
+persimmon | zh: 柿子
+jackfruit | zh: 菠萝蜜
+durian | zh: 榴莲, 榴莲肉
+avocado | zh: 牛油果
+candied fruit | zh: 果脯, 蜜饯
+blood orange | zh: 血橙
+citrus fruit | zh: 柑橘
+fruit juice | zh: 果汁
+fruit juice concentrate | zh: 浓缩果汁
+fruit puree | zh: 果浆
+fruit pieces | zh: 果肉, 果粒
+jam | zh: 果酱
+blackcurrant | zh: 黑加仑
+blackcurrant juice | de: schwarzer johannisbeersaft
+mangosteen | zh: 山竹
+monk fruit | zh: 罗汉果, 罗汉果粉
+olive | zh: 橄榄
+chestnut rose | zh: 刺梨
+bergamot | zh: 佛手柑
+citron | zh: 香橼
+dried tangerine peel | zh: 陈皮, 陈皮粉, 橘皮
+carrot juice concentrate | zh: 胡萝卜浓缩汁 | nl: wortelconcentraat
+black carrot juice concentrate | zh: 紫胡萝卜浓缩汁, 黑胡萝卜浓缩汁 | nl: zwarte wortelconcentraat
+purple sweet potato juice concentrate | zh: 紫薯浓缩汁
+beetroot juice concentrate | zh: 红甜菜浓缩汁
+
+# --- spices, herbs, tea, coffee ---------------------------------------------------------------
+flavouring + flavouring | zh: 香料
+five-spice powder | zh: 五香粉
+thirteen-spice mix | zh: 十三香
+star anise | zh: 八角, 八角茴香
+cinnamon | zh: 桂皮, 肉桂, 肉桂粉
+fennel seeds | zh: 茴香, 小茴香
+cloves | zh: 丁香
+nutmeg | zh: 肉豆蔻, 肉蔻
+black cardamom | zh: 草果
+cardamom | zh: 豆蔻, 草豆蔻, 砂仁
+sand ginger | zh: 山奈, 沙姜
+angelica root | zh: 白芷, 当归
+cumin | zh: 孜然, 孜然粉
+curry powder | zh: 咖喱粉, 咖喱
+bay leaf | zh: 香叶, 月桂叶
+galangal | zh: 良姜, 高良姜, 南姜, 南姜粉
+turmeric | zh: 姜黄, 姜黄粉
+rosemary | zh: 迷迭香
+thyme | zh: 百里香
+basil | zh: 罗勒
+parsley | zh: 欧芹, 欧芹碎
+oregano | zh: 牛至
+mint | zh: 薄荷, 薄荷叶
+liquorice | zh: 甘草, 甘草粉
+mustard | zh: 芥末, 芥末粉
+wasabi | zh: 山葵
+pandan leaves | zh: 香兰叶
+Sichuan pepper leaves | zh: 花椒叶
+Sichuan pepper oil | zh: 花椒油, 藤椒油
+Sichuan pepper extract | zh: 花椒萃取物
+black pepper | zh: 黑胡椒, 黑胡椒粉, 黑胡椒碎
+white pepper | zh: 白胡椒, 白胡椒粉
+bell pepper | zh: 青椒, 甜椒, 彩椒
+chilli powder | zh: 辣椒粉, 辣椒面
+chilli sauce | zh: 辣椒酱
+pickled chillies | zh: 泡椒, 泡辣椒, 剁辣椒
+chilli pepper | de: chilis
+dill | de: dillspitzen
+black tea | zh: 红茶, 正山小种
+black tea powder | zh: 红茶粉, 速溶红茶
+black tea extract | zh: 红茶浓缩液
+green tea | zh: 绿茶
+green tea powder | zh: 绿茶粉
+green tea extract | zh: 绿茶浓缩液
+oolong tea | zh: 乌龙茶, 铁观音, 乌龙茶叶
+pu-erh tea | zh: 普洱茶
+jasmine tea | zh: 茉莉花茶, 茉莉花茶粉
+tea powder | zh: 茶粉, 速溶茶粉
+tea extract | zh: 茶浓缩液, 茶萃取物
+matcha | zh: 抹茶, 抹茶粉
+white tea | zh: 白茶
+dark tea | zh: 黑茶
+mate tea | zh: 马黛茶
+barley tea | zh: 大麦茶
+tea polyphenols | zh: 茶多酚
+jasmine flowers | zh: 茉莉花
+chrysanthemum flowers | zh: 菊花, 胎菊
+honeysuckle | zh: 金银花
+rose | zh: 玫瑰花, 重瓣红玫瑰
+osmanthus flowers | zh: 桂花
+hibiscus | zh: 洛神花, 玫瑰茄
+lotus leaf | zh: 荷叶
+cassia seeds | zh: 决明子
+frangipani flowers | zh: 鸡蛋花
+microcos leaves | zh: 布渣叶
+self-heal | zh: 夏枯草
+grass jelly herb | zh: 仙草, 凉粉草
+dandelion | zh: 蒲公英
+fish mint | zh: 鱼腥草
+mulberry leaf | zh: 桑叶
+golden camellia | zh: 金花茶
+bamboo leaf | zh: 淡竹叶
+balloon flower root | zh: 桔梗
+cogon grass root | zh: 白茅根
+malva nut | zh: 胖大海
+peony flowers | zh: 牡丹花
+perilla leaf | zh: 紫苏, 紫苏叶
+ginseng | zh: 人参, 西洋参
+Solomon's seal | zh: 黄精, 玉竹
+astragalus root | zh: 黄芪
+sour jujube seeds | zh: 酸枣仁
+lilyturf root | zh: 麦冬
+kudzu flowers | zh: 葛花
+agave | es: agave
+umbrella mushroom | zh: 猪苓
+snake-needle grass | zh: 白花蛇舌草
+cistanche | zh: 肉苁蓉
+gardenia | zh: 栀子
+caffeine | zh: 咖啡因
+instant coffee | zh: 速溶咖啡, 速溶咖啡粉
+coffee beans | zh: 咖啡豆, 阿拉比卡咖啡豆
+coffee extract | zh: 咖啡浓缩液, 咖啡提取液, 咖啡液
+
+# --- sugar and syrup ---------------------------------------------------------------------------
+brown sugar | zh: 赤砂糖, 红糖, 黑糖, 二砂糖, 二号砂糖, 赤砂
+rock sugar | zh: 冰糖, 黄冰糖, 单晶冰糖, 多晶体冰糖, 单晶体冰糖, 多晶冰糖
+icing sugar | zh: 糖粉
+sugar | zh: 细砂糖, 特砂, 特级砂糖
+caramel | zh: 焦糖
+maltose syrup | zh: 麦芽糖浆, 高麦芽糖浆
+maltose | zh: 麦芽糖, 麦芽糖饴, 饴糖
+corn syrup + plant | zh: 玉米糖浆, 粟米糖浆
+corn syrup solids | zh: 固体玉米糖浆
+syrup | zh: 糖浆
+sugar syrup | zh: 全蔗糖糖浆
+liquid sugar | zh: 液态糖
+invert sugar syrup | zh: 转化糖浆, 转化糖 | es: jarabe invertido
+glucose-fructose syrup | zh: 果葡糖浆
+high fructose corn syrup | zh: 高果糖浆, 高果糖玉米糖浆, 高果糖糖浆
+fructose syrup | zh: 果糖浆
+dextrin | zh: 糊精
+resistant dextrin | zh: 抗性糊精
+maltodextrin + plant | zh: 麦芽糖糊精
+fructooligosaccharides | zh: 低聚果糖, 果寡糖
+isomaltooligosaccharides | zh: 低聚异麦芽糖, 异麦芽寡糖, 异麦芽低聚糖
+galactooligosaccharides | zh: 低聚半乳糖
+xylooligosaccharides | zh: 低聚木糖
+oligosaccharides | zh: 低聚糖浆, 麦芽寡糖, 寡糖
+inulin | zh: 菊粉, 菊糖
+chicory fibre | zh: 菊苣纤维 | nl: cichoreivezel
+stachyose | zh: 水苏糖
+trehalose | zh: 海藻糖, 海藻糖浆
+isomaltulose | zh: 异麦芽酮糖
+allulose | zh: 阿洛酮糖 | es: alulosa
+sea salt | zh: 海盐
+rock salt | zh: 岩盐, 岩盐粉
+pink salt | zh: 玫瑰盐
+
+# --- oils and fats ---------------------------------------------------------------------------------
+hydrogenated vegetable oil | zh: 氢化植物油, 食用氢化油
+vegetable fat | zh: 植物脂肪
+vegetable oil + plant | zh: 沙拉油, 植物油脂, 食用植物油脂
+palm olein | zh: 棕榈液油
+palm stearin | zh: 棕榈硬脂
+hydrogenated palm oil | zh: 氢化棕榈油
+palm kernel oil | zh: 棕榈仁油, 精制棕榈仁油
+hydrogenated palm kernel oil | zh: 氢化棕榈仁油
+palm oil | zh: 软质棕榈油, 精制棕榈油, 棕榈油脂
+soybean oil + plant | zh: 非转基因大豆油, 大豆沙拉油
+canola oil | zh: 双低菜籽油, 芥花油, 低芥酸菜籽油
+olive oil | zh: 特级初榨橄榄油
+hydrogenated coconut oil | zh: 氢化椰子油, 氢化椰子油脂
+coconut oil | zh: 冷压初榨椰子油, 初榨椰子油
+rice bran oil + plant | zh: 玄米油
+flaxseed oil | zh: 亚麻籽油, 胡麻油
+walnut oil | zh: 核桃油
+grape seed oil | zh: 葡萄籽油
+cottonseed oil | zh: 棉籽油
+safflower oil | zh: 红花籽油
+chilli oil | zh: 辣椒油, 红油
+cocoa beans | zh: 可可豆
+cocoa | zh: 可可
+cocoa powder | nl: magerecacaopoeder
+compound chocolate | zh: 代可可脂巧克力, 代可可脂巧克力制品
+edible fat | zh: 复合油脂, 食用油脂制品, 食用油脂
+non-dairy cream | zh: 植脂奶油, 植物奶油, 人造稀奶油, 植物性奶油
+powdered fat | zh: 椰子粉末油脂, 粉末油脂
+mutton fat | zh: 羊油, 羊脂
+animal fat | zh: 食用动物油脂, 动物油脂, 动物油
+beef bone fat | zh: 牛骨油
+duck fat | zh: 鸭油
+goose fat | zh: 鹅油
+pork fat | zh: 猪肥膘, 猪脂肪, 猪肥肉, 猪背膘
+
+# --- milk, cheese, egg -------------------------------------------------------------------------------
+goat's milk | zh: 羊奶, 羊乳, 生羊乳
+buffalo milk | zh: 水牛乳, 水牛奶
+whole milk | zh: 全脂牛奶
+concentrated milk | zh: 浓缩牛奶
+reconstituted milk | zh: 复原乳
+milk powder | zh: 乳粉, 奶粉, 调制乳粉, 牛奶粉, 鲜牛奶粉, 牛奶粉末, 乳粉类
+goat's milk powder | zh: 全脂羊乳粉, 羊奶粉
+milk protein + milk | zh: 牛奶蛋白, 牛奶蛋白粉, 牛乳蛋白, 牛乳蛋白粉, 乳蛋白, 乳蛋白粉
+milk protein concentrate + milk | zh: 浓缩牛奶蛋白, 浓缩牛奶蛋白粉, 牛奶浓缩蛋白, 牛奶浓缩蛋白粉, 浓缩牛乳蛋白, 牛乳浓缩蛋白, 浓缩乳蛋白
+milk minerals | zh: 乳矿物盐
+milk solids | zh: 奶固体
+milk and dairy products | zh: 奶类, 奶类及其制品
+evaporated milk | zh: 奶水
+condensed milk | zh: 炼乳, 炼奶, 加糖炼乳, 甜炼乳, 调制加糖炼乳, 淡炼乳, 全脂加糖炼乳
+anhydrous milk fat | zh: 无水奶油, 无水黄油, 奶油 无水
+fermented milk | zh: 发酵乳, 风味发酵乳
+cream powder | zh: 奶油粉
+whey protein | zh: 乳清蛋白粉, 浓缩乳清蛋白, 乳清蛋白, 分离乳清蛋白, 乳清浓缩蛋白, 浓缩乳清蛋白粉, 水解乳清蛋白
+casein | zh: 酪蛋白, 干酪素
+calcium caseinate | zh: 酪蛋白酸钙
+cheddar | zh: 切达干酪, 切达奶酪, 车打芝士
+mozzarella | zh: 马苏里拉奶酪, 马苏里拉干酪, 马苏里拉
+processed cheese | zh: 再制干酪, 再制奶酪
+cream cheese | zh: 奶油奶酪, 奶油干酪
+parmesan | zh: 帕玛森干酪
+gouda | zh: 高达干酪
+mascarpone | zh: 马斯卡彭
+cheese powder | zh: 芝士粉, 干酪粉, 奶酪粉
+egg yolk | zh: 蛋黄, 蛋黄粉, 蛋黄液, 鸡蛋黄
+egg white | zh: 蛋白粉, 蛋清, 蛋清粉, 鸡蛋白粉, 鸡蛋清, 蛋白液
+egg powder | zh: 全蛋粉
+duck egg | zh: 鸭蛋
+salted egg yolk | zh: 咸蛋黄, 咸鸭蛋黄
+century egg | zh: 皮蛋
+quail egg | zh: 鹌鹑蛋
+almond protein + plant | zh: 杏仁蛋白, 杏仁蛋白粉
+rice protein + plant | zh: 大米蛋白, 大米蛋白粉
+oat protein + plant | zh: 燕麦蛋白, 燕麦蛋白粉
+corn protein + plant | zh: 玉米蛋白, 玉米蛋白粉
+peanut protein + plant | zh: 花生蛋白, 花生蛋白粉
+potato protein + plant | zh: 马铃薯蛋白, 土豆蛋白
+vegetable protein + plant | zh: 植物蛋白粉
+
+# --- fish and seafood ------------------------------------------------------------------------------------
+oyster | zh: 蚝, 牡蛎, 生蚝
+oyster extract | zh: 蚝汁, 蚝汁粉, 牡蛎提取物
+scallop | zh: 扇贝, 干贝, 瑶柱
+clam | zh: 蛤蜊, 花蛤
+abalone | zh: 鲍鱼
+sea snail | zh: 海螺
+krill | zh: 磷虾
+crab | zh: 蟹, 蟹肉
+crab roe | zh: 蟹黄
+crayfish | zh: 小龙虾
+dried shrimp | zh: 虾皮, 虾米
+shrimp powder | zh: 虾粉, 虾米粉
+shrimp roe | zh: 虾籽
+shrimp extract | zh: 虾萃取物
+cod + fish | zh: 鳕鱼, 鳕鱼肉
+salmon + fish | zh: 三文鱼, 三文鱼肉
+tuna + fish | zh: 金枪鱼, 金枪鱼肉
+hairtail + fish | zh: 带鱼, 带鱼肉
+carp | zh: 草鱼, 鲤鱼
+Spanish mackerel | zh: 鲅鱼, 马鲛鱼
+anchovy | zh: 鳀鱼
+fish sauce | zh: 鱼露
+fish roe | zh: 鱼籽, 鱼卵
+sardine | zh: 沙丁鱼
+mackerel | zh: 鲭鱼
+surimi | zh: 鱼糜, 冷冻鱼糜, 鳕鱼糜, 鱼浆
+bonito | zh: 鲣鱼, 鲣鱼粉, 柴鱼, 柴鱼粉
+bonito flakes | zh: 木鱼花, 柴鱼片
+eel | zh: 鳗鱼
+squid | zh: 鱿鱼
+squid roe | zh: 鱿鱼籽
+cuttlefish | zh: 墨鱼
+octopus | zh: 章鱼, 八爪鱼
+fish tofu | zh: 鱼豆腐
+yellow croaker | zh: 小黄鱼, 黄花鱼
+tilapia | zh: 罗非鱼
+sea bass | zh: 鲈鱼
+fish floss | zh: 鱼松
+pangasius | zh: 巴沙鱼
+fish oil | zh: 鱼油
+fish + fish | zh: 鱼类制品, 鱼片, 海水鱼肉, 淡水鱼肉
+
+# --- meat ---------------------------------------------------------------------------------------------------
+pork bone | zh: 猪骨, 猪大骨, 猪骨汤, 猪骨粉, 猪骨提取物, 猪骨浓汤, 猪骨白汤, 猪骨素, 豚骨, 豚骨汤, 猪骨高汤, 猪大骨汤
+pork skin | zh: 猪皮
+pork gelatine | zh: 猪明胶, 猪皮明胶, 猪皮胶原蛋白
+pig's trotters | zh: 猪蹄, 猪肘, 肘子
+pork liver | zh: 猪肝
+pig's blood | zh: 猪血
+pork casing | zh: 猪肠衣
+pork floss | zh: 猪肉松
+pork jerky | zh: 猪肉脯, 猪肉干, 猪肉条
+pork crackling | zh: 猪油渣
+pork dumplings | zh: 猪肉水饺
+minced pork | zh: 猪肉末, 猪肉馅, 猪绞肉, 猪碎肉
+pork powder | zh: 猪肉粉, 猪肉精, 猪肉粉末
+pork | zh: 猪后腿, 猪前腿, 猪胛心肉, 猪腿肉
+cured pork | zh: 腊肉, 咸肉
+ham | zh: 火腿, 金华火腿, 宣威火腿, 火腿丁, 火腿粒, 火腿片, 云腿, 里脊火腿
+ham sausage | zh: 火腿肠
+Chinese sausage | zh: 腊肠, 广式腊肠
+roast pork | zh: 叉烧, 叉烧肉
+luncheon meat | zh: 午餐肉
+meat floss | zh: 肉松
+dried meat slices | zh: 肉脯
+minced meat | zh: 肉馅, 肉末, 肉燥
+braised meat | zh: 卤肉
+smoked meat | zh: 熏肉
+meatball | zh: 肉丸
+meat | zh: 肉
+lamb | zh: 羊肉, 羊排, 羊肉卷, 羊骨, 羊蝎子, 羊杂
+beef bone | zh: 牛骨, 牛骨汤, 牛骨粉, 牛骨提取物, 牛骨浓汤, 牛骨髓, 牛骨素
+beef tripe | zh: 牛肚, 牛百叶
+beef tongue | zh: 牛舌
+beef tendon | zh: 牛筋
+beef jerky | zh: 牛肉干
+duck | zh: 鸭肉, 鸭, 鸭脖, 鸭翅, 鸭掌, 鸭胗, 鸭舌, 鸭皮, 鸭锁骨, 樱桃谷鸭, 去骨鸭掌
+goose | zh: 鹅肉
+turkey | zh: 火鸡肉
+pigeon | zh: 鸽子
+chicken feet | zh: 鸡爪, 凤爪
+chicken skin | zh: 鸡皮
+chicken bone | zh: 鸡骨, 鸡骨架, 鸡骨提取物, 鸡骨汤, 鸡架, 鸡骨泥
+chicken liver | zh: 鸡肝
+chicken gizzard | zh: 鸡胗
+meat stock | zh: 高汤, 骨汤, 浓汤宝, 肉汤, 骨汤粉, 高汤粉, 大骨汤, 肉骨汤, 浓缩骨汤
+bone extract | zh: 骨素, 骨粉, 骨髓浸膏
+bone fat | zh: 骨油
+meat extract | zh: 肉粉, 肉类提取物, 肉精粉
+mushroom bouillon | zh: 菇精调味料
+beef bouillon | zh: 牛肉粉调味料
+pork rib bouillon | zh: 排骨粉, 排骨粉调味料
+duck blood | zh: 鸭血
+chicken blood | zh: 鸡血
+blood plasma | zh: 血浆蛋白粉, 血浆蛋白
+blood curd | zh: 血豆腐, 毛血旺
+collagen casing | zh: 胶原蛋白肠衣
+capsule | zh: 胶囊
+sheep casing | zh: 羊肠衣
+beef casing | zh: 牛肠衣
+grasshopper | zh: 蚂蚱
+bamboo worm | zh: 竹虫
+cicada pupa | zh: 蝉蛹
+cricket powder | zh: 蟋蟀粉
+mealworm | zh: 黄粉虫
+frog fat | zh: 林蛙油, 雪蛤
+turtle | zh: 甲鱼, 乌龟
+turtle shell | zh: 鳖甲, 龟板, 龟甲胶
+turtle jelly | zh: 龟苓膏
+crocodile meat | zh: 鳄鱼肉
+snail | zh: 蜗牛
+horse meat | zh: 马肉
+dog meat | zh: 狗肉
+snake meat | zh: 蛇, 蛇肉
+donkey meat | zh: 驴肉
+donkey hide | zh: 驴皮
+donkey-hide gelatine | zh: 阿胶, 阿胶粉
+mule meat | zh: 骡肉
+rabbit | zh: 兔肉, 兔
+venison | zh: 鹿肉
+deer antler | zh: 鹿茸, 鹿角胶
+ostrich | zh: 鸵鸟肉
+
+# --- drinks with alcohol ----------------------------------------------------------------------------------------
+baijiu | zh: 白酒, 高粱酒, 二锅头, 曲酒, 酱香型白酒, 清香型白酒, 浓香型白酒, 茅台酒, 烧酒
+wine | zh: 葡萄酒
+red wine | zh: 红葡萄酒, 红酒, 干红葡萄酒
+white wine | zh: 白葡萄酒, 甜白葡萄酒
+beer | zh: 啤酒
+rum | zh: 朗姆酒
+brandy | zh: 白兰地
+whisky | zh: 威士忌
+sake | zh: 清酒, 日本清酒
+vodka | zh: 伏特加
+gin | zh: 金酒
+tequila | zh: 龙舌兰酒
+liqueur | zh: 利口酒, 百利甜酒, 咖啡酒, 可可酒
+plum wine | zh: 梅酒, 青梅酒
+rice wine | zh: 米酒, 糯米酒
+fruit wine | zh: 果酒, 杨梅酒
+osmanthus wine | zh: 桂花酒
+medicinal wine | zh: 药酒
+cocktail | zh: 鸡尾酒, 预调酒
+champagne | zh: 香槟
+alcoholic drink | zh: 酒, 配制酒, 基酒
+wine lees | zh: 酒糟, 红糟, 香糟
+wine lees marinade | zh: 香糟卤, 糟卤
+kvass | zh: 格瓦斯
+
+# --- bakery and sweets ---------------------------------------------------------------------------------------------
+cake | zh: 蛋糕, 虎皮蛋糕
+biscuits | zh: 饼干, 饼干碎
+breadcrumbs | zh: 面包糠, 面包屑
+nougat | zh: 牛轧糖
+mayonnaise | zh: 蛋黄酱
+salad dressing | zh: 沙拉酱
+fried green peppers | zh: 虎皮青椒
+milk chocolate | zh: 牛奶巧克力, 牛奶巧克力制品
+dark chocolate | zh: 黑巧克力, 黑巧克力制品
+white chocolate | zh: 白巧克力
+propolis | zh: 蜂胶
+bee pollen | zh: 蜂花粉
+seasoning | zh: 调味料, 调味粉, 调味酱, 调味包, 粉包, 酱包, 油包, 菜包, 复合调味料, 复合调味粉
+rice vinegar | zh: 米醋, 糯米醋
+apple cider vinegar | zh: 苹果醋
+fruit vinegar | zh: 果醋
+brewer's yeast | zh: 啤酒酵母
+
+# --- additives -------------------------------------------------------------------------------------------------------
+potassium citrate | zh: 柠檬酸钾
+sodium malate | zh: dl 苹果酸钠
+sodium lactate | zh: 乳酸钠
+calcium lactate | zh: 乳酸钙
+potassium lactate | zh: 乳酸钾
+cream of tartar | zh: 酒石酸氢钾, 塔塔粉
+sodium diacetate | zh: 双乙酸钠
+sodium acetate | zh: 乙酸钠, 醋酸钠
+fumaric acid | zh: 富马酸
+adipic acid | zh: 己二酸
+succinic acid | zh: 琥珀酸
+gluconic acid | zh: 葡萄糖酸
+sodium gluconate | zh: 葡萄糖酸钠
+vitamin C | zh: 维生素c, 维c, 维他命c
+sodium erythorbate | zh: d 异抗坏血酸钠, 异抗坏血酸钠 | es: eritorbato de sodio
+erythorbic acid | zh: d 异抗坏血酸
+sodium ascorbate | zh: 抗坏血酸钠
+calcium ascorbate | zh: 抗坏血酸钙
+potassium carbonate | zh: 碳酸钾
+milk calcium | zh: 牛奶钙
+sodium triphosphate | zh: 三聚磷酸钠 | es: tripolifosfato de sodio
+sodium hexametaphosphate | zh: 六偏磷酸钠 | es: hexametafosfato de sodio
+monopotassium phosphate | zh: 磷酸二氢钾
+dipotassium phosphate | zh: 磷酸氢二钾
+disodium phosphate | zh: 磷酸氢二钠
+monosodium phosphate | zh: 磷酸二氢钠, 磷酸二氢钠盐
+trisodium phosphate | zh: 磷酸三钠
+diammonium phosphate | zh: 磷酸氢二铵
+humectant | zh: 复配水分保持剂, 水分保持剂, 保水剂
+potassium chloride | zh: 氯化钾
+magnesium chloride | zh: 氯化镁, 盐卤
+calcium sulphate | zh: 硫酸钙, 石膏
+magnesium sulphate | zh: 硫酸镁
+ammonium alum | zh: 硫酸铝铵
+potassium alum | zh: 硫酸铝钾
+calcium hydroxide | zh: 氢氧化钙, 消石灰
+firming agent | zh: 复配凝固剂
+sodium aluminosilicate | zh: 硅铝酸钠
+calcium silicate | zh: 硅酸钙
+talc | zh: 滑石粉
+sodium metabisulphite | zh: 焦亚硫酸钠
+potassium metabisulphite | zh: 焦亚硫酸钾
+sodium sulphite | zh: 亚硫酸钠
+sodium hydrosulphite | zh: 低亚硫酸钠
+sodium bisulphite | zh: 亚硫酸氢钠
+sorbic acid | zh: 山梨酸
+sodium benzoate | zh: 苯甲酸钠
+benzoic acid | zh: 苯甲酸
+sodium dehydroacetate | zh: 脱氢乙酸钠
+dehydroacetic acid | zh: 脱氢乙酸
+calcium propionate | zh: 丙酸钙
+sodium propionate | zh: 丙酸钠
+natamycin | zh: 纳他霉素
+nisin | zh: 乳酸链球菌素
+polylysine | zh: ε 聚赖氨酸, ε 聚赖氨酸盐酸盐
+sodium ethylparaben | zh: 对羟基苯甲酸乙酯钠
+sodium methylparaben | zh: 对羟基苯甲酸甲酯钠
+methylparaben | zh: 羟苯甲酯, 对羟基苯甲酸甲酯
+dimethyl dicarbonate | zh: 二甲基二碳酸盐
+sodium nitrate | zh: 硝酸钠
+potassium nitrite | zh: 亚硝酸钾
+propyl gallate | zh: 没食子酸丙酯
+ascorbyl palmitate | zh: 抗坏血酸棕榈酸酯
+bamboo leaf antioxidant | zh: 竹叶抗氧化物
+tea polyphenol palmitate | zh: 茶多酚棕榈酸酯
+phytic acid | zh: 植酸, 植酸钠
+disodium EDTA | zh: 乙二胺四乙酸二钠, edta 二钠, edta二钠, 乙烯二胺四醋酸二钠
+calcium disodium EDTA | zh: 乙二胺四乙酸二钠钙, 乙烯二胺四醋酸二钠钙
+agar | zh: 琼脂, 食用琼脂
+carrageenan | zh: 鹿角菜胶
+locust bean gum | zh: 刺槐豆胶, 槐豆胶, 刺槐豆胶粉
+xanthan gum | zh: 玉米糖胶, 三仙胶 | es: goma xantana, goma xantán, goma xanthan
+guar gum | zh: 关华豆胶
+tara gum | zh: 塔拉胶, 他拉胶
+gellan gum | zh: 结冷胶
+curdlan | zh: 可得然胶
+sodium alginate | zh: 海藻酸钠, 褐藻酸钠
+propylene glycol alginate | zh: 海藻酸丙二醇酯
+tamarind gum | zh: 罗望子多糖胶
+flaxseed gum | zh: 亚麻籽胶
+artemisia gum | zh: 沙蒿胶
+soybean polysaccharide | zh: 可溶性大豆多糖
+acacia gum | zh: 阿拉伯胶
+microcrystalline cellulose | zh: 微晶纤维素
+cellulose gum | zh: 羧甲基纤维素钠
+hydroxypropyl methylcellulose | zh: 羟丙基甲基纤维素
+hydroxypropyl cellulose | zh: 羟丙基纤维素
+methylcellulose | zh: 甲基纤维素
+dietary fibre | zh: 膳食纤维, 可溶性膳食纤维
+soy fibre | zh: 大豆膳食纤维
+wheat fibre | zh: 小麦纤维
+oat fibre | zh: 燕麦纤维
+bamboo fibre | zh: 竹纤维
+citrus fibre | zh: 柑橘纤维
+stabiliser | zh: 稳定剂, 复配稳定剂
+sunflower lecithin | zh: 葵花籽磷脂
+sodium stearoyl lactylate + fat-based | zh: 硬脂酰乳酸钠, 硬脂酰乳酸, 乳酸硬脂酸钠, 硬脂酸乳酸钠
+calcium stearoyl lactylate | zh: 硬脂酰乳酸钙
+citric acid esters of mono- and diglycerides | zh: 柠檬酸脂肪酸甘油酯
+acetic acid esters of mono- and diglycerides | zh: 乙酰化单双甘油脂肪酸酯
+lactic acid esters of mono- and diglycerides | zh: 乳酸脂肪酸甘油酯
+propylene glycol esters of fatty acids | zh: 丙二醇脂肪酸酯
+sorbitan monostearate | zh: 山梨醇酐单硬脂酸酯, 司盘60
+sorbitan monooleate | zh: 山梨醇酐单油酸酯, 司盘80
+polysorbate 80 | zh: 吐温80, 聚氧乙烯山梨醇酐单油酸酯
+polysorbate 60 | zh: 吐温60, 聚氧乙烯山梨醇酐单硬脂酸酯
+magnesium stearate | zh: 硬脂酸镁
+calcium stearate | zh: 硬脂酸钙
+potassium stearate | zh: 硬脂酸钾
+stearic acid | zh: 硬脂酸
+mannitol | zh: d 甘露糖醇, 甘露糖醇, 甘露醇
+erythritol | zh: 赤藓糖醇, 赤藓糖醇粉
+maltitol | zh: 麦芽糖醇, 麦芽糖醇液
+lactitol | zh: 乳糖醇
+isomalt | zh: 异麦芽糖醇, 异麦芽酮糖醇
+neotame | zh: 纽甜
+advantame | zh: 爱德万甜
+sodium cyclamate | zh: 甜蜜素, 环己基氨基磺酸钠
+saccharin | zh: 糖精钠, 糖精
+acesulfame K | zh: 安赛蜜, 乙酰磺胺酸钾, 醋磺内酯钾
+monk fruit extract | zh: 罗汉果甜苷
+ammonium glycyrrhizinate | zh: 甘草酸铵
+potassium glycyrrhizinate | zh: 甘草酸一钾
+thaumatin | zh: 索马甜
+sweetener | zh: 甜味剂, 复配甜味剂
+glycine | zh: 甘氨酸, 氨基乙酸, 甘胺酸, 胺基乙酸
+alanine | zh: l 丙氨酸, 丙氨酸, dl 胺基丙酸, 丙胺酸
+disodium succinate | zh: 琥珀酸二钠
+lysine | zh: 赖氨酸, l 赖氨酸, l 赖氨酸盐酸盐
+phenylalanine | zh: l 苯丙胺酸
+leucine | zh: l 白胺酸
+isoleucine | zh: l 异白胺酸
+valine | zh: l 缬胺酸
+tryptophan | zh: l 色胺酸
+threonine | zh: l 羟丁胺酸
+taurine | zh: 牛磺酸, 牛胆酸
+monosodium glutamate | zh: 食品添加剂 谷氨酸钠
+lycopene | zh: 番茄红素
+lutein | zh: 叶黄素, 叶黄素酯
+curcumin | zh: 姜黄素, 姜黄色素
+gardenia yellow | zh: 栀子黄
+gardenia blue | zh: 栀子蓝
+red yeast colour | zh: 红曲红
+red yeast rice | zh: 红曲米, 红曲粉
+paprika extract | zh: 辣椒红, 辣椒橙, 辣椒油树脂
+beetroot red | zh: 甜菜红
+radish red | zh: 萝卜红
+sorghum red | zh: 高粱红
+purple sweet potato colour | zh: 紫甘薯色素
+grape skin extract | zh: 葡萄皮红
+safflower yellow | zh: 红花黄
+spirulina blue | zh: 藻蓝, 藻蓝蛋白
+cocoa husk colour | zh: 可可壳色
+vegetable carbon | zh: 植物炭黑
+peanut skin red | zh: 花生衣红
+black bean red | zh: 黑豆红
+hibiscus red | zh: 玫瑰茄红
+copper chlorophyllin | zh: 叶绿素铜钠盐
+chlorophyll | zh: 叶绿素
+bayberry red | zh: 杨梅红
+gromwell red | zh: 紫草红
+cowberry red | zh: 越橘红
+blackcurrant red | zh: 黑加仑红
+annatto | zh: 胭脂树橙
+red rice red | zh: 红米红
+amaranth | zh: 苋菜红
+erythrosine | zh: 赤藓红
+new red | zh: 新红
+indigo carmine | zh: 靛蓝
+iron oxide | zh: 氧化铁红, 氧化铁黑
+tartrazine | zh: 食用黄色四号
+sunset yellow FCF | zh: 食用黄色五号
+allura red | zh: 食用红色四十号
+brilliant blue FCF | zh: 食用蓝色一号
+beeswax | zh: 蜂蜡
+mineral oil | zh: 白油, 液体石蜡
+paraffin wax | zh: 食用石蜡
+glazing agent | zh: 被膜剂
+vanillin | zh: 香兰素
+ethyl vanillin | zh: 乙基香兰素
+ethyl maltol | zh: 乙基麦芽酚, 乙基麦芽酬, 乙基麦芽醇
+menthol | zh: 薄荷脑
+milk flavouring + flavouring | zh: 牛奶香精, 牛奶香料
+butter flavouring | zh: 奶油香精
+sodium polyacrylate | zh: 聚丙烯酸钠
+protease | zh: 蛋白酶
+lipase | zh: 脂肪酶
+amylase | zh: 淀粉酶, α 淀粉酶, 真菌α 淀粉酶, β 淀粉酶, 麦芽糖淀粉酶
+xylanase | zh: 木聚糖酶
+glucose oxidase | zh: 葡萄糖氧化酶
+transglutaminase | zh: 谷氨酰胺转氨酶, 转谷氨酰胺酶
+glucoamylase | zh: 糖化酶
+lactase | zh: 乳糖酶
+pectinase | zh: 果胶酶
+cellulase | zh: 纤维素酶
+flour treatment agent | zh: 复配面粉处理剂
+processing aid | zh: 加工助剂
+bread improver | zh: 面团改良剂, 面包改良剂
+medium chain triglycerides | zh: 中链甘油三酯, 辛癸酸甘油酯, 中链甘油三酯粉
+
+# --- vitamins and minerals ------------------------------------------------------------------------------------------------
+vitamin A | zh: 维生素a, 醋酸维生素a, 醋酸视黄酯, 棕榈酸视黄酯 | en: vitamin a palmitate
+vitamin B1 | zh: 维生素b1, 盐酸硫胺素, 硝酸硫胺素 | en: thiamine hydrochloride, thiamin hydrochloride
+vitamin B2 | zh: 维生素b2, 核黄素
+niacin | zh: 烟酸, 烟酰胺, 维生素pp, 菸碱醯胺, 菸碱酰胺
+vitamin B6 | zh: 维生素b6, 盐酸吡哆醇 | en: pyridoxine hydrochloride
+vitamin B12 | zh: 维生素b12, 氰钴胺
+folic acid | zh: 叶酸
+pantothenic acid | zh: 泛酸钙, d 泛酸钙
+biotin | zh: 生物素
+vitamin D | zh: 维生素d, 维生素d3, 胆钙化醇, 麦角钙化醇
+vitamin E | zh: 维生素e, 维他命e, dl α 醋酸生育酚, 生育酚, dl α 生育酚, d α 醋酸生育酚 | en: vitamin e acetate, tocopheryl acetate, dl alpha tocopheryl acetate
+vitamin K | zh: 维生素k
+inositol | zh: 肌醇
+L-carnitine | zh: l 肉碱, 左旋肉碱
+nucleotides | zh: 核苷酸
+added nutrients | zh: 营养强化剂
+iron | zh: 焦磷酸铁, 硫酸亚铁, 富马酸亚铁, 乙二胺四乙酸铁钠, 葡萄糖酸亚铁, 还原铁, 柠檬酸铁 | en: electrolytic iron, reduced iron, reduce iron
+zinc | zh: 葡萄糖酸锌, 硫酸锌, 氧化锌, 乳酸锌, 柠檬酸锌, 牛磺酸锌
+selenium | zh: 亚硒酸钠, 硒化卡拉胶, 富硒酵母粉
+potassium iodide | zh: 碘化钾 | en: potassium lodide
+potassium iodate | zh: 碘酸钾
+minerals | zh: 矿物质
+calcium citrate | zh: 柠檬酸钙
+calcium gluconate | zh: 葡萄糖酸钙
+manganese sulphate | zh: 硫酸锰
+magnesium gluconate | zh: 葡萄糖酸镁
+magnesium oxide | zh: 氧化镁
+magnesium carbonate | zh: 碳酸镁
+water | en: well water, spring water
+alum | en: alum, sodium aluminum sulfate, sodium aluminium sulfate
+
+# --- the same mix-ups in other languages --------------------------------------------------------------------------------
+papain | it: papaina | nl: papaïne | fr: papaïne | es: papaína | pl: papaina | pt: papaína | de: papain | zh: 木瓜蛋白酶 | ja: パパイン | tr: papain | sv: papain | ko: 파파인
+bromelain | it: bromelina | nl: bromelaïne | fr: bromélaïne, broméline, bromélaine | es: bromelaína, bromelina | pl: bromelaina | pt: bromelina | de: bromelain | zh: 菠萝蛋白酶 | ja: ブロメライン | tr: bromelain | sv: bromelain | ko: 브로멜라인
+mono- and diglycerides of fatty acids | it: mono e digliceridi | es: mono y diglicéridos de ácidos grasos, mono y diglicéridos, monoglicéridos y diglicéridos, monodiglicéridos, monoglicéridos | pt: mono e diglicerídeos, mono e diglicerídeos de ácidos graxos
+diacetyl tartaric acid esters of mono- and diglycerides | es: ésteres de ácido diacetil tartárico
+sorbitan monostearate | es: monoestearato de sorbitán
+sodium stearoyl lactylate | fr: lactylates de sodium, stéaroyl lactylate de sodium
+disodium diphosphate | fr: pyrophosphate de soude
+agar | fr: gélose
+locust bean gum | id: gom biji lokus | ms: gam kacang lokus | tr: keçiboynuzu gamı, keçiboynuzu çekirdeği gamı | ko: 로커스트콩검
+skimmed milk powder | es: leche desnatada en polvo | th: นมผงขาดมันเนย | uk: молоко сухе знежирене, сухе знежирене молоко
+milk powder | th: นมผง
+reconstituted milk | es: leche reconstituida
+milk solids | nl: melkbestanddelen
+pasteurised milk | fi: pastöroitu maito | hr: pasterizirano mlijeko | ro: lapte pasteurizat, lapte de vacă pasteurizat, lapte de vaca pasteurizat | nb: pasteurisert melk | da: pasteuriseret mælk | sv: pastöriserad mjölk
+white beans | fr: haricots lingots, haricots blancs
+juniper berries | fr: baies de genièvre
+sauerkraut | fr: choucroute
+espelette pepper | fr: piment d espelette
+desiccated coconut | fr: noix de coco râpée
+malted barley flour | fr: farine d orge maltée
+einkorn flour | fr: farine de petit épeautre
+sea salt | fr: fleur de sel
+soya bean | fr: graines de soja dépelliculées
+cocoa | fr: beurre de cacao dégraissé
+cocoa powder | th: ผงโกโก้
+maltodextrin | th: มอลโทเดกซ์ทริน
+sugar | th: นํ้าตาล
+palm oil | pl: olej palmowy, palmowy
+sunflower oil | uk: олія соняшникова
+sunflower seeds | id: biji bunga matahari | tr: ayçiçek çekirdeği, ay çekirdeği, ay çekirdek içi | ko: 해바라기씨
+sunflower | id: bunga matahari | tr: ayçiçek, ayçiçeği | ms: bunga matahari | ko: 해바라기 | ar: دوار الشمس, عباد الشمس
+rapeseed | tr: kolza
+carob | tr: keçiboynuzu unu, keçiboynuzu | ar: خروب
+popcorn | tr: cin mısırı, cin mısır, cin darı, cin darısı
+malting barley | ko: 맥주보리
+grape juice | ko: 포도주스
+grape juice concentrate | ko: 포도주스농축액
+bear meat | fr: viande d ours
+rattlebox | zh: 猪屎豆
+vitamin C | ko: 비타민c
+folic acid | ko: 엽산
+vitamin B1 | ko: 비타민b1염산염
+vitamin B2 | ko: 비타민b2
+vitamin B6 | ko: 비타민b6염산염, 비타민b6
+vitamin D | ko: 비타민d3
+vitamin E | ko: 비타민e

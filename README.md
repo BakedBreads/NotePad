@@ -15,7 +15,7 @@ It is a web page you add to your home screen. There is no app store, no account,
 
 ## How an answer is decided
 
-1. **A fixed list decides first.** `app/data/ingredients.json` holds about 6,700 ingredients under 117,000 names in 158 languages. It joins Singapore's official halal additive list (MUIS, 2016) with the Open Food Facts food dictionary, the rules in `tools/rules.mjs` and extra words in `tools/extra-names.txt` and `tools/common-names.txt`.
+1. **A fixed list decides first.** `app/data/ingredients.json` holds about 7,500 ingredients under 117,000 names in 158 languages. It joins Singapore's official halal additive list (MUIS, 2016) with the Open Food Facts food dictionary, the rules in `tools/rules.mjs` and extra words in `tools/extra-names.txt` and `tools/common-names.txt`. `tools/right-names.txt` says what each word is really called. It changes names only, never an answer.
 2. **What the product is counts too.** Beer lists only water, malt, hops and yeast, cheese rarely names its rennet, and American bacon lists only what it was cured with. So the app also looks at the product's category, its alcohol strength and its name.
 3. **An AI on the phone reads photos.** It turns the photo into text and nothing more, so the list still decides. A word it is unsure about is never taken for something harmless, and whatever it cannot read makes the answer Doubtful.
 4. **What the list does not know is Doubtful.** With an AI plugged in, two models judge such ingredients separately. Both must say halal before one is fine.
@@ -71,7 +71,7 @@ The app itself has nothing to install and nothing to build on the server. To cha
 | `npm test` | Tests the checker, the list, the lookups, every language and country, and the AI calls (with fake replies) |
 | `npm run test:app` | Runs the real app, with its photo reader, in a phone-sized browser with a fake camera |
 | `npm run evaluate` | Checks real products and reports anything that looks wrong |
-| `npm run data` | Rebuilds the ingredient list after a change in `tools/rules.mjs`, `tools/extra-names.txt` or `tools/common-names.txt` |
+| `npm run data` | Rebuilds the ingredient list after a change in `tools/rules.mjs`, `tools/extra-names.txt`, `tools/right-names.txt` or `tools/common-names.txt`. Run `node tools/build-names.mjs` after it |
 | `npm run sw` | Packs all scripts into `app/js/app.js` and rebuilds `app/sw.js`. Run it after any change in `app/`, or phones keep the old version. The tests notice when it was forgotten |
 | `node tools/check-lang.mjs` | Lists what is missing in the texts in `app/lang/` |
 | `node tools/build-names.mjs` | Rebuilds the names of ingredients in every language of the app |

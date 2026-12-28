@@ -73,7 +73,7 @@ const result = (kind, extra) => ({ kind, status: 'done', name: '', findings: [],
 export async function checkBarcode(code, ctx) {
   const { engine, snacks, products } = ctx;
   const answer = async (product, from, findings, complete) => {
-    const about = { code, from, name: product.name, brand: product.brand ?? '', image: product.image ?? '', edited: product.edited ?? null, printed: product.text, seen: { halal: product.labels?.halal ? 'database' : '', vegan: product.labels?.vegan ?? false } };
+    const about = { code, from, lang: product.lang, name: product.name, brand: product.brand ?? '', image: product.image ?? '', edited: product.edited ?? null, printed: product.text, seen: { halal: product.labels?.halal ? 'database' : '', vegan: product.labels?.vegan ?? false } };
     if (!findings.length) return result('barcode', { ...about, status: product.found ? 'no_ingredients' : 'not_found' });
     ctx.onStep?.('list');
     return result('barcode', { ...about, ...await settle(findings, ctx), complete });
@@ -140,7 +140,7 @@ async function readOnPhone(photos, ctx) {
   for (const photo of photos) pages.push(await ctx.reader.read(photo, { alphabet: ctx.alphabet ?? pages[0]?.alphabet, onStep }));
   ctx.onStep?.('list');
   const label = readLabel(pages, ctx.engine);
-  const about = { reader: 'phone', name: shorten(label.printed), printed: label.printed, seen: { halal: label.halal, vegan: false } };
+  const about = { reader: 'phone', lang: label.language, name: shorten(label.printed), printed: label.printed, seen: { halal: label.halal, vegan: false } };
   // Drinks have to show their strength, even when they show no ingredients.
   const product = { lang: label.language, kinds: label.strength > 1.2 ? ['drink'] : [], strength: label.strength };
   const findings = withIdentity(product, label.findings, ctx.engine);
@@ -155,7 +155,7 @@ async function readByGemini(photos, ctx) {
   const { engine, ai, settings } = ctx;
   ctx.onStep?.('read');
   const label = await ai.readLabel(photos, { key: settings.keys.google });
-  const about = { reader: 'gemini', name: label.product, seen: { halal: label.halalLogo, vegan: label.veganLogo } };
+  const about = { reader: 'gemini', lang: label.language, name: label.product, seen: { halal: label.halalLogo, vegan: label.veganLogo } };
   const product = { name: label.product, lang: label.language, kinds: label.drink ? ['drink'] : [], strength: label.strength };
   if (label.found !== 'ingredients' || !label.items.length) {
     const findings = withIdentity(product, [], engine);
@@ -186,5 +186,5 @@ export async function checkText(text, ctx) {
   const name = ctx.name || shorten(text);
   if (!findings.length) return result('text', { name, status: 'no_ingredients' });
   if (ctx.code) ctx.snacks?.learn(ctx.code, { name, lang, text, complete: true, typed: true, labels: { halal: false, vegan: false } });
-  return result('text', { name, code: ctx.code, ...await settle(findings, ctx), complete: true });
+  return result('text', { name, lang, code: ctx.code, ...await settle(findings, ctx), complete: true });
 }

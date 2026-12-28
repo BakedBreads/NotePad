@@ -654,7 +654,7 @@ thickener | helper | zh: 粘稠剂, 黏稠剂, 糊料
 raising agent | helper | zh: 膨胀剂, 膨大剂
 antioxidant | helper | zh: 抗氧化剂 混合浓缩生育醇
 stabiliser | helper | zh: 品质改良剂, 结着剂, 安定剂, 品质改良用, 保水剂
-seasoning mix | mix | en: compound seasoning, seasoning powder; zh: 复合调味料, 酵母复合调味料, 复合调味粉, 调味粉, 调味料, 调味酱, 调味包, 粉包, 酱包, 油包, 菜包
+seasoning mix | mix | en: compound seasoning, seasoning powder | zh: 复合调味料, 酵母复合调味料, 复合调味粉, 调味粉, 调味料, 调味酱, 调味包, 粉包, 酱包, 油包, 菜包
 lactic ferments | microbe | zh: 唾液链球菌嗜热亚种, 乳脂乳球菌, 动物双歧杆菌乳亚种, 乳酸乳球菌乳亚种, 乳酸乳球菌, 乳酸乳球菌双乙酰亚种, 瑞士乳杆菌, 发酵乳杆菌, 食品加工用酵母, 食品加工用菌种, 凝结芽孢杆菌, 凝结魏茨曼氏菌
 glucono-delta-lactone | listed | zh: 葡萄糖酸 8 内酯, 葡萄糖酸 6 内酯, 葡萄糖酸 o 内酯, 葡萄糖酸δ内酯, 葡萄糖酸 delta 内酯
 milk | milk | zh: 乳矿物盐, 奶类, 奶固体, 奶类及其制品, 鲜奶, 鲜牛奶粉, 牛奶粉末, 奶水, 乳粉类

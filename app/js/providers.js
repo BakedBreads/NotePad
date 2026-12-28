@@ -163,8 +163,12 @@ export async function tryKey(pasted, { fetch = globalThis.fetch.bind(globalThis)
 const SECRET = 'halal.signin';
 const base64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
-/** The page of OpenRouter that makes a key after signing in and comes back to `here` (OAuth with PKCE). */
-export async function startSignIn({ storage, here }) {
+/**
+ * The page of OpenRouter that makes a key after signing in and comes back to `here` (OAuth with PKCE).
+ * First it looks whether OpenRouter answers at all, for `patience` ms: an installed app has no way back from a page that does not open.
+ */
+export async function startSignIn({ storage, here, patience = 9000, fetch = globalThis.fetch.bind(globalThis) }) {
+  await Promise.race([fetch('https://openrouter.ai/api/v1/key'), new Promise((resolve, reject) => { setTimeout(reject, patience); })]).catch(() => { throw offline(); });
   const secret = base64url(crypto.getRandomValues(new Uint8Array(32)));
   storage.setItem(SECRET, secret);
   const back = new URL(here);

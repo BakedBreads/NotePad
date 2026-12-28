@@ -528,17 +528,28 @@ test('a key can be pasted, and a wrong one is explained', { router: (n) => (n ==
 
 test('one tap: sign in, come back, and it is plugged in', {
   before: (page) => page.route('https://openrouter.ai/auth?**', (route) => route.fulfill({ status: 302, headers: { location: `${new URL(route.request().url()).searchParams.get('callback_url')}?code=abc` } })),
-  router: (n) => ({ status: 200, body: JSON.stringify(n === 1 ? { key: `sk-or-v1-${'a1'.repeat(32)}` } : { data: { label: 'x' } }) }),
+  router: (n) => ({ status: 200, body: JSON.stringify(n === 2 ? { key: `sk-or-v1-${'a1'.repeat(32)}` } : { data: { label: 'x' } }) }), // the first is only asked whether it is there
 }, async ({ page, asked }) => {
   await button(page, 'Settings').click();
   await button(page, 'Bao’s AI').click();
   await button(page, 'Connect in one tap').click();
   await shown(page.getByText('It works! Bao is plugged in.'));
-  assert.equal(asked.router[0].code, 'abc');
+  assert.equal(asked.router[1].code, 'abc');
   assert.doesNotMatch(page.url(), /code=/, 'the code does not stay in the address');
   await page.reload();
   await button(page, 'Ask Bao').click();
   assert.equal(await button(page, 'Plug in a free AI').count(), 0);
+});
+
+test('one tap without a connection says so, and stays in the app', {}, async ({ page }) => {
+  await button(page, 'Settings').click();
+  await button(page, 'Bao’s AI').click();
+  const address = page.url();
+  await button(page, 'Connect in one tap').click();
+  await shown(page.getByText('Could not reach the AI. Check your signal and try again.'));
+  assert.equal(page.url(), address);
+  await button(page, 'Close').click();
+  await shown(page.getByText('Point me at a barcode').or(answerOf(page).filter({ hasText: 'Settings' })).first());
 });
 
 test('picking a country changes the language, and Shanghai grows out of the tea', { reduced: false }, async ({ page, shot }) => {

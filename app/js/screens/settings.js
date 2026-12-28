@@ -47,13 +47,19 @@ export function aiScreen({ keys, inChina, back = false, onConnect, onTry, onRemo
       bao.setMood('haram');
     }
   }
+  const way = h('p', { class: 'said', role: 'status', hidden: true });
+  const connect = async () => {
+    way.hidden = false;
+    way.textContent = t('wait');
+    try { await onConnect(); way.hidden = true; } catch (error) { way.textContent = say(error.message); bao.setMood('haram'); }
+  };
   const paste = async () => {
     try { await save(await navigator.clipboard.readText()); } catch { field.focus(); }
   };
   const tags = ({ price, china }) => [t(`ai.${price}`), !china && t('ai.noChina')].filter(Boolean).map((text) => h('span', { class: 'tag' }, text));
   const others = ORDER.filter((id) => !(inChina && !PROVIDERS[id].china));
   const made = page(t('ai.title'), onClose, h('div', { class: 'tell' }, bao.node, h('div', {}, t('ai.text'))), now,
-    box(h('h2', {}, t('ai.one')), h('p', {}, t('ai.oneText')), button(t('ai.connect'), onConnect, { icon: 'plug', kind: 'tea', wide: true })),
+    box(h('h2', {}, t('ai.one')), h('p', {}, t('ai.oneText')), button(t('ai.connect'), connect, { icon: 'plug', kind: 'tea', wide: true }), way),
     box(h('h2', {}, t('ai.hand')),
       h('ol', { class: 'steps' }, h('li', {}, h('span', {}, t('ai.step1'))), h('li', {}, h('span', {}, t('ai.step2'))), h('li', {}, h('span', {}, t('ai.step3')))),
       h('ul', { class: 'dashboards' }, others.map((id) => h('li', {}, button(PROVIDERS[id].name, undefined, { href: PROVIDERS[id].keys, icon: 'external', kind: 'foam' }), tags(PROVIDERS[id])))),

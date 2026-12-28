@@ -109,10 +109,20 @@ test('two different AIs judge a rare ingredient, with one key if need be', async
   await assert.rejects(judgeWith(pair[0], [{ original: 'a' }, { original: 'b' }], { fetch }), (error) => error.kind === 'unclear', 'one opinion is missing');
 });
 
+test('nobody is sent to a sign-in page that does not open', async () => {
+  const kept = new Map();
+  const storage = { getItem: (key) => kept.get(key) ?? null, setItem: (key, value) => kept.set(key, value), removeItem: (key) => kept.delete(key) };
+  const here = 'https://example.com/app/';
+  await assert.rejects(startSignIn({ storage, here, fetch: async () => { throw new TypeError('Failed to fetch'); } }), { kind: 'offline' });
+  await assert.rejects(startSignIn({ storage, here, patience: 30, fetch: () => new Promise(() => {}) }), { kind: 'offline' });
+  assert.equal(kept.size, 0);
+  assert.match(await startSignIn({ storage, here, fetch: server({ status: 401, body: {} }).fetch }), /^https:\/\/openrouter\.ai\/auth/, 'any answer will do');
+});
+
 test('signing in with one tap keeps its secret on the phone', async () => {
   const kept = new Map();
   const storage = { getItem: (key) => kept.get(key) ?? null, setItem: (key, value) => kept.set(key, value), removeItem: (key) => kept.delete(key) };
-  const url = new URL(await startSignIn({ storage, here: 'https://example.com/NotePad/app/?x=1#top' }));
+  const url = new URL(await startSignIn({ storage, here: 'https://example.com/NotePad/app/?x=1#top', fetch: server({ status: 401, body: {} }).fetch }));
   assert.equal(url.origin + url.pathname, 'https://openrouter.ai/auth');
   assert.equal(url.searchParams.get('callback_url'), 'https://example.com/NotePad/app/');
   const [secret] = [...kept.values()];

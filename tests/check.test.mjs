@@ -273,6 +273,19 @@ test('history keeps the newest first, updates in place and stops at 100', () => 
   assert.equal(store.history().length, 0);
 });
 
+test('a cleared history comes back under what was checked since', () => {
+  const kept = new Map();
+  const store = createStore({ getItem: (key) => kept.get(key) ?? null, setItem: (key, value) => kept.set(key, value), removeItem: (key) => kept.delete(key) });
+  for (let i = 0; i < 100; i += 1) store.remember({ name: `old ${i}` });
+  const all = store.history();
+  store.clearHistory();
+  assert.deepEqual(store.history(), []);
+  store.remember({ name: 'new' });
+  store.restoreHistory(all);
+  assert.deepEqual(store.history().slice(0, 3).map(({ name }) => name), ['new', 'old 99', 'old 98']);
+  assert.equal(store.history().length, 100);
+});
+
 test('history never holds the AI codes', () => {
   const storage = memory();
   const store = createStore(storage);

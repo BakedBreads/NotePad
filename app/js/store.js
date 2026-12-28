@@ -53,6 +53,8 @@ export function createStore(storage) {
     },
     forget: (id) => write(HISTORY, history().filter((item) => item.id !== id)),
     clearHistory: () => write(HISTORY, []),
+    /** Puts back a history that was cleared, under what has been checked since. */
+    restoreHistory: (list) => write(HISTORY, [...history(), ...list].slice(0, LIMIT)),
     /** What a photo of this pack said: { name, lang, text, complete, halal, typed }. */
     learned: (code) => read(PACKS, {})[code],
     learn(code, pack) {

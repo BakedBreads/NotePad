@@ -290,6 +290,32 @@ test('plain food is halal and is remembered in history', { video: 'barcode.mjpeg
   await shown(answerOf(page).filter({ hasText: /^Halal$/ }));
 });
 
+test('clearing the history can be taken back', {}, async ({ page, shot }) => {
+  for (const [i, text] of ['sugar', 'salt', 'lard'].entries()) { await button(page, TYPE).click(); await page.getByRole('textbox').fill(text); await button(page, 'Check').click(); await shown(answerOf(page).filter({ hasText: i < 2 ? /^Halal$/ : /^Haram$/ })); await button(page, 'Scan another').click(); await shown(page.locator('.home')); }
+  await button(page, 'History').click();
+  const names = () => page.locator('.past-name').allTextContents();
+  const before = await names();
+  assert.equal(before.length, 3);
+  await button(page, 'Clear history').click();
+  await shown(page.getByText(/Nothing checked yet/));
+  await shot('history-cleared');
+  await button(page, 'Undo').click();
+  await shown(page.locator('.past-item').first());
+  assert.deepEqual(await names(), before, 'all of it, in the same order');
+  await button(page, 'Clear history').click();
+  await button(page, 'Close').click();
+  await shown(page.locator('.home'));
+  assert.equal(await button(page, 'Undo').count(), 0, 'it does not follow to other pages');
+  await page.reload();
+  await button(page, 'History').click();
+  await shown(page.getByText(/Nothing checked yet/));
+});
+
+test('the way to install works without Chrome and warns of apps like WeChat', {}, async ({ page }) => {
+  await button(page, 'Put this app on your phone').click();
+  await shown(page.getByText(/your phone’s own browser, not inside WeChat/));
+});
+
 test('a photo is read, translated and checked by both AIs', { keys: BOTH, google: gemini(label(KOREAN)), router: glm('halal') }, async ({ page, asked, shot }) => {
   await takePhoto(page);
   await shown(answerOf(page).filter({ hasText: /^Doubtful$/ }));

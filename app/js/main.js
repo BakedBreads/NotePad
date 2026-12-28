@@ -101,7 +101,7 @@ let lastChecked = ''; // for the chat
 const stack = []; // builds each screen on top of the first one, so "back" can show it again
 let leaving = 0; // when a step back was asked for that has not come yet
 let entered; // the entrance. A barcode that is seen meanwhile waits for it
-let moment; // the note that something is still on its way
+let moment; // a note that belongs to the page it stands on
 
 function show(screen, first) {
   scanner?.stop();
@@ -154,19 +154,19 @@ document.fonts?.ready.then(refit);
 document.fonts?.addEventListener?.('loadingdone', refit);
 window.addEventListener('resize', refit);
 
-/** A note at the bottom. It goes by itself, unless it can be tapped to do something or is to `stay`. */
-function toast(text, act, { stay = false } = {}) {
+/** A note at the bottom. It goes after `ms`, or stays (0) when tapping it does something. */
+function toast(text, act, { ms = act ? 0 : 3500, icon } = {}) {
   document.querySelector('.toast')?.remove();
-  const node = h('div', { class: 'toast rise', role: 'status' }, button(text, () => { node.remove(); act?.(); }, { kind: 'main' }));
+  const node = h('div', { class: 'toast rise', role: 'status' }, button(text, () => { node.remove(); act?.(); }, { kind: 'main', icon }));
   document.body.append(node);
-  if (!act && !stay) setTimeout(() => node.remove(), 3500);
+  if (ms) setTimeout(() => node.remove(), ms);
   return node;
 }
 
 /** Opens a page once what it needs is here. Meanwhile it says so. Whoever has gone elsewhere is left alone. */
 async function openWith(need, build) {
   const from = current;
-  const late = setTimeout(() => { if (current === from) moment = toast(t('wait'), undefined, { stay: true }); }, 250);
+  const late = setTimeout(() => { if (current === from) moment = toast(t('wait'), undefined, { ms: 0 }); }, 250);
   const came = await need.then((value) => ({ value }), () => undefined);
   clearTimeout(late);
   if (current !== from) return;
@@ -312,7 +312,14 @@ function type(text = '', of = {}) {
   step(() => typeScreen({ text, onClose: close, onCheck: (typed) => { const code = barcodeIn(typed); run((ctx) => (code ? checkBarcode(code, ctx) : checkText(typed, ctx)), code ? { code } : {}, code ? {} : extra); } }));
 }
 
-const past = () => open(() => historyScreen(store.history(), { settings: store.settings(), onClose: close, onOpen: (entry) => answer(entry, { quietly: true }), onClear: () => { store.clearHistory(); replace(stack.at(-1)); } }));
+const past = () => open(() => historyScreen(store.history(), { settings: store.settings(), onClose: close, onOpen: (entry) => answer(entry, { quietly: true }), onClear: clearPast }));
+/** One tap must not lose a hundred checks, so for ten seconds it can be taken back, as long as the page is open. */
+function clearPast() {
+  const [all, page] = [store.history(), stack.at(-1)];
+  store.clearHistory();
+  replace(page);
+  moment = toast(t('undo'), () => { store.restoreHistory(all); if (stack.at(-1) === page) replace(page); }, { ms: 10000, icon: 'again' });
+}
 
 function settings() {
   open(() => settingsScreen(store.settings(), {

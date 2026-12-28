@@ -100,6 +100,7 @@ let justChecked = ''; // the last barcode, so it is not read again while still i
 let lastChecked = ''; // for the chat
 const stack = []; // builds each screen on top of the first one, so "back" can show it again
 let leaving = 0; // when a step back was asked for that has not come yet
+let entered; // the entrance. A barcode that is seen meanwhile waits for it
 let moment; // the note that something is still on its way
 
 function show(screen, first) {
@@ -185,7 +186,9 @@ function scan(first) {
     onInstall: install, onHideInstall: () => storage.setItem('halal.install', 'hidden'),
   });
   show(screen, first);
-  scanner = createScanner(screen.video, (code) => {
+  scanner = createScanner(screen.video, async (code) => {
+    await entered;
+    if (current !== screen) return;
     navigator.vibrate?.(40);
     justChecked = code;
     screen.found(code);
@@ -379,7 +382,8 @@ const start = async () => {
     useLanguage(wanted, asText).then(() => { if (!stack.length && current) scan(); }).catch(() => {});
   }
   history.replaceState({ depth: 0 }, '', `${location.pathname}`);
-  await enter({ show: () => scan(true) });
+  entered = enter({ show: () => scan(true) });
+  await entered;
 };
 const search = location.search;
 const started = start();

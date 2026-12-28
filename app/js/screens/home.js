@@ -81,6 +81,7 @@ export function homeScreen({ tea, place, showInstall, onPhoto, onGallery, onType
 
   /** The tea reaches up to the lower row, and a snack floats under each thing in it. */
   function settle() {
+    if (!node.isConnected) return; // another page has the tea now
     sizeWords();
     const row = nodes[3].getBoundingClientRect();
     const { top, height } = pond.getBoundingClientRect();
@@ -115,9 +116,9 @@ export function homeScreen({ tea, place, showInstall, onPhoto, onGallery, onType
       node.classList.add('again');
     },
     /** Everything takes its place, one after the other. */
-    come() { settle(); node.classList.replace('waiting', 'come'); },
+    come() { if (node.classList.contains('waiting')) { settle(); node.classList.replace('waiting', 'come'); } },
     /** Bao is in his place. */
-    arrive() { node.classList.add('there'); bao.land(1.1); skins[4].land(0.7); const { left, width } = nodes[4].getBoundingClientRect(); tea.splash(left + width / 2, 0.9); },
+    arrive() { if (!node.isConnected) return; node.classList.add('there'); bao.land(1.1); skins[4].land(0.7); const { left, width } = nodes[4].getBoundingClientRect(); tea.splash(left + width / 2, 0.9); },
     /** Shows the flags once they have arrived. */
     flags(code) { flagButton.replaceChildren(flag(code)); node.querySelector('.sticker').replaceChildren(flag(code)); },
     /** What the scanner is doing: loading, waiting, looking, stuck, broken. */

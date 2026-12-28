@@ -600,6 +600,15 @@ test('a moving button can be pressed, and the entrance can be skipped', { reduce
   await shown(page.getByRole('textbox'));
 });
 
+test('a barcode in view while the app opens gets its answer, in the colour of the answer', { reduced: false, video: 'barcode.mjpeg', food: product({ product_name: 'Potato crisps', ingredients_text: 'Potatoes, sunflower oil, salt', ingredients_text_en: 'Potatoes, sunflower oil, salt' }) }, async ({ page }) => {
+  await shown(page.locator('.thing.key'));
+  await shown(answerOf(page).filter({ hasText: /^Halal$/ }));
+  await page.waitForTimeout(1800);
+  assert.equal(await page.locator('#stage').count(), 0);
+  const [r, g, b] = await page.evaluate(() => { const canvas = document.querySelector('#tea'); return [...canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height * 0.12, 1, 1).data]; });
+  assert.deepEqual([r, g, b], [0x1f, 0xcb, 0x7d], 'green, like every halal answer');
+});
+
 test('a snack from the built-in list is answered without the database', { food: null }, async ({ page, asked, shot }) => {
   await button(page, TYPE).click();
   await page.getByRole('textbox').fill('6901668005755');
@@ -868,7 +877,7 @@ test('coming back to the app goes on scanning on the same screen', {}, async ({ 
 const kept = (page) => page.evaluate(async () => { await navigator.serviceWorker.ready; while (!(await caches.keys()).length || !navigator.serviceWorker.controller) await new Promise((resolve) => { setTimeout(resolve, 100); }); });
 const hangs = (path) => (page) => page.route(path, () => {});
 
-test('after one visit a Chinese phone opens in Chinese, and knows Chinese snacks, with no connection at all', { offline: true, locale: 'zh-CN', zone: 'Asia/Shanghai' }, async ({ page }) => {
+test('after one visit a Chinese phone opens in Chinese, and knows Chinese snacks, with no connection at all', { offline: true, reduced: false, locale: 'zh-CN', zone: 'Asia/Shanghai' }, async ({ page }) => {
   await kept(page);
   await page.waitForTimeout(2500);
   await page.context().setOffline(true);

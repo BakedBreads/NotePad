@@ -17,7 +17,16 @@ export async function enter({ show }) {
   const stage = h('div', { id: 'stage', 'aria-hidden': 'true' }, jumper);
   document.body.append(stage);
   const home = show();
+  try {
+    await hopTo(home, bao, jumper, stage, from);
+  } catch { /* only decoration. The home screen comes in any case */ }
+  home.come();
+  home.arrive();
+  stage.remove();
+}
 
+/** Bao crouches, hops and lands where he sits at home. Shortly before that everything else comes in. */
+async function hopTo(home, bao, jumper, stage, from) {
   let hop;
   let skipped = false;
   const skip = new Promise((resolve) => { stage.addEventListener('pointerdown', () => { skipped = true; hop?.finish(); resolve(); }, { once: true }); });
@@ -35,7 +44,5 @@ export async function enter({ show }) {
   ], { duration: skipped ? 1 : 620, fill: 'forwards' });
   await Promise.race([wait(330), skip]);
   home.come();
-  await hop.finished;
-  home.arrive();
-  stage.remove();
+  await Promise.race([hop.finished, wait(900)]); // an animation stands still while the app is in the background
 }
